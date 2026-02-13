@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:paged-media:contribute</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,paged-media,contribute"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/paged-media/contribute?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test:paged-media"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/paged-media/contribute"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/paged-media/contribute"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/paged-media/contribute"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test:paged-media';var JSINFO = {"id":"test:paged-media:contribute","namespace":"test:paged-media","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#contributing-to-the-css3-paged-media">Contributing to the CSS3 Paged Media</a></div></li>
+<li class="level1"><div class="li"><a href="#how-to-contribute-a-new-test">How to Contribute a New Test</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#template-for-new-tests">Template for New Tests</a></div></li>
+<li class="level2"><div class="li"><a href="#submitting-the-new-test">Submitting the New Test</a></div></li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#how-to-contribute-a-fix-to-an-existing-test">How to Contribute a Fix to an Existing Test</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="contributing-to-the-css3-paged-media">Contributing to the CSS3 Paged Media</h1>
+<div class="level1">
+
+<p>
+The CSS3 Paged Media Test Suite still needs a lot of work, and the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group can&#039;t finish it all by itself. Anyone can contribute: here are the guidelines.
+</p>
+<ul>
+<li class="level1"><div class="li"> All contributions are governed by the <a href="http://www.w3.org/" class="urlextern" title="http://www.w3.org/" rel="ugc nofollow">W3C</a>&#039;s <a href="http://www.w3.org/2004/10/27-testcases.html" class="urlextern" title="http://www.w3.org/2004/10/27-testcases.html" rel="ugc nofollow">Policies for Contribution of Test Cases</a>.</div>
+</li>
+<li class="level1"><div class="li"> All tests must conform to the <a href="http://www.w3.org/Style/CSS/Test/guidelines.html" class="urlextern" title="http://www.w3.org/Style/CSS/Test/guidelines.html" rel="ugc nofollow">CSS2.1 Test Suite Guidelines</a></div>
+</li>
+<li class="level1"><div class="li"> </div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Contributing to the CSS3 Paged Media&quot;,&quot;hid&quot;:&quot;contributing-to-the-css3-paged-media&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-499&quot;} -->
+<h1 class="sectionedit2" id="how-to-contribute-a-new-test">How to Contribute a New Test</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;How to Contribute a New Test&quot;,&quot;hid&quot;:&quot;how-to-contribute-a-new-test&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;500-546&quot;} -->
+<h2 class="sectionedit3" id="template-for-new-tests">Template for New Tests</h2>
+<div class="level2">
+
+<p>
+The baseline format for CSS3 Paged Media tests is XHTML 1.1. A set of scripts generate the various formats from this source version.
+</p>
+
+<p>
+Copy and paste the following text into a new file, or save this file, and replace the capitalized parts. <code>&lt;link&gt;</code> elements are used to <a href="http://www.w3.org/Style/CSS/Test/guidelines.html#links" class="urlextern" title="http://www.w3.org/Style/CSS/Test/guidelines.html#links" rel="ugc nofollow">link to the relevant section of the spec</a>. If this file tests one or more specific <a href="/test/paged-media/assertions" class="wikilink1" title="test:paged-media:assertions" data-wiki-id="test:paged-media:assertions">test assertions</a>, add a <code>&lt;meta&gt;</code> element for each one, copying the assertion directly into its <code>content</code> attribute. A test will generally test many sections and assertions (e.g. every test tests for proper parsing). Only list assertions that the test focuses on: ones that must still be tested in this test even if the test&#039;s approach to testing them changes in the future.
+</p>
+
+<p>
+If the test does not contain “@page”, the build scripts will add the following style rules:
+</p>
+<pre class="code">  @page { counter-increment: page;
+          font: italic 8pt sans-serif;
+          color: gray;
+          @top-left { content: &quot;CSS 2.1 Conformance Test Suite&quot;; }
+          @top-right { content: &quot;Test TEST-FILE-BASE-NAME&quot;; }
+          @bottom-right { content: counter(page); }
+        }</pre>
+
+<p>
+If the test <strong>does</strong> contain “@page”, the build scripts will instead add this information as the first and last paragraphs inside the &lt;body&gt;.
+</p>
+
+<p>
+The <code>rel=“author”</code> link is optional.
+</p>
+<pre class="code html4strict"><span class="sc0">&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.1//EN&quot; &quot;http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd&quot;&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a> xmlns<span class="sy0">=</span><span class="st0">&quot;http://www.w3.org/1999/xhtml&quot;</span>&gt;</span>
+ <span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/title.html"><span class="kw2">title</span></a>&gt;</span>CSS Test: DESCRIPTION OF TEST <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/title.html"><span class="kw2">title</span></a>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/link.html"><span class="kw2">link</span></a> <span class="kw3">rel</span><span class="sy0">=</span><span class="st0">&quot;author&quot;</span> <span class="kw3">title</span><span class="sy0">=</span><span class="st0">&quot;NAME OF AUTHOR&quot;</span> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;mailto:EMAIL OR http://CONTACTPAGE&quot;</span><span class="sy0">/</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/link.html"><span class="kw2">link</span></a> <span class="kw3">rel</span><span class="sy0">=</span><span class="st0">&quot;help&quot;</span> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;RELEVANT_SPEC_SECTION&quot;</span><span class="sy0">/</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/meta.html"><span class="kw2">meta</span></a> <span class="kw3">name</span><span class="sy0">=</span><span class="st0">&quot;flags&quot;</span> <span class="kw3">content</span><span class="sy0">=</span><span class="st0">&quot;TOKENS&quot;</span> <span class="sy0">/</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/meta.html"><span class="kw2">meta</span></a> <span class="kw3">name</span><span class="sy0">=</span><span class="st0">&quot;assert&quot;</span> <span class="kw3">content</span><span class="sy0">=</span><span class="st0">&quot;TEST_ASSERTION&quot;</span><span class="sy0">/</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span>
+   CSS FOR TEST
+  <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+ <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+ <span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+  CONTENT OF TEST
+ <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Template for New Tests&quot;,&quot;hid&quot;:&quot;template-for-new-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;547-2533&quot;} -->
+<h2 class="sectionedit4" id="submitting-the-new-test">Submitting the New Test</h2>
+<div class="level2">
+
+<p>
+You can submit a new test by <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/" rel="ugc nofollow">sending it to public-css-testsuite@w3.org</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Submitting the New Test&quot;,&quot;hid&quot;:&quot;submitting-the-new-test&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:4,&quot;range&quot;:&quot;2534-2705&quot;} -->
+<h1 class="sectionedit5" id="how-to-contribute-a-fix-to-an-existing-test">How to Contribute a Fix to an Existing Test</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;How to Contribute a Fix to an Existing Test&quot;,&quot;hid&quot;:&quot;how-to-contribute-a-fix-to-an-existing-test&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:5,&quot;range&quot;:&quot;2706-&quot;} --></div>
+</body>
+</html>

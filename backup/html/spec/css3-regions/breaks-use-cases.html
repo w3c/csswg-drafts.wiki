@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:breaks-use-cases</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,breaks-use-cases"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/breaks-use-cases?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/breaks-use-cases"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/breaks-use-cases"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/breaks-use-cases"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:breaks-use-cases","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#introduction">Introduction</a></div></li>
+<li class="level2"><div class="li"><a href="#headings-and-region-breaks">Headings and region breaks</a></div></li>
+<li class="level2"><div class="li"><a href="#multi-columns-and-page-breaks">Multi-columns and page breaks.</a></div></li>
+<li class="level2"><div class="li"><a href="#regions-and-page-breaks">Regions and page breaks</a></div></li>
+<li class="level2"><div class="li"><a href="#nested-multi-column-elements">Nested Multi-Column Elements</a></div></li>
+<li class="level2"><div class="li"><a href="#ordered-lists-and-region-breaks">Ordered lists and region breaks</a></div></li>
+<li class="level2"><div class="li"><a href="#tables-and-region-breaks">Tables and region breaks</a></div></li>
+<li class="level2"><div class="li"><a href="#preserve-integrity-of-nested-lists">Preserve integrity of nested lists</a></div></li>
+<li class="level2"><div class="li"><a href="#title">TITLE</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="introduction">Introduction</h2>
+<div class="level2">
+
+<p>
+This page contains various use cases to support the analysis and discussion about what we should do with page, column and regions breaks.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Introduction&quot;,&quot;hid&quot;:&quot;introduction&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-165&quot;} -->
+<h2 class="sectionedit2" id="headings-and-region-breaks">Headings and region breaks</h2>
+<div class="level2">
+
+<p>
+Separate each section designated by a heading element on a distinct region.
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r3&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;flow:article&quot;</span>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before: region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span> 
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before: region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span> 
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before: region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span> 
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+<p>
+<a href="/_media/spec/css3-regions/region-break_headings.jpg" class="media" title="spec:css3-regions:region-break_headings.jpg"><img src="/_media/spec/css3-regions/region-break_headings.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Headings and region breaks&quot;,&quot;hid&quot;:&quot;headings-and-region-breaks&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;166-720&quot;} -->
+<h2 class="sectionedit3" id="multi-columns-and-page-breaks">Multi-columns and page breaks.</h2>
+<div class="level2">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;columns:3&quot;</span>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_0&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before:page&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-after:column&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_3&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+<p>
+In this use case, the break-before on p_1 indicates that the page flow should be broken. The &lt;div&gt; is part of the page flow and is broken, causing a new row to be created for the multi-column element (3 new columns). So p_2 will find itself on the second page. Because there is a break-after:column on p_2, p_3 will be laid out at the beginning of the second column, on the second page. 
+</p>
+
+<p>
+<a href="/_media/spec/css3-regions/region-break_multi-column-page-breaks.jpg" class="media" title="spec:css3-regions:region-break_multi-column-page-breaks.jpg"><img src="/_media/spec/css3-regions/region-break_multi-column-page-breaks.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Multi-columns and page breaks.&quot;,&quot;hid&quot;:&quot;multi-columns-and-page-breaks&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:3,&quot;range&quot;:&quot;721-1417&quot;} -->
+<h2 class="sectionedit4" id="regions-and-page-breaks">Regions and page breaks</h2>
+<div class="level2">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r0&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;flow:article&quot;</span>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_0&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before:page&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-after:region&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_3&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Regions and page breaks&quot;,&quot;hid&quot;:&quot;regions-and-page-breaks&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:4,&quot;range&quot;:&quot;1418-1818&quot;} -->
+<h2 class="sectionedit5" id="nested-multi-column-elements">Nested Multi-Column Elements</h2>
+<div class="level2">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;d1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;columns:3&quot;</span>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;d_11&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;d_12&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;columns:3&quot;</span>&gt;</span>
+	    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_0&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+    	    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_1&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-after:column&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;p_3&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;d_13&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before: column&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+<p>
+<a href="/_media/spec/css3-regions/region-break_nested_columns.jpg" class="media" title="spec:css3-regions:region-break_nested_columns.jpg"><img src="/_media/spec/css3-regions/region-break_nested_columns.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Nested Multi-Column Elements&quot;,&quot;hid&quot;:&quot;nested-multi-column-elements&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:5,&quot;range&quot;:&quot;1819-2241&quot;} -->
+<h2 class="sectionedit6" id="ordered-lists-and-region-breaks">Ordered lists and region breaks</h2>
+<div class="level2">
+
+<p>
+Avoid breaking ordered lists. The index needs to be incrementally correct.
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;flow:article&quot;</span>&gt;</span> 
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before: region&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+<p>
+<a href="/_media/spec/css3-regions/region-break_ordered_list.jpg" class="media" title="spec:css3-regions:region-break_ordered_list.jpg"><img src="/_media/spec/css3-regions/region-break_ordered_list.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Ordered lists and region breaks&quot;,&quot;hid&quot;:&quot;ordered-lists-and-region-breaks&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:6,&quot;range&quot;:&quot;2242-2659&quot;} -->
+<h2 class="sectionedit7" id="tables-and-region-breaks">Tables and region breaks</h2>
+<div class="level2">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;flow:article&quot;</span>&gt;</span> 
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/table.html"><span class="kw2">table</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-before: region&quot;</span>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/table.html"><span class="kw2">table</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+<p>
+<a href="/_media/spec/css3-regions/region-break_table.jpg" class="media" title="spec:css3-regions:region-break_table.jpg"><img src="/_media/spec/css3-regions/region-break_table.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tables and region breaks&quot;,&quot;hid&quot;:&quot;tables-and-region-breaks&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:7,&quot;range&quot;:&quot;2660-2993&quot;} -->
+<h2 class="sectionedit8" id="preserve-integrity-of-nested-lists">Preserve integrity of nested lists</h2>
+<div class="level2">
+
+<p>
+Allow breaking of nested lists, ordered or unordered, across regions. 
+Keep the correct nesting index and indentation across regions.
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r1&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;r2&quot;</span> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;content:from-flow(article)&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;flow:article&quot;</span>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span> 
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a>&gt;</span>
+		<span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+		<span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+			<span class="sc2">&lt;<a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a>&gt;</span>
+				<span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+				<span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a> <span class="kw3">style</span><span class="sy0">=</span><span class="st0">&quot;break-after:region&quot;</span>&gt;</span>
+					<span class="sc2">&lt;<a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a>&gt;</span>
+				<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+				<span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+			<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a>&gt;</span>
+		<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span> 
+		<span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/ol.html"><span class="kw2">ol</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>  </pre>
+
+<p>
+<a href="/_media/spec/css3-regions/region-break_nested_lists.jpg" class="media" title="spec:css3-regions:region-break_nested_lists.jpg"><img src="/_media/spec/css3-regions/region-break_nested_lists.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Preserve integrity of nested lists&quot;,&quot;hid&quot;:&quot;preserve-integrity-of-nested-lists&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:8,&quot;range&quot;:&quot;2994-3605&quot;} -->
+<h2 class="sectionedit9" id="title">TITLE</h2>
+<div class="level2">
+<pre class="code html4strict">CODE</pre>
+
+<p>
+<a href="/_media/spec/css3-regions/photo" class="media mediafile mf_ wikilink2" title="spec:css3-regions:photo">photo</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;TITLE&quot;,&quot;hid&quot;:&quot;title&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:9,&quot;range&quot;:&quot;3606-&quot;} --></div>
+</body>
+</html>

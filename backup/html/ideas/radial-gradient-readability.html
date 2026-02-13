@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:radial-gradient-readability</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,radial-gradient-readability"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/radial-gradient-readability?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/radial-gradient-readability"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/radial-gradient-readability"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/radial-gradient-readability"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:radial-gradient-readability","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#radial-gradient-readability">Radial Gradient Readability</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#latest-proposal">Latest Proposal</a></div></li>
+<li class="level3"><div class="li"><a href="#original-proposal">Original Proposal</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="radial-gradient-readability">Radial Gradient Readability</h2>
+<div class="level2">
+
+<p>
+We&#039;ve agreed that radial gradients should have a literate syntax.  Linear gradients already kinda have one, in a simple way, and hopefully radials should end up thematically consistent.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Radial Gradient Readability&quot;,&quot;hid&quot;:&quot;radial-gradient-readability&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-227&quot;} -->
+<h3 class="sectionedit2" id="latest-proposal">Latest Proposal</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> for CSS3: <code>radial-gradient([ &lt;extent&gt; || &lt;shape&gt; ] at &lt;position&gt;, &lt;colors&gt;)</code></div>
+</li>
+<li class="level1"><div class="li"> for CSS4: <code>radial-gradient([ &lt;extent&gt; || &lt;shape&gt; ] at &lt;position&gt; [from &lt;position&gt; | from-offset &lt;length&gt;{1,2}], &lt;colors&gt;)</code></div>
+</li>
+</ul>
+
+<p>
+Because the default size is <code>cover</code>, this means:
+</p>
+<ul>
+<li class="level1"><div class="li"> <code>radial-gradient(from 25% 25%, &lt;colors&gt;)</code> makes the 0% color at 25% 25%, and the 100% color is at a box-centered box-covering ellipse.</div>
+</li>
+<li class="level1"><div class="li"> <code>radial-gradient(at 25% 25%, &lt;colors&gt;)</code> makes the 0% color at 25% 25%, and the 100% color at a 25% 25%-centered box-covering ellipse.</div>
+</li>
+</ul>
+
+<p>
+&lt;html&gt;&lt;a href=“data:text/html;charset=utf-8,&lt;!DOCTYPE%20html&gt;%0A&lt;div&gt;&lt;%2Fdiv&gt;%0A&lt;div&gt;%0A&lt;style&gt;%0Adiv%20%7B%20%0Awidth%3A%20200px%3B%0Aheight%3A%20200px%3B%0Aborder%3A%20thin%20solid%3B%0Afloat%3A%20left%3B%0Amargin%3A%2010px%3B%0A%7D%0Adiv%3Afirst-child%20%7B%20%0Abackground%3A%20-webkit-gradient(radial%2C%2025%25%2025%25%2C%200%2C%2050%25%2050%25%2C%20150%2C%20from(white)%2C%20to(black))%3B%0A%7D%0Adiv%3Anth-child(2)%20%7B%0Abackground%3A%20-webkit-gradient(radial%2C%2025%25%2025%25%2C%200%2C%2025%25%2025%25%2C%20225%2C%20from(white)%2C%20to(black))%3B%0A%7D”&gt;Illustration of moving geometric center vs. moving color focus&lt;/a&gt;&lt;/html&gt; (view in webkit)
+</p>
+
+<p>
+The <code>&lt;extent&gt;</code> is either a <code>farthest/closest-side/corner</code> keyword or an explicit <code>&lt;length&gt;{1,2}</code>. Example: <code>radial-gradient(5em circle at 10% 15%, white, black)</code>
+</p>
+
+<p>
+Everything is optional except the colors. Examples: <code>radial-gradient(5em, white, black)</code>, <code>radial-gradient(circle, white, black)</code>, <code>radial-gradient(at top left, white, black)</code>, <code>radial-gradient(white, black)</code>.
+</p>
+
+<p>
+&lt;html&gt;
+&lt;table rules=“groups” class=“data” cellpadding=“5”&gt;
+&lt;caption&gt;Syntax Comparison for Level 3&lt;/caption&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;a href=“<a href="http://www.w3.org/TR/2011/WD-css3-images-20110908/#repeating-gradients" class="urlextern" title="http://www.w3.org/TR/2011/WD-css3-images-20110908/#repeating-gradients" rel="ugc nofollow">http://www.w3.org/TR/2011/WD-css3-images-20110908/#repeating-gradients</a>”&gt;Current WD&lt;/a&gt;
+&lt;/th&gt;
+&lt;th&gt;Preview&lt;/th&gt;
+</p>
+
+<p>
+&lt;th&gt;&lt;a href=“<a href="http://dev.w3.org/cvsweb/~checkout~/csswg/css3-images/Overview.html?rev=1.200;content-type=text%2Fhtml" class="urlextern" title="http://dev.w3.org/cvsweb/~checkout~/csswg/css3-images/Overview.html?rev=1.200;content-type=text%2Fhtml" rel="ugc nofollow">http://dev.w3.org/cvsweb/~checkout~/csswg/css3-images/Overview.html?rev=1.200;content-type=text%2Fhtml</a>”&gt;Latest ED&lt;/a&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial1.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial1.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial1.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(center, farthest-corner ellipse, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(farthest-corner ellipse at center, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+</p>
+
+<p>
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(top left, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial2.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial2.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial2.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(at top left, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(top left, farthest-corner ellipse, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(farthest-corner ellipse at top left, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+</p>
+
+<p>
+&lt;/tbody&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(circle, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial3.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial3.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial3.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(circle, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(circle, center, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(circle at center, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+</p>
+
+<p>
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(center, 5em 5em, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial4.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial4.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial4.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(5em, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(center, 5em 5em, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(circle 5em at center, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;tbody&gt;
+</p>
+
+<p>
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(75% 75%, closest-side circle, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial5.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial5.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial5.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(closet-side circle at 75% 75%, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(25% 2em, 15px 30%, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial6.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial6.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial6.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(15px 30% ellipse at 25% 2em, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+</p>
+
+<p>
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/html&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Latest Proposal&quot;,&quot;hid&quot;:&quot;latest-proposal&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;228-4576&quot;} -->
+<h3 class="sectionedit3" id="original-proposal">Original Proposal</h3>
+<div class="level3">
+
+<p>
+The original proposal was <code>radial-gradient(&lt;shape&gt; to &lt;extent&gt; at &lt;position&gt;, &lt;colors&gt;)</code>. In this proposal all arguments after <code>&lt;shape&gt;</code> could be reordered. However, <a href="http://www.css3.info/radial-gradient-readability/" class="urlextern" title="http://www.css3.info/radial-gradient-readability/" rel="ugc nofollow">feedback on CSS3.info</a> indicated that people find “to &lt;length&gt;” awkward, hence the Latest Proposal above.
+</p>
+
+<p>
+For example, <code>radial-gradient(5em circle at 25% 50px, white, black)</code>
+</p>
+
+<p>
+Comparison to other proposal:
+</p>
+
+<p>
+&lt;html&gt;
+&lt;table rules=“groups” class=“data” cellpadding=“5”&gt;
+&lt;caption&gt;Examples&lt;/caption&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Alternate Proposal
+&lt;/th&gt;
+&lt;th&gt;Preview&lt;/th&gt;
+</p>
+
+<p>
+&lt;th&gt;&lt;a href=“<a href="http://dev.w3.org/cvsweb/~checkout~/csswg/css3-images/Overview.html?rev=1.200;content-type=text%2Fhtml" class="urlextern" title="http://dev.w3.org/cvsweb/~checkout~/csswg/css3-images/Overview.html?rev=1.200;content-type=text%2Fhtml" rel="ugc nofollow">http://dev.w3.org/cvsweb/~checkout~/csswg/css3-images/Overview.html?rev=1.200;content-type=text%2Fhtml</a>”&gt;Current ED&lt;/a&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial1.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial1.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial1.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(ellipse farthest-corner at center, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(ellipse to farthest-corner at center, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+</p>
+
+<p>
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(at top left, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial2.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial2.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial2.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(at top left, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(farthest-corner ellipse at top left, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(ellipse at top left to farthest-corner, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+</p>
+
+<p>
+&lt;/tbody&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(5em circle, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial4.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial4.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial4.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(to 5em, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(5em circle at center white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(circle to 5em at center, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;tbody&gt;
+</p>
+
+<p>
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(closest-side circle at 75% 75%, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial5.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial5.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial5.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(circle at 75% 75% to closest-side, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(15px 30% ellipse at 25% 2em, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+&lt;td rowspan=“2”&gt;&lt;img src=“<a href="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial6.png" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial6.png" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Nov/att-0019/radial6.png</a>”/&gt;
+&lt;/td&gt;
+&lt;td&gt;
+</p>
+<pre class="code">radial-gradient(ellipse to 15px 30% at 25% 2em, white, black)</pre>
+
+<p>
+&lt;/td&gt;
+</p>
+
+<p>
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/html&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Original Proposal&quot;,&quot;hid&quot;:&quot;original-proposal&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:3,&quot;range&quot;:&quot;4577-&quot;} --></div>
+</body>
+</html>

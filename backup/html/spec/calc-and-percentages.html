@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:calc-and-percentages</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,calc-and-percentages"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/calc-and-percentages?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/calc-and-percentages"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/calc-and-percentages"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/calc-and-percentages"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:calc-and-percentages","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="specifying-percentages-that-play-nicely-with-calc">Specifying Percentages that Play Nicely with calc()</h1>
+<div class="level1">
+
+<p>
+The <code>calc()</code> function accepts any unit-ed value (a <code>DIMENSION</code> token), and also &lt;percentage&gt;s.  Percentages are converted into an appropriate dimension based on the context in which <code>calc()</code> is used, and then combined with the other values to eventually produce a single value in an appropriate unit.
+</p>
+
+<p>
+This works great when percentages and dimensions work the same way for a property - that is, when you can do a naive substitution of a percentage for an equivalent dimension and get the same result - but it&#039;s easy to accidentally break this property, which causes problems for <code>calc()</code>.
+</p>
+
+<p>
+In particular, <code>background-position</code> does not have this property - if the background area is a 200px square, using <code>background-position: 75%;</code> and <code>background-position: 150px</code> give substantially different results.  As such, <code>calc()</code> needs to carve out an explicit exception for <code>background-position</code> if it wants to work in the intuitive way.
+</p>
+
+<p>
+<strong>Do not follow the example set by <code>background-position</code>.  Instead, ensure that percentages and dimensions have the same behavior, start from the same point, etc.</strong>
+</p>
+
+<p>
+A working example of a property that was badly-behaved and was then fixed is <code>word-spacing</code>.  Originally, <code>word-spacing</code> was defined so that lengths were added to the default word-spacing, while percentages were relative to the default word-spacing.  So, if the default word-spacing was 10px, <code>word-spacing: 50%</code> and <code>word-spacing: 5px</code> did very different things - the first bunched words together, the second spread them apart.  The <abbr title="specification">spec</abbr> was changed to make both of them add to the default word-spacing.  Now, both of the above examples spread words apart the same amount, which is friendly with <code>calc()</code>.
+</p>
+
+</div>
+</div>
+</body>
+</html>

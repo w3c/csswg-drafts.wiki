@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>planning:scribing</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="planning,scribing"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/planning/scribing?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=planning"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/planning/scribing"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/planning/scribing"/>
+<link rel="canonical" href="https://wiki.csswg.org/planning/scribing"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='planning';var JSINFO = {"id":"planning:scribing","namespace":"planning","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#scribing-for-meetings">Scribing For Meetings</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#how-to-scribe-on-irc">How To Scribe On IRC</a></div></li>
+<li class="level2"><div class="li"><a href="#scribe-rota">Scribe Rota</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#ad-hoc-scribes">Ad-Hoc Scribes</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="scribing-for-meetings">Scribing For Meetings</h1>
+<div class="level1">
+
+<p>
+Minutes must be taken for every <abbr title="Cascading Style Sheets">CSS</abbr> Working Group call. At the beginning of each call, the chair chooses a scribe.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Scribing For Meetings&quot;,&quot;hid&quot;:&quot;scribing-for-meetings&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-153&quot;} -->
+<h2 class="sectionedit2" id="how-to-scribe-on-irc">How To Scribe On IRC</h2>
+<div class="level2">
+<div class="plugin_note notetip">See the <a href="https://www.w3.org/wiki/IRC" class="urlextern" title="https://www.w3.org/wiki/IRC" rel="ugc nofollow">IRC page on the W3C Wiki</a> to find out how to join <abbr title="Internet Relay Chat">IRC</abbr>. The CSSWG meet in the channel <code>#css</code>.
+</div>
+<p>
+Whether you&#039;re scribing or not, use this command first to declare you are present:
+</p>
+<pre class="code">present+</pre>
+
+<p>
+Before you can scribe, you need to declare it. If you are the main scribe for the meeting, use this command:
+</p>
+<pre class="code">ScribeNick: your_irc_nickname_here</pre>
+
+<p>
+If you are an additional scribe, use this command:
+</p>
+<pre class="code">Scribe+</pre>
+
+<p>
+Once the meeting starts, each discussion needs to go in a topic. When about to discuss a topic that is <em>not</em> on GitHub, use this command. You can get the topic name from the agenda.
+</p>
+<pre class="code">Topic: Topic name here</pre>
+
+<p>
+For topics on GitHub, you can ask github-bot to set the topic and post the minutes to the issue like this:
+</p>
+<pre class="code">github-bot, topic https://github.com/w3c/csswg-drafts/issues/123456</pre>
+
+<p>
+You can end a topic by either starting a new topic, or telling github-bot to <code>end topic</code>. This will tell github-bot to post the minutes to a comment in the issue.
+</p>
+
+<p>
+If you don&#039;t want github-bot to comment in the issue, use this command:
+</p>
+<pre class="code">github: none</pre>
+
+<p>
+You can also use “Subtopic” instead of “Topic” for subtopics, to create a hierarchy when there are related topics. It otherwise has the same effect as “Topic”.
+</p>
+
+<p>
+Once you&#039;ve set the topic, people can start discussing it. To record what people are saying, use their <abbr title="Internet Relay Chat">IRC</abbr> nickname like so. You don&#039;t need to write every word; just a summary of what they are saying.
+</p>
+<pre class="code">SomeonesName: i propose we change the initial value of box-sizing to border-box
+SomeonesName: it would make more sense than content-box
+SomeoneElse: no, that would break web compat</pre>
+
+<p>
+If it&#039;s easier for you, you can use <code>…</code> instead of repeating their <abbr title="Internet Relay Chat">IRC</abbr> nickname.
+</p>
+<pre class="code">SomeonesName: i propose we change the initial value of box-sizing to border-box
+... it would make more sense than content-box
+SomeoneElse: no, that would break web compat</pre>
+<div class="plugin_note noteimportant">It is everyone&#039;s responsibility to make sure the minutes get recorded. If you can&#039;t keep up with everyone who&#039;s talking, you should interrupt and ask people to: speak more slowly, repeat themselves or stop talking while you catch up. Don&#039;t feel embarrassed about interrupting; we expect you to do it!
+</div>
+<p>
+When everyone agrees a resolution on a topic, use this command to record it. The chair will normally say the resolution, so they will tell you how to phrase it. Make sure you record it accurately.
+</p>
+<pre class="code">RESOLVED: The resolution here</pre>
+<div class="plugin_note notetip">If the resolution sounds complicated, it&#039;s OK to ask someone else to write the resolution for you.
+</div>
+<p>
+Sometimes the chair forgets to call for a resolution before switching topics even though there seems to be agreement… this is a good opportunity to ask them if there is a resolution to record for the minutes. :) Sometimes they forget.
+</p>
+
+<p>
+Don&#039;t forget to tend the last topic at the end of the meeting.
+</p>
+
+<p>
+For more info, see <a href="/tools/scribing-conventions" class="wikilink1" title="tools:scribing-conventions" data-wiki-id="tools:scribing-conventions">Scribing Conventions</a> and the blog post <a href="https://www.bocoup.com/blog/how-to-scribe-at-tpac" class="urlextern" title="https://www.bocoup.com/blog/how-to-scribe-at-tpac" rel="ugc nofollow">How to scribe at TPAC</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;How To Scribe On IRC&quot;,&quot;hid&quot;:&quot;how-to-scribe-on-irc&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;154-3249&quot;} -->
+<h2 class="sectionedit3" id="scribe-rota">Scribe Rota</h2>
+<div class="level2">
+<div class="plugin_note noteclassic">This Scribe Rota is a proposal that we are currently trialling. If you have feedback, please reply to the email thread about it on the w3c-css-wg mailing list. See the <a href="https://lists.w3.org/Archives/Public/www-style/2025May/0016.html" class="urlextern" title="https://lists.w3.org/Archives/Public/www-style/2025May/0016.html" rel="ugc nofollow">2025-05-21 telecon minutes</a> for the original discussion about it.
+</div>
+<p>
+The scribe rota is a list of CSSWG members who are willing to be the main scribe for calls. Each week, we rotate to the next person in the list. When the meeting agenda is sent out, it will include the next three people on the rota.
+</p>
+<div class="plugin_note noteclassic"><strong>Issue:</strong> We discussed using a semi-random selection to select the next scribe. Do we want to try that instead? If so, how would we do that?
+</div>
+<p>
+If someone on the scribe rota is due to scribe next but they send regrets or don&#039;t want to scribe for that meeting, they can ask to postpone their turn and swap with the next person on the rota.
+</p>
+<div class="plugin_note noteclassic">If you do wish to postpone your turn to scribe, try to give advanced notice - if you can - by replying to the agenda email, so that we can let the next person on the rota know. However, it&#039;s OK to say at the start of the call, and we can ask an ad-hoc scribe to replace you instead.
+</div>
+<p>
+If the scribe wants to speak during the meeting, they can ask if the someone else on the scribe rota or ad-hoc scribe list is able to.
+</p>
+
+<p>
+The following people are signed up to the scribe rota. We are always looking for new scribes, so if you&#039;re willing to scribe, please add your name. If you no longer wish to do it, you can remove your name from the list at any time.
+</p>
+<ol>
+<li class="level1"><div class="li"> TabAtkins</div>
+</li>
+<li class="level1"><div class="li"> ydaniv</div>
+</li>
+<li class="level1"><div class="li"> emilio</div>
+</li>
+<li class="level1"><div class="li"> fantasai</div>
+</li>
+<li class="level1"><div class="li"> JoshT</div>
+</li>
+<li class="level1"><div class="li"> kbabbitt</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Scribe Rota&quot;,&quot;hid&quot;:&quot;scribe-rota&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;3250-4914&quot;} -->
+<h3 class="sectionedit4" id="ad-hoc-scribes">Ad-Hoc Scribes</h3>
+<div class="level3">
+
+<p>
+Some people would like to help with scribing, but are unable to commit to being on the scribe rota. Those people can sign up to be ad-hoc scribes.
+</p>
+
+<p>
+Ad-hoc scribes can help to scribe when:
+</p>
+<ul>
+<li class="level1"><div class="li"> we need someone to scribe for the main scribe when they speak</div>
+</li>
+<li class="level1"><div class="li"> the main scribe is unable to scribe, and they weren&#039;t able to tell us in advance of the meeting</div>
+</li>
+<li class="level1"><div class="li"> the main scribe can&#039;t scribe for the entire call</div>
+</li>
+</ul>
+
+<p>
+The following people are signed up to be ad-hoc scribes. We are always looking for new scribes, so if you&#039;re willing to scribe, please add your name. If you no longer wish to do it, you can remove your name from the list at any time.
+</p>
+
+<p>
+(Alphabetical by <abbr title="Internet Relay Chat">IRC</abbr> nickname)
+</p>
+<ul>
+<li class="level1"><div class="li"> bramus</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Ad-Hoc Scribes&quot;,&quot;hid&quot;:&quot;ad-hoc-scribes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;4915-&quot;} --></div>
+</body>
+</html>

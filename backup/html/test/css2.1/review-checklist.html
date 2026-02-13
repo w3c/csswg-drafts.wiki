@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:css2.1:review-checklist</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,css2.1,review-checklist"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/css2.1/review-checklist?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test:css2.1"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/css2.1/review-checklist"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/css2.1/review-checklist"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/css2.1/review-checklist"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test:css2.1';var JSINFO = {"id":"test:css2.1:review-checklist","namespace":"test:css2.1","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-test-review-checklist">CSS Test Review Checklist</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#format-validity">Format Validity</a></div></li>
+<li class="level2"><div class="li"><a href="#metadata">Metadata</a></div></li>
+<li class="level2"><div class="li"><a href="#test-contents">Test Contents</a></div></li>
+<li class="level2"><div class="li"><a href="#test-design">Test Design</a></div></li>
+<li class="level2"><div class="li"><a href="#nitpicky">Nitpicky</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css-test-review-checklist">CSS Test Review Checklist</h1>
+<div class="level1">
+
+<p>
+A list of things to check for before accepting a test for the CSS2.1 test suite.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Test Review Checklist&quot;,&quot;hid&quot;:&quot;css-test-review-checklist&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-123&quot;} -->
+<h2 class="sectionedit2" id="format-validity">Format Validity</h2>
+<div class="level2">
+
+<p>
+These are necessary for the test to be processed correctly by our build scripts.
+</p>
+<ul>
+<li class="level1"><div class="li"> [ ] Test is well-formed XML.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Test validates as XHTML.</div>
+</li>
+<li class="level1 node"><div class="li"> [ ] <abbr title="Cascading Style Sheets">CSS</abbr> Validates (or <abbr title="Cascading Style Sheets">CSS</abbr> Does Not Validate if testing syntax error-handling).</div>
+<ul>
+<li class="level3"><div class="li"> If the <abbr title="Cascading Style Sheets">CSS</abbr> Validator has a bug, please either <a href="http://www.w3.org/Bugs/Public/" class="urlextern" title="http://www.w3.org/Bugs/Public/" rel="ugc nofollow">file it</a> or <a href="http://lists.w3.org/Archives/Public/www-validator-css/" class="urlextern" title="http://lists.w3.org/Archives/Public/www-validator-css/" rel="ugc nofollow">email www-validator-css@w3.org</a>.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> [ ] Images are in PNG (with no transparency except as required).</div>
+</li>
+<li class="level1"><div class="li"> [ ] Filename follows <a href="/test/format#filename-format" class="wikilink1" title="test:format" data-wiki-id="test:format">filename format</a>.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Filename is unique.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Support files are in <code>support/</code> directory.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Support files follow guidelines for <a href="/test/format#support-files" class="wikilink1" title="test:format" data-wiki-id="test:format">support files&#039; filename format</a>.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Source code is indented consistently.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Format Validity&quot;,&quot;hid&quot;:&quot;format-validity&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;124-951&quot;} -->
+<h2 class="sectionedit3" id="metadata">Metadata</h2>
+<div class="level2">
+
+<p>
+Getting these correct lets us automatically index and manipulate the tests.
+</p>
+<ul>
+<li class="level1"><div class="li"> [ ] Title is <em>unique</em> and <em>descriptive</em> but not wordy. (It should make sense in the test suite&#039;s <a href="http://test.csswg.org/suites/css2.1/20110323/html4/toc.html" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/toc.html" rel="ugc nofollow">table of contents</a>.)</div>
+</li>
+<li class="level1"><div class="li"> [ ] Title starts with <code><abbr title="Cascading Style Sheets">CSS</abbr> Test: </code>.</div>
+</li>
+<li class="level1"><div class="li"> [ ] One or more &lt;link&gt; elements <a href="/test/format#credits" class="wikilink1" title="test:format" data-wiki-id="test:format">credit the author(s)</a>.</div>
+</li>
+<li class="level1"><div class="li"> [ ] One or more &lt;link&gt; elements <a href="/test/format#specification-links" class="wikilink1" title="test:format" data-wiki-id="test:format">link to the specification</a> to show what is being tested.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Any necessary <a href="/test/format#requirement-flags" class="wikilink1" title="test:format" data-wiki-id="test:format">requirement flags</a> are given.</div>
+</li>
+<li class="level1"><div class="li"> [ ] The <a href="/test/format#test-assertions" class="wikilink1" title="test:format" data-wiki-id="test:format">test assertion</a> is a <strong>complete</strong>, <strong>detailed</strong> statement expressing <strong>specifically</strong> what the test is attempting to prove (and is therefore not a duplicate of any other assertion in the test suite).</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Metadata&quot;,&quot;hid&quot;:&quot;metadata&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;952-1819&quot;} -->
+<h2 class="sectionedit4" id="test-contents">Test Contents</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> [ ] Test instructions are in <code>&lt;p&gt;</code>.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Test uses only <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>, and <code>&lt;p&gt;</code> unless testing interactions with other elements.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Table tests using XHTML table elements have an equivalent test with &lt;div&gt; with table display types (and vice versa insofar as possible).</div>
+</li>
+<li class="level1"><div class="li"> [ ] The test&#039;s use of color is consistent with the <a href="http://www.w3.org/Style/CSS/Test/guidelines.html#color" class="urlextern" title="http://www.w3.org/Style/CSS/Test/guidelines.html#color" rel="ugc nofollow">color usage guidelines</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Test Contents&quot;,&quot;hid&quot;:&quot;test-contents&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1820-2277&quot;} -->
+<h2 class="sectionedit5" id="test-design">Test Design</h2>
+<div class="level2">
+
+<p>
+Determining whether the test is correct, and whether it is useful.
+</p>
+<ul>
+<li class="level1"><div class="li"> [ ] Test assertion reflects efficient test breakdown – that is, it is appropriate to a single, unique test case.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Test is testing what the author thinks it&#039;s testing.</div>
+</li>
+<li class="level1"><div class="li"> [ ] The test fails obviously whenever it fails.</div>
+</li>
+<li class="level1"><div class="li"> [ ] The pass condition is clear.</div>
+</li>
+<li class="level1"><div class="li"> [ ] The test will not pass inadvertently..</div>
+</li>
+<li class="level1"><div class="li"> [ ] The test contains no extraneous content.</div>
+</li>
+<li class="level1"><div class="li"> [ ] That self-describing test instructions are accurate, precise, simple, and self-explanatory. Your mother/husband/roommate/brother/bus driver should be able to say whether the test passed or failed within a few seconds, and not need to spend several minutes thinking or asking questions.</div>
+</li>
+<li class="level1"><div class="li"> [ ] That the reference for a reftest is accurate and will render pixel-perfect identically to the test on all platforms.</div>
+</li>
+<li class="level1"><div class="li"> [ ] That the reference for a reftest uses a different technique that won&#039;t fail in the same way as the test.</div>
+</li>
+<li class="level1"><div class="li"> [ ] The test is as cross-platform as reasonably possible, working across different devices, screen resolutions, paper sizes, etc. If there are limitations (e.g. the test will only work on 96dpi devices, or screens wider than 200 pixels), these are documented in the instructions.</div>
+</li>
+<li class="level1"><div class="li"> [ ] The <abbr title="specification">spec</abbr> backs up the expected behavior in the test. (I&#039;ve run into a number of tests that make assumptions I could&#039;ve sworn were in the <abbr title="specification">spec</abbr>, but aren&#039;t there when I go and check. Since this often means the <abbr title="specification">spec</abbr> forgot to handle something, you should send a message to www-style about it.)</div>
+</li>
+<li class="level1"><div class="li"> [ ] The test makes no assumptions that aren&#039;t in the <a href="http://test.csswg.org/suites/css2.1/latest/#common" class="urlextern" title="http://test.csswg.org/suites/css2.1/latest/#common" rel="ugc nofollow">list of common assumptions</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Test Design&quot;,&quot;hid&quot;:&quot;test-design&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2278-3989&quot;} -->
+<h2 class="sectionedit6" id="nitpicky">Nitpicky</h2>
+<div class="level2">
+
+<p>
+These are optional, but make the tests easier to review.
+</p>
+<ul>
+<li class="level1"><div class="li"> [ ] Declarations are listed in a consistent order throughout a test series. (Always listing properties in alphabetical order makes this easy, but any consistent order ok.)</div>
+</li>
+<li class="level1"><div class="li"> [ ] Requirement flags are in alphabetical order.</div>
+</li>
+<li class="level1"><div class="li"> [ ] Sentences have correct grammar, spelling, and punctuation.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Nitpicky&quot;,&quot;hid&quot;:&quot;nitpicky&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;3990-&quot;} --></div>
+</body>
+</html>

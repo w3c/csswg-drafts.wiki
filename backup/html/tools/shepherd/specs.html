@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>tools:shepherd:specs</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="tools,shepherd,specs"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/tools/shepherd/specs?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=tools:shepherd"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/tools/shepherd/specs"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/tools/shepherd/specs"/>
+<link rel="canonical" href="https://wiki.csswg.org/tools/shepherd/specs"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='tools:shepherd';var JSINFO = {"id":"tools:shepherd:specs","namespace":"tools:shepherd","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#specification-parser">Specification Parser</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#definition-anchors">Definition Anchors</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#identifying-anchors">Identifying Anchors</a></div></li>
+<li class="level3"><div class="li"><a href="#anchor-relationships">Anchor Relationships</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="specification-parser">Specification Parser</h1>
+<div class="level1">
+
+<p>
+Shepherd parses a number of <abbr title="World Wide Web Consortium">W3C</abbr> specifications in order to determine available valid link anchors. While doing so, it also recognizes the specification structure and attempts to classify the anchor. Anchors for definitions of web platform constructs are further classified and relationships identified.
+</p>
+
+<p>
+This document explains the techniques the parser uses to identify definition anchors so that specification authors can assist the accurate gathering of information by providing appropriate markup. For the most part, the parser attempts to re-use existing styling and semantic markup practices, but there are also some specific steps authors can take to override default assumptions when necessary.
+</p>
+
+<p>
+Note that the Bikeshed <abbr title="specification">spec</abbr> pre-processor automatically generates the appropriate markup and <abbr title="specification">spec</abbr> authors need take no action beyond what Bikeshed requires for generating specification cross-references.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Specification Parser&quot;,&quot;hid&quot;:&quot;specification-parser&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-943&quot;} -->
+<h2 class="sectionedit2" id="definition-anchors">Definition Anchors</h2>
+<div class="level2">
+
+<p>
+Shepherd recognizes any of the following as a definition anchor:
+</p>
+<ul>
+<li class="level1"><div class="li"> a &lt;dfn&gt; element with an &#039;id&#039; attribute</div>
+</li>
+<li class="level1"><div class="li"> an &lt;a&gt; element with a &#039;name&#039; or &#039;id&#039; attribute that contains a &lt;dfn&gt;</div>
+</li>
+<li class="level1"><div class="li"> a &lt;dt&gt; element with an &#039;id&#039; that contains a &lt;dfn&gt;</div>
+</li>
+<li class="level1"><div class="li"> a &lt;dfn&gt; inside a section heading that has an &#039;id&#039; with the value: &#039;the-*-element&#039; (HTML5 compat)</div>
+</li>
+</ul>
+
+<p>
+In addition to the default &#039;dfn&#039; anchor type, definition anchors are clasified as one of the following types:
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> <abbr title="Cascading Style Sheets">CSS</abbr></span></dt>
+<dd>&#039;property&#039;, &#039;value&#039;, &#039;at-rule&#039;, &#039;descriptor&#039;, &#039;type&#039;, &#039;function&#039;, &#039;selector&#039;, &#039;grammar&#039;, &#039;token&#039;</dd>
+<dt><span class="term"> <abbr title="HyperText Markup Language">HTML</abbr>/SVG</span></dt>
+<dd>&#039;element&#039;, &#039;element-attr&#039;, &#039;element-state&#039;, &#039;attr-value&#039;</dd>
+<dt><span class="term"> WebIDL</span></dt>
+<dd>&#039;event&#039;, &#039;interface&#039;, &#039;constructor&#039;, &#039;method&#039;, &#039;argument&#039;, &#039;attribute&#039;, &#039;extended-attribute&#039;, &#039;iterator&#039;, &#039;maplike&#039;, &#039;setlike&#039;, &#039;serializer&#039;, &#039;stringifier&#039;, &#039;callback&#039;, &#039;dictionary&#039;, &#039;dict-member&#039;, &#039;enum&#039;, &#039;enum-value&#039;, &#039;const&#039;, &#039;typedef&#039;, &#039;exception&#039;, &#039;except-field&#039;, &#039;except-code&#039;</dd>
+<dt><span class="term"> Other</span></dt>
+<dd>&#039;concept&#039;, &#039;abstract-op&#039;, &#039;state&#039;, &#039;mode&#039;, &#039;context&#039;, &#039;facet&#039;, &#039;http-header&#039;, &#039;scheme&#039;</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Definition Anchors&quot;,&quot;hid&quot;:&quot;definition-anchors&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;944-1998&quot;} -->
+<h3 class="sectionedit3" id="identifying-anchors">Identifying Anchors</h3>
+<div class="level3">
+
+<p>
+Shepherd classifies definition anchors according to the following logic (first match wins):
+</p>
+<ol>
+<li class="level1"><div class="li"> A &#039;data-dfn-type&#039; attribute on the &lt;dfn&gt; with a valid type <pre class="code">&lt;dfn id=“image-element” data-dfn-type=“element”&gt;image&lt;/dfn&gt;</pre>
+</div>
+</li>
+<li class="level1 node"><div class="li"> An &#039;id&#039; on the &lt;dfn&gt; (or container &lt;a&gt; or &lt;dt&gt; with the &#039;id&#039;) that has one of the following prefixes: <pre class="code">&lt;dfn id=“elementdef-image”&gt;image&lt;/dfn&gt;</pre>
+</div>
+<ul>
+<li class="level2"><div class="li"> &#039;propdef-&#039; → &#039;property&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;valuedef-&#039; → &#039;value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;valdef-&#039; → &#039;value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;vdef-&#039; → &#039;value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;at-ruledef-&#039; → &#039;at-rule&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;descdef-&#039; → &#039;descriptor&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;typedef-&#039; → &#039;type&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;funcdef-&#039; → &#039;function&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;selectordef-&#039; → &#039;selector&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;grammardef-&#039; → &#039;grammar&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;conceptdef-&#039; → &#039;concept&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;abstract-opdef-&#039; → &#039;abstract-op&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;statedef-&#039; → &#039;state&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;modedef-&#039; → &#039;mode&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;contextdef-&#039; → &#039;context&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;facetdef-&#039; → &#039;facet&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;elementdef-&#039; → &#039;element&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;element-attrdef-&#039; → &#039;element-attr&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;element-statedef-&#039; → &#039;element-state&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;attr-valuedef-&#039; → &#039;attr-value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;eventdef-&#039; → &#039;event&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;interfacedef-&#039; → &#039;interface&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;constructordef-&#039; → &#039;constructor&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;methoddef-&#039; → &#039;method&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;argdef-&#039; → &#039;argument&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;attrdef-&#039; → &#039;attribute&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;extendedattrdef-&#039; → &#039;extended-attribute&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;iterdef-&#039; → &#039;iterator&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;mapdef-&#039; → &#039;maplike&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;setdef-&#039; → &#039;setlike&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;serialdef-&#039; → &#039;serializer&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;stringdef-&#039; → &#039;stringifier&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;callbackdef-&#039; → &#039;callback&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;dictdef-&#039; → &#039;dictionary&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;dict-memberdef-&#039; → &#039;dict-member&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;enumdef-&#039; → &#039;enum&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;enum-valuedef-&#039; → &#039;enum-value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;constdef-&#039; → &#039;const&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;typedefdef-&#039; → &#039;typedef&#039;,</div>
+</li>
+<li class="level2"><div class="li"> &#039;exceptdef-&#039; → &#039;exception&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;except-fielddef-&#039; → &#039;except-field&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;except-codedef-&#039; → &#039;except-code&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;http-headerdef-&#039; → &#039;http-header&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;schemedef-&#039; → &#039;scheme&#039;</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> If the &lt;dfn&gt;&#039;s &#039;id&#039; has one of the following “magic” prefixes (for legacy support, not recommended for use in new specs):</div>
+<ul>
+<li class="level2"><div class="li"> &#039;attr-&#039; → &#039;attribute&#039;, &#039;attr-value&#039;, or &#039;element-state&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;interface-&#039; → &#039;interface&#039;</div>
+</li>
+<li class="level2 node"><div class="li"> &#039;dom-&#039; → some IDL construct - WebIDL found in the specification will be searched for a construct having the same name as the text contents of the &lt;dfn&gt;, if not found, then use the heuristics:</div>
+<ol>
+<li class="level3"><div class="li"> if the &lt;dfn&gt; content starts with an uppercase letter → &#039;interface&#039;</div>
+</li>
+<li class="level3"><div class="li"> if it looks like a function (match &#039;^[^ ]+\([^\(]*\)$&#039;) → &#039;method&#039;</div>
+</li>
+<li class="level3"><div class="li"> otherwise → &#039;attribute&#039;</div>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Search WebIDL found in the specification for a construct having the same name as the text, if found, use that type</div>
+</li>
+<li class="level1 node"><div class="li"> Look for the nearest ancestor with a valid &#039;data-dfn-type&#039; attribute, or one of the following classes:</div>
+<ul>
+<li class="level2"><div class="li"> &#039;propdef&#039; → &#039;property&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;valuedef&#039; → &#039;value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;valdef&#039; → &#039;value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;vdef&#039; → &#039;value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;at-ruledef&#039; → &#039;at-rule&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;descdef&#039; → &#039;descriptor&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;typedef&#039; → &#039;type&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;funcdef&#039; → &#039;function&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;selectordef&#039; → &#039;selector&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;grammardef&#039; → &#039;grammar&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;conceptdef&#039; → &#039;concept&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;abstract-opdef&#039; → &#039;abstract-op&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;statedef&#039; → &#039;state&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;modedef&#039; → &#039;mode&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;contextdef&#039; → &#039;context&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;facetdef&#039; → &#039;facet&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;elementdef&#039; → &#039;element&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;element-attrdef&#039; → &#039;element-attr&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;element-statedef&#039; → &#039;element-state&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;attr-valuedef&#039; → &#039;attr-value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;eventdef&#039; → &#039;event&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;interfacedef&#039; → &#039;interface&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;constructordef&#039; → &#039;constructor&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;methoddef&#039; → &#039;method&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;argdef&#039; → &#039;argument&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;attrdef&#039; → &#039;attribute&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;extendedattrdef&#039; → &#039;extended-attribute&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;iterdef&#039; → &#039;iterator&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;mapdef&#039; → &#039;maplike&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;setdef&#039; → &#039;setlike&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;serialdef&#039; → &#039;serializer&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;stringdef&#039; → &#039;stringifier&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;callbackdef&#039; → &#039;callback&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;dictdef&#039; → &#039;dictionary&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;dict-memberdef&#039; → &#039;dict-member&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;enumdef&#039; → &#039;enum&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;enum-valuedef&#039; → &#039;enum-value&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;constdef&#039; → &#039;const&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;typedefdef&#039; → &#039;typedef&#039;,</div>
+</li>
+<li class="level2"><div class="li"> &#039;exceptdef&#039; → &#039;exception&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;except-fielddef&#039; → &#039;except-field&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;except-codedef&#039; → &#039;except-code&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;http-headerdef&#039; → &#039;http-header&#039;</div>
+</li>
+<li class="level2"><div class="li"> &#039;schemedef&#039; → &#039;scheme&#039;</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> Look at the text content of the &lt;dfn&gt; and use the following heuristics:</div>
+<ol>
+<li class="level2"><div class="li"> If the &lt;dfn&gt; content starts with &#039;@&#039; → &#039;at-rule&#039; <pre class="code">&lt;dfn&gt;@foo&lt;/dfn&gt;</pre>
+</div>
+</li>
+<li class="level2"><div class="li"> If the &lt;dfn&gt; content is quoted, e.g.: &quot;foo&quot;, &#039;foo&#039;, “foo”, or &#039;foo&#039; → &#039;value&#039; <pre class="code">&lt;dfn&gt;&quot;foo&quot;&lt;/dfn&gt;</pre>
+</div>
+</li>
+<li class="level2"><div class="li"> If the &lt;dfn&gt; content starts with &#039;&lt;&#039; and ends with &#039;&gt;&#039; → &#039;type&#039; <pre class="code">&lt;dfn&gt;&amp;lt;foo&amp;gt;&lt;/dfn&gt;</pre>
+</div>
+</li>
+<li class="level2"><div class="li"> If the &lt;dfn&gt; content starts with &#039;:&#039; → &#039;selector&#039; <pre class="code">&lt;dfn&gt;:foo&lt;/dfn&gt;</pre>
+</div>
+</li>
+<li class="level2"><div class="li"> If the &lt;dfn&gt; content looks like a function and the &#039;id&#039; does not start with &#039;dom-&#039; → &#039;function&#039; <pre class="code">&lt;dfn&gt;foo(bar)&lt;/dfn&gt;</pre>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+
+<p>
+In addition there are special rules for legacy SVG specs:
+</p>
+<ol>
+<li class="level1 node"><div class="li"> For &lt;p&gt;, &lt;dt&gt;, and section heading elements that are anchors, if the element contains a &lt;span&gt; that is not an anchor and has a &#039;class&#039; attribute</div>
+<ol>
+<li class="level2"><div class="li"> if one of the classes is one of the above definition classes plus &#039;-title&#039;, use that definition type</div>
+</li>
+<li class="level2"><div class="li"> if one of the classes is &#039;adef&#039; → &#039;element-attr&#039;</div>
+</li>
+<li class="level2"><div class="li"> if one of the classes is &#039;SVG-TermDefine&#039; → &#039;concept&#039;</div>
+</li>
+<li class="level2"><div class="li"> if the element is a section heading and one of the classes is &#039;prop-name&#039; → &#039;property&#039;</div>
+</li>
+<li class="level2"><div class="li"> if the element is a section heading and one of the classes is &#039;element-name&#039; → &#039;element&#039;,</div>
+</li>
+</ol>
+</li>
+<li class="level1"><div class="li"> For section headings, if the anchor name and the section name both start with &#039;Interface&#039; → &#039;interface&#039; </div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Identifying Anchors&quot;,&quot;hid&quot;:&quot;identifying-anchors&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1999-7586&quot;} -->
+<h3 class="sectionedit4" id="anchor-relationships">Anchor Relationships</h3>
+<div class="level3">
+
+<p>
+Shepherd also attempts to determine the relationship between anchors, e.g. which element is an attribute defined for. The logic for determining that is as follows (first match wins):
+</p>
+<ol>
+<li class="level1"><div class="li"> Use the value of the &lt;dfn&gt;&#039;s &#039;data-dfn-for&#039; attribute <pre class="code">&lt;dfn id=“image-width” data-dfn-type=“element-attr” data-dfn-for=“image”&gt;width&lt;/dfn&gt;</pre>
+</div>
+</li>
+<li class="level1"><div class="li"> If the &lt;dfn&gt; is an IDL construct, determine the relationship from the IDL</div>
+</li>
+<li class="level1"><div class="li"> Look for the nearest element ancestor with a &#039;data-dfn-for&#039; attribute <pre class="code">&lt;div data-dfn-for=“image” data-dfn-type=“element-attr”&gt;
+  &lt;dfn id=“image-width”&gt;width&lt;/dfn&gt;
+  &lt;dfn id=“image-hieght”&gt;height&lt;/dfn&gt;
+&lt;div&gt;</pre>
+</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Anchor Relationships&quot;,&quot;hid&quot;:&quot;anchor-relationships&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:4,&quot;range&quot;:&quot;7587-&quot;} --></div>
+</body>
+</html>

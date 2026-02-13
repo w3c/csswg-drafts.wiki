@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:review-shepherd</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,review-shepherd"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/review-shepherd?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/review-shepherd"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/review-shepherd"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/review-shepherd"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test';var JSINFO = {"id":"test:review-shepherd","namespace":"test","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#review-process-using-shepherd">Review Process Using Shepherd</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#process-for-new-tests">Process for New Tests</a></div></li>
+<li class="level3"><div class="li"><a href="#process-for-previously-approved-tests">Process for Previously Approved Tests</a></div></li>
+<li class="level3"><div class="li"><a href="#whiteboard-usage-in-shepherd">Whiteboard Usage in Shepherd</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<p>
+<em> <img src="/lib/images/smileys/exclaim.svg" class="icon smiley" alt=":!:" /> This page is in progress. It was adapted from the <a href="/test/review" class="wikilink1" title="test:review" data-wiki-id="test:review">CSS 2.1 Review Process</a> and is being updated to acknowledge new infrastructure, resources, and policies. It has links to several documents on the new <a href="https://github.com/w3c/testtwf-website/tree/gh-pages/docs" class="urlextern" title="https://github.com/w3c/testtwf-website/tree/gh-pages/docs" rel="ugc nofollow">Test Resource Center</a>, which is targeted to go live by mid-August 2013. The links temporarily point to the source files on Github and are labeled here with <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" /> and will be updated with the TRC goes live.</em>
+</p>
+
+<p>
+— <em><a href="/people/rhauck" class="wikilink2" title="people:rhauck" rel="nofollow" data-wiki-id="people:rhauck">Rebecca Hauck</a> 2013/07/31 13:04</em>
+</p>
+
+<h1 class="sectionedit1" id="review-process-using-shepherd">Review Process Using Shepherd</h1>
+<div class="level1">
+
+<p>
+This page describes the test submission and review process using <a href="http://test.csswg.org/shepherd" class="urlextern" title="http://test.csswg.org/shepherd" rel="ugc nofollow">Shepherd</a>, <a href="http://hg.csswg.org/test" class="urlextern" title="http://hg.csswg.org/test" rel="ugc nofollow">Mercurial</a>, and the <a href="http://lists.w3.org/Archives/Public/public-css-testsuite" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite" rel="ugc nofollow">mailing list</a>. An alternative process using Github is documented on the <a href="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/review-process.md" class="urlextern" title="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/review-process.md" rel="ugc nofollow">W3C Test Resource Center</a>. <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" />
+</p>
+
+<p>
+Whether using this process or Github, test authors and reviewers must adhere to the <a href="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/review-process.md" class="urlextern" title="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/review-process.md" rel="ugc nofollow"> W3C Test Review Policy</a>. <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" />
+</p>
+
+<p>
+The general process looks like this:
+</p>
+
+<p>
+<a href="/_detail/test/review-flowchart-v2.png?id=test%3Areview-shepherd" class="media" title="test:review-flowchart-v2.png"><img src="/_media/test/review-flowchart-v2.png" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Review Process Using Shepherd&quot;,&quot;hid&quot;:&quot;review-process-using-shepherd&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;551-1270&quot;} -->
+<h3 class="sectionedit2" id="process-for-new-tests">Process for New Tests</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> Pre-condition: Test authors and reviewers must be set up with Mercurial access. See the <a href="/tools/hg" class="wikilink1" title="tools:hg" data-wiki-id="tools:hg">Quick Guide to Mercurial</a>, including the section on  <a href="/tools/hg#obtaining-write-access" class="wikilink1" title="tools:hg" data-wiki-id="tools:hg">obtaining write access</a>.</div>
+</li>
+<li class="level1"><div class="li"> When a test author is ready for tests to be reviewed, s/he must push them to the repository in a directory named <code>submitted</code>. The tests will then be present in Shepherd as <a href="http://test.csswg.org/shepherd/search/status/submitted" class="urlextern" title="http://test.csswg.org/shepherd/search/status/submitted" rel="ugc nofollow">Submitted for Review</a>.</div>
+</li>
+<li class="level1"><div class="li"> The test author should then ask for a review on the <a href="mailto:&#112;&#117;&#98;&#108;&#105;&#99;&#45;&#99;&#115;&#115;&#45;&#116;&#101;&#115;&#116;&#115;&#117;&#105;&#116;&#101;&#64;&#119;&#51;&#46;&#111;&#114;&#103;" class="mail" title="&#112;&#117;&#98;&#108;&#105;&#99;&#45;&#99;&#115;&#115;&#45;&#116;&#101;&#115;&#116;&#115;&#117;&#105;&#116;&#101;&#64;&#119;&#51;&#46;&#111;&#114;&#103;">&#112;&#117;&#98;&#108;&#105;&#99;&#45;&#99;&#115;&#115;&#45;&#116;&#101;&#115;&#116;&#115;&#117;&#105;&#116;&#101;&#64;&#119;&#51;&#46;&#111;&#114;&#103;</a> mailing list.</div>
+</li>
+<li class="level1"><div class="li"> When a reviewer comes forward, s/he should examine the tests for correctness with respect to the <a href="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-format-guidelines.md" class="urlextern" title="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-format-guidelines.md" rel="ugc nofollow">format</a> <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" /> and <a href="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-style-guidelines.md" class="urlextern" title="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-style-guidelines.md" rel="ugc nofollow">style</a> <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" /> guidelines. A <a href="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/review-checklist.md" class="urlextern" title="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/review-checklist.md" rel="ugc nofollow">short checklist</a> <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" /> is available to assist the reviewer and a more detailed <a href="/test/css2.1/review-checklist" class="wikilink1" title="test:css2.1:review-checklist" data-wiki-id="test:css2.1:review-checklist">CSS-specific checklist</a> is also available.</div>
+</li>
+<li class="level1 node"><div class="li">  The reviewer should then notify the mailing list of the test review. It is not necessary to include all of the review feedback in the mail, just a link to the test suite in Shepherd.</div>
+<ol>
+<li class="level2"><div class="li"> <strong>If the test passes review:</strong> Go to the next step. </div>
+</li>
+<li class="level2 node"><div class="li"> <strong>If a test does not pass review:</strong></div>
+<ol>
+<li class="level4"><div class="li"> Its status should be set to <a href="http://test.csswg.org/shepherd/search/status/issue" class="urlextern" title="http://test.csswg.org/shepherd/search/status/issue" rel="ugc nofollow">Needs Work</a> in Shepherd</div>
+</li>
+<li class="level4"><div class="li"> Optionally, the reviewer may use the Whiteboard field to tag the reason why the test doesn&#039;t pass review. See examples below on how to use this field.</div>
+</li>
+<li class="level4"><div class="li"> The reviewer must provide feedback to the submitter in the comment fields in Shepherd, including what is wrong with the test and what steps should be taken to correct any problems. </div>
+</li>
+<li class="level4"><div class="li"> Alternatively, if the changes requested are minor and don&#039;t significantly alter the original design of the test (i.e., metadata only changes), the reviewer may make the changes and get approval of those changes from the submitter.</div>
+</li>
+<li class="level4"><div class="li"> The tests should then be updated to incorporate the reviewers feedback and be re-submitted Mercurial. Ideally, the original test author does this but it may done be any other qualified person. Upon re-submission, the test status in Shepherd will change to <a href="http://test.csswg.org/shepherd/search/status/resubmitted" class="urlextern" title="http://test.csswg.org/shepherd/search/status/resubmitted" rel="ugc nofollow">Resubmitted for Review</a></div>
+</li>
+<li class="level4"><div class="li"> When the updated tests are submitted, another notification should be sent to the mailing list asking for review. </div>
+</li>
+<li class="level4"><div class="li"> A reviewer looks at the changes and decides if they satisfy the original review feedback. Likewise, ideally this is original reviewer, but may also be any other qualified person. </div>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="level1"><div class="li"> Once the test/changes has pass review, the reviewer should <a href="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-templates.md#reviewer" class="urlextern" title="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-templates.md#reviewer" rel="ugc nofollow"> note their acceptance in the test</a> <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" /> and re-submit the files to Mercurial. The commit message should indicate the test passed review and will be attached to the test in Shepherd.  The test status in Shepherd will then change to <a href="http://test.csswg.org/shepherd/search/status/accepted" class="urlextern" title="http://test.csswg.org/shepherd/search/status/accepted" rel="ugc nofollow">Accepted</a></div>
+</li>
+<li class="level1"><div class="li"> The <a href="https://test.csswg.org/shepherd/administration/testsuite/search/status/approved" class="urlextern" title="https://test.csswg.org/shepherd/administration/testsuite/search/status/approved" rel="ugc nofollow">Owner</a> <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" />: <em>[This link should be exposed to all roles in Shepherd. Right now, only admins can see it]</em> of that suite can either approve the reviewer&#039;s judgement if the reviewer is known to be competent in this area, or review the test himself. Once the Owner is satisfied the test can be set to <a href="http://test.csswg.org/shepherd/search/status/approved" class="urlextern" title="http://test.csswg.org/shepherd/search/status/approved" rel="ugc nofollow">Approved</a> in Shepherd. (If the initial reviewer was an Owner then this step is automatic).</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Process for New Tests&quot;,&quot;hid&quot;:&quot;process-for-new-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1271-5088&quot;} -->
+<h3 class="sectionedit3" id="process-for-previously-approved-tests">Process for Previously Approved Tests</h3>
+<div class="level3">
+
+<p>
+In some cases, tests that have been approved in the past are revisited and identified to have issues. When this occurs, this is also considered a review for which the process begins at Step 5 above.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Process for Previously Approved Tests&quot;,&quot;hid&quot;:&quot;process-for-previously-approved-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;5089-5339&quot;} -->
+<h3 class="sectionedit4" id="whiteboard-usage-in-shepherd">Whiteboard Usage in Shepherd</h3>
+<div class="level3">
+
+<p>
+The whiteboard field in Shepherd is exposed by clicking the “more” link in the Search box at the top of the page. It is intended to be a free-form field to include any extra metadata to a test that is not already supported officially by Shepherd as a <a href="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-templates.md#requirement-flags" class="urlextern" title="https://github.com/w3c/testtwf-website/blob/gh-pages/docs/test-templates.md#requirement-flags" rel="ugc nofollow">flag</a> <img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" /> or a field in Shepherd.  It is sometimes used to classify the type of issue that may cause a test to have a Needs Work status.  
+</p>
+
+<p>
+Currently, there are two such classifications:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://test.csswg.org/shepherd/search/spec/css21/status/issue/whiteboard/Metadata" class="urlextern" title="http://test.csswg.org/shepherd/search/spec/css21/status/issue/whiteboard/Metadata" rel="ugc nofollow">Metadata</a>: For tests requiring only a metadata change</div>
+</li>
+<li class="level2"><div class="li"> <a href="http://test.csswg.org/shepherd/search/spec/css21/status/issue/whiteboard/Precision" class="urlextern" title="http://test.csswg.org/shepherd/search/spec/css21/status/issue/whiteboard/Precision" rel="ugc nofollow">Precision</a>: For tests that are correct in some cases, but aren&#039;t precise enough to be correct in all cases</div>
+</li>
+<li class="level2"><div class="li"> <a href="http://test.csswg.org/shepherd/search/spec/css21/status/issue/whiteboard/Incorrect" class="urlextern" title="http://test.csswg.org/shepherd/search/spec/css21/status/issue/whiteboard/Incorrect" rel="ugc nofollow">Incorrect</a>: For tests that are incorrectly designed</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Whiteboard Usage in Shepherd&quot;,&quot;hid&quot;:&quot;whiteboard-usage-in-shepherd&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;5340-&quot;} --></div>
+</body>
+</html>

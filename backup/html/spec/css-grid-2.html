@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css-grid-2</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css-grid-2"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css-grid-2?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css-grid-2"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css-grid-2"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css-grid-2"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css-grid-2","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#grid-layout-level-2-ideas">Grid Layout Level 2 Ideas</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#collapsing-tracks">Collapsing Tracks</a></div></li>
+<li class="level2"><div class="li"><a href="#auto-place-while-aligning-to-a-named-line">Auto-place while aligning to a named line</a></div></li>
+<li class="level2"><div class="li"><a href="#place-relative-to-the-end-of-the-implicit-grid">Place relative to the end of the implicit grid</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="grid-layout-level-2-ideas">Grid Layout Level 2 Ideas</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Grid Layout Level 2 Ideas&quot;,&quot;hid&quot;:&quot;grid-layout-level-2-ideas&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-41&quot;} -->
+<h2 class="sectionedit2" id="collapsing-tracks">Collapsing Tracks</h2>
+<div class="level2">
+
+<p>
+We want the ability to collapse grid tracks (similar to collapsing flex items or table rows/columns), but we&#039;re not sure exactly how to do it.  One attempt:
+</p>
+<blockquote><div class="no">
+ Specifying <code>visibility: collapse</code> on a &lt;a&gt;grid item&lt;/a&gt; causes it to become a &lt;dfn export title=“collapsed grid item|collapsed”&gt;collapsed grid item&lt;/dfn&gt;. This has the same effect as <code>visibility: hidden</code>, except that if all the &lt;a&gt;grid items&lt;/a&gt; spanning a track are &lt;a&gt;collapsed&lt;/a&gt;, the track&#039;s [intrinsic]? size becomes zero.</div></blockquote>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Collapsing Tracks&quot;,&quot;hid&quot;:&quot;collapsing-tracks&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;42-566&quot;} -->
+<h2 class="sectionedit3" id="auto-place-while-aligning-to-a-named-line">Auto-place while aligning to a named line</h2>
+<div class="level2">
+
+<p>
+You can auto-place to a *particular* row/column, but not to *the next* instance of a particular named row/column.  We should allow this.  <a href="https://lists.w3.org/Archives/Public/www-style/2015Jun/0355.html" class="urlextern" title="https://lists.w3.org/Archives/Public/www-style/2015Jun/0355.html" rel="ugc nofollow">Discussion</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Auto-place while aligning to a named line&quot;,&quot;hid&quot;:&quot;auto-place-while-aligning-to-a-named-line&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;567-840&quot;} -->
+<h2 class="sectionedit4" id="place-relative-to-the-end-of-the-implicit-grid">Place relative to the end of the implicit grid</h2>
+<div class="level2">
+
+<p>
+You can write a placement like <code>grid-row: 1 / -1</code> to span the entire height of the explicit grid, but if rows are added to the implicit grid, it won&#039;t go to the end any more.  It might be useful to have the ability to span the *entire* grid. There&#039;s some complications with auto-placement if you don&#039;t actually span the entire thing (if you leave the last row empty, whether something can go in a cell can change as auto-placement happens) so we probably need to automatically reserve the entire row/column you&#039;re in when this happens.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Place relative to the end of the implicit grid&quot;,&quot;hid&quot;:&quot;place-relative-to-the-end-of-the-implicit-grid&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;841-&quot;} --></div>
+</body>
+</html>

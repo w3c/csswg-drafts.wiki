@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:archived-issues</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,archived-issues"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/archived-issues?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/archived-issues"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/archived-issues"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/archived-issues"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:archived-issues","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#action-items">Action Items</a></div></li>
+<li class="level2"><div class="li"><a href="#completed-or-duplicated-actions">Completed or Duplicated Actions</a></div></li>
+<li class="level2"><div class="li"><a href="#open-issues">Open Issues</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-23should-regions-be-non-breakable">Issue 23: should regions be non-breakable</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-20list-of-region-style-properties">Issue 20: List of region style properties</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-24creating-a-named-flow-from-external-resource">Issue 24: Creating a named flow from external resource</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#issues-resolved-by-editors">Issues Resolved by Editors</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-21when-does-a-flow-get-created">Issue 21: When does a flow get created?</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-14region-lines-pseudo-selector">Issue 14: ::region-lines pseudo-selector</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-2auto-sizing-of-regions">Issue 2 : Auto-sizing of regions</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-3regions-break">Issue 3 : Regions Break</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-11should-not-allow-pseudo-elements-to-move-to-a-named-flow">Issue 11: Should not allow pseudo-elements to move to a named flow</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-17behavior-of-broken-floats">Issue 17: Behavior of broken floats</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-7css-regions-model">Issue 7 : CSS Regions Model</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-13should-we-rename-content-order-to-region-order">Issue 13: Should we rename content-order to region-order?</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-15do-regions-establish-a-new-bfc">Issue 15: Do regions establish a new BFC?</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-16scrolling-behavior-for-split-blocks">Issue 16: Scrolling behavior for split blocks</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-9absolute-positioning-in-regions">Issue 9: Absolute Positioning in Regions</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#resolved-issuessan-josesanta-clara-meeting-october-2011">Resolved Issues: San Jose / Santa Clara Meeting, October 2011</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-12should-we-allow-multi-column-elements-to-be-regions">Issue 12: Should we allow multi-column elements to be regions?</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-18interplay-of-flow-from-and-content">Issue 18: Interplay of flow-from and content</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-10should-the-regionlayoutupdate-event-by-sync-or-async">Issue 10: Should the regionLayoutUpdate event by Sync or Async?</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-22content-vs-flow-from-precedence">Issue 22: content v.s. flow-from precedence</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-19special-behavior-of-iframe-flow">Issue 19: Special behavior of iframe flow</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#resolved-issuesseattle-f2f-meeting-july-2011">Resolved Issues: Seattle F2F Meeting, July 2011</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-4copying-flow-content">Issue 4 : Copying Flow Content</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-5api-to-find-which-region-displays-an-element-in-a-named-flow">Issue 5 : API to find which region displays an element in a named flow</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-6compatibility-with-css-grid-layout-module-section-72">Issue 6 : Compatibility with CSS Grid Layout Module Section 7.2</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-1contentfrom-flow-flow-name-vs-flow-fromflow-name">Issue 1 : content: from-flow(&lt;flow-name&gt;) v.s. flow-from: &lt;flow-name&gt;</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-8flow-or-flow-into">Issue 8 : flow or flow-into ?</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="action-items">Action Items</h2>
+<div class="level2">
+
+<p>
+<a href="http://www.w3.org/Style/CSS/Tracker/actions/376" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/376" rel="ugc nofollow">ACTION 376</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Alex&lt;/span&gt;&lt;/html&gt;: need new proposal about the behavior of iframe or a different way to create named flow from url</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Action Items&quot;,&quot;hid&quot;:&quot;action-items&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;2-260&quot;} -->
+<h2 class="sectionedit2" id="completed-or-duplicated-actions">Completed or Duplicated Actions</h2>
+<div class="level2">
+
+<p>
+<a href="http://www.w3.org/Style/CSS/Tracker/actions/350" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/350" rel="ugc nofollow">ACTION 350</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Alex&lt;/span&gt;&lt;/html&gt;: to add an api to find out which element is in a named flow</div>
+</li>
+</ul>
+
+<p>
+Done: <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0532.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0532.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0532.html</a>
+</p>
+
+<p>
+L-Action-7
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Alex&lt;/span&gt;&lt;/html&gt;: provide feedback on applicability of seamless frames in <abbr title="Cascading Style Sheets">CSS</abbr> regions. </div>
+</li>
+</ul>
+
+<p>
+<strong>Feedback:</strong> Seamless iframes don&#039;t automatically provide the desired behavior. Seamless iframe is actually transparent for styling, it is intended to be equivalent to literally inserting the content into the master document, while what we want for indirect flow is the flow looking and behaving as if it was the document being shown in paged media – styled exactly as author intended for the content, with no interaction with styling of the template.
+</p>
+
+<p>
+(as noted in <a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0098.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0098.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0098.html</a>)
+</p>
+
+<p>
+<a href="http://wiki.csswg.org/spec/css3-regions#issue-19special-behavior-of-iframe-flow" class="urlextern" title="http://wiki.csswg.org/spec/css3-regions#issue-19special-behavior-of-iframe-flow" rel="ugc nofollow">Issue 19</a> still need a resolution, but seamless iframe is not the answer.
+</p>
+
+<p>
+<a href="http://www.w3.org/Style/CSS/Tracker/actions/351" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/351" rel="ugc nofollow">ACTION 351</a>
+</p>
+<ul>
+<li class="level1 node"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: rework the issue of resolved sizes for regions and come up with an alt solution for the group along with use cases and examples.</div>
+<ul>
+<li class="level2"><div class="li"> Added comment to original issues following discussions with Rossen and agreement to stick to width:auto meaning 0. </div>
+</li>
+<li class="level2"><div class="li"> height:auto based on the content as usual. Add a note that this is inconsistent (between width and height) and that implementation feedback will be needed to finalize the best behavior).</div>
+</li>
+<li class="level2"><div class="li"> Done in 09/30/2011 CVS update to editor draft.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+L-Action-9
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: insert issue markers / pointers in the <abbr title="specification">spec</abbr>.</div>
+</li>
+<li class="level1"><div class="li">  Done in 09/30/2011 CVS update to editor draft.</div>
+</li>
+</ul>
+
+<p>
+L-Action-10
+</p>
+<ul>
+<li class="level1 node"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: rework ::region-before and ::region-after. Align with text-overflow.</div>
+<ul>
+<li class="level2"><div class="li"> Proposal from David Hyatt to align with display:run-in to make :before and :after inline. Add a note saying that run-in on :after is more complex than on before, because you need to back-track.</div>
+</li>
+<li class="level2"><div class="li"> Done in 09/30/2011 CVS update to editor draft.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+L-Action-15
+</p>
+<ul>
+<li class="level1 node"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: WARNING (ISSUE STILL NOT RESOLVED). Add note that floats and scrolling divs are not breakable (and therefore overflow their region).</div>
+<ul>
+<li class="level2"><div class="li"> There has been a discussion about this with Alan Stearns, David Hyatt, Alex and Rossen. Do we have a resolution? How does this need to show in the <abbr title="specification">spec</abbr>.</div>
+</li>
+<li class="level2"><div class="li"> Meeting w/ Rossen and Alex, 09/27/2011: this issue should be dealt with in the pagination <abbr title="specification">spec</abbr>.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+L-Action-5
+</p>
+<ul>
+<li class="level1 node"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: pagination region: what happens when flowing between containers of varying width? e..g., &lt;div style=“width:auto”&gt;…&lt;/div&gt; flowing across regions of various widths. Action: Vincent to illustrate the use case (body with text flowing through multiple pages of different width, and width=100%).</div>
+<ul>
+<li class="level2"><div class="li"> This issue is closed because of ACTION 351 where we decided that width:auto resolves to 0.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+L-Action-17
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: Move content to &#039;flow-from&#039; and note issue about concerns about interplay with &#039;content&#039;.</div>
+</li>
+</ul>
+
+<p>
+<a href="http://www.w3.org/Style/CSS/Tracker/actions/354" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/354" rel="ugc nofollow">ACTION 354</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: Come up with a proposal for breaks either a page-break or a general type of break or both and related use cases</div>
+</li>
+</ul>
+
+<p>
+L-Action-8
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: make sure circular dependencies are covered in the <abbr title="specification">spec</abbr>. and that the behavior is consistent with an invalid flow-from reference.</div>
+</li>
+</ul>
+
+<p>
+L-Action-11
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: write up new proposal based on Rossen&#039;s &#039;option 1&#039; discussion (see attached <a href="/_media/spec/css3-regions/auto-sizing.pdf" class="media mediafile mf_pdf" title="spec:css3-regions:auto-sizing.pdf (708.5 KB)">auto-sizing.pdf</a>) and raise as issue with the working group.</div>
+</li>
+</ul>
+
+<p>
+L-Action-12
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: add a note that the overflow property works as usual on all regions in case there is an overflow (e.g., borders and characters).</div>
+</li>
+</ul>
+
+<p>
+L-Action-13
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: rename content-order to region-order.</div>
+</li>
+</ul>
+
+<p>
+L-Action-14
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: update the <abbr title="specification">spec</abbr>. to specify that regions establish a BFC.</div>
+</li>
+</ul>
+
+<p>
+L-Action-16
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: Regions initial containing block: The edges of first regions in a region chain associated to a named flow establish the rectangle that is the initial containing block of the named flow.</div>
+</li>
+</ul>
+
+<p>
+L-Action-6
+</p>
+<ul>
+<li class="level1"><div class="li"> &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Rossen&lt;/span&gt;&lt;/html&gt;: respond to Alex&#039;s email on auto sizing.</div>
+</li>
+</ul>
+
+<p>
+L-Action-1
+</p>
+<ul>
+<li class="level1"><div class="li"> ✔  &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: remove all issues from draft and move to wiki.</div>
+</li>
+</ul>
+
+<p>
+L-Action-2
+</p>
+<ul>
+<li class="level1"><div class="li"> ✔  &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: Remove “Integration with other specifications section”</div>
+</li>
+</ul>
+
+<p>
+L-Action-3
+</p>
+<ul>
+<li class="level1"><div class="li"> ✔  &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: Update Wiki with remaining actions.</div>
+</li>
+</ul>
+
+<p>
+L-Action-4
+</p>
+<ul>
+<li class="level1"><div class="li"> ✔  &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Alex&lt;/span&gt;&lt;/html&gt;: sendemail about content v.s., flow-from to www-style.</div>
+</li>
+</ul>
+
+<p>
+<a href="http://www.w3.org/Style/CSS/Tracker/actions/352" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/352" rel="ugc nofollow">ACTION 352</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> ✔  &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: for this version we are limiting regions to be block containers; will add a note that this may be expanded in future levels</div>
+</li>
+</ul>
+
+<p>
+<a href="http://www.w3.org/Style/CSS/Tracker/actions/330" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/330" rel="ugc nofollow">ACTION 330</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> ✔  &lt;html&gt;&lt;span style=“color:gray;font-weight:bold;”&gt;Vincent (duplicate of ACTION-354)&lt;/span&gt;&lt;/html&gt;: Regions <abbr title="specification">spec</abbr>. editors to specify a model for breaking flow content across areas that accounts for regions, columns and pages. Build on paged media and propose behavior for nested flows breaks. See the <a href="/spec/css3-regions/breaks-use-cases" class="wikilink1" title="spec:css3-regions:breaks-use-cases" data-wiki-id="spec:css3-regions:breaks-use-cases">breaks use cases</a> page.</div>
+</li>
+</ul>
+
+<p>
+See: <a href="http://lists.w3.org/Archives/Public/www-style/2011Jul/0241.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jul/0241.html" rel="ugc nofollow">Vincent&#039;s action email</a>
+See: <a href="http://lists.w3.org/Archives/Member/w3c-css-wg/2011JulSep/0107.html" class="urlextern" title="http://lists.w3.org/Archives/Member/w3c-css-wg/2011JulSep/0107.html" rel="ugc nofollow">Alex&#039;s proposal</a>
+</p>
+
+<p>
+✔ &lt;html&gt;&lt;span style=“color:#6c6;font-weight:bold;”&gt;Vincent&lt;/span&gt;&lt;/html&gt;: document the from-flow v.s. content issue and create proposal.
+See Issue 1 below.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Completed or Duplicated Actions&quot;,&quot;hid&quot;:&quot;completed-or-duplicated-actions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;261-7030&quot;} -->
+<h2 class="sectionedit3" id="open-issues">Open Issues</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Open Issues&quot;,&quot;hid&quot;:&quot;open-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;7031-7073&quot;} -->
+<h3 class="sectionedit4" id="issue-23should-regions-be-non-breakable">Issue 23: should regions be non-breakable</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15189" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15189" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=15189</a></dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 23: should regions be non-breakable&quot;,&quot;hid&quot;:&quot;issue-23should-regions-be-non-breakable&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;7074-7203&quot;} -->
+<h3 class="sectionedit5" id="issue-20list-of-region-style-properties">Issue 20: List of region style properties</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15190" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15190" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=15190</a></dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 20: List of region style properties&quot;,&quot;hid&quot;:&quot;issue-20list-of-region-style-properties&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;7204-7321&quot;} -->
+<h3 class="sectionedit6" id="issue-24creating-a-named-flow-from-external-resource">Issue 24: Creating a named flow from external resource</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://www.w3.org/Style/CSS/Tracker/actions/376" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/376" rel="ugc nofollow">http://www.w3.org/Style/CSS/Tracker/actions/376</a></dd>
+<dt><span class="term">Description</span></dt>
+<dd>It should be possible to create a named flow directly from content of a separate document. Previously it was defined that &lt;iframe style=“flow-into:flowname”&gt; its content into the flow, rather than itself. That special case was deemed inappropriate and removed from the <abbr title="specification">spec</abbr> with action (Alex) to propose a different syntax.</dd>
+<dt><span class="term">Option 1</span></dt>
+<dd>two ‘flow-into’ properties:
+<pre class="code"> 
+  &lt;iframe style=&quot;flow-into:flow1&quot;&gt; --  add iframe to flow as a replaced element
+  &lt;iframe style=&quot;flow-content-into:flow1&quot;&gt; --  add content of the iframe to flow</pre>
+</dd>
+</dl>
+
+<p>
+ISSUE: that would apply to all elements, sometimes useful, but potentially with more special cases to deal with.
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Option 2</span></dt>
+<dd>a separate property to specify what to add to flow, with the same effect:
+<pre class="code"> 
+  &lt;iframe style=&quot;flow-into:flow1; flow-source-type:element&quot;&gt; --  add iframe to flow as a replaced element
+  &lt;iframe style=&quot;flow-into:flow1; flow-source-type:content&quot;&gt; --  add content of the iframe to flow</pre>
+</dd>
+<dt><span class="term">Option 3</span></dt>
+<dd>use a rule<pre class="code">@flow flow1 &quot;story1.html&quot;;
+@flow flow2 url(&quot;story1.html&quot;);</pre>
+
+<p>
+
+ISSUE: what will OM for programmatic flow source control look like?
+</p>
+</dd>
+<dt><span class="term">Option 4</span></dt>
+<dd>seamless iframe<pre class="code">&lt;iframe seamless style=&quot;flow-into:flow1&quot; src=&quot;article1.html&quot;&gt;</pre>
+
+<p>
+
+This would almost work, but the definition of seamless iframe includes being transparent for DOM and styles, which is not what is expected from external flow.
+</p>
+</dd>
+</dl>
+
+<p>
+It will work *if* HTML5 iframe adds an option to isolate its DOM (a new attribute - &#039;noseamlessdom&#039; or &#039;isolated&#039;)
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Option 5</span></dt>
+<dd>&lt;link&gt; element   
+<pre class="code">  &lt;link rel=&quot;namedflow&quot; type=&quot;text/html-sandboxed&quot; title=&quot;flow1&quot; href=&quot;article1.html&quot; /&gt;</pre>
+
+<p>
+
+The effect of loading the document via link and then sending content into a named flow should be identical to loading in an iframe and sending iframe content into a named flow with name specified in &#039;title&#039;, including all security restrictions and sandboxing (if “type=text/html-sandboxed”).
+</p>
+</dd>
+</dl>
+
+<p>
+Concatenating multiple external documents in one named flow is difficult or impossible, so external flow should allow only one document per named flow. If multiple flow links have same title, the first one should be used.
+</p>
+
+<p>
+ISSUE: requires a change in HTML5
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Option 6</span></dt>
+<dd>&#039;content&#039; property.
+CSS3 generated content already has a way to include a file:<pre class="code">#source1 { content:url(article1.html); flow-into:flow1; }</pre>
+
+<p>
+There is no requirement that <abbr title="HyperText Markup Language">HTML</abbr> is supported as supported format in generated content (and there is no perecent either), but syntax would allow it.
+Of course this is equivalent to iether iframe or seamless iframe (depends on how it is defined), but options to control the behavior of included content are entirely in scope of <abbr title="Cascading Style Sheets">CSS</abbr>
+</p>
+</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd><em>TODO</em></dd>
+<dt><span class="term">Status</span></dt>
+<dd>Open     </dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 24: Creating a named flow from external resource&quot;,&quot;hid&quot;:&quot;issue-24creating-a-named-flow-from-external-resource&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;7322-10189&quot;} -->
+<h2 class="sectionedit7" id="issues-resolved-by-editors">Issues Resolved by Editors</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issues Resolved by Editors&quot;,&quot;hid&quot;:&quot;issues-resolved-by-editors&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:7,&quot;range&quot;:&quot;10190-10229&quot;} -->
+<h3 class="sectionedit8" id="issue-21when-does-a-flow-get-created">Issue 21: When does a flow get created?</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd>none</dd>
+<dt><span class="term">Description</span></dt>
+<dd></dd>
+</dl>
+<pre class="code">  &lt;style&gt;
+  .article{
+    flow-into: thread;
+  }
+  .region{
+    flow-from: thread;
+  }
+  &lt;/style&gt;
+  &lt;html&gt;
+  &lt;body&gt;
+    &lt;div class=region&gt;div content&lt;/div&gt;
+  &lt;/body&gt;
+  &lt;/html&gt;</pre>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Proposal</span></dt>
+<dd>Added example to the <abbr title="specification">spec</abbr>. that was already clear that the flow-from property makes an element a region and therefore its content is not rendered, even if there is no content in the region.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 21: When does a flow get created?&quot;,&quot;hid&quot;:&quot;issue-21when-does-a-flow-get-created&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:8,&quot;range&quot;:&quot;10230-10719&quot;} -->
+<h3 class="sectionedit9" id="issue-14region-lines-pseudo-selector">Issue 14: ::region-lines pseudo-selector</h3>
+<div class="level3">
+
+<p>
+REPLACED BY ISSUE 20. THERE IS NO MORE ::region-lines IN THE CURRENT EDITOR DRAFT.
+</p>
+<pre class="code"> 
+ ;URL : http://lists.w3.org/Archives/Public/www-style/2011May/0518.html&quot;&gt;
+ ;Description : there is concern (see link) that the &#039;&#039;first-line&#039;&#039; precedent is underspecified and that more specification is needed in addition to referencing the existing precedent.
+ ;Proposal : modify region styling to only have @region rules and limit the number of properties that can be part of the @ rule. For example, disallow width/height, display, float, position and properties that change the nature of the element.</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 14: ::region-lines pseudo-selector&quot;,&quot;hid&quot;:&quot;issue-14region-lines-pseudo-selector&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:9,&quot;range&quot;:&quot;10720-11371&quot;} -->
+<h3 class="sectionedit10" id="issue-2auto-sizing-of-regions">Issue 2 : Auto-sizing of regions</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0629.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0629.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jun/0629.html</a></dd>
+<dt><span class="term">Summary</span></dt>
+<dd>Define intrinsic size of regions (currently zero, but there isn&#039;t a consensus that it&#039;s the best choice)</dd>
+</dl>
+
+<p>
+There are different options for behavior of regions of undefined size, with different pros and cons. 
+</p>
+
+<p>
+See <a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0682.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0682.html" rel="ugc nofollow">Possible Options</a>
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Proposal</span></dt>
+<dd>Closed as it is addressed by ACTION-351</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 2 : Auto-sizing of regions&quot;,&quot;hid&quot;:&quot;issue-2auto-sizing-of-regions&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:10,&quot;range&quot;:&quot;11372-11858&quot;} -->
+<h3 class="sectionedit11" id="issue-3regions-break">Issue 3 : Regions Break</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Jul/0241.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jul/0241.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jul/0241.html</a></dd>
+<dt><span class="term">Summary</span></dt>
+<dd>Should we add a new type of break for content in regions or should we specify which breaks should be honored when flowing content in regions?</dd>
+<dt><span class="term">Discussion</span></dt>
+<dd>see <abbr title="Uniform Resource Locator">URL</abbr> and response from Alex. The general idea is that we should be able to define a region &#039;type&#039; for content that is getting laid out and honor breaks for that container &#039;type&#039;. So if a region has &#039;flow-container-type&#039; set to column, then it will honor column breaks in the content it lays out.</dd>
+<dt><span class="term">Proposal: <a href="http://lists.w3.org/Archives/Member/w3c-css-wg/2011JulSep/0107.html" class="urlextern" title="http://lists.w3.org/Archives/Member/w3c-css-wg/2011JulSep/0107.html" rel="ugc nofollow">See Alex&#039;s proposal</a>. This issue is closed as a result of <a href="http://www.w3.org/Style/CSS/Tracker/actions/354" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/354" rel="ugc nofollow">http://www.w3.org/Style/CSS/Tracker/actions/354</a> and the creation of the pagination module.</span></dt>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 3 : Regions Break&quot;,&quot;hid&quot;:&quot;issue-3regions-break&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:11,&quot;range&quot;:&quot;11859-12671&quot;} -->
+<h3 class="sectionedit12" id="issue-11should-not-allow-pseudo-elements-to-move-to-a-named-flow">Issue 11: Should not allow pseudo-elements to move to a named flow</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>The current <abbr title="specification">spec</abbr>. says that the &#039;flow-into&#039; property only applies to elements but it does not explicitly rule out pseudo-elements such as &#039;::first-line&#039;</dd>
+<dt><span class="term">Discussion</span></dt>
+<dd>Since the &#039;::first-line&#039; pseudo-element is layout based, it seems difficult to allow moving it to a flow and raises questions (e.g., after the first-line has been moved to the named flow, what happens to the new &#039;first line&#039;? Should it also be moved to the named flow?).</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>(latest editor draft as of 08/11/2011) &#039;flow-into&#039; does not apply to ::first-line and ::first-character because they only support a limited number of properties. It is undefined what float-into() does for generated content such as ::marker, ::before and ::after. May change depending on implementation feedback. 09/27/2011, discussion with Rossen and Alex. Keep as-is, since, even though odd, this does not show obvious technical issue.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 11: Should not allow pseudo-elements to move to a named flow&quot;,&quot;hid&quot;:&quot;issue-11should-not-allow-pseudo-elements-to-move-to-a-named-flow&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:12,&quot;range&quot;:&quot;12672-13658&quot;} -->
+<h3 class="sectionedit13" id="issue-17behavior-of-broken-floats">Issue 17: Behavior of broken floats</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Description</span></dt>
+<dd>what happens if a float is broken across regions of different width? In particular, what happens if the float fragment on a second (or third) region, is in the middle of the region (x-axis)? How does that interact with subsequent floats? How does that interact with elements and clear behavior?</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>disallow breaking floats across regions. They overflow.</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>L-Action-15 to edit <abbr title="specification">spec</abbr>. HOWEVER: There is disagreement on this discussion (Adobe implementation team feedback) because floats are split in multi-column. Issue closed because this behavior will be part of the pagination module.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 17: Behavior of broken floats&quot;,&quot;hid&quot;:&quot;issue-17behavior-of-broken-floats&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:13,&quot;range&quot;:&quot;13659-14338&quot;} -->
+<h3 class="sectionedit14" id="issue-7css-regions-model">Issue 7 : CSS Regions Model</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr>: <a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0594.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0594.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jun/0594.html</a></span></dt>
+<dt><span class="term">Summary</span></dt>
+<dd>the current model is that any element that has a) a layout it applies to its &#039;content&#039; and b) a &#039;content&#039; source (either the children or a flow segment). It would be simpler to restrict this model and specify that regions are elements with &#039;display-inside: block&#039; only. </dd>
+<dt><span class="term">Discussion</span></dt>
+<dd>the current model allows chaining a block, a table and a flex box, for example, and that seem both complex and not most useful.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>modify the region model as described in the summary. If a flow-from property is set on an element that is not &#039;display-inside: block&#039;, then the element is not added to the chain of regions and has no effect. Having a &#039;display-inside&#039; property would be help <img src="/lib/images/smileys/smile.svg" class="icon smiley" alt=":-)" /></dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>changed made to the specification (following WG resolution on limiting regions to be block containers <a href="http://krijnhoetmer.nl/irc-logs/css/20110725" class="urlextern" title="http://krijnhoetmer.nl/irc-logs/css/20110725" rel="ugc nofollow">http://krijnhoetmer.nl/irc-logs/css/20110725</a>).</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 7 : CSS Regions Model&quot;,&quot;hid&quot;:&quot;issue-7css-regions-model&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:14,&quot;range&quot;:&quot;14339-15332&quot;} -->
+<h3 class="sectionedit15" id="issue-13should-we-rename-content-order-to-region-order">Issue 13: Should we rename content-order to region-order?</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>the current draft uses the &#039;content-order&#039; property to sequence regions in a region chain. It seems that the &#039;region-order&#039; property would be more appropriate.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>rename the &#039;content-order&#039; property to &#039;region-order&#039;</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>L-Action-13 to rename.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 13: Should we rename content-order to region-order?&quot;,&quot;hid&quot;:&quot;issue-13should-we-rename-content-order-to-region-order&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:15,&quot;range&quot;:&quot;15333-15682&quot;} -->
+<h3 class="sectionedit16" id="issue-15do-regions-establish-a-new-bfc">Issue 15: Do regions establish a new BFC?</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://www.w3.org/TR/CSS21/visuren.html#block-formatting" class="urlextern" title="http://www.w3.org/TR/CSS21/visuren.html#block-formatting" rel="ugc nofollow">http://www.w3.org/TR/CSS21/visuren.html#block-formatting</a></dd>
+<dt><span class="term">Description</span></dt>
+<dd>unclear if pages (the region precedent) establish a new BFC.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>regions should establish a BFC because there is no sense in having their content participate in the region parent&#039;s BFC, under any circumstance.</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>L-Action-14 to edit <abbr title="specification">spec</abbr>.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 15: Do regions establish a new BFC?&quot;,&quot;hid&quot;:&quot;issue-15do-regions-establish-a-new-bfc&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:16,&quot;range&quot;:&quot;15683-16088&quot;} -->
+<h3 class="sectionedit17" id="issue-16scrolling-behavior-for-split-blocks">Issue 16: Scrolling behavior for split blocks</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Description</span></dt>
+<dd>what happens to scroll overflow for blocks that are split across regions.</dd>
+<dt><span class="term">Options</span></dt>
+<dd>could either say that scrollable regions cannot be broken or that a scrollbar only appears on the second segment.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>scroll blocks are not breakable.</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>L-Action-15 to edit <abbr title="specification">spec</abbr>.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 16: Scrolling behavior for split blocks&quot;,&quot;hid&quot;:&quot;issue-16scrolling-behavior-for-split-blocks&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:17,&quot;range&quot;:&quot;16089-16465&quot;} -->
+<h3 class="sectionedit18" id="issue-9absolute-positioning-in-regions">Issue 9: Absolute Positioning in Regions</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>The current <abbr title="specification">spec</abbr>. says that the containing block for an absolutely positioned element in a flow is the &#039;current&#039; region box. This is problematic because it means that the containing block for absolutely positioned elements can only be computed after laying out content that precedes the element in the flow.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>Modify the definition of containing block for positioned elements in a flow to match what <abbr title="Cascading Style Sheets">CSS</abbr> 3 Paged media says in section 3 (<a href="http://www.w3.org/TR/css3-page/#page-box-page-rule" class="urlextern" title="http://www.w3.org/TR/css3-page/#page-box-page-rule" rel="ugc nofollow">http://www.w3.org/TR/css3-page/#page-box-page-rule</a>):</dd>
+</dl>
+
+<p>
+The edges of the page area on the first page establish the rectangle that is the initial containing block of the document.
+</p>
+
+<p>
+For <abbr title="Cascading Style Sheets">CSS</abbr> regions, we should have:
+</p>
+
+<p>
+The edges of first regions in a region chain associated to a named flow establish the rectangle that is the initial containing block of the named flow.
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Resolution</span></dt>
+<dd>L-Action-16 to edit the <abbr title="specification">spec</abbr>.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 9: Absolute Positioning in Regions&quot;,&quot;hid&quot;:&quot;issue-9absolute-positioning-in-regions&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:18,&quot;range&quot;:&quot;16466-17405&quot;} -->
+<h2 class="sectionedit19" id="resolved-issuessan-josesanta-clara-meeting-october-2011">Resolved Issues: San Jose / Santa Clara Meeting, October 2011</h2>
+<div class="level2">
+
+<p>
+See: <a href="http://krijnhoetmer.nl/irc-logs/css/20111030" class="urlextern" title="http://krijnhoetmer.nl/irc-logs/css/20111030" rel="ugc nofollow">http://krijnhoetmer.nl/irc-logs/css/20111030</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Resolved Issues: San Jose \/ Santa Clara Meeting, October 2011&quot;,&quot;hid&quot;:&quot;resolved-issuessan-josesanta-clara-meeting-october-2011&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:19,&quot;range&quot;:&quot;17406-17531&quot;} -->
+<h3 class="sectionedit20" id="issue-12should-we-allow-multi-column-elements-to-be-regions">Issue 12: Should we allow multi-column elements to be regions?</h3>
+<div class="level3">
+
+<p>
+Now tracked with <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15191" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15191" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=15191</a>
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Aug/0264.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Aug/0264.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Aug/0264.html</a></dd>
+<dt><span class="term">Summary</span></dt>
+<dd>should we allow the following: a magazine articles with regions galore on the first page, and then it switches to simple multi-column layout from page 2 and onwards</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>May be an interesting feature, but should move to next revision of <abbr title="Cascading Style Sheets">CSS</abbr> regions for simplicity.</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><a href="http://www.w3.org/Style/CSS/Tracker/actions/375" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/375" rel="ugc nofollow">ACTION-375</a> Bring a proposal for interaction between multicol and region</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 12: Should we allow multi-column elements to be regions?&quot;,&quot;hid&quot;:&quot;issue-12should-we-allow-multi-column-elements-to-be-regions&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:20,&quot;range&quot;:&quot;17532-18182&quot;} -->
+<h3 class="sectionedit21" id="issue-18interplay-of-flow-from-and-content">Issue 18: Interplay of flow-from and content</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://krijnhoetmer.nl/irc-logs/css/20110824" class="urlextern" title="http://krijnhoetmer.nl/irc-logs/css/20110824" rel="ugc nofollow">http://krijnhoetmer.nl/irc-logs/css/20110824</a></dd>
+<dt><span class="term">Description</span></dt>
+<dd>During the 08/24/2011, the working group resolved to use the &#039;flow-from&#039; property instead of the content property to make an element a region. Fantasai expressed reserves and Steve Zilles suggested to add an issue.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>close this issue and wait for a formal issue expressing specific technical problems.</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>close issue 18, reopen if needed later.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 18: Interplay of flow-from and content&quot;,&quot;hid&quot;:&quot;issue-18interplay-of-flow-from-and-content&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:21,&quot;range&quot;:&quot;18183-18685&quot;} -->
+<h3 class="sectionedit22" id="issue-10should-the-regionlayoutupdate-event-by-sync-or-async">Issue 10: Should the regionLayoutUpdate event by Sync or Async?</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>The current <abbr title="specification">spec</abbr>. says that regionLayoutUpdate event is Sync (see (<a href="http://www.w3.org/TR/DOM-Level-3-Events/#sync-async" class="urlextern" title="http://www.w3.org/TR/DOM-Level-3-Events/#sync-async" rel="ugc nofollow">http://www.w3.org/TR/DOM-Level-3-Events/#sync-async</a>). Should the event be made Async.</dd>
+<dt><span class="term">Discussion</span></dt>
+<dd>In DOM Level 3 events, all events are Sync. except &#039;error&#039;, &#039;load&#039;, &#039;wheel&#039; and &#039;scroll&#039; which are Async. Not clear what guides making an event Sync or Async.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>Async. (implemented in IE10).</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>Async.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 10: Should the regionLayoutUpdate event by Sync or Async?&quot;,&quot;hid&quot;:&quot;issue-10should-the-regionlayoutupdate-event-by-sync-or-async&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:22,&quot;range&quot;:&quot;18686-19171&quot;} -->
+<h3 class="sectionedit23" id="issue-22content-vs-flow-from-precedence">Issue 22: content v.s. flow-from precedence</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0568.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0568.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0568.html</a></dd>
+<dt><span class="term">Description: see email thread.</span></dt>
+<dt><span class="term">Proposal</span></dt>
+<dd>reverse text and say that content takes precedence over flow-from.</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd>If &#039;content&#039; computes to &#039;normal&#039;, then the element takes the flow.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 22: content v.s. flow-from precedence&quot;,&quot;hid&quot;:&quot;issue-22content-vs-flow-from-precedence&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:23,&quot;range&quot;:&quot;19172-19519&quot;} -->
+<h3 class="sectionedit24" id="issue-19special-behavior-of-iframe-flow">Issue 19: Special behavior of iframe flow</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0072.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0072.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0072.html</a></dd>
+<dt><span class="term">Description</span></dt>
+<dd>iframe has special behavior when used as a flow source (<a href="http://dev.w3.org/csswg/css3-regions/#the-flow-into-property" class="urlextern" title="http://dev.w3.org/csswg/css3-regions/#the-flow-into-property" rel="ugc nofollow">http://dev.w3.org/csswg/css3-regions/#the-flow-into-property</a>) – it puts its content into the flow, rather than itself. The model would be cleaner if the behavior was triggered by a property, not element tag.</dd>
+<dt><span class="term">Option 1</span></dt>
+<dd>two ‘flow-into’ properties:
+<pre class="code"> 
+  &lt;iframe style=&quot;flow-into:flow1&quot;&gt; --  add iframe to flow as a replaced element
+  &lt;iframe style=&quot;flow-content-into:flow1&quot;&gt; --  add content of the iframe to flow</pre>
+</dd>
+<dt><span class="term">Option 2</span></dt>
+<dd>a separate property to specify what to add to flow, with the same effect:
+<pre class="code"> 
+  &lt;iframe style=&quot;flow-into:flow1; flow-source-type:element&quot;&gt; --  add iframe to flow as a replaced element
+  &lt;iframe style=&quot;flow-into:flow1; flow-source-type:content&quot;&gt; --  add content of the iframe to flow</pre>
+</dd>
+<dt><span class="term">Option 3</span></dt>
+<dd>use a rule<pre class="code">@flow flow1 &quot;story1.html&quot;;
+@flow flow2 url(&quot;story1.html&quot;);</pre>
+
+<p>
+Note that with this approach, it is not possible to concatenate content from multiple urls in one flow (which may be a good thing, concatenation is not an expected use pattern for flow indirection feature.
+</p>
+</dd>
+</dl>
+<ul>
+<li class="level1"><div class="li">*pro* no special case for iframe</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li">*con* different OM for programmatic flow source control.  </div>
+</li>
+<li class="level1"><div class="li">*con* content is provided/defined by stylesheet, which seems wrong. </div>
+</li>
+</ul>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Option 4</span></dt>
+<dd>use a &lt;link&gt; element to create a flow from separate <abbr title="Uniform Resource Locator">URL</abbr></dd>
+</dl>
+
+<p>
+Markup TBD
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Proposal</span></dt>
+<dd>Alex&#039;s option #1</dd>
+</dl>
+
+<p>
+It is the smallest change and it achieves the goals of content separation; security issues appear to be understoood and require little new work to load/manage the separate content.
+</p>
+
+<p>
+However using a separate, new mechanism for content indirection (e.g. a link) may be cleaner
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Resolution</span></dt>
+<dd>ACTION-376 - Remove text about special iframe behavior and alex to write proposal about the behavior of iframe [on Alex Mogilevsky - due 2011-11-06]</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 19: Special behavior of iframe flow&quot;,&quot;hid&quot;:&quot;issue-19special-behavior-of-iframe-flow&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:24,&quot;range&quot;:&quot;19520-21507&quot;} -->
+<h2 class="sectionedit25" id="resolved-issuesseattle-f2f-meeting-july-2011">Resolved Issues: Seattle F2F Meeting, July 2011</h2>
+<div class="level2">
+
+<p>
+See: <a href="http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Resolved Issues: Seattle F2F Meeting, July 2011&quot;,&quot;hid&quot;:&quot;resolved-issuesseattle-f2f-meeting-july-2011&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:25,&quot;range&quot;:&quot;21508-21638&quot;} -->
+<h3 class="sectionedit26" id="issue-4copying-flow-content">Issue 4 : Copying Flow Content</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011May/0521.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011May/0521.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011May/0521.html</a></dd>
+<dt><span class="term">Summary</span></dt>
+<dd>Should we allow copying content in a flow instead of moving it in the flow?</dd>
+<dt><span class="term">Discussion</span></dt>
+<dd>this brings complexity and the benefits do not seem to offset that drawback (more complex DOM access, <abbr title="Cascading Style Sheets">CSS</abbr> OM View and computed style issues).</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>in the first version of <abbr title="Cascading Style Sheets">CSS</abbr> Regions, only allows moving content to a flow, not copying.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 4 : Copying Flow Content&quot;,&quot;hid&quot;:&quot;issue-4copying-flow-content&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:26,&quot;range&quot;:&quot;21639-22105&quot;} -->
+<h3 class="sectionedit27" id="issue-5api-to-find-which-region-displays-an-element-in-a-named-flow">Issue 5 : API to find which region displays an element in a named flow</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011May/0379.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011May/0379.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011May/0379.html</a></dd>
+<dt><span class="term">Summary</span></dt>
+<dd>should we add an <abbr title="Application Programming Interface">API</abbr> to find out which region displays an element in a named flow?</dd>
+<dt><span class="term">Discussion</span></dt>
+<dd>this has been proposed by Alex and seems like a nice functionality. </dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>create an ACTION to have a specific <abbr title="Application Programming Interface">API</abbr> in the next draft.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>add a method to NamedFlow interface   <pre class="code">[supplemental] interface NamedFlow {
+    ...
+    Element[] getRegionsContainingElement(Element element);
+    /*or*/
+    NodeList getRegionsByContent(Node contentNode);
+}</pre>
+
+<p>
+or document
+</p>
+<pre class="code">[supplemental] interface Document {
+    ...
+    Element[] getRegionsContainingElement(Element element, string flowName);
+}</pre>
+</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 5 : API to find which region displays an element in a named flow&quot;,&quot;hid&quot;:&quot;issue-5api-to-find-which-region-displays-an-element-in-a-named-flow&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:27,&quot;range&quot;:&quot;22106-22899&quot;} -->
+<h3 class="sectionedit28" id="issue-6compatibility-with-css-grid-layout-module-section-72">Issue 6 : Compatibility with CSS Grid Layout Module Section 7.2</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/#explicitly-defined-grid-cells" class="urlextern" title="http://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/#explicitly-defined-grid-cells" rel="ugc nofollow">http://www.w3.org/TR/2011/WD-css3-grid-layout-20110407/#explicitly-defined-grid-cells</a></dd>
+<dt><span class="term">Summary</span></dt>
+<dd>there should be a way to make grid cells regions. If the issue on grid cell is resolved as suggested in the section 7.2 issue, then it will be possible.</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>have a RESOLUTION on section 7.2 issue that allows compatibility with <abbr title="Cascading Style Sheets">CSS</abbr> Regions.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 6 : Compatibility with CSS Grid Layout Module Section 7.2&quot;,&quot;hid&quot;:&quot;issue-6compatibility-with-css-grid-layout-module-section-72&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:28,&quot;range&quot;:&quot;22900-23339&quot;} -->
+<h3 class="sectionedit29" id="issue-1contentfrom-flow-flow-name-vs-flow-fromflow-name">Issue 1 : content: from-flow(&lt;flow-name&gt;) v.s. flow-from: &lt;flow-name&gt;</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0413.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0413.html" rel="ugc nofollow">WG Conference Call, [CSSWG] Minutes and Resolutions 2011-06-15</a></dd>
+<dt><span class="term">Summary</span></dt>
+<dd>content: from-flow(&lt;flow-name&gt;) v.s. flow-from: &lt;flow-name&gt;</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>content: from-flow(&lt;flow-name&gt;)</dd>
+</dl>
+
+<p>
+<strong>cons</strong>:
+</p>
+<ul>
+<li class="level1"><div class="li"> collapses two different concepts together.</div>
+</li>
+</ul>
+
+<p>
+<strong>pros</strong>:
+</p>
+<ul>
+<li class="level1"><div class="li"> clear interaction between &#039;content&#039; and &#039;flow-from&#039;</div>
+</li>
+</ul>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Proposal A: flow-from: &lt;flow-name&gt;; </span></dt>
+</dl>
+
+<p>
+<strong>cons</strong>:
+</p>
+<ul>
+<li class="level1"><div class="li"> Need to define the precedent between the content property and the flow-from property. </div>
+</li>
+<li class="level5"><div class="li"> Concerns about the cascade implications of having flow-from: none</div>
+</li>
+</ul>
+
+<p>
+<strong>pros</strong>:
+</p>
+<ul>
+<li class="level1"><div class="li"> Separate concepts (content for content belonging to the element, flow-from for getting a segment of content from the flow)</div>
+</li>
+</ul>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Recommendation: use flow-from: &lt;flow-name&gt;;</span></dt>
+</dl>
+
+<p>
+   This requires no alteration to the definition of &#039;content&#039;, clearly separates the concept of flow and the concept of generated content.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 1 : content: from-flow(&lt;flow-name&gt;) v.s. flow-from: &lt;flow-name&gt;&quot;,&quot;hid&quot;:&quot;issue-1contentfrom-flow-flow-name-vs-flow-fromflow-name&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:29,&quot;range&quot;:&quot;23340-24382&quot;} -->
+<h3 class="sectionedit30" id="issue-8flow-or-flow-into">Issue 8 : flow or flow-into ?</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"><abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd>none</dd>
+<dt><span class="term">Summary</span></dt>
+<dd>the current specification uses the &#039;flow&#039; property to direct an element to a named flow. With the proposal to use &#039;flow-from&#039; (see Issue 1), it would make more sense to keep the properties symmetrical. Also, the prefix (here &#039;flow&#039;) is usually reserved for a possible shorthand (as in &#039;border&#039; and &#039;border-top&#039; for example).</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>rename &#039;flow&#039; to &#039;flow-into&#039; if the &#039;flow-from&#039; proposal is adopted.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 8 : flow or flow-into ?&quot;,&quot;hid&quot;:&quot;issue-8flow-or-flow-into&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:30,&quot;range&quot;:&quot;24383-&quot;} --></div>
+</body>
+</html>

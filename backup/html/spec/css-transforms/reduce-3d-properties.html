@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css-transforms:reduce-3d-properties</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css-transforms,reduce-3d-properties"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css-transforms/reduce-3d-properties?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css-transforms"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css-transforms/reduce-3d-properties"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css-transforms/reduce-3d-properties"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css-transforms/reduce-3d-properties"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css-transforms';var JSINFO = {"id":"spec:css-transforms:reduce-3d-properties","namespace":"spec:css-transforms","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#reduce-3d-transform-properties">Reduce 3D transform properties</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#problem-1excess-complexity">Problem 1: excess complexity</a></div></li>
+<li class="level2"><div class="li"><a href="#problem-2unintuitive-behavior-of-transform-styleflat">Problem 2: unintuitive behavior of transform-style: flat</a></div></li>
+<li class="level2"><div class="li"><a href="#proposed-solution">Proposed solution</a></div></li>
+<li class="level2"><div class="li"><a href="#example-1">Example 1</a></div></li>
+<li class="level2"><div class="li"><a href="#example-2">Example 2</a></div></li>
+<li class="level2"><div class="li"><a href="#example-3">Example 3</a></div></li>
+<li class="level2"><div class="li"><a href="#drawback-1existing-deployment">Drawback 1: existing deployment</a></div></li>
+<li class="level2"><div class="li"><a href="#drawback-2harder-to-achieve-some-effects">Drawback 2: harder to achieve some effects</a></div></li>
+<li class="level2"><div class="li"><a href="#drawback-3scalez-0-results-in-singular-matrices">Drawback 3: scaleZ(0) results in singular matrices</a></div></li>
+<li class="level2"><div class="li"><a href="#drawback-4preserve-3d-is-more-resource-intensive">Drawback 4: preserve-3d is more resource-intensive</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="reduce-3d-transform-properties">Reduce 3D transform properties</h1>
+<div class="level1">
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> 2D transforms add two properties: &#039;transform&#039; and &#039;transform-origin&#039;.  3D transforms add a further four properties: &#039;backface-visibility&#039;, &#039;transform-style&#039;, &#039;perspective&#039;, and &#039;perspective-origin&#039;.  This page suggests that it might be possible to simplify 3D transforms for authors by getting rid of &#039;transform-style&#039;, &#039;perspective&#039;, and &#039;perspective-origin&#039; before we unprefix 3D transforms.  It explains the problems with the status quo, suggests a solution, outlines how that solution would work in practice, and points out possible problems with the solution.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Reduce 3D transform properties&quot;,&quot;hid&quot;:&quot;reduce-3d-transform-properties&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-616&quot;} -->
+<h2 class="sectionedit2" id="problem-1excess-complexity">Problem 1: excess complexity</h2>
+<div class="level2">
+
+<p>
+More independent properties means more concepts for authors to understand and more things for them to keep track of.  This proposal argues that the entire concept of &#039;transform-style&#039; is unnecessary for authors, and removing it would make things simpler.  Once that&#039;s done, &#039;perspective&#039; and &#039;perspective-origin&#039; are redundant with the perspective() transform.  This reduces the total number of transform-related properties from six to three.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Problem 1: excess complexity&quot;,&quot;hid&quot;:&quot;problem-1excess-complexity&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;617-1101&quot;} -->
+<h2 class="sectionedit3" id="problem-2unintuitive-behavior-of-transform-styleflat">Problem 2: unintuitive behavior of transform-style: flat</h2>
+<div class="level2">
+
+<p>
+Consider the following markup:
+</p>
+<pre class="code">&lt;div style=&quot;transform: rotate(-45deg);width:100px&quot;&gt;
+  some rotated text
+  &lt;div style=&quot;transform: rotate(45deg)&quot;&gt;
+    some unrotated text
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+As one might expect, “some rotated text” is rotated 45 degrees, while “some unrotated text” is not rotated.  The second rotate() reverses the first.  However, if you do this:
+</p>
+<pre class="code">&lt;div style=&quot;perspective: 100px&quot;&gt;
+  &lt;div style=&quot;transform: rotateY(-45deg);width:100px&quot;&gt;
+    some rotated text
+    &lt;div style=&quot;transform: rotateY(45deg)&quot;&gt;
+      some unrotated text
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+then “some unrotated text” doesn&#039;t display unrotated, as one might expect.  Instead, it gets rotated the exact same as “some rotated text”, but squished to half its original width.  You have to add “transform-style: preserve-3d” to the second div to get the expected result.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Problem 2: unintuitive behavior of transform-style: flat&quot;,&quot;hid&quot;:&quot;problem-2unintuitive-behavior-of-transform-styleflat&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1102-2044&quot;} -->
+<h2 class="sectionedit4" id="proposed-solution">Proposed solution</h2>
+<div class="level2">
+<ol>
+<li class="level1"><div class="li"> Get rid of the &#039;transform-style&#039;, &#039;perspective&#039;, and &#039;perspective-origin&#039; properties.  Everything should behave as though transform-style: preserve-3d were in effect on all elements, with no transform-style: flat.</div>
+</li>
+<li class="level1"><div class="li"> Change the perspective() transform so that it implies scaleZ(0) before it.  In other words, perspective(x) becomes matrix3d(1,0,0,0, 0,1,0,0, 0,0,0,-1/x, 0,0,0,1), with a 0 instead of a 1 at entry (3,3).</div>
+</li>
+</ol>
+
+<p>
+Wherever authors use &#039;perspective&#039; or &#039;perspective-origin&#039;, they need to switch to using perspective().  This automatically implies something similar to transform-style: flat, so whatever&#039;s being transformed won&#039;t intersect with the background.  Existing uses of transform-style: flat that don&#039;t involve perspective can use scaleZ(0) if there&#039;s no other easy way to get the desired effect.  Existing uses of perspective() that don&#039;t want flattening can be replaced by matrix3d() (which is ugly, but are there any reasons you&#039;d need it?).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Proposed solution&quot;,&quot;hid&quot;:&quot;proposed-solution&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2045-3040&quot;} -->
+<h2 class="sectionedit5" id="example-1">Example 1</h2>
+<div class="level2">
+<pre class="code">&lt;div style=&quot;perspective:200px;perspective-origin:0 0;
+width:200px;background:lime&quot;&gt;
+  &lt;div style=&quot;transform:translatez(-100px)&quot;&gt;
+    Some faraway text
+  &lt;/div&gt;
+  &lt;div style=&quot;transform:translatez(100px)&quot;&gt;
+    Some close-up text
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+This becomes:
+</p>
+<pre class="code">&lt;div style=&quot;transform:perspective(200px);transform-origin:0 0;
+width:200px;background:lime&quot;&gt;
+  &lt;div style=&quot;transform:translatez(-100px)&quot;&gt;
+    Some faraway text
+  &lt;/div&gt;
+  &lt;div style=&quot;transform:translatez(100px)&quot;&gt;
+    Some close-up text
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+Notice that if perspective(200px) didn&#039;t project everything to the x-y plane, “Some faraway text” would be hidden behind the lime background.  As it stands, in this example we just have to change &#039;perspective&#039; and &#039;perspective-origin&#039; to transform: perspective() and &#039;transform-origin&#039;.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Example 1&quot;,&quot;hid&quot;:&quot;example-1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;3041-3900&quot;} -->
+<h2 class="sectionedit6" id="example-2">Example 2</h2>
+<div class="level2">
+<pre class="code">&lt;div style=&quot;perspective: 100px&quot;&gt;
+  &lt;div style=&quot;transform: rotateY(-45deg);width:100px;
+  transform-style:preserve-3d&quot;&gt;
+    some rotated text
+    &lt;div style=&quot;transform: rotateY(45deg)&quot;&gt;
+      some unrotated text
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+This becomes:
+</p>
+<pre class="code">&lt;div style=&quot;transform:perspective(100px)&quot;&gt;
+  &lt;div style=&quot;transform: rotateY(-45deg);width:100px&quot;&gt;
+    some rotated text
+    &lt;div style=&quot;transform: rotateY(45deg)&quot;&gt;
+      some unrotated text
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+Notice how the markup is almost the same, but you don&#039;t have to specify transform-style anywhere.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Example 2&quot;,&quot;hid&quot;:&quot;example-2&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;3901-4528&quot;} -->
+<h2 class="sectionedit7" id="example-3">Example 3</h2>
+<div class="level2">
+<pre class="code">&lt;style&gt;div &gt; div {
+  height: 100px; width:100px; position: absolute; left:0; top:100px
+}&lt;/style&gt;
+&lt;div style=background:yellow;height:300px&gt;
+  &lt;div style=&quot;transform:rotateX(-45deg) rotateY(-45deg);
+  transform-origin:top right;background:red&quot;&gt;&lt;/div&gt;
+  &lt;div style=&quot;transform:translateX(100px) rotateX(-45deg) rotateY(45deg);
+  transform-origin:top left;background:green&quot;&gt;&lt;/div&gt;
+  &lt;div style=&quot;transform:translatey(-100px) rotateX(45deg) rotatez(45deg);
+  transform-origin:bottom right;background:blue&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+In this example, the cube previously would be painted on top of the yellow background, but now it&#039;s behind it.  Since there&#039;s no perspective, nothing is automatically flattened.  This is as expected: the author rotated the faces behind the background, so they disappear.  The most straightforward way to fix it is to rotate the faces the other way:
+</p>
+<pre class="code">&lt;style&gt;div&gt;div {
+  height: 100px; width:100px; position: absolute; left:0; top:100px
+}&lt;/style&gt;
+&lt;div style=background:yellow;height:300px&gt;
+  &lt;div style=&quot;transform:rotateX(45deg) rotateY(45deg);
+  transform-origin:top right;background:red&quot;&gt;&lt;/div&gt;
+  &lt;div style=&quot;transform:translateX(100px) rotateX(45deg) rotateY(-45deg);
+  transform-origin:top left;background:green&quot;&gt;&lt;/div&gt;
+  &lt;div style=&quot;transform:translatey(-100px) rotateX(-45deg) rotatez(45deg);
+  transform-origin:bottom right;background:blue&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+This just flips most of the angles, so now the cube faces on top.  Alternatively, adding translateZ(100px) or scaleZ(0) to each of the transformed divs (or to an extra intermediate wrapper) would fix the problem.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Example 3&quot;,&quot;hid&quot;:&quot;example-3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;4529-6184&quot;} -->
+<h2 class="sectionedit8" id="drawback-1existing-deployment">Drawback 1: existing deployment</h2>
+<div class="level2">
+
+<p>
+The current syntax has been implemented for a long time in WebKit, and there are implementations in <abbr title="Internet Explorer">IE</abbr> and Gecko too.  However, the implementations are pretty far from interoperable at this point, with large variations in how stacking works.  (E.g., see <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=724025" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=724025" rel="ugc nofollow">Mozilla bug 724025</a>, and note that <a href="http://blogs.msdn.com/b/ie/archive/2012/02/02/css3-3d-transforms-in-ie10.aspx" class="urlextern" title="http://blogs.msdn.com/b/ie/archive/2012/02/02/css3-3d-transforms-in-ie10.aspx" rel="ugc nofollow">the IEBlog post</a> says transform-style: preserve-3d isn&#039;t supported at all.)
+</p>
+
+<p>
+Likewise, there&#039;s probably some existing content that would have to be changed.  But since the feature only existed in WebKit until very recently, it&#039;s probably not used much on the web.  Since the proposed change is only syntactic, implementations like WebKit that support prefixed properties indefinitely can just support the prefixed properties as-is.  Only the unprefixed properties need to use the new syntax.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Drawback 1: existing deployment&quot;,&quot;hid&quot;:&quot;drawback-1existing-deployment&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;6185-7146&quot;} -->
+<h2 class="sectionedit9" id="drawback-2harder-to-achieve-some-effects">Drawback 2: harder to achieve some effects</h2>
+<div class="level2">
+
+<p>
+Some markup that looks logical and used to work will now not work without extra scaleZ(0) or similar commands (see example 3).  On the other hand, this makes sense if you think about it, because in those cases the content is being put behind other content.  And some markup that looks logical but didn&#039;t used to work will now work without extra transform-style commands (see example 2).  So it&#039;s not clear this is a real disadvantage in practice.
+</p>
+
+<p>
+Personally, I think the way example 2 currently works is much more confusing than the way example 3 would work under this proposal.  It makes sense that if you move things behind the plane of the screen, they&#039;re obscured by any content.  It doesn&#039;t make sense that if you rotate one way and then the opposite way, they don&#039;t cancel.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Drawback 2: harder to achieve some effects&quot;,&quot;hid&quot;:&quot;drawback-2harder-to-achieve-some-effects&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;7147-7983&quot;} -->
+<h2 class="sectionedit10" id="drawback-3scalez-0-results-in-singular-matrices">Drawback 3: scaleZ(0) results in singular matrices</h2>
+<div class="level2">
+
+<p>
+Singular matrices make mapping points through transformed elements impossible, since mapping a point into the coordinate system of an element requires projecting the point through the inverse of the matrix. Singular matrices cannot be inverted.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Drawback 3: scaleZ(0) results in singular matrices&quot;,&quot;hid&quot;:&quot;drawback-3scalez-0-results-in-singular-matrices&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;7984-8292&quot;} -->
+<h2 class="sectionedit11" id="drawback-4preserve-3d-is-more-resource-intensive">Drawback 4: preserve-3d is more resource-intensive</h2>
+<div class="level2">
+
+<p>
+Apparently at least in WebKit, transform-style: preserve-3d invokes a display mode that uses more resources, so it can&#039;t be made the default without additional optimization.  I&#039;m not an implementer, so I can&#039;t comment on this.  However, in general, I think it&#039;s a bad idea to require extra markup by authors to work around lack of optimization in browsers, because the extra markup will have to be required forever and the optimization problem will go away with time.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Drawback 4: preserve-3d is more resource-intensive&quot;,&quot;hid&quot;:&quot;drawback-4preserve-3d-is-more-resource-intensive&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;8293-&quot;} --></div>
+</body>
+</html>

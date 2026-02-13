@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:pullrequests</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,pullrequests"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/pullrequests?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/pullrequests"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/pullrequests"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/pullrequests"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test';var JSINFO = {"id":"test:pullrequests","namespace":"test","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h3 class="sectionedit1" id="merging-pull-requests-from-github-to-mercurial">Merging Pull Requests from Github to Mercurial</h3>
+<div class="level3">
+
+<p>
+All submissions to Mercurial are mirrored on Github and refreshed every few minutes. If contributors wish to submit tests directly to Github (bypassing setting up Mercurial), they may do so and their submissions are handled through pull requests. The process for submitting new tests through Github is documented <a href="http://testthewebforward.org/resources/github_test_submission.html" class="urlextern" title="http://testthewebforward.org/resources/github_test_submission.html" rel="ugc nofollow">here</a>.  
+</p>
+
+<p>
+The steps for merging the pull requests back into Mercurial are as follows:
+</p>
+<ol>
+<li class="level1 node"><div class="li"> Install hg-git, see: <a href="http://hg-git.github.io/" class="urlextern" title="http://hg-git.github.io/" rel="ugc nofollow">http://hg-git.github.io/</a> </div>
+<ul>
+<li class="level3"><div class="li"> <img src="/lib/images/smileys/exclaim.svg" class="icon smiley" alt=":!:" /> Important: Do not install the latest version as there are known problems. Instead, install version 0.3.4, which has been tested to work with the latest version of Mercurial. For example, if you used easy_install, do: <pre class="code">easy_install hg-git==0.3.4</pre>
+</div>
+</li>
+<li class="level3"><div class="li"> <img src="/lib/images/smileys/exclaim.svg" class="icon smiley" alt=":!:" /> Be sure to add the hggit entry to your .hgrc file as docuemented on <a href="http://hg-git.github.io/" class="urlextern" title="http://hg-git.github.io/" rel="ugc nofollow">http://hg-git.github.io/</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Turn on the &#039;progress&#039; extension: <a href="http://mercurial.selenic.com/wiki/ProgressExtension" class="urlextern" title="http://mercurial.selenic.com/wiki/ProgressExtension" rel="ugc nofollow">http://mercurial.selenic.com/wiki/ProgressExtension</a></div>
+</li>
+<li class="level1"><div class="li"> If you don&#039;t already have one, clone the Mercurial repository: <pre class="code"> hg clone https://hg.csswg.org/test test-master </pre>
+</div>
+</li>
+<li class="level1"><div class="li"> If you already have a clone, make sure it&#039;s in sync with the server: (i.e. &#039;hg stat&#039; to make sure you have no outstanding changes; &#039;hg out&#039; to make sure you have no unpushed changesets, push them now if you do; &#039;hg pull -u&#039;; alternatively, just make a fresh clone…)</div>
+</li>
+<li class="level1"><div class="li"> Create a second local clone of the test repository: <pre class="code">cd &lt;the directory that contains &#039;test-master&#039;&gt;</pre>
+<pre class="code"> hg clone test-master test-github</pre>
+</div>
+</li>
+<li class="level1 node"><div class="li"> In the test-github repository, pull from the repository listed in the Pull Request:<pre class="code">cd test-github</pre>
+<pre class="code">hg pull git://github.com/&lt;git_user&gt;/csswg-test.git</pre>
+</div>
+<ul>
+<li class="level2"><div class="li"> The first time you do this will take a loooong time as it exports the hg data to git format (long as in 3-4 hours, the progress extension helps you see what&#039;s going on). This is a one-time operation; subsequent pull requests happen quickly. </div>
+</li>
+<li class="level2"><div class="li"> <img src="/lib/images/smileys/exclaim.svg" class="icon smiley" alt=":!:" /> Note: You may see a message like: <pre class="code">creating bookmarks failed, do you have bookmarks enabled? </pre>
+
+<p>
+ This can be safely ignored.
+</p>
+</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> (Optional) To confirm you&#039;ve pulled the changes from Github, compare your two local clones. <pre class="code">hg out</pre>
+
+<p>
+ You should see all of the commits that are in the Pull Request
+</p>
+</div>
+</li>
+<li class="level1"><div class="li"> Merge those commits <pre class="code">hg merge</pre>
+</div>
+</li>
+<li class="level1"><div class="li"> Commit the merge <pre class="code">hg commit -m &quot;Merging PR #XX - https://github.com/w3c/csswg-test/pull/XX&quot;</pre>
+</div>
+</li>
+<li class="level1"><div class="li"> Push to the test-master local clone <pre class="code">hg push ../test-master/</pre>
+</div>
+</li>
+<li class="level1"><div class="li"> Switch to the root directory of the test-master <pre class="code">cd ../test-master/</pre>
+</div>
+</li>
+<li class="level1"><div class="li"> (Optional) To confirm you&#039;ve pulled the changes from the second local clone, again, compare your two local clones. <pre class="code">hg out</pre>
+
+<p>
+ Again, you should see all of the commits that are in the Pull Request plus the your commit from the merge in the step above.
+</p>
+</div>
+</li>
+<li class="level1"><div class="li"> Check if the new branch created additional heads:<pre class="code">cd ../test-master
+hg heads</pre>
+</div>
+</li>
+<li class="level1"><div class="li"> If there is more than one head, merge the branch: <pre class="code">hg merge
+hg commit -m &quot;Merging PR # xxx&quot;
+- or possibly rebase it -
+hg rebase</pre>
+</div>
+</li>
+<li class="level1"><div class="li"> If there is only one head, continue to the next step</div>
+</li>
+<li class="level1"><div class="li"> Push the changes to the server: <pre class="code">hg push</pre>
+</div>
+</li>
+</ol>
+
+</div>
+</div>
+</body>
+</html>

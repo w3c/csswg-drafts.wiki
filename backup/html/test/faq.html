@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:faq</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,faq"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/faq?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/faq"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/faq"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/faq"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test';var JSINFO = {"id":"test:faq","namespace":"test","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#frequently-asked-questions">Frequently Asked Questions</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#why-reftest-instead-of-testharnessjs">Why reftest instead of testharness.js?</a></div></li>
+<li class="level2"><div class="li"><a href="#why-metadata">Why metadata?</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<p>
+&lt;html&gt;
+&lt;strong&gt;
+&lt;div style=“color: red; font-size: 20px; border: 2px solid red; padding: 10px; line-height: 1.5; text-align: center;”&gt;
+This page has been deprecated and is no longer being maintained. 
+&lt;br&gt;For up to date information on contributing and authoring <abbr title="Cascading Style Sheets">CSS</abbr> Test suites, see: 
+&lt;br&gt;&lt;a href=“<a href="http://testthewebforward.org/docs" class="urlextern" title="http://testthewebforward.org/docs" rel="ugc nofollow">http://testthewebforward.org/docs</a>”&gt;<a href="http://testthewebforward.org/docs" class="urlextern" title="http://testthewebforward.org/docs" rel="ugc nofollow">http://testthewebforward.org/docs</a>&lt;/a&gt;
+&lt;/strong&gt;
+&lt;/div&gt;
+&lt;/html&gt;
+</p>
+
+<h1 class="sectionedit1" id="frequently-asked-questions">Frequently Asked Questions</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Frequently Asked Questions&quot;,&quot;hid&quot;:&quot;frequently-asked-questions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;398-439&quot;} -->
+<h2 class="sectionedit2" id="why-reftest-instead-of-testharnessjs">Why reftest instead of testharness.js?</h2>
+<div class="level2">
+
+<p>
+While JavaScript tests can be more efficient for many things than reftests, they have two key disadvantages: they can test layout and cascading, but not rendering; and they require OM/scripting support, which not all <abbr title="Cascading Style Sheets">CSS</abbr> renderers have.
+</p>
+
+<p>
+For this reason, we recommend testharness.js for OM-related tests, but unless there&#039;s a very strong reason to use scripting for a test, layout tests should be done as reftests.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Why reftest instead of testharness.js?&quot;,&quot;hid&quot;:&quot;why-reftest-instead-of-testharnessjs&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;440-907&quot;} -->
+<h2 class="sectionedit3" id="why-metadata">Why metadata?</h2>
+<div class="level2">
+
+<p>
+Short answer: partly to help us evaluate coverage, and partly because, like commenting your code, it helps reviewers and maintainers understand what your code is trying to do.
+</p>
+
+<p>
+Long answer:
+</p>
+<ul>
+<li class="level1"><div class="li"> Helps reviewer understand what you are trying to do, so they can make sure you succeed at testing what you&#039;re trying to test.</div>
+</li>
+<li class="level1"><div class="li"> Allows accurately fixing test errors, or recreating the test with alternative supporting technology without losing intended coverage.</div>
+</li>
+<li class="level1"><div class="li"> Evaluating test coverage of the <abbr title="specification">spec</abbr>.</div>
+</li>
+<li class="level1"><div class="li"> Reducing duplicate work.</div>
+</li>
+<li class="level1"><div class="li"> Like code commenting, helps people investigating test failures understand the test. They just happen to be machine-extractable comments in a particular format.</div>
+</li>
+</ul>
+
+<p>
+Some test writers find that writing out the assertion helps them think about what, exactly, they&#039;re trying to test and how it relates to prose that is in the <abbr title="specification">spec</abbr>. (And if that prose is not there, it&#039;s time to file a <abbr title="specification">spec</abbr> issue. ;)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Why metadata?&quot;,&quot;hid&quot;:&quot;why-metadata&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;908-&quot;} --></div>
+</body>
+</html>

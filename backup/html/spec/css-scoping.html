@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css-scoping</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css-scoping"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css-scoping?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css-scoping"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css-scoping"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css-scoping"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css-scoping","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="scoped-names-interop">Scoped Names Interop</h1>
+<div class="level1">
+
+<p>
+In &lt;<a href="https://drafts.csswg.org/css-scoping/#shadow-names" class="urlextern" title="https://drafts.csswg.org/css-scoping/#shadow-names" rel="ugc nofollow">https://drafts.csswg.org/css-scoping/#shadow-names</a>&gt; a reasonable behavior for name-defining constructs (such as @font-face or @counter-style) in shadow trees is defined. However, browsers currently have a confusing panoply of behaviors, likely mostly accidental. Here we collect the current behaviors, to help inform our adoption of the specified behavior and find whether there are any compat issues we&#039;ll have to deal with.
+</p>
+<div class="table sectionedit2"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<td class="col0"> </td><th class="col1"> Firefox </th><th class="col2"> Chrome </th><th class="col3"> Safari </th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0"> @font-face </th><td class="col1"> Doesn&#039;t work </td><td class="col2"> @-rules in shadow trees are ignored. @-rules in document scope match from all scopes </td><td class="col3"> </td>
+	</tr>
+	<tr class="row2">
+		<th class="col0"> @font-feature-values </th><td class="col1"> Doesn&#039;t work </td><td class="col2"> Not implemented </td><td class="col3"> </td>
+	</tr>
+	<tr class="row3">
+		<th class="col0"> @font-palette-values </th><td class="col1"> Not Yet Implemented </td><td class="col2"> Not implemented </td><td class="col3"> </td>
+	</tr>
+	<tr class="row4">
+		<th class="col0"> @counter-style </th><td class="col1"> Doesn&#039;t work </td><td class="col2"> </td><td class="col3"> </td>
+	</tr>
+	<tr class="row5">
+		<th class="col0"> @keyframes </th><td class="col1"> Code lives in &lt;<a href="https://searchfox.org/mozilla-central/rev/1df3b4b4d27d413675fb66f375230cb25d636450/servo/components/style/stylist.rs#1346" class="urlextern" title="https://searchfox.org/mozilla-central/rev/1df3b4b4d27d413675fb66f375230cb25d636450/servo/components/style/stylist.rs#1346" rel="ugc nofollow">https://searchfox.org/mozilla-central/rev/1df3b4b4d27d413675fb66f375230cb25d636450/servo/components/style/stylist.rs#1346</a>&gt;. We try to look animations up in the element&#039;s shadow first (this is necessary for :host { animation: .. }), then on the containing scope, if any, and otherwise on the global scope. </td><td class="col2"> First looks up element&#039;s shadow (for :host) and then the element&#039;s scope. Does not fall back to document. Does not work for slotted. </td><td class="col3"> </td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;468-1265&quot;} -->
+</div>
+</div>
+</body>
+</html>

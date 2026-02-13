@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:principles</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,principles"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/principles?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/principles"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/principles"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/principles"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:principles","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="minor-principles-of-design">Minor Principles of Design</h1>
+<div class="level1">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Transparency Principle</span></dt>
+<dd> Inserting an unstyled block in a block formatting context (as sibling, parent, child or intermediary) / unstyled inline in an inline formatting context should have no effect on styling.</dd>
+<dt><span class="term"> Lea Verou Reordering Principle</span></dt>
+<dd> If it can be unambiguously reordered, it should be reorderable.</dd>
+<dt><span class="term"> Pass-through Auto-sizing Principle</span></dt>
+<dd> `auto` as a size generally passes down any min/max-content constraints, and passes up through it the min/max-content contribution</dd>
+<dt><span class="term"> Resolved Values Round-Trip Principle</span></dt>
+<dd> If you write the result of <code>getComputedStyle()</code> back into the property, the resulting rendering of that element (inheritance aside) should remain stable.</dd>
+<dt><span class="term"> DBaron&#039;s Degrees of Freedom Caveat</span></dt>
+<dd> When the platform has too many degrees of freedom in it, developers aren&#039;t able to test what they&#039;re doing well enough. [This results in buggy web pages, particularly on minority systems, and is therefore bad.]</dd>
+<dt><span class="term"> fantasai Principle of Proper Resilience</span></dt>
+<dd> We try to make sure behavior is good by default, and resilient in weird cases. We do not choose bad behavior by default because it&#039;s the most straightforward way to be resilient.</dd>
+<dt><span class="term"> Jen Simmons Tooling Principle</span></dt>
+<dd> Any feature that requires everyone to use a certain toolchain to be usable is a design failure.</dd>
+<dt><span class="term"> Considerations for Restrict Longhand Values in a Shorthand</span></dt>
+<dd> whether the value introduces ambiguity</dd>
+<dd> whether the value could in the future introduce ambiguity (and therefore we need to reserve the keyword for other purposes)</dd>
+<dd> whether the value is readable / understandable in the shorthand</dd>
+<dd> the above considerations vs the baseline pattern that all longhand values should be valid in the shorthand</dd>
+<dt><span class="term"> Roc Principle of Spec-writing</span></dt>
+<dd> If Robert O&#039;Callahan is unhappy with your <abbr title="specification">spec</abbr>, you&#039;re the one who&#039;s wrong.</dd>
+</dl>
+<div class="plugin_note notetip">See also <a href="https://www.w3.org/TR/CSS2/intro.html#design-principles" class="urlextern" title="https://www.w3.org/TR/CSS2/intro.html#design-principles" rel="ugc nofollow">CSS2 Design Principles</a>, <a href="http://fantasai.inkedblade.net/weblog/2012/css-layout-evolution/#principles" class="urlextern" title="http://fantasai.inkedblade.net/weblog/2012/css-layout-evolution/#principles" rel="ugc nofollow">Evolution of CSS Layout: Principles</a>, &amp; <a href="http://fantasai.inkedblade.net/style/talks/designing-css/" class="urlextern" title="http://fantasai.inkedblade.net/style/talks/designing-css/" rel="ugc nofollow">Designing CSS slide deck</a> &amp; <a href="http://fantasai.inkedblade.net/weblog/2019/designing-css/" class="urlextern" title="http://fantasai.inkedblade.net/weblog/2019/designing-css/" rel="ugc nofollow">partial transcript</a> for higher-level design principles.
+
+</div>
+</div>
+</div>
+</body>
+</html>

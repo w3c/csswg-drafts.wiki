@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:radial-gradients</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,radial-gradients"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/radial-gradients?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/radial-gradients"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/radial-gradients"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/radial-gradients"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:radial-gradients","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="radial-gradient-wars">Radial Gradient Wars</h1>
+<div class="level1">
+
+</div>
+
+<h4 id="syntax-a">Syntax A</h4>
+<div class="level4">
+<pre class="code">  &lt;radial-gradient&gt; = radial-gradient(
+	[&lt;position&gt;,]? 
+	[[
+		[&lt;shape&gt; || &lt;size&gt;]
+		|
+		[&lt;length&gt; | &lt;percentage&gt;]{2}
+	],]? 
+	&lt;color-stop&gt;[, &lt;color-stop&gt;]+
+  )</pre>
+
+</div>
+
+<h5 id="key-posts">Key posts:</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0313.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0313.html" rel="ugc nofollow">The initial response to Brad&#039;s simplification proposal, in which Tab somewhat agrees with him</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0562.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0562.html" rel="ugc nofollow">A slightly later response in the same thread, where Tab explains why he now fully disagrees with Brad, and provides reasoning for keeping each of the features that Brad has cut in his proposal</a></div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="key-points">Key Points</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> This syntax follows similar conventions to the background properties, allowing powerful effects that would be difficult or unintuitive to create using the actual background-positioning properties.</div>
+</li>
+<li class="level1"><div class="li"> Gradients will be used in more than just the <code>background-image</code> property - they can appear currently in <code>cursor</code>, <code>list-style-image</code>, or <code>border-image</code>.  In the future, they may be used in Filters, in <code>content</code>, and other properties.  Relying on the background properties to achieve the full set of useful gradients is thus not very attractive, as it limits how we can use gradients in all other situations (or requires us to duplicate the set of background properties for every other property that takes images).</div>
+</li>
+<li class="level1"><div class="li"> This syntax has three parts that effect or are affected by the the size of the gradient-line: positioning the center of the gradient, the implicit sizing keywords, and percentage locations for the color-stops.  Using any one or two of these is easy to understand and allows for useful, responsive effects; using all three together is confusing and difficult to understand, but there is no reason to ever do so, as it doesn&#039;t grant you any additional power over using just two of them.</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="things-an-author-has-to-learn-with-this-syntax-not-in-linear-gradient">Things an author has to learn with this syntax, not in linear-gradient:</h5>
+<div class="level5">
+<ul>
+<li class="level1 node"><div class="li"> Differences with similar-looking background syntax:</div>
+<ul>
+<li class="level2"><div class="li"> radial-gradient uses a comma instead of a slash to disambiguate between position and size, thus if you specify an explicit size, you must specify a position as well to disambiguate</div>
+</li>
+<li class="level2"><div class="li"> the positioning argument positions the center of the gradient, not the top left (on the other hand, both lengths and percentages work the same way in gradients, but different ways in bg-position)</div>
+</li>
+<li class="level2"><div class="li"> The &#039;cover&#039; and &#039;contain&#039; keywords have a similar, but not identical, meaning to the same keywords used in background-size.  Within a gradient they respond to the position of the gradient&#039;s center; in background-size, they don&#039;t care about the position of the image, only its size relative to the positioning area.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Two gradient lines (horizontal and vertical radii) instead of one (unless using &#039;circle&#039; keyword). No getting around this in either syntax.</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="syntax-b">Syntax B</h4>
+<div class="level4">
+<pre class="code">  &lt;radial-gradient&gt; = radial-gradient(
+  	[ from &lt;side-or-corner-or-center&gt; ,]? 
+        [circle,]? 
+        &lt;color-stop&gt;[, &lt;color-stop&gt;]+
+  )
+  
+  &lt;side-or-corner-or-center&gt; = [[left | right] || [top | bottom]] | center</pre>
+
+<p>
+If &lt;side-or-corner-or-center&gt; is omitted, or if it is &#039;center&#039;, then the gradient goes starts with the 0% color-stop in the center of the image, and the 100% color-stop aligned to the four edges. Otherwise, the gradient center is aligned with the indicated side(s), with 0% in the corner (if two sides are indicated) or in the middle of a side (if only one side is indicated) and extends out with 100% color-stop aligned to the other three sides.
+</p>
+
+<p>
+If &#039;[[center],]? circle&#039;, then the gradient&#039;s 100% color stop aligns with the two closest edges (which will be either the horizontal edges or the vertical edges). If &#039;[[left | right] || [top | bottom]], center&#039;, then the gradient&#039;s 100% color stop aligns with the two closest edges other than those listed by the author in the color-gradient function.
+</p>
+
+<p>
+The &#039;circle&#039; keyword sets the intrinsic ratio of the image to 1:1.
+</p>
+
+</div>
+
+<h5 id="key-posts1">Key posts:</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0019.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0019.html" rel="ugc nofollow">Detailed reasoning for wanting simplified syntax</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0419.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0419.html" rel="ugc nofollow">&#039;circle&#039; that covers (reply to dbaron&#039;s point)</a> </div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0334.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0334.html" rel="ugc nofollow">Update of proposal to include edge/corner-centering</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0361.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0361.html" rel="ugc nofollow">&#039;cover&#039;/&#039;contain&#039; syntax: it still requires multiplication factors</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0470.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0470.html" rel="ugc nofollow">We can still use radial gradients in list-style-image, but we shouldn&#039;t use that edge case as an excuse for complicating the syntax</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0341.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0341.html" rel="ugc nofollow">Simplicity is a virtue for CSS</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0306.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0306.html" rel="ugc nofollow">Recreating Brian&#039;s &#039;Spotlight&#039; example, using simplified radial-gradient syntax and actual background properties</a> (instead of using background-like syntax inside radial-gradient)</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="key-points1">Key Points:</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> We usually do not add features without strong use cases, especially if it adds complexity to the syntax.</div>
+</li>
+<li class="level1"><div class="li"> <abbr title="Cascading Style Sheets">CSS</abbr> distinguishes itself from SVG by being simpler and easier to learn, even though SCG offers more expressive power. That is a large reason why many more authors are able to pick up and learn <abbr title="Cascading Style Sheets">CSS</abbr>, most of whom may never learn any SVG. If we want to have vast expressive power at the cost of complexity and ease of learning, we already have that in SVG; we do not need to blur the lines between when <abbr title="Cascading Style Sheets">CSS</abbr> is needed and when SVG is needed. <abbr title="Cascading Style Sheets">CSS</abbr> for common needs fulfilled by a simple syntax, SVG for more complex and uncommon needs.</div>
+</li>
+<li class="level1"><div class="li"> Radial gradients are a minor need compared to linear gradients; non-centered and/or clipped and/or explicitly-sized radial gradients are a minor subset of radial gradients; radial gradients in non-background images are an even more minor need, and needs for non-centered and/or clipped and/or explicitly-sized radial gradients within list-style-image or border-image are practically non-existant. Plus, authors are already using background properties instead of list-style-image, in order to have more control over position of the image. list-style-image&#039;s lack of precision control is its own problem, not the problem of radial-gradient.</div>
+</li>
+<li class="level1"><div class="li"> Most of the extra power of Syntax A is simply not needed, as there are existing ways to move, size, and clip images. This is especially true for the most common case of background-image gradients, but is also true if we want to use radial gradients as &#039;content&#039; values, or (I think) as part of SVG filters.</div>
+</li>
+<li class="level1"><div class="li"> The need to draw little pictures to use as background patterns or as images for bullet points is already well served by SVG.</div>
+</li>
+<li class="level1"><div class="li"> With linear-gradient, we simplified the syntax a lot, and this had a great effect, as linear-gradient is easy to learn and use. The hardest part of using linear-gradient is when you want to provide a fallback using the much more complex -webkit-gradient. </div>
+</li>
+<li class="level1 node"><div class="li"> With linear-gradient, we acknowledged that:</div>
+<ul>
+<li class="level2"><div class="li">  gradients are generally fuzzy-edged things that do not need to precision-align with other elements, </div>
+</li>
+<li class="level2"><div class="li"> that color-stops (including those that are &gt; 100%) were perfectly adequate for setting where gradients began and ended, </div>
+</li>
+<li class="level2"><div class="li"> that other properties (especially background properties) help to position and size the gradient in ways that it does not therefore need to do internally, and </div>
+</li>
+<li class="level2"><div class="li"> that always going edge to edge (or corner to corner) was a good simplification that improved the readability and understandability of the code. </div>
+</li>
+<li class="level2"><div class="li"> Syntax B brings these same principles to &#039;radial-gradient&#039;: it says that all radial gradients can go from center-to-edge, edge-to-edge, or corner to corner, and that color-stops (including those that are &gt; 100%) are perfectly adequate for setting where gradients began and ended.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<h5 id="things-an-author-has-to-learn-with-this-syntax-not-in-linear-gradient1">Things an author has to learn with this syntax, not in linear-gradient:</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Two gradient lines (horizontal and vertical radii) instead of one (unless using &#039;circle&#039; keyword). No getting around this in either syntax.</div>
+</li>
+<li class="level1"><div class="li"> Percentages are relative to both dimensions, fixed distances measured against horizontal only. This is in the more complex syntax too. </div>
+</li>
+<li class="level1"><div class="li"> &lt;side-or-corner-or-center&gt; and &#039;center&#039; both have an effect on the gradient line length, but it is a very simple calculation (the centered gradients have half the gradient line length of the others; &#039;center&#039; means you use the smaller dimension of either horizontal or vertical only).  </div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="things-an-author-has-to-learn-with-syntax-a-not-in-linear-gradient">Things an author has to learn with syntax A, not in linear-gradient:</h5>
+<div class="level5">
+<ul>
+<li class="level1 node"><div class="li"> Differences with similar-looking background syntax:</div>
+<ul>
+<li class="level2"><div class="li"> radial-gradient uses a comma instead of a slash to disambiguate between position and size,</div>
+</li>
+<li class="level2"><div class="li"> the size values are for a quarter of the image size, not the whole image size,</div>
+</li>
+<li class="level2"><div class="li"> the positioning lengths and keywords apply to the center of the gradient, instead of to the top left (and percentage offsets are even more different),</div>
+</li>
+<li class="level2"><div class="li"> the positioning values move the whole gradient and then clip it to the image dimensions.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> the explicit size doesn&#039;t give the image implicit dimensions,</div>
+</li>
+<li class="level1"><div class="li"> Two gradient lines (horizontal and vertical radii) instead of one (unless using &#039;circle&#039; keyword). No getting around this in either syntax.</div>
+</li>
+<li class="level1 node"><div class="li"> Percentages are relative to both dimensions, fixed distances measured against horizontal only. This is in simplified syntax too.</div>
+<ul>
+<li class="level2"><div class="li"> Even though the <abbr title="specification">spec</abbr> says “The gradient-ray is anchored at the center of the gradient and extends toward the right”, fixed distance color stops can just as easily be measured from center to left, since all the gradients are symetrical.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> If you want to use an explicit size, you must include the &lt;bg-position&gt; part too (so that the comma will disambiguate).</div>
+</li>
+<li class="level1"><div class="li"> &#039;closest-corner&#039; and &#039;farthest-corner&#039; are the same if there is no &lt;bg-position&gt; .</div>
+</li>
+<li class="level1"><div class="li"> moving the center via &lt;bg-position&gt; does not move it relative to the whole ellipse, it moves the entire ellipse. This means the gradient gets bigger if you have &#039;cover&#039; or &#039;farthest-*&#039;, and smaller if you have &#039;contain&#039; or &#039;closest-*&#039;.</div>
+</li>
+<li class="level1"><div class="li"> If you specify a &lt;bg-position&gt; and a &lt;size&gt; keyword, the positioning happens first. This means that the positioning affects the gradient length, then the sizing keyword changes it to something else. If these were done is the opposite order, then only the &lt;size&gt; would affect the gradient length (but it would be harder to get the image filled in useful and common ways).</div>
+</li>
+<li class="level1"><div class="li"> Conversely, if you specify a &lt;bg-position&gt; and an explicit size, the size overrides the effect of positioning on gradient length.</div>
+</li>
+<li class="level1"><div class="li"> When &#039;circle&#039; is used, percentage stops refer to the shortest dimension when &#039;contain&#039; or &#039;closest-*&#039; is used, and to the longest dimension when &#039;cover&#039; or &#039;farthest-*&#039; is used.</div>
+</li>
+<li class="level1"><div class="li"> &#039;closest-side&#039; does not equal “shortest dimension” when there is a &lt;bg-position&gt; other than &#039;50% 50%&#039;, because the closer you get to one side, the smaller the gradient line gets.</div>
+</li>
+<li class="level1"><div class="li"> Every single argument of the function affects the gradient length, so just knowing the image dimensions and the color-stop percentage does not easily reveal the color-stop distance.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Radial Gradient Wars&quot;,&quot;hid&quot;:&quot;radial-gradient-wars&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-11333&quot;} -->
+<h2 class="sectionedit2" id="examples-shootout">Examples Shootout</h2>
+<div class="level2">
+<div class="table sectionedit3"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0"> Sample </th><th class="col1"> Syntax A </th><th class="col2"> Syntax B </th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<td class="col0"> <a href="http://www.bradclicks.com/cssplay/radial-equivelance.html" class="urlextern" title="http://www.bradclicks.com/cssplay/radial-equivelance.html" rel="ugc nofollow">Similar Math for Both</a> </td><td class="col1"> <code>radial-gradient(black 70.7%, red 70.7%, yellow)</code> or <code>radial-gradient(contain, black 100%, red 100%, yellow 141%)</code> </td><td class="col2"> <code>radial-gradient(black 100%, red 100%, yellow 141%)</code> </td>
+	</tr>
+	<tr class="row2">
+		<td class="col0"> <a href="http://www.bradclicks.com/cssplay/radial-gradient/OrangeCircle.png" class="urlextern" title="http://www.bradclicks.com/cssplay/radial-gradient/OrangeCircle.png" rel="ugc nofollow">Color stops based on image dimensions, with full coverage</a> </td><td class="col1"> <code>radial-gradient(red, black 35.35%, orange 35.35%, orange 70.7%, black 70.7%, red)</code> or <code>radial-gradient(contain, red, black 50%, orange 50%, orange 100%, black 100%, red 142%)</code> </td><td class="col2"> <code>radial-gradient(red, black 50%, orange 50%, orange 100%, black 100%, red 142%)</code> </td>
+	</tr>
+	<tr class="row3">
+		<td class="col0"> <a href="http://www.bradclicks.com/cssplay/impossible-radial-gradient.png" class="urlextern" title="http://www.bradclicks.com/cssplay/impossible-radial-gradient.png" rel="ugc nofollow">Quarter circle that goes full width</a> </td><td class="col1"> Can&#039;t be done unless width is known.  You can only make circles that size to the farthest side, whether it&#039;s horizontal or vertical. </td><td class="col2"> <code>radial-gradient(from top left, circle, yellow, red 100%, black 100%)</code> </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0"> Hearts Grid </td><td class="col1"><pre class="code"> background: 
+  radial-gradient(60% 43%, 25px 25px, #b03 99%, transparent),
+  radial-gradient(40% 43%, 25px 25px, #b03 99%, transparent),
+  radial-gradient(40% 22%, 25px 25px, #d35 99%, transparent),
+  radial-gradient(60% 22%, 25px 25px, #d35 99%, transparent),
+  radial-gradient(50% 35%, 25px 25px, #d35 99%, transparent),
+  #b03;
+background-size:100px 100px;</pre>
+</td><td class="col2"> <pre class="code">background:
+  radial-gradient(#b03 24%, transparent 25%), 
+  radial-gradient(#b03 24%, transparent 25%),
+  radial-gradient(#d35 24%, transparent 25%),
+  radial-gradient(#d35 24%, transparent 25%),
+  radial-gradient(#d35 24%, transparent 25%) 
+  #b03;
+background-size:100px 100px;
+background-position: 60px 43px, 
+                     40px 43px, 
+                     40px 22px, 
+                     60px 22px, 
+                     50px 35px;</pre>
+</td>
+	</tr>
+	<tr class="row5">
+		<td class="col0"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/att-0306/GradientOffCenterBK.htm" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/att-0306/GradientOffCenterBK.htm" rel="ugc nofollow">Spotlight effect</a> </td><td class="col1"> <pre class="code">background-image: 
+  radial-gradient(&lt;set by script to the mouse position&gt;, 
+                  circle, 
+                  transparent 100px, rgba(0,0,0,.5) 100px, black 200px)</pre>
+</td><td class="col2"> <pre class="code">background-image: 
+  radial-gradient(circle, 
+                  transparent 100px, rgba(0,0,0,.5) 100px, black 200px);
+background-size: 200% 200%;
+background-position: &lt;set by script to the inverse of the mouse position&gt;;</pre>
+</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:3,&quot;range&quot;:&quot;11365-13774&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Examples Shootout&quot;,&quot;hid&quot;:&quot;examples-shootout&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:2,&quot;range&quot;:&quot;11334-&quot;} --></div>
+</body>
+</html>

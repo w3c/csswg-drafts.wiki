@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css4-color</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css4-color"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css4-color?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css4-color"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css4-color"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css4-color"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css4-color","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css4-color-features-list">css4-color features list</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#extensions-to-css3-color-features">extensions to css3-color features</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#implementation-extensions">implementation extensions</a></div></li>
+<li class="level3"><div class="li"><a href="#real-world-author-extension-needs">real world author extension needs</a></div></li>
+<li class="level3"><div class="li"><a href="#theoretical-extension-requests">theoretical extension requests</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#new-css4-color-features">new css4-color features</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#real-world-author-extension-needs1">Real World Author Extension Needs</a></div></li>
+<li class="level3"><div class="li"><a href="#theoretical-extension-requests1">Theoretical Extension Requests</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#dropped-css3-features">dropped css3 features</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#color-profile-adjustment">color profile adjustment</a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#css4-color-issues-list">css4-color issues list</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#current-issues">Current Issues</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css4-color-features-list">css4-color features list</h1>
+<div class="level1">
+
+<p>
+The <a href="/spec/css3-color" class="wikilink1" title="spec:css3-color" data-wiki-id="spec:css3-color">CSS Color Module Level 3</a> (CSS3-Color) defines color related properties and values.
+</p>
+
+<p>
+CSS4-Color is for new features above and beyond CSS3-Color.
+</p>
+
+<p>
+In somewhat order of priority:
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;css4-color features list&quot;,&quot;hid&quot;:&quot;css4-color-features-list&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-241&quot;} -->
+<h2 class="sectionedit2" id="extensions-to-css3-color-features">extensions to css3-color features</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;extensions to css3-color features&quot;,&quot;hid&quot;:&quot;extensions-to-css3-color-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;242-288&quot;} -->
+<h3 class="sectionedit3" id="implementation-extensions">implementation extensions</h3>
+<div class="level3">
+
+<p>
+Implementations may have found it useful to extend existing CSS3-Color features, but perhaps they are only experimental extensions or single implementations.
+</p>
+
+<p>
+As these are most likely to be practical and minimal (and supported by a second implementation), these are the first features we&#039;ll consider.
+</p>
+<ul>
+<li class="level1"><div class="li"> 4 and 8-digit hex colors, so you can specify alpha with the hex representation.  It&#039;s non-trivial to translate hexadecimal to decimal for reformatting the color as rgba().</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;implementation extensions&quot;,&quot;hid&quot;:&quot;implementation-extensions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;289-803&quot;} -->
+<h3 class="sectionedit4" id="real-world-author-extension-needs">real world author extension needs</h3>
+<div class="level3">
+
+<p>
+Second, users and authors may have found that they wanted a CSS3-Color feature to work a certain way in their sites, and these real world needs are a second consideration.
+</p>
+<ul>
+<li class="level1"><div class="li"> the opacity argument from rgba() and hsla() should accept a percentage as well, with the obvious meaning.  It&#039;s confusing to be restricted to a number in [0,1], since that&#039;s effectively a percentage, especially since rgba() allows rgb to be specified in percentages, and hsl() *requires* them for s and l.</div>
+</li>
+<li class="level1"><div class="li"> The rgb components of rgb/a() should accept &lt;number&gt; rather than &lt;integer&gt;, rounding to the nearest value the impl supports.  It&#039;s pretty common to get confusing errors when working with colors in &lt;canvas&gt; because you forgot to round the components to the nearest integer, thus producing an invalid color.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;real world author extension needs&quot;,&quot;hid&quot;:&quot;real-world-author-extension-needs&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;804-1641&quot;} -->
+<h3 class="sectionedit5" id="theoretical-extension-requests">theoretical extension requests</h3>
+<div class="level3">
+
+<p>
+Third, there are hypothetical requests for extensions to CSS3-Color features. As these are not real world proven (only theoretical) demands, they are purely tertiary. We may consider them optimistically and include them in working drafts to solicit feedback and additional interest.
+</p>
+<ul>
+<li class="level1"><div class="li"> …</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;theoretical extension requests&quot;,&quot;hid&quot;:&quot;theoretical-extension-requests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1642-1974&quot;} -->
+<h2 class="sectionedit6" id="new-css4-color-features">new css4-color features</h2>
+<div class="level2">
+
+<p>
+Brand new features for CSS4-Color. We&#039;ll follow the same prioritization as above.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;new css4-color features&quot;,&quot;hid&quot;:&quot;new-css4-color-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1975-2093&quot;} -->
+<h3 class="sectionedit7" id="real-world-author-extension-needs1">Real World Author Extension Needs</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> Color manipulation functions, like <code>lighten(&lt;color&gt;, &lt;percentage&gt;)</code> (somewhat useful normally, but really useful when used with Variables).</div>
+</li>
+<li class="level1"><div class="li"> An easier way to specify grays, like a <code>gray(&lt;number&gt; | &lt;percentage&gt;, &lt;alpha&gt;)</code> function.  Grays are pretty common, but require you to either repeat yourself with rgb or hex, or use a bunch of boilerplate with hsl.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Real World Author Extension Needs&quot;,&quot;hid&quot;:&quot;real-world-author-extension-needs1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;2094-2507&quot;} -->
+<h3 class="sectionedit8" id="theoretical-extension-requests1">Theoretical Extension Requests</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> A new color definition function using a “better” colorspace, like CIELAB or something?  (HSL is a relatively trivial transformation of the RGB colorspace, and lacks several useful properties like constant perceptual lightness as you rotate the hue.)</div>
+</li>
+<li class="level1 node"><div class="li"> A new color definition function using keywords to represent base colors and adjectives to create a better form of named colors, like <code>color(light blue)</code>.  There&#039;s prior art on this going back a decade, from before we decided to adopt the ridiculous X11 scheme.  For an idea of the possible distribution we may want, check out <a href="http://www.xanthir.com/etc/color-keyword-distribution.html" class="urlextern" title="http://www.xanthir.com/etc/color-keyword-distribution.html" rel="ugc nofollow">this visualization of the current color keywords around the HSL wheel</a>. Further prior art is the CNS (Color Naming System).</div>
+<ul>
+<li class="level3"><div class="li"> There is also prior art in the Less/Sass space, where there are functions that allow for such functionality.  Examples: <a href="http://sass-lang.com/docs/yardoc/Sass/Script/Functions.html#rgb_functions" class="urlextern" title="http://sass-lang.com/docs/yardoc/Sass/Script/Functions.html#rgb_functions" rel="ugc nofollow">http://sass-lang.com/docs/yardoc/Sass/Script/Functions.html#rgb_functions</a> and <a href="http://sass-lang.com/docs/yardoc/Sass/Script/Functions.html#hsl_functions" class="urlextern" title="http://sass-lang.com/docs/yardoc/Sass/Script/Functions.html#hsl_functions" rel="ugc nofollow">http://sass-lang.com/docs/yardoc/Sass/Script/Functions.html#hsl_functions</a>.  Following on those, should the new <abbr title="Cascading Style Sheets">CSS</abbr> function allow authors to specify the degree of lightening/darkening, or will there be predefined stops based on keywords?  (e.g., <code>light</code> means <code>25%</code>, <code>lighter</code> means <code>-25%</code>, <code>darker</code> means <code>+25%</code>, etc.)</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Theoretical Extension Requests&quot;,&quot;hid&quot;:&quot;theoretical-extension-requests1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;2508-3859&quot;} -->
+<h2 class="sectionedit9" id="dropped-css3-features">dropped css3 features</h2>
+<div class="level2">
+
+<p>
+Features that were dropped from CSS3-Color (e.g. color profiles) are eligible to be considered for CSS4-Color, but they will need a strong justification as having been insufficiently adopted by implementations for many years means there was likely something wrong with them and they need major revising. In addition, features dropped from other CSS3 specs or trimmed when bringing over to CSS3-Color are also considered here.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;dropped css3 features&quot;,&quot;hid&quot;:&quot;dropped-css3-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;3860-4320&quot;} -->
+<h3 class="sectionedit10" id="color-profile-adjustment">color profile adjustment</h3>
+<div class="level3">
+
+<p>
+&#039;color-profile&#039; was dropped from CSS3 Color.
+</p>
+<ul>
+<li class="level1 node"><div class="li"> follow-up on color management properties for css3-color that were discussed at 2009 November TPAC <abbr title="Cascading Style Sheets">CSS</abbr> f2f (but later punted from css3-color to a future version).</div>
+<ul>
+<li class="level2"><div class="li"> check minutes from that meeting for details on conclusions of the property (name, values etc.)</div>
+</li>
+<li class="level2"><div class="li"> contact Beth regarding level of implementation interest, plan to move forward with putting the color management property into a post-css3 working draft of the Color Module</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;color profile adjustment&quot;,&quot;hid&quot;:&quot;color-profile-adjustment&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;4321-4847&quot;} -->
+<h1 class="sectionedit11" id="css4-color-issues-list">css4-color issues list</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;css4-color issues list&quot;,&quot;hid&quot;:&quot;css4-color-issues-list&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;4848-4885&quot;} -->
+<h2 class="sectionedit12" id="current-issues">Current Issues</h2>
+<div class="level2">
+
+<p>
+There is no editor&#039;s draft of CSS4-Color yet - so there&#039;s nothing to have issues against!
+</p>
+
+<p>
+The editor&#039;s draft will eventually be on dvcs.w3.org and <a href="http://dev.w3.org/csswg/css4-color" class="urlextern" title="http://dev.w3.org/csswg/css4-color" rel="ugc nofollow">http://dev.w3.org/csswg/css4-color</a> .
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Current Issues&quot;,&quot;hid&quot;:&quot;current-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;4886-&quot;} --></div>
+</body>
+</html>

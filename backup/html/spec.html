@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns="/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='';var JSINFO = {"id":"spec","namespace":"","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#specification-issues-and-planning">Specification Issues and Planning</a></div></li>
+<li class="level1"><div class="li"><a href="#specification-editing">Specification Editing</a></div></li>
+<li class="level1"><div class="li"><a href="#coordination-between-specifications">Coordination between specifications</a></div></li>
+<li class="level1"><div class="li"><a href="#coordination-between-standards-groups">Coordination between standards groups</a></div></li>
+<li class="level1"><div class="li"><a href="#scratch-space-for-specs">Scratch Space for Specs</a></div></li>
+<li class="level1"><div class="li"><a href="#specification-reviews">Specification Reviews</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="specification-issues-and-planning">Specification Issues and Planning</h1>
+<div class="level1">
+
+<p>
+The CSSWG is tasked with maintenance of the <abbr title="Cascading Style Sheets">CSS</abbr> specs and working drafts. Problems reported to us will be addressed by the editors, possibly after discussion in a <abbr title="Cascading Style Sheets">CSS</abbr> Working Group meeting, and will result in changes, corrections, clarifications, or no change.
+</p>
+<div class="plugin_note noteclassic">The group uses GitHub for issue tracking, in <a href="https://github.com/w3c/csswg-drafts/" class="urlextern" title="https://github.com/w3c/csswg-drafts/" rel="ugc nofollow">csswg-drafts</a>, <a href="https://github.com/w3c/fxtf-drafts/" class="urlextern" title="https://github.com/w3c/fxtf-drafts/" rel="ugc nofollow">fxtf-drafts</a>, <a href="https://github.com/w3c/css-houdini-drafts/" class="urlextern" title="https://github.com/w3c/css-houdini-drafts/" rel="ugc nofollow">css-houdini-drafts</a>.
+
+</div>
+<p>
+Previously, issues were reported to the <a href="http://lists.w3.org/Archives/Public/www-style/" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/" rel="ugc nofollow">www-style mailing list</a>, which was periodically scoured for issues. You can view old discussions there, including open issues in some of the less well-maintained specs. Also, some issues tracked in <a href="https://www.w3.org/Bugs/Public/describecomponents.cgi?product=CSS" class="urlextern" title="https://www.w3.org/Bugs/Public/describecomponents.cgi?product=CSS" rel="ugc nofollow">Bugzilla</a> or <a href="http://w3.org/Style/CSS/Tracker/" class="urlextern" title="http://w3.org/Style/CSS/Tracker/" rel="ugc nofollow">Tracker</a> have yet to be migrated to GH.
+</p>
+
+<p>
+The <a href="/planning/status" class="wikilink1" title="planning:status" data-wiki-id="planning:status">Status page</a> tracks outstanding resolutions. Editors, please clear them out when you&#039;re done dealing with the resolution.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Specification Issues and Planning&quot;,&quot;hid&quot;:&quot;specification-issues-and-planning&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-1140&quot;} -->
+<h1 class="sectionedit2" id="specification-editing">Specification Editing</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="/tools/hg" class="wikilink1" title="tools:hg" data-wiki-id="tools:hg">W3C Mercurial For Dummies</a> — reading/writing to the <abbr title="specification">spec</abbr> repositories</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://w3c.github.io/workflow.html" class="urlextern" title="https://w3c.github.io/workflow.html" rel="ugc nofollow">GitHub Workflow</a> for editors and other contributors</div>
+</li>
+<li class="level1"><div class="li"> <a href="/tools/bikeshed" class="wikilink1" title="tools:bikeshed" data-wiki-id="tools:bikeshed">Bikeshed</a> — generating <code>Overview.html</code> from <code>Overview.bs</code> (auto-generating section numbers, indices, cross-links, and other mundane things).  (Or here&#039;s a guide for the <a href="/tools/spec-processor" class="wikilink1" title="tools:spec-processor" data-wiki-id="tools:spec-processor">older processor</a>.)</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css-module-bikeshed/Overview.bs" class="urlextern" title="http://dev.w3.org/csswg/css-module-bikeshed/Overview.bs" rel="ugc nofollow">CSS Module Template</a> — for starting new specs (and formatting old ones)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/format-update" class="wikilink1" title="spec:format-update" data-wiki-id="spec:format-update">Meta-Update Status</a> — for updating existing specs to our latest “specs should include”</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/check" class="wikilink1" title="spec:check" data-wiki-id="spec:check">Checking your Spec</a> – checking your <abbr title="specification">spec</abbr> is good to go</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/publish" class="wikilink1" title="spec:publish" data-wiki-id="spec:publish">Step-by-step Publishing a CSS Spec</a> — getting your <abbr title="specification">spec</abbr> on <a href="http://www.w3.org" class="urlextern" title="http://www.w3.org" rel="ugc nofollow">www.w3.org</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/widereview" class="wikilink1" title="spec:widereview" data-wiki-id="spec:widereview">Wide Review</a> — ensuring wide review of a <abbr title="specification">spec</abbr> before CR</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/issue-tracking" class="wikilink1" title="spec:issue-tracking" data-wiki-id="spec:issue-tracking">Issue Tracking and Resolution</a> — raising your newborn draft into a grown-up <abbr title="specification">spec</abbr></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/process" class="wikilink1" title="spec:process" data-wiki-id="spec:process">Process suggestions for advancing a spec</a> — guidelines for when to advance your <abbr title="specification">spec</abbr> to the next stage</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/teststatus" class="wikilink1" title="spec:teststatus" data-wiki-id="spec:teststatus">Test status information on spec</a> — adding information about testing status on the <abbr title="specification">spec</abbr></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/levels" class="wikilink1" title="spec:levels" data-wiki-id="spec:levels">Specification levels</a> – which levels to publish each <abbr title="specification">spec</abbr> as</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/rec-maintenance" class="wikilink1" title="spec:rec-maintenance" data-wiki-id="spec:rec-maintenance">Maintaining RECs</a> – proposed process for adding substantive changes to RECs</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Specification Editing&quot;,&quot;hid&quot;:&quot;specification-editing&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1141-2509&quot;} -->
+<h1 class="sectionedit3" id="coordination-between-specifications">Coordination between specifications</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="/spec/dfn-patterns" class="wikilink1" title="spec:dfn-patterns" data-wiki-id="spec:dfn-patterns">Marking up your &lt;dfn&gt;s for proper cross-linking</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/cssom-constants" class="wikilink1" title="spec:cssom-constants" data-wiki-id="spec:cssom-constants">CSSOM Constants</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/computed-values" class="wikilink1" title="spec:computed-values" data-wiki-id="spec:computed-values">Patterns for writing &quot;Computed Value&quot; lines</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/at-rules-patterns" class="wikilink1" title="spec:at-rules-patterns" data-wiki-id="spec:at-rules-patterns">Patterns for writing at-rules</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/property-dependencies" class="wikilink1" title="spec:property-dependencies" data-wiki-id="spec:property-dependencies">Property dependencies</a> in computed values</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/calc-and-percentages" class="wikilink1" title="spec:calc-and-percentages" data-wiki-id="spec:calc-and-percentages">Specifying Percentages in the Age of Calc()</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/om-apis" class="wikilink1" title="spec:om-apis" data-wiki-id="spec:om-apis">Patterns for writing CSSOM APIs</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/limited-ranges" class="wikilink1" title="spec:limited-ranges" data-wiki-id="spec:limited-ranges">Specifying Limited Ranges in Properties and Elsewhere</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/async-algos" class="wikilink1" title="spec:async-algos" data-wiki-id="spec:async-algos">Writing Asynchronous Algorithms</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/promises" class="wikilink1" title="spec:promises" data-wiki-id="spec:promises">Using Promises in Specifications</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Coordination between specifications&quot;,&quot;hid&quot;:&quot;coordination-between-specifications&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;2510-3215&quot;} -->
+<h1 class="sectionedit4" id="coordination-between-standards-groups">Coordination between standards groups</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="http://code.google.com/p/epub-revision/wiki/AdvancedAdaptiveLayoutCharter" class="urlextern" title="http://code.google.com/p/epub-revision/wiki/AdvancedAdaptiveLayoutCharter" rel="ugc nofollow">EPub Stuff</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/community/ppl/wiki/Western_Layout_Requirements" class="urlextern" title="http://www.w3.org/community/ppl/wiki/Western_Layout_Requirements" rel="ugc nofollow">Western Layout Requirements</a>, outlining the advanced printing stuff that XSL-FO does and which we&#039;d like to address in <abbr title="Cascading Style Sheets">CSS</abbr></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/incubation" class="wikilink1" title="spec:incubation" data-wiki-id="spec:incubation">Incubation considerations</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Coordination between standards groups&quot;,&quot;hid&quot;:&quot;coordination-between-standards-groups&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;3216-3606&quot;} -->
+<h1 class="sectionedit5" id="scratch-space-for-specs">Scratch Space for Specs</h1>
+<div class="level1">
+
+<p>
+See <a href="http://www.w3.org/Style/CSS/current-work" class="urlextern" title="http://www.w3.org/Style/CSS/current-work" rel="ugc nofollow">Current Work Tables</a> for current status. These pages are just scratch space for the editors to track ideas.
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="/spec/css2.1" class="wikilink1" title="spec:css2.1" data-wiki-id="spec:css2.1">CSS Level 2 Revision 1</a> - Archived / Not active</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css2.2" class="wikilink1" title="spec:css2.2" data-wiki-id="spec:css2.2">CSS level 2 Revision 2</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-color" class="wikilink1" title="spec:css3-color" data-wiki-id="spec:css3-color">CSS Color Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-selectors" class="wikilink1" title="spec:css3-selectors" data-wiki-id="spec:css3-selectors">Selectors Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-multicol" class="wikilink1" title="spec:css-multicol" data-wiki-id="spec:css-multicol">CSS Multi-Column Layout Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/mediaqueries" class="wikilink1" title="spec:mediaqueries" data-wiki-id="spec:mediaqueries">Media Queries Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-style-attr" class="wikilink1" title="spec:css-style-attr" data-wiki-id="spec:css-style-attr">CSS Style Attributes</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-background" class="wikilink1" title="spec:css3-background" data-wiki-id="spec:css3-background">CSS Backgrounds and Borders Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-ui" class="wikilink1" title="spec:css3-ui" data-wiki-id="spec:css3-ui">CSS Basic User Interface Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-images/lc-2012" class="wikilink1" title="spec:css3-images:lc-2012" data-wiki-id="spec:css3-images:lc-2012">CSS Images Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-transforms" class="wikilink1" title="spec:css3-transforms" data-wiki-id="spec:css3-transforms">CSS Transforms Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-transitions" class="wikilink1" title="spec:css3-transitions" data-wiki-id="spec:css3-transitions">CSS Transitions Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-animations" class="wikilink1" title="spec:css3-animations" data-wiki-id="spec:css3-animations">CSS Animations Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/cssom" class="wikilink1" title="spec:cssom" data-wiki-id="spec:cssom">CSSOM - CSS Object Module</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-flexbox" class="wikilink1" title="spec:css3-flexbox" data-wiki-id="spec:css3-flexbox">CSS Flexbox Module</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-lists" class="wikilink1" title="spec:css3-lists" data-wiki-id="spec:css3-lists">CSS Lists Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-regions" class="wikilink1" title="spec:css3-regions" data-wiki-id="spec:css3-regions">CSS Regions Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-ruby" class="wikilink1" title="spec:css-ruby" data-wiki-id="spec:css-ruby">CSS3 Ruby Module</a> (out of date CR, back to WD for major revisions)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-text" class="wikilink1" title="spec:css3-text" data-wiki-id="spec:css3-text">CSS Text Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-values" class="wikilink1" title="spec:css3-values" data-wiki-id="spec:css3-values">CSS Values and Units Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-writing-modes" class="wikilink1" title="spec:css3-writing-modes" data-wiki-id="spec:css3-writing-modes">CSS Writing Modes Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-speech" class="wikilink1" title="spec:css3-speech" data-wiki-id="spec:css3-speech">CSS Speech Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-grid-layout" class="wikilink1" title="spec:css3-grid-layout" data-wiki-id="spec:css3-grid-layout">CSS Grid Layout</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-exclusions" class="wikilink1" title="spec:css3-exclusions" data-wiki-id="spec:css3-exclusions">CSS Exclusions</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-shapes" class="wikilink1" title="spec:css-shapes" data-wiki-id="spec:css-shapes">CSS Shapes</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-round-display" class="wikilink1" title="spec:css-round-display" data-wiki-id="spec:css-round-display">CSS Round Display</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-backgrounds-4" class="wikilink1" title="spec:css-backgrounds-4" data-wiki-id="spec:css-backgrounds-4">CSS Backgrounds and Borders Level 4</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-pseudo-4" class="wikilink1" title="spec:css-pseudo-4" data-wiki-id="spec:css-pseudo-4">CSS Pseudo Elements Level 4</a> (collecting features and ideas)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css4-color" class="wikilink1" title="spec:css4-color" data-wiki-id="spec:css4-color">CSS Color Level 4</a> (collecting features and ideas)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css4-ui" class="wikilink1" title="spec:css4-ui" data-wiki-id="spec:css4-ui">CSS User Interface Module Level 4</a> (collecting features and ideas)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/vendor-prefixes" class="wikilink1" title="spec:vendor-prefixes" data-wiki-id="spec:vendor-prefixes">CSS vendor prefixes</a> (collecting thoughts about policy/guidance on usage, dropping etc.)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css4-page" class="wikilink1" title="spec:css4-page" data-wiki-id="spec:css4-page">CSS Paged Media Level 4</a> (or <abbr title="Cascading Style Sheets">CSS</abbr> Pagination, or <abbr title="Cascading Style Sheets">CSS</abbr> Fragmentation)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/page-view" class="wikilink1" title="spec:page-view" data-wiki-id="spec:page-view">Paged View</a> (use cases for paged view and page layout)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/text4" class="wikilink1" title="spec:text4" data-wiki-id="spec:text4">Text Level 4</a> (why isn&#039;t this “css4-text”?) (can&#039;t we just move this to “css4-text”?)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/selectors" class="wikilink1" title="spec:selectors" data-wiki-id="spec:selectors">Selectors Level Next</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-overflow" class="wikilink1" title="spec:css3-overflow" data-wiki-id="spec:css3-overflow">CSS Overflow Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/box-orphans" class="wikilink1" title="spec:box-orphans" data-wiki-id="spec:box-orphans">Box-model-related features with no home</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-position" class="wikilink1" title="spec:css3-position" data-wiki-id="spec:css3-position">CSS Positioning</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/mediaqueries4" class="wikilink1" title="spec:mediaqueries4" data-wiki-id="spec:mediaqueries4">Media Queries Level 4</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-cascade" class="wikilink1" title="spec:css3-cascade" data-wiki-id="spec:css3-cascade">CSS Cascading and Inheritance Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/Style/CSS/Tracker/products/33" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/products/33" rel="ugc nofollow">CSS4 Values and Units</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-break" class="wikilink1" title="spec:css3-break" data-wiki-id="spec:css3-break">CSS Fragmentation Module Level 3</a></div>
+</li>
+<li class="level1 node"><div class="li"> Pages related to content fragmentation, regions, exclusions, paged views etc:</div>
+<ul>
+<li class="level2"><div class="li"> <a href="/spec/page-view" class="wikilink1" title="spec:page-view" data-wiki-id="spec:page-view">paged view</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/page-specs" class="wikilink1" title="spec:page-specs" data-wiki-id="spec:page-specs">page specs</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/css3-regions" class="wikilink1" title="spec:css3-regions" data-wiki-id="spec:css3-regions">regions</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/css3-exclusions" class="wikilink1" title="spec:css3-exclusions" data-wiki-id="spec:css3-exclusions">exclusions</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/css3-region-templates" class="wikilink1" title="spec:css3-region-templates" data-wiki-id="spec:css3-region-templates">region templates</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/fragments-columns-regions-pages" class="wikilink1" title="spec:fragments-columns-regions-pages" data-wiki-id="spec:fragments-columns-regions-pages">fragments columns regions pages</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/font-load-events" class="wikilink1" title="spec:font-load-events" data-wiki-id="spec:font-load-events">Font Load Events</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-regions-4" class="wikilink1" title="spec:css-regions-4" data-wiki-id="spec:css-regions-4">CSS Regions Module Level 4</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-flexbox-2" class="wikilink1" title="spec:css-flexbox-2" data-wiki-id="spec:css-flexbox-2">CSS Flexbox Level 2</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css4-ui" class="wikilink1" title="spec:css4-ui" data-wiki-id="spec:css4-ui">CSS UI Level 4</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-grid-2" class="wikilink1" title="spec:css-grid-2" data-wiki-id="spec:css-grid-2">Grid Layout Level 2 Ideas</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-ruby-2" class="wikilink1" title="spec:css-ruby-2" data-wiki-id="spec:css-ruby-2">CSS Ruby Level 2</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-box" class="wikilink1" title="spec:css3-box" data-wiki-id="spec:css3-box">CSS Box Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css3-content" class="wikilink1" title="spec:css3-content" data-wiki-id="spec:css3-content">CSS Generated Content Module Level 3</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-fonts" class="wikilink1" title="spec:css-fonts" data-wiki-id="spec:css-fonts">CSS Fonts</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/css-scoping" class="wikilink1" title="spec:css-scoping" data-wiki-id="spec:css-scoping">CSS Scoping</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Scratch Space for Specs&quot;,&quot;hid&quot;:&quot;scratch-space-for-specs&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;3607-7108&quot;} -->
+<h1 class="sectionedit6" id="specification-reviews">Specification Reviews</h1>
+<div class="level1">
+
+<p>
+Tracking CSSWG members&#039; comments on related specs not published by our group.
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="/spec/reviews/svgtiny1.2" class="wikilink1" title="spec:reviews:svgtiny1.2" data-wiki-id="spec:reviews:svgtiny1.2">SVG Tiny 1.2</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/reviews/html5" class="wikilink1" title="spec:reviews:html5" data-wiki-id="spec:reviews:html5">HTML5</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Specification Reviews&quot;,&quot;hid&quot;:&quot;specification-reviews&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;7109-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-speech</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-speech"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-speech?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-speech"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-speech"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-speech"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css3-speech","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-speech-module-level-3">CSS Speech Module Level 3</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#last-call-working-draft-disposition-of-comments">Last Call Working Draft, Disposition of Comments</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-1">ISSUE 1</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-2">Issue 2</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-3">Issue 3</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-4">Issue 4</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-5">Issue 5</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-6">Issue 6</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-7">Issue 7</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-8">Issue 8</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-9">Issue 9</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-10">Issue 10</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-11">Issue 11</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-12">Issue 12</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-13">Issue 13</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-14">Issue 14</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-15">Issue 15</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-16">Issue 16</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-17">Issue 17</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-18">Issue 18</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-19">Issue 19</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-20">Issue 20</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#testing-reference-implementations">Testing, Reference Implementations</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#existing-prototypal-or-semi-complete-implementations">Existing Prototypal or Semi-Complete Implementations</a></div></li>
+<li class="level3"><div class="li"><a href="#points-of-interest">Points of Interest</a></div></li>
+<li class="level3"><div class="li"><a href="#test-suite">Test Suite</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#cross-cutting-concerns-collaboration-opportunities">Cross-cutting concerns, collaboration opportunities</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#unifiedcentralized-sound-mixer">Unified / centralized sound mixer</a></div></li>
+<li class="level3"><div class="li"><a href="#html5-default-user-agent-css-speech-stylesheet">HTML5 default user-agent CSS speech stylesheet</a></div></li>
+<li class="level3"><div class="li"><a href="#css-speech-authoring-guidelines-good-practices">CSS speech authoring guidelines, good practices</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css-speech-module-level-3">CSS Speech Module Level 3</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> undated publication <abbr title="Uniform Resource Locator">URL</abbr>: <a href="http://www.w3.org/TR/css3-speech" class="urlextern" title="http://www.w3.org/TR/css3-speech" rel="ugc nofollow">http://www.w3.org/TR/css3-speech</a></div>
+</li>
+<li class="level1"><div class="li"> current status: Last Call Working Draft (18/08/2011) <a href="http://www.w3.org/TR/2011/WD-css3-speech-20110818" class="urlextern" title="http://www.w3.org/TR/2011/WD-css3-speech-20110818" rel="ugc nofollow">http://www.w3.org/TR/2011/WD-css3-speech-20110818</a></div>
+</li>
+<li class="level1"><div class="li"> latest editor&#039;s draft: <a href="http://dev.w3.org/csswg/css3-speech/" class="urlextern" title="http://dev.w3.org/csswg/css3-speech/" rel="ugc nofollow">http://dev.w3.org/csswg/css3-speech/</a></div>
+</li>
+<li class="level1"><div class="li"> issue tracker: <a href="http://www.w3.org/Style/CSS/Tracker/products/29" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/products/29" rel="ugc nofollow">http://www.w3.org/Style/CSS/Tracker/products/29</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Speech Module Level 3&quot;,&quot;hid&quot;:&quot;css-speech-module-level-3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-342&quot;} -->
+<h2 class="sectionedit2" id="last-call-working-draft-disposition-of-comments">Last Call Working Draft, Disposition of Comments</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> dated publication <abbr title="Uniform Resource Locator">URL</abbr>: <a href="http://www.w3.org/TR/2011/WD-css3-speech-20110818" class="urlextern" title="http://www.w3.org/TR/2011/WD-css3-speech-20110818" rel="ugc nofollow">http://www.w3.org/TR/2011/WD-css3-speech-20110818</a></div>
+</li>
+<li class="level1"><div class="li"> announcement on public “www-style” mailing-list: <a href="http://lists.w3.org/Archives/Public/www-style/2011Aug/0550.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Aug/0550.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Aug/0550.html</a></div>
+</li>
+</ul>
+
+<p>
+<strong>Closure states</strong>: an issue can be closed as <code>Accepted</code>, <code>OutOfScope</code>, <code>Invalid</code>, <code>Rejected</code>, or <code>Retracted</code>.
+</p>
+
+<p>
+<strong>Color nomenclature</strong>: (<code>Verified</code> indicates commentor&#039;s acceptance of the response):
+</p>
+<div class="table sectionedit3"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0 leftalign"> Color                                                               </th><th class="col1 leftalign"> Description                            </th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<td class="col0"> &lt;html&gt;&lt;span style=“background-color:#90EE90;”&gt;ISSUE X&lt;/span&gt;&lt;/html&gt; </td><td class="col1 leftalign"> Accepted or Rejected [Verified]        </td>
+	</tr>
+	<tr class="row2">
+		<td class="col0"> &lt;html&gt;&lt;span style=“background-color:#FFA500;”&gt;ISSUE X&lt;/span&gt;&lt;/html&gt; </td><td class="col1 leftalign"> Rejected [not Verified]                </td>
+	</tr>
+	<tr class="row3">
+		<td class="col0"> &lt;html&gt;&lt;span style=“background-color:#E0FFFF;”&gt;ISSUE X&lt;/span&gt;&lt;/html&gt; </td><td class="col1"> OutOfScope or Invalid [not Verified] </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0"> &lt;html&gt;&lt;span style=“background-color:#FF0000;”&gt;ISSUE X&lt;/span&gt;&lt;/html&gt; </td><td class="col1 leftalign"> Formal Objection                       </td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:3,&quot;range&quot;:&quot;812-1379&quot;} --><hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Last Call Working Draft, Disposition of Comments&quot;,&quot;hid&quot;:&quot;last-call-working-draft-disposition-of-comments&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;343-1386&quot;} -->
+<h3 class="sectionedit4" id="issue-1">ISSUE 1</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 1&lt;/b&gt;: interaction between the &#039;voice-volume&#039; property and the loudness of &#039;cue&#039; properties&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Accepted</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: clarify multiple informative statements that misleadingly firmly associate SSML features with <abbr title="Cascading Style Sheets">CSS</abbr>-Speech properties + correct editorial glitch which results in a whole paragraph being normative rather than informative + improve (shorten) the said informative paragraph (as per the email proposal). (Note, WG was waiting for commenter&#039;s reply, see <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Paul Bagshaw <a href="mailto:&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#45;&#102;&#116;&#103;&#114;&#111;&#117;&#112;&#46;&#99;&#111;&#109;" class="mail" title="&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#45;&#102;&#116;&#103;&#114;&#111;&#117;&#112;&#46;&#99;&#111;&#109;">&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#45;&#102;&#116;&#103;&#114;&#111;&#117;&#112;&#46;&#99;&#111;&#109;</a> (Co-author of SSML 1.1 and PLS 1.0)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Aug/0494.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Aug/0494.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Aug/0494.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0189.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0189.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0189.html</a></dd>
+<dt><span class="term">Comment 2</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0503.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0503.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0503.html</a></dd>
+<dt><span class="term">Response 2</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0507.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0507.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0507.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0526.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0526.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0526.html</a> (heads-up #1)</dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0554.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0554.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0554.html</a> (heads-up #2)</dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0805.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0805.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0805.html</a> (heads-up #3 with summarised proposal)</dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Dec/0081.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Dec/0081.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Dec/0081.html</a> (commenter&#039;s agreement ⇒ Verified)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;ISSUE 1&quot;,&quot;hid&quot;:&quot;issue-1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1387-3068&quot;} -->
+<h3 class="sectionedit5" id="issue-2">Issue 2</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 2&lt;/b&gt;: &#039;languages&#039; attribute needed for voice selection with the &#039;voice-family&#039; property&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+] (deferred)&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: defer to later revision due to technical considerations in Level 3 (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0482.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0482.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0482.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-10-12" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-10-12" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-10-12</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Paul Bagshaw <a href="mailto:&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#45;&#102;&#116;&#103;&#114;&#111;&#117;&#112;&#46;&#99;&#111;&#109;" class="mail" title="&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#45;&#102;&#116;&#103;&#114;&#111;&#117;&#112;&#46;&#99;&#111;&#109;">&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#45;&#102;&#116;&#103;&#114;&#111;&#117;&#112;&#46;&#99;&#111;&#109;</a> (Co-author of SSML 1.1 and PLS 1.0)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Aug/0495.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Aug/0495.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Aug/0495.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0107.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0107.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0107.html</a></dd>
+<dt><span class="term">Comment 2</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0502.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0502.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0502.html</a></dd>
+<dt><span class="term">Response 2</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0505.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0505.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0505.html</a></dd>
+<dt><span class="term">Comment 3</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0510.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0510.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0510.html</a></dd>
+<dt><span class="term">Response 3</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0512.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0512.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0512.html</a></dd>
+<dt><span class="term">Comment 4</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0513.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0513.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0513.html</a></dd>
+<dt><span class="term">Response 4</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0515.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0515.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0515.html</a></dd>
+<dt><span class="term">Comment 5</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0516.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0516.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0516.html</a></dd>
+<dt><span class="term">Response 5</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0517.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0517.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0517.html</a></dd>
+<dt><span class="term">Comment 6</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0519.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0519.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0519.html</a></dd>
+<dt><span class="term">Response 6</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0520.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0520.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0520.html</a></dd>
+<dt><span class="term">Response 7</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0518.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0518.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0518.html</a></dd>
+<dt><span class="term">Response 8</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0510.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0510.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0510.html</a></dd>
+<dt><span class="term">Comment 7</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0511.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0511.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0511.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+<dt><span class="term">Remarks</span></dt>
+<dd>voice-language solution, similar to <a href="http://dev.w3.org/csswg/css3-fonts/#font-language-override-prop" class="urlextern" title="http://dev.w3.org/csswg/css3-fonts/#font-language-override-prop" rel="ugc nofollow">http://dev.w3.org/csswg/css3-fonts/#font-language-override-prop</a>, as <a href="http://lists.w3.org/Archives/Public/www-style/2011May/0033.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011May/0033.html" rel="ugc nofollow">illustrated by Fantasai</a>: <code>voice-language: auto | &lt;language-code&gt; | inherit; inherited: yes; computed value: as specified; with auto ⇒ The used value is taken from the language of the selected element, or some UA-chosen value if unknown. The computed value is the keyword &#039;auto&#039;.</code></dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 2&quot;,&quot;hid&quot;:&quot;issue-2&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:5,&quot;range&quot;:&quot;3069-5453&quot;} -->
+<h3 class="sectionedit6" id="issue-3">Issue 3</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 3&lt;/b&gt;: Renaming the &#039;voice-volume&#039; property to &#039;volume-voice&#039;&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: do not rename property, to preserve consistency (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Christoph Päper <a href="mailto:&#99;&#104;&#114;&#105;&#115;&#116;&#111;&#112;&#104;&#46;&#112;&#97;&#101;&#112;&#101;&#114;&#64;&#99;&#114;&#105;&#115;&#115;&#111;&#118;&#46;&#100;&#101;" class="mail" title="&#99;&#104;&#114;&#105;&#115;&#116;&#111;&#112;&#104;&#46;&#112;&#97;&#101;&#112;&#101;&#114;&#64;&#99;&#114;&#105;&#115;&#115;&#111;&#118;&#46;&#100;&#101;">&#99;&#104;&#114;&#105;&#115;&#116;&#111;&#112;&#104;&#46;&#112;&#97;&#101;&#112;&#101;&#114;&#64;&#99;&#114;&#105;&#115;&#115;&#111;&#118;&#46;&#100;&#101;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Aug/0552.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Aug/0552.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Aug/0552.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0109.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0109.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0109.html</a> (proposal: reject renaming)</dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0525.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0525.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0525.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0606.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0606.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0606.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0499.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0499.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0499.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 3&quot;,&quot;hid&quot;:&quot;issue-3&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:6,&quot;range&quot;:&quot;5454-6558&quot;} -->
+<h3 class="sectionedit7" id="issue-4">Issue 4</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#E0FFFF; padding:0.5em;”&gt;&lt;b&gt;ISSUE 4&lt;/b&gt;: Not dropping the “at-risk” voice-* properties&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Invalid</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: “at-risk” is just an indication of risk, not the intent to drop the feature (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Gregory Rosmaita <a href="mailto:&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0010.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0010.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0010.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0019.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0019.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0019.html</a></dd>
+<dt><span class="term">REMARK</span></dt>
+<dd>commenter is not available to confirm, but the WG resolution is aligned with the commenter&#039;s position, so the issue can safely be marked <code>Verified</code>.</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 4&quot;,&quot;hid&quot;:&quot;issue-4&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:7,&quot;range&quot;:&quot;6559-7487&quot;} -->
+<h3 class="sectionedit8" id="issue-5">Issue 5</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90; padding:0.5em;”&gt;&lt;b&gt;ISSUE 5&lt;/b&gt;: &#039;voice-rate&#039; percentages&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Accepted</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: make a minor editorial improvement using the terms “slower” and “faster” to clarify the use of percentages, and to fix the typo “multiplied by 1.2” versus “one and a half times the speaking rate”. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Gregory Rosmaita <a href="mailto:&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0011.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0011.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0011.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0411.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0411.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0411.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0608.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0608.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0608.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0617.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0617.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0617.html</a> (proposed prose update)</dd>
+<dt><span class="term">REMARK</span></dt>
+<dd>commenter is not available to confirm, but the WG resolution is aligned with the commenter&#039;s position, so the issue can safely be marked <code>Verified</code>.</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 5&quot;,&quot;hid&quot;:&quot;issue-5&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:8,&quot;range&quot;:&quot;7488-8752&quot;} -->
+<h3 class="sectionedit9" id="issue-6">Issue 6</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 6&lt;/b&gt;: &#039;play-during&#039; or equivalent property&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+] (deferred)&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: reject &#039;play-during&#039; feature request, possibly deferred to next major revision (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Gregory Rosmaita <a href="mailto:&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0012.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0012.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0012.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0423.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0423.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0423.html</a> (agree with design decision to exclude &#039;play-during&#039;, reject need to re-introduce it)</dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0609.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0609.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0609.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">REMARK</span></dt>
+<dd>commenter is not available to confirm, but the WG resolution is aligned with a well-established design decision since the very early days (pre-2004 Working Draft) of the <abbr title="Cascading Style Sheets">CSS</abbr> Speech Module Level 3, so we think that the issue can be confidently marked <code>Verified</code>.</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 6&quot;,&quot;hid&quot;:&quot;issue-6&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:9,&quot;range&quot;:&quot;8753-10018&quot;} -->
+<h3 class="sectionedit10" id="issue-7">Issue 7</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 7&lt;/b&gt;: use of generic SPAN element in voice-stress example and client-side use question&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Accepted</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: make a minor editorial improvement so that the example uses &#039;em&#039; instead of &#039;span&#039;. However, the <abbr title="HyperText Markup Language">HTML</abbr> default user-agent stylesheet remains out-of-scope (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Gregory Rosmaita <a href="mailto:&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0013.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0013.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0013.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0414.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0414.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0414.html</a></dd>
+<dt><span class="term">Remark</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0422.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0422.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0422.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0610.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0610.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0610.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">REMARK</span></dt>
+<dd>commenter is not available to confirm, but the WG resolution is aligned with the commenter&#039;s position, so the issue can safely be marked <code>Verified</code>.</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 7&quot;,&quot;hid&quot;:&quot;issue-7&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:10,&quot;range&quot;:&quot;10019-11268&quot;} -->
+<h3 class="sectionedit11" id="issue-8">Issue 8</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 8&lt;/b&gt;: no longdesc for the aural formatting model diagram&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Accepted</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: make minor editorial edit to link the diagram to the paragraph above it, using aria:described-by and/or by editing the @alt attribute.
+ (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Gregory Rosmaita <a href="mailto:&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0015.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0015.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0015.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0412.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0412.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0412.html</a></dd>
+<dt><span class="term">REMARK</span></dt>
+<dd>commenter is not available to confirm, but the WG resolution is aligned with the commenter&#039;s position, so the issue can safely be marked <code>Verified</code>.</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 8&quot;,&quot;hid&quot;:&quot;issue-8&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:11,&quot;range&quot;:&quot;11269-12262&quot;} -->
+<h3 class="sectionedit12" id="issue-9">Issue 9</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90; padding:0.5em;”&gt;&lt;b&gt;ISSUE 9&lt;/b&gt;: Appendix B — Index: why such cryptic hyperlink text?&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Accepted</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: fix the automatically-generated index, which will improve all the <abbr title="Cascading Style Sheets">CSS</abbr> specifications. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Gregory Rosmaita <a href="mailto:&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0016.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0016.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0016.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0407.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0407.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0407.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0611.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0611.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0611.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">REMARK</span></dt>
+<dd>commenter is not available to confirm, but the WG resolution is aligned with the commenter&#039;s position, so the issue can safely be marked <code>Verified</code>.</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 9&quot;,&quot;hid&quot;:&quot;issue-9&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:12,&quot;range&quot;:&quot;12263-13345&quot;} -->
+<h3 class="sectionedit13" id="issue-10">Issue 10</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#E0FFFF; padding:0.5em;”&gt;&lt;b&gt;ISSUE 10&lt;/b&gt;: aural/speech events/modifications cued by ARIA properties/attributes&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">OutOfScope</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: out-of-scope (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Gregory Rosmaita <a href="mailto:&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#103;&#114;&#101;&#103;&#111;&#114;&#121;&#46;&#114;&#111;&#115;&#109;&#97;&#105;&#116;&#97;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0017.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0017.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0017.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0415.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0415.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0415.html</a> (valid remark, but out-of-scope)</dd>
+<dt><span class="term">REMARK</span></dt>
+<dd>commenter is not available to confirm, but the WG resolution is not conflictual with regards to the commenter&#039;s position, so the issue can safely be marked <code>Verified</code>.</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 10&quot;,&quot;hid&quot;:&quot;issue-10&quot;,&quot;codeblockOffset&quot;:9,&quot;secid&quot;:13,&quot;range&quot;:&quot;13346-14292&quot;} -->
+<h3 class="sectionedit14" id="issue-11">Issue 11</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 11&lt;/b&gt;: relative &#039;voice-volume&#039; values (e.g. Louder / Softer)&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: reject “louder” and “softer” keywords, but agree to improve informative prose (examples) for decibel offsets (as well as for &#039;voice-rate&#039; percentages) (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0528.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0528.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0528.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0613.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0613.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0613.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0783.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0783.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0783.html</a> (James Craig <a href="mailto:&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;" class="mail" title="&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;">&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;</a> is okay with current specification regarding user-configurable values for volume keywords)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 11&quot;,&quot;hid&quot;:&quot;issue-11&quot;,&quot;codeblockOffset&quot;:10,&quot;secid&quot;:14,&quot;range&quot;:&quot;14293-15590&quot;} -->
+<h3 class="sectionedit15" id="issue-12">Issue 12</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 12&lt;/b&gt;: &#039;voice-volume&#039; property&#039;s &#039;silent&#039; value&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: keep the &#039;silent&#039; value as-is (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0529.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0529.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0529.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0614.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0614.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0614.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0784.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0784.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0784.html</a> (acceptance by James Craig <a href="mailto:&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;" class="mail" title="&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;">&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;</a>)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 12&quot;,&quot;hid&quot;:&quot;issue-12&quot;,&quot;codeblockOffset&quot;:11,&quot;secid&quot;:15,&quot;range&quot;:&quot;15591-16678&quot;} -->
+<h3 class="sectionedit16" id="issue-13">Issue 13</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 13&lt;/b&gt;: &#039;speak&#039; and &#039;speak-as&#039; properties&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: keep the two &#039;speak&#039; properties separated (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0527.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0527.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0527.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0615.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0615.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0615.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0782.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0782.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0782.html</a> (James Craig <a href="mailto:&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;" class="mail" title="&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;">&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;</a> will file an issue for iOS5 to support the split &#039;speak&#039; properties)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 13&quot;,&quot;hid&quot;:&quot;issue-13&quot;,&quot;codeblockOffset&quot;:12,&quot;secid&quot;:16,&quot;range&quot;:&quot;16679-17827&quot;} -->
+<h3 class="sectionedit17" id="issue-14">Issue 14</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 14&lt;/b&gt;: &#039;pause-before&#039; and &#039;pause-after&#039; properties&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: not to add restrictions on time values (good authoring practices are out-of-scope). Media Queries, Media Types / Features are out-of-scope too. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0607.html</a> or <a href="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" class="urlextern" title="http://log.csswg.org/irc.w3.org/css/?date=2011-10-19" rel="ugc nofollow">http://log.csswg.org/irc.w3.org/css/?date=2011-10-19</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0537.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0537.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0537.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0616.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0616.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0616.html</a> (notification of Working Group consensus / resolution)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 14&quot;,&quot;hid&quot;:&quot;issue-14&quot;,&quot;codeblockOffset&quot;:13,&quot;secid&quot;:17,&quot;range&quot;:&quot;17828-18907&quot;} -->
+<h3 class="sectionedit18" id="issue-15">Issue 15</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 15&lt;/b&gt;: &#039;cue-before&#039; and &#039;cue-after&#039; properties (named sound icons, such as “warning”, “error”, etc.)&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+] (deferred)&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: new feature to consider for future level/revision. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0535.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0535.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0535.html</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 15&quot;,&quot;hid&quot;:&quot;issue-15&quot;,&quot;codeblockOffset&quot;:14,&quot;secid&quot;:18,&quot;range&quot;:&quot;18908-19824&quot;} -->
+<h3 class="sectionedit19" id="issue-16">Issue 16</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#90EE90;padding:0.5em;”&gt;&lt;b&gt;ISSUE 16&lt;/b&gt;: &#039;voice-family&#039; property&#039;s &#039;preserve&#039; value&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+] (deferred)&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: reject dropping of &#039;preserve&#039; value. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0534.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0534.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0534.html</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 16&quot;,&quot;hid&quot;:&quot;issue-16&quot;,&quot;codeblockOffset&quot;:15,&quot;secid&quot;:19,&quot;range&quot;:&quot;19825-20677&quot;} -->
+<h3 class="sectionedit20" id="issue-17">Issue 17</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#E0FFFF;padding:0.5em;”&gt;&lt;b&gt;ISSUE 17&lt;/b&gt;: &#039;voice-duration&#039; property&#039;s &#039;time&#039; value&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Invalid</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: authoring guidelines on value ranges (constraints) are out-of-scope. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0509.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0509.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0509.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0518.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0518.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0518.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0521.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0521.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0521.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0547.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0547.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0547.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0555.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0555.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0555.html</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0556.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0556.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0556.html</a> (Paul Bagshaw <a href="mailto:&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#46;&#99;&#111;&#109;" class="mail" title="&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#46;&#99;&#111;&#109;">&#112;&#97;&#117;&#108;&#46;&#98;&#97;&#103;&#115;&#104;&#97;&#119;&#64;&#111;&#114;&#97;&#110;&#103;&#101;&#46;&#99;&#111;&#109;</a> describes a use-case for forcing the duration of a TTS prompt)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 17&quot;,&quot;hid&quot;:&quot;issue-17&quot;,&quot;codeblockOffset&quot;:16,&quot;secid&quot;:20,&quot;range&quot;:&quot;20678-22040&quot;} -->
+<h3 class="sectionedit21" id="issue-18">Issue 18</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#FFA500;padding:0.5em;”&gt;&lt;b&gt;ISSUE 18&lt;/b&gt;: &#039;voice-stress&#039; property renaming to &#039;voice-emphasis&#039;&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Rejected</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: reject property renaming. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> </dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0506.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0506.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0506.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0552.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0552.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0552.html</a> (Heads-up #1)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 18&quot;,&quot;hid&quot;:&quot;issue-18&quot;,&quot;codeblockOffset&quot;:17,&quot;secid&quot;:21,&quot;range&quot;:&quot;22041-22854&quot;} -->
+<h3 class="sectionedit22" id="issue-19">Issue 19</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#E0FFFF; padding:0.5em;”&gt;&lt;b&gt;ISSUE 19&lt;/b&gt;: Remarks and questions (request for clarifications), not actual issues.&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Invalid</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: not actual specification issue. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>Robert Brown <a href="mailto:&#82;&#111;&#98;&#101;&#114;&#116;&#46;&#66;&#114;&#111;&#119;&#110;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;" class="mail" title="&#82;&#111;&#98;&#101;&#114;&#116;&#46;&#66;&#114;&#111;&#119;&#110;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;">&#82;&#111;&#98;&#101;&#114;&#116;&#46;&#66;&#114;&#111;&#119;&#110;&#64;&#109;&#105;&#99;&#114;&#111;&#115;&#111;&#102;&#116;&#46;&#99;&#111;&#109;</a> (involved with, but not representing the <abbr title="HyperText Markup Language">HTML</abbr> Speech Working Group)</dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0523.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0523.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0523.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0527.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0527.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0527.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0538.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0538.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0538.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0505.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0505.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0505.html</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0559.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0559.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0559.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>)</dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0084.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0084.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0084.html</a> (side note about relationship with <abbr title="HyperText Markup Language">HTML</abbr> Speech XG)</dd>
+</dl>
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 19&quot;,&quot;hid&quot;:&quot;issue-19&quot;,&quot;codeblockOffset&quot;:18,&quot;secid&quot;:22,&quot;range&quot;:&quot;22855-24071&quot;} -->
+<h3 class="sectionedit23" id="issue-20">Issue 20</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Summary</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#E0FFFF; padding:0.5em;”&gt;&lt;b&gt;ISSUE 20&lt;/b&gt;: Not dropping the “at-risk” &#039;voice-balance&#039; property&lt;/span&gt;&lt;/html&gt;</dd>
+<dt><span class="term">Status</span></dt>
+<dd>&lt;html&gt;&lt;span style=“background-color:#EEEEEE; padding:0.5em;”&gt;&lt;b&gt;CLOSED&lt;/b&gt; [<pre class="code">Invalid</pre>
+
+<p>
+]&lt;/span&gt;&lt;/html&gt;
+</p>
+</dd>
+<dt><span class="term">Resolution</span></dt>
+<dd><em class="u">Working Group consensus</em>: not actual specification issue. (See <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0719.html</a> or <a href="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" class="urlextern" title="http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23" rel="ugc nofollow">http://logs.csswg.org/irc.w3.org/css/?date=2011-11-23</a> )</dd>
+<dt><span class="term">Raised By</span></dt>
+<dd>PF-WG, Janina Sajka <a href="mailto:&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;" class="mail" title="&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;">&#106;&#97;&#110;&#105;&#110;&#97;&#64;&#114;&#101;&#100;&#110;&#111;&#116;&#101;&#46;&#110;&#101;&#116;</a> and James Craig <a href="mailto:&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;" class="mail" title="&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;">&#106;&#99;&#114;&#97;&#105;&#103;&#64;&#97;&#112;&#112;&#108;&#101;&#46;&#99;&#111;&#109;</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0446.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0446.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0446.html</a></dd>
+<dt><span class="term">Response</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0504.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0504.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0504.html</a></dd>
+<dt><span class="term">Comment</span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0291.html</a> (commenter&#039;s agreement ⇒ <code>Verified</code>) [similar issue to &#039;voice-duration&#039;property]</dd>
+</dl>
+<hr />
+<hr />
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 20&quot;,&quot;hid&quot;:&quot;issue-20&quot;,&quot;codeblockOffset&quot;:19,&quot;secid&quot;:23,&quot;range&quot;:&quot;24072-25007&quot;} -->
+<h2 class="sectionedit24" id="testing-reference-implementations">Testing, Reference Implementations</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Testing, Reference Implementations&quot;,&quot;hid&quot;:&quot;testing-reference-implementations&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:24,&quot;range&quot;:&quot;25008-25055&quot;} -->
+<h3 class="sectionedit25" id="existing-prototypal-or-semi-complete-implementations">Existing Prototypal or Semi-Complete Implementations</h3>
+<div class="level3">
+
+<p>
+(support for “aural” and/or “speech” stylesheets, as per the CSS2.1 appendix and/or the previous CSS3-Speech drafts, respectively)
+</p>
+
+<p>
+Note that this topic is tracked on the public <abbr title="Cascading Style Sheets">CSS</abbr> emailing list (feel free to contribute there): <a href="http://lists.w3.org/Archives/Public/www-style/2011Mar/0389.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Mar/0389.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Mar/0389.html</a>
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term">Opera</span></dt>
+<dd>implements some of CSS3-Speech (and non-deprecated CSS2.1 Aural Stylesheets features): <a href="http://www.opera.com/docs/specs/presto25/css/properties/" class="urlextern" title="http://www.opera.com/docs/specs/presto25/css/properties/" rel="ugc nofollow">http://www.opera.com/docs/specs/presto25/css/properties/</a> (the documentation lists speech properties up to Opera engine Presto v2.5, see here: <a href="http://www.opera.com/docs/specs/productspecs/" class="urlextern" title="http://www.opera.com/docs/specs/productspecs/" rel="ugc nofollow">http://www.opera.com/docs/specs/productspecs/</a> )</dd>
+<dt><span class="term">EmacSpeak</span></dt>
+<dd>implements <abbr title="Cascading Style Sheets">CSS</abbr> Aural Stylesheets: <a href="http://emacspeak.sourceforge.net" class="urlextern" title="http://emacspeak.sourceforge.net" rel="ugc nofollow">http://emacspeak.sourceforge.net</a></dd>
+<dt><span class="term">FireVox</span></dt>
+<dd>implements some <abbr title="Cascading Style Sheets">CSS</abbr> Speech features (has its own <abbr title="Cascading Style Sheets">CSS</abbr> parser, because Firefox doesn&#039;t support <abbr title="Cascading Style Sheets">CSS</abbr> Speech/Aural features), see <a href="http://www.firevox.clcworld.net/demos/css_demo.html" class="urlextern" title="http://www.firevox.clcworld.net/demos/css_demo.html" rel="ugc nofollow">http://www.firevox.clcworld.net/demos/css_demo.html</a> and <a href="http://clc4tts.clcworld.net/css_technical.html" class="urlextern" title="http://clc4tts.clcworld.net/css_technical.html" rel="ugc nofollow">http://clc4tts.clcworld.net/css_technical.html</a></dd>
+<dt><span class="term">WebKit</span></dt>
+<dd>implements support for the “speak” property in its core, and I think that there is platform-level support through the accessibility layer (Mac <abbr title="Operating System">OS</abbr> X only ?). See <a href="http://trac.webkit.org/browser/trunk/LayoutTests/platform/mac/accessibility/css-speech-speak.html" class="urlextern" title="http://trac.webkit.org/browser/trunk/LayoutTests/platform/mac/accessibility/css-speech-speak.html" rel="ugc nofollow">http://trac.webkit.org/browser/trunk/LayoutTests/platform/mac/accessibility/css-speech-speak.html</a> and <a href="https://bugs.webkit.org/show_bug.cgi?id=46827" class="urlextern" title="https://bugs.webkit.org/show_bug.cgi?id=46827" rel="ugc nofollow">https://bugs.webkit.org/show_bug.cgi?id=46827</a> (partially supported by VoiceOver in the iOS5 betas)</dd>
+<dt><span class="term">FormsPlayer (now “ubiquity-xforms”, included in “backplanebx”)</span></dt>
+<dd>for Internet Explorer, provides prosody control via <abbr title="Cascading Style Sheets">CSS</abbr> properties (voice, volume, rate, pitch). See <a href="http://www.google.com/codesearch?q=speak+package:http://ubiquity-xforms-cpp" class="urlextern" title="http://www.google.com/codesearch?q=speak+package:http://ubiquity-xforms-cpp" rel="ugc nofollow">http://www.google.com/codesearch?q=speak+package:http://ubiquity-xforms-cpp</a>\.googlecode\.com and <a href="http://code.google.com/p/backplanebx/source/browse/XFormsProcessor/content/XFormsProcessor/chrome/" class="urlextern" title="http://code.google.com/p/backplanebx/source/browse/XFormsProcessor/content/XFormsProcessor/chrome/" rel="ugc nofollow">http://code.google.com/p/backplanebx/source/browse/XFormsProcessor/content/XFormsProcessor/chrome/</a></dd>
+<dt><span class="term">Mozilla Gecko</span></dt>
+<dd>property parsing, see: <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=525444" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=525444" rel="ugc nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=525444</a> and <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=47159" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=47159" rel="ugc nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=47159</a></dd>
+<dt><span class="term">Internet Explorer 9</span></dt>
+<dd>“does not support any of the CSS3 speech properties”: <a href="http://msdn.microsoft.com/en-us/library/cc351024" class="urlextern" title="http://msdn.microsoft.com/en-us/library/cc351024" rel="ugc nofollow">http://msdn.microsoft.com/en-us/library/cc351024</a>(v=vs.85).aspx#speech</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Existing Prototypal or Semi-Complete Implementations&quot;,&quot;hid&quot;:&quot;existing-prototypal-or-semi-complete-implementations&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:25,&quot;range&quot;:&quot;25056-27063&quot;} -->
+<h3 class="sectionedit26" id="points-of-interest">Points of Interest</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Google Chrome (WebKit)</span></dt>
+<dd>“TTS engine” extension, ChromeVox, SSML support, see <a href="http://code.google.com/chrome/extensions/ttsEngine.html" class="urlextern" title="http://code.google.com/chrome/extensions/ttsEngine.html" rel="ugc nofollow">http://code.google.com/chrome/extensions/ttsEngine.html</a> and <a href="http://code.google.com/chrome/extensions/tts.html" class="urlextern" title="http://code.google.com/chrome/extensions/tts.html" rel="ugc nofollow">http://code.google.com/chrome/extensions/tts.html</a> and <a href="https://chrome.google.com/webstore/detail/kgejglhpjiefppelpmljglcjbhoiplfn" class="urlextern" title="https://chrome.google.com/webstore/detail/kgejglhpjiefppelpmljglcjbhoiplfn" rel="ugc nofollow">https://chrome.google.com/webstore/detail/kgejglhpjiefppelpmljglcjbhoiplfn</a> and <a href="http://googlecode.blogspot.com/2011/10/new-text-to-speech-api-for-chrome.html" class="urlextern" title="http://googlecode.blogspot.com/2011/10/new-text-to-speech-api-for-chrome.html" rel="ugc nofollow">http://googlecode.blogspot.com/2011/10/new-text-to-speech-api-for-chrome.html</a> and <a href="http://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Nov/0022.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Nov/0022.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-xg-htmlspeech/2011Nov/0022.html</a> . Also see IDPF&#039;s Readium extension (open-source EPUB reader), at <a href="http://readium.org/" class="urlextern" title="http://readium.org/" rel="ugc nofollow">http://readium.org/</a></dd>
+<dt><span class="term"> WebKit core</span></dt>
+<dd>support for the Javascript TTS <abbr title="Application Programming Interface">API</abbr>, see <a href="http://speech-javascript-api-spec.googlecode.com/git/speechapi.html" class="urlextern" title="http://speech-javascript-api-spec.googlecode.com/git/speechapi.html" rel="ugc nofollow">http://speech-javascript-api-spec.googlecode.com/git/speechapi.html</a> and this code changeset: <a href="http://trac.webkit.org/changeset/109667" class="urlextern" title="http://trac.webkit.org/changeset/109667" rel="ugc nofollow">http://trac.webkit.org/changeset/109667</a></dd>
+<dt><span class="term">Mozilla Firefox (Gecko)</span></dt>
+<dd>native TTS <abbr title="Application Programming Interface">API</abbr>? See <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=687879" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=687879" rel="ugc nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=687879</a> and <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=525444" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=525444" rel="ugc nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=525444</a></dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Points of Interest&quot;,&quot;hid&quot;:&quot;points-of-interest&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:26,&quot;range&quot;:&quot;27064-27963&quot;} -->
+<h3 class="sectionedit27" id="test-suite">Test Suite</h3>
+<div class="level3">
+
+<p>
+Related public email discussion:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0789.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0789.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jun/0789.html</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0791.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0791.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jun/0791.html</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Test Suite&quot;,&quot;hid&quot;:&quot;test-suite&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:27,&quot;range&quot;:&quot;27964-28156&quot;} -->
+<h2 class="sectionedit28" id="cross-cutting-concerns-collaboration-opportunities">Cross-cutting concerns, collaboration opportunities</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Cross-cutting concerns, collaboration opportunities&quot;,&quot;hid&quot;:&quot;cross-cutting-concerns-collaboration-opportunities&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:28,&quot;range&quot;:&quot;28157-28221&quot;} -->
+<h3 class="sectionedit29" id="unifiedcentralized-sound-mixer">Unified / centralized sound mixer</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> Complete, original message on [public-audio@w3.org] (Audio Working Group): <a href="http://lists.w3.org/Archives/Public/public-audio/2011OctDec/0039.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-audio/2011OctDec/0039.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-audio/2011OctDec/0039.html</a></div>
+</li>
+<li class="level1"><div class="li"> Forwarded message (and response) on [www-style@w3.org] (<abbr title="Cascading Style Sheets">CSS</abbr>) and [public-xg-htmlspeech@w3.org] (<abbr title="HyperText Markup Language">HTML</abbr> Speech): <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0575.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0575.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0575.html</a></div>
+</li>
+<li class="level1"><div class="li"> Potential additional group contacts? [public-html-comments@w3.org] (HTML5), others?</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Unified \/ centralized sound mixer&quot;,&quot;hid&quot;:&quot;unifiedcentralized-sound-mixer&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:29,&quot;range&quot;:&quot;28222-28682&quot;} -->
+<h3 class="sectionedit30" id="html5-default-user-agent-css-speech-stylesheet">HTML5 default user-agent CSS speech stylesheet</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> Original request: <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0013.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0013.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0013.html</a></div>
+</li>
+<li class="level1"><div class="li"> Group to involve: [public-html-comments@w3.org] (HTML5), [www-style@w3.org] (<abbr title="Cascading Style Sheets">CSS</abbr>), [w3c-html-cg@w3.org] (Hypertext Coordination Group), others?</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;HTML5 default user-agent CSS speech stylesheet&quot;,&quot;hid&quot;:&quot;html5-default-user-agent-css-speech-stylesheet&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:30,&quot;range&quot;:&quot;28683-28975&quot;} -->
+<h3 class="sectionedit31" id="css-speech-authoring-guidelines-good-practices">CSS speech authoring guidelines, good practices</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> Request for special ARIA handling: <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0017.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0017.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0017.html</a></div>
+</li>
+<li class="level1"><div class="li"> Other related requests (limits on volume, rate, pause/rest durations, etc.): <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Oct/0368.html</a></div>
+</li>
+<li class="level1"><div class="li"> Group to involve: [w3c-wai-gl@w3.org] (WAI Content Guidelines, WCAG), [w3c-wai-pf@w3.org] (WAI Protocol And Formats), [wai-liaison@w3.org] (WAI Liaison), [www-style@w3.org] (<abbr title="Cascading Style Sheets">CSS</abbr>), others?</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS speech authoring guidelines, good practices&quot;,&quot;hid&quot;:&quot;css-speech-authoring-guidelines-good-practices&quot;,&quot;codeblockOffset&quot;:20,&quot;secid&quot;:31,&quot;range&quot;:&quot;28976-&quot;} --></div>
+</body>
+</html>

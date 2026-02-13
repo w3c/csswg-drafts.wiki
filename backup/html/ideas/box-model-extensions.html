@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:box-model-extensions</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,box-model-extensions"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/box-model-extensions?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/box-model-extensions"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/box-model-extensions"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/box-model-extensions"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:box-model-extensions","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#extensions-de-modèle-de-boîte">Extensions de modèle de boîte</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#rapport-d-aspect">Rapport d&#039;aspect</a></div></li>
+<li class="level2"><div class="li"><a href="#taille-mots-clés">Taille Mots-clés</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="extensions-de-modèle-de-boîte">Extensions de modèle de boîte</h1>
+<div class="level1">
+
+<p>
+Nous voulons définir plusieurs nouvelles choses qui iraient correctement dans Box Model, mais nous ne voulons pas attendre que le module le plus compliqué de <abbr title="Cascading Style Sheets">CSS</abbr> soit terminé (ou même correctement démarré). Nous devrions donc créer un nouveau module qui ajoute quelques “extensions” au modèle de boîte, en supposant que le scénario de base sera correctement défini ultérieurement.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Extensions de mod\u00e8le de bo\u00eete&quot;,&quot;hid&quot;:&quot;extensions-de-mod\u00e8le-de-bo\u00eete&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-440&quot;} -->
+<h2 class="sectionedit2" id="rapport-d-aspect">Rapport d&#039;aspect</h2>
+<div class="level2">
+
+<p>
+Tel que défini à l&#039;adresse <a href="http://www.xanthir.com/blog/b4810" class="urlextern" title="http://www.xanthir.com/blog/b4810" rel="ugc nofollow">http://www.xanthir.com/blog/b4810</a>.
+</p>
+
+<p>
+Accorderait la possibilité de spécifier un “rapport d&#039;aspect” pour une boîte, verrouillant sa largeur et sa hauteur dans un rapport défini. Cela peut actuellement être partiellement piraté en exploitant quelques détails mineurs sur le fonctionnement des pourcentages dans le remplissage, mais cela doit être explicite, ce qui est préférable et permet un traitement plus approfondi.
+</p>
+<div class="plugin_note noteclassic">This has been adopted into <a href="https://www.w3.org/TR/css-sizing-4/" class="urlextern" title="https://www.w3.org/TR/css-sizing-4/" rel="ugc nofollow">CSS Box Sizing Level 4</a>.
+
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Rapport d&#039;aspect&quot;,&quot;hid&quot;:&quot;rapport-d-aspect&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;441-1034&quot;} -->
+<h2 class="sectionedit3" id="taille-mots-clés">Taille Mots-clés</h2>
+<div class="level2">
+
+<p>
+Le mot clé <code> auto </code> pour largeur et hauteur donne des valeurs intéressantes en fonction du contexte, qui ne peuvent pas être dupliquées ailleurs. Par exemple, les tables et les flottants résolvent <code> auto </code> à l&#039;aide de l&#039;algorithme “shrinkwrap”, tandis que les blocs normaux utilisent un algorithme “de remplissage” pour remplir leur parent autant que possible.
+</p>
+
+<p>
+Ces comportements doivent être explicitement nommés pour pouvoir être utilisés de manière générale:
+  * <code> fill </code>: La largeur normale d&#039;un élément display: block, où il remplit son parent.
+  * <code> min-content </code>: La largeur d&#039;une boîte si vous prenez toutes les opportunités de saut de ligne facultatives.
+  * <code> max-content </code>: La largeur d&#039;une boîte si vous ne prenez aucune opportunité de saut de ligne facultatif.
+  * <code> fit-content </code>: <code> min (max-content, fill) </code>
+</p>
+<div class="plugin_note noteclassic">This has been adopted into <a href="https://www.w3.org/TR/css-sizing-3/" class="urlextern" title="https://www.w3.org/TR/css-sizing-3/" rel="ugc nofollow">CSS Box Sizing Level 3</a>.
+
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Taille Mots-cl\u00e9s&quot;,&quot;hid&quot;:&quot;taille-mots-cl\u00e9s&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1035-&quot;} --></div>
+</body>
+</html>

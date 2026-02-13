@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:shortnames</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,shortnames"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/shortnames?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/shortnames"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/shortnames"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/shortnames"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:shortnames","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#shortnames">Shortnames</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#unversioned-names">Unversioned Names</a></div></li>
+<li class="level2"><div class="li"><a href="#versioned-names">Versioned Names</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="shortnames">Shortnames</h1>
+<div class="level1">
+
+<p>
+This page is to record our policy for <abbr title="Cascading Style Sheets">CSS</abbr> module shortnames going forward and a plan for converting all existing shortnames to match this scheme. A shortname is used as the filename on /TR and dev.w3.org and also as the [<abbr title="specification">spec</abbr>-code] in www-style discussions. The existing scheme was set up in the 20th century, before the concept of independently-levelling <abbr title="Cascading Style Sheets">CSS</abbr> modules was created.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Shortnames&quot;,&quot;hid&quot;:&quot;shortnames&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-408&quot;} -->
+<h2 class="sectionedit2" id="unversioned-names">Unversioned Names</h2>
+<div class="level2">
+
+<p>
+Each module will have an unversioned shorname on /TR, which aliases to the latest level. This is identical to the module shortname, except without the number, e.g. <code>css-transitions</code>. (We already have this with /TR/selectors.)
+</p>
+
+<p>
+<strong>Issue:</strong> Do we want to set this up on dev.w3.org as well? As alias or redirect?
+</p>
+
+<p>
+<strong>Issue:</strong> At what point in the process does the shortname move over to the next level?
+</p>
+<ul>
+<li class="level1"><div class="li"> Option A = CR</div>
+</li>
+<li class="level1"><div class="li"> Option B = Snapshot acceptance</div>
+</li>
+<li class="level1"><div class="li"> Option C = REC</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Unversioned Names&quot;,&quot;hid&quot;:&quot;unversioned-names&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;409-912&quot;} -->
+<h2 class="sectionedit3" id="versioned-names">Versioned Names</h2>
+<div class="level2">
+
+<p>
+Each module will have a versioned shortname on /TR, for accessing a specific level of the module. Currently we use <code>cssN-foo</code>, but don&#039;t do this correctly for Level 1 modules like Flexbox.
+</p>
+
+</div>
+
+<h5 id="option-a">Option A</h5>
+<div class="level5">
+
+<p>
+Follow <code>cssN-foo</code> pattern. Fix Level 1 specs by
+</p>
+<ul>
+<li class="level1"><div class="li"> Republishing at <code>css1-foo</code></div>
+</li>
+<li class="level1"><div class="li"> Setting up a temporary redirect from <code>css3-foo</code> to <code>css1-foo</code> until the module reaches level 3.</div>
+</li>
+<li class="level1"><div class="li"> Unsolicited feedback from several authors indicates that this pattern is confusing, because of the connection with general “CSS3” messaging.</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="option-b">Option B</h5>
+<div class="level5">
+
+<p>
+Follow <code>css-fooN</code> pattern. Fix all specs by
+</p>
+<ul>
+<li class="level1"><div class="li"> Moving all specs to <code>css-fooN</code></div>
+</li>
+<li class="level1"><div class="li"> Setting up permanent redirects from <code>css3-foo</code> to <code>css-fooN</code></div>
+</li>
+<li class="level1"><div class="li"> This model is already used by Selectors, and several WebApps specs.</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="option-c">Option C</h5>
+<div class="level5">
+
+<p>
+Slight variation on Option B: follow <code>css-foo-N</code> pattern. Fix all specs by
+</p>
+<ul>
+<li class="level1"><div class="li"> Moving all specs to <code>css-foo-N</code></div>
+</li>
+<li class="level1"><div class="li"> Setting up permanent redirects from <code>css3-foo</code> to <code>css-foo-N</code></div>
+</li>
+<li class="level1"><div class="li"> This might be more readable.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Versioned Names&quot;,&quot;hid&quot;:&quot;versioned-names&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;913-&quot;} --></div>
+</body>
+</html>

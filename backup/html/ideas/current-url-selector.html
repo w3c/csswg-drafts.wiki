@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:current-url-selector</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,current-url-selector"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/current-url-selector?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/current-url-selector"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/current-url-selector"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/current-url-selector"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:current-url-selector","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#current-url-selector">Current URL Selector</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#need">Need</a></div></li>
+<li class="level2"><div class="li"><a href="#solution">Solution</a></div></li>
+<li class="level2"><div class="li"><a href="#use-cases">Use Cases</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="current-url-selector">Current URL Selector</h1>
+<div class="level1">
+<div class="plugin_note noteclassic">This proposal was <a href="https://www.w3.org/TR/2011/WD-selectors4-20110929/" class="urlextern" title="https://www.w3.org/TR/2011/WD-selectors4-20110929/" rel="ugc nofollow">adopted into Selectors Level 4 as the :local-link() selector</a>.
+<p>
+It was subsequently simplified to the just a <a href="https://www.w3.org/TR/selectors-4/#the-local-link-pseudo" class="urlextern" title="https://www.w3.org/TR/selectors-4/#the-local-link-pseudo" rel="ugc nofollow">:local-link selector</a>.
+</p>
+
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Current URL Selector&quot;,&quot;hid&quot;:&quot;current-url-selector&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-315&quot;} -->
+<h2 class="sectionedit2" id="need">Need</h2>
+<div class="level2">
+
+<p>
+Current <abbr title="Cascading Style Sheets">CSS</abbr> standards allow for the independent styling of links based on the client history using the visited link pseudo-class. This allows designers to indicate which links the visitor has been to previously. However, visitors need to not only know where they have been, but where they are and where they are going as well. Web designers need a way to conveniently style a link based on the clients current <abbr title="Uniform Resource Identifier">URI</abbr> in order to create more useful menus and bread-crumb trails as well as indicate whether a link is pointing out of the current site.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Need&quot;,&quot;hid&quot;:&quot;need&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;316-881&quot;} -->
+<h2 class="sectionedit3" id="solution">Solution</h2>
+<div class="level2">
+
+<p>
+In order style links based on the users current location within a site and to differentiate internal versus external links, I propose the addition of a new “current” link pseudo-class. This pseudo-class would not only be used to style a link if it&#039;s href matched the clients current <abbr title="Uniform Resource Identifier">URI</abbr>, but also style links based on directory level. 
+</p>
+
+<p>
+The current link pseudo-class selector would have the following pattern:
+</p>
+<pre class="code">E:current(n)</pre>
+
+<p>
+Matches element <code>E</code> if <code>E</code> is the source anchor of a hyperlink of which the target matches the clients current <abbr title="Uniform Resource Identifier">URI</abbr> if no number (<code>n</code>) is included or matches up to the directory level indicated by <code>n</code>. A value of <code>n=0</code> compares only the top level domain.
+</p>
+
+<p>
+So, given the links:
+</p>
+<ol>
+<li class="level1"><div class="li"> <code>&lt;a href=”<a href="http://www.bered.com" class="urlextern" title="http://www.bered.com" rel="ugc nofollow">http://www.bered.com</a>”&gt;RED&lt;/a&gt;</code></div>
+</li>
+<li class="level1"><div class="li"> <code>&lt;a href=”<a href="http://www.bered.com/style" class="urlextern" title="http://www.bered.com/style" rel="ugc nofollow">http://www.bered.com/style</a>&gt;Style&lt;/a&gt;</code></div>
+</li>
+<li class="level1"><div class="li"> <code>&lt;a href=”<a href="http://www.bered.com/style/prom.html" class="urlextern" title="http://www.bered.com/style/prom.html" rel="ugc nofollow">http://www.bered.com/style/prom.html</a>&gt;Prom Styles&lt;/a&gt;</code></div>
+</li>
+</ol>
+
+<p>
+and the styles
+</p>
+<ol>
+<li class="level1"><div class="li"> <code>a:current {}</code></div>
+</li>
+<li class="level1"><div class="li"> <code>a:current(0) {}</code></div>
+</li>
+<li class="level1"><div class="li"> <code>a:current(1) {}</code></div>
+</li>
+<li class="level1"><div class="li"> <code>a:current(2) {}</code></div>
+</li>
+</ol>
+
+<p>
+If the client&#039;s current <abbr title="Uniform Resource Identifier">URI</abbr> is: <code><a href="http://www.bered.com/style/prom.html" class="urlextern" title="http://www.bered.com/style/prom.html" rel="ugc nofollow">http://www.bered.com/style/prom.html</a></code>
+</p>
+<ol>
+<li class="level1"><div class="li"> Link 1 would receive style 2</div>
+</li>
+<li class="level1"><div class="li"> Link 2 would receive style 3</div>
+</li>
+<li class="level1"><div class="li"> Link 3 would receive style 1 and 3</div>
+</li>
+<li class="level1"><div class="li"> Style 4 would <em>not</em> be applied</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Solution&quot;,&quot;hid&quot;:&quot;solution&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;882-2129&quot;} -->
+<h2 class="sectionedit4" id="use-cases">Use Cases</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Site Navigation Menus</span></dt>
+<dd>Site menus could be consistently styled based on the visitor&#039;s location within the site giving them a quick visual representation.</dd>
+<dt><span class="term"> Bread-crumb menus</span></dt>
+<dd>Levels in a bread-crumb trail can be displayed based on the current page <abbr title="Uniform Resource Identifier">URI</abbr>, eliminating the need to use server-side technology, JavaScript, or create separate instance for every page within the site.</dd>
+<dt><span class="term"> Internal/External links</span></dt>
+<dd>Links that point to another domain can be styled separately from links that keep the visitor within the domain. In addition, once the <abbr title="Cascading Style Sheets">CSS</abbr> target attribute is added, this will allow designers the ability to always target external links to a new window.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Use Cases&quot;,&quot;hid&quot;:&quot;use-cases&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2130-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:placeholder-styling</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,placeholder-styling"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/placeholder-styling?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/placeholder-styling"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/placeholder-styling"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/placeholder-styling"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:placeholder-styling","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#styling-placeholders">Styling Placeholders</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#tab-s-opinions">Tab&#039;s Opinions</a></div></li>
+<li class="level2"><div class="li"><a href="#on-6-versus-3">On #6 versus #3</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="styling-placeholders">Styling Placeholders</h1>
+<div class="level1">
+
+<p>
+<a href="/spec/css4-ui" class="wikilink1" title="spec:css4-ui" data-wiki-id="spec:css4-ui">CSS4 UI</a> is exploring new <a href="/spec/css4-ui#more-selectors" class="wikilink1" title="spec:css4-ui" data-wiki-id="spec:css4-ui">UI related selectors</a>, such as a :placeholder psuedo-class (or ::placeholder pseudo-element).
+</p>
+
+<p>
+The overarching issue is whether to use a pseudoclass or pseudo-element.  A sub-issue here is how to style the placeholder text; different methods bias us toward resolving the main issue in different ways.
+</p>
+
+<p>
+If we add a pseudoclass, it represents an input element in the state of showing its placeholder.  Using a pseudoclass is generally more powerful, as it lets you style the input in useful ways, such as adding a border to all placeholder-showing inputs.
+</p>
+
+<p>
+If we add a pseudo-element, it represents an inline element *inside of* the input, wrapping the placeholder text.  This is more powerful in a narrow way, as it lets you apply some properties to the text without having them apply to the input as a whole, such as opacity.
+</p>
+
+<p>
+Here are the options that we&#039;ve come up with so far:
+</p>
+<ol>
+<li class="level1"><div class="li"> Add nothing new, use a :placeholder pseudoclass.  Specify that UA styles for placeholders are roughly “input:placeholder { color: #999; }”.</div>
+</li>
+<li class="level1"><div class="li"> Add nothing new, use a ::placeholder pseudo-element.  Specify that UA styles for placeholders are roughly “input::placeholder { opacity: .5; }”.</div>
+</li>
+<li class="level1"><div class="li"> Add a :placeholder pseudoclass, and revive the ::value pseudo-element that once existed in CSS3 UI.  Specify that UA styles for placeholders are roughly “input:placeholder::value { opacity: .5; }”.</div>
+</li>
+<li class="level1"><div class="li"> Add a new &#039;color-opacity&#039; or &#039;foreground-opacity&#039; property, use a :placeholder pseudoclass.  Specify that UA styles for placeholders  are roughly “input:placeholder { foreground-opacity: .5; }”.</div>
+</li>
+<li class="level1"><div class="li"> Adopt SVG&#039;s fill/fill-opacity/stroke/stroke-opacity properties, specifying that they only apply to text, and use a :placeholder pseudoclass.  Specify that UA styles for placeholders are roughly “input:placeholder { fill-opacity: .5; }”.</div>
+</li>
+<li class="level1"><div class="li"> Have both pseudo-element and pseudo-class, since there are uses for styling the input element in that state *and* styling the placeholder text. Placeholder names: :unedited and ::suggestion</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Styling Placeholders&quot;,&quot;hid&quot;:&quot;styling-placeholders&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-2120&quot;} -->
+<h2 class="sectionedit2" id="tab-s-opinions">Tab&#039;s Opinions</h2>
+<div class="level2">
+
+<p>
+I think that #1 is bad.  It requires the author to remember to change *two* &#039;color&#039; properties whenever they change the &#039;background-color&#039; of an input.  dbaron states that FF&#039;s experience is that authors generally don&#039;t, which matches my intuition.
+</p>
+
+<p>
+I agree with Sylvain that #2 isn&#039;t great either - adding a pseudo-element to solve such a specific problem feels like overkill, and it doesn&#039;t allow some reasonable stylings that we think authors will want to use.
+</p>
+
+<p>
+#3 is a better variant of #2, as it gets us the best of both worlds.  However, nobody&#039;s cared much about ::value so far.  On the other hand, two browsers *already have* ::placeholder, so switching the code over to just always wrap the displayed value in a ::value (rather than only sometimes, when it&#039;s a placeholder, wrapping it) probably isn&#039;t hard.
+</p>
+
+<p>
+However, I prefer #4 and #5 the best, as they&#039;re nice generative solutions that would additionally fulfill some long-standing dev requests.  (Accidentally solving other problems beyond your own is a great property for any solution to have. <img src="/lib/images/smileys/fun.svg" class="icon smiley" alt="^_^" />)  #5 is my favorite, as lots of people have asked for the ability to stroke text, and fill it with something other than flat colors (and WebKit already has prefixed properties that allow this).  It also pulls some existing SVG properties into <abbr title="Cascading Style Sheets">CSS</abbr> proper, which is always nice when it happens as it reduces duplication across technologies.
+</p>
+
+<p>
+So, I recommend we adopt #5.  We can look to WebKit&#039;s existing properties for guidance in figuring out the fiddly details (like sizing/positioning of images used for fill/stroke).  The properties will probably go in Text Decoration, but we can figure out exactly where to put them later.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tab&#039;s Opinions&quot;,&quot;hid&quot;:&quot;tab-s-opinions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;2121-3839&quot;} -->
+<h2 class="sectionedit3" id="on-6-versus-3">On #6 versus #3</h2>
+<div class="level2">
+
+<p>
+Option 6 (best of both worlds, new names) is preferable to 3 in that the pseudo-class name better represents the element state, and a specific pseudo-element for the suggested text is more clear than styling a &#039;placeholder value&#039; which is never properly a value of the input element. Perhaps, given the &#039;placeholder&#039; attribute in the <abbr title="HyperText Markup Language">HTML</abbr> <abbr title="specification">spec</abbr> (referring to the suggested text, not the input element state) the pseudo-element should be named ::placeholder and the pseudo-class named :blank or :unedited
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;On #6 versus #3&quot;,&quot;hid&quot;:&quot;on-6-versus-3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;3840-&quot;} --></div>
+</body>
+</html>

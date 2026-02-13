@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:user-event-handling</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,user-event-handling"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/user-event-handling?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/user-event-handling"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/user-event-handling"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/user-event-handling"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:user-event-handling","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<p>
+Summary of this thread:
+</p>
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2012Nov/0173.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Nov/0173.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Nov/0173.html</a>
+</p>
+
+<h4 id="problem">Problem</h4>
+<div class="level4">
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> regions act only as a visual containers for rendering content. Regions do not act as &#039;parentNode&#039; to their named flow fragment. Because of this, events triggered on the content nodes in the fragment do not bubble to the regions. This prevents regions from reacting to events such as click or touch, and to user action pseudo-classes such as :hover.
+</p>
+
+<p>
+This problem is not necessarily limited to regions. If other fragment containers can be an event target or have user action pseudo-classes, the problem of which fragment container is relevant for a user action can crop up.
+</p>
+
+</div>
+
+<h4 id="proposals">Proposals</h4>
+<div class="level4">
+
+<p>
+The email thread runs through several proposals along with a list of design considerations to evaluate the pros and cons of each. Of the proposals considered so far, these two have the most interesting characteristics:
+</p>
+
+<p>
+1. Add a new &#039;display-tree&#039; value to the proposed &#039;pointer-events&#039; property that uses the display tree for event propagation instead of the DOM tree.
+</p>
+
+<p>
+Since the boxes for the fragmented nodes are displayed in the region box, the event would propagate from the fragment to the region, and on through the region&#039;s (visual?) hierarchy. This solution might also be used for positioned elements to solve the &#039;remote hover&#039; effect noted in <a href="http://www.w3.org/TR/selectors/#the-user-action-pseudo-classes-hover-act" class="urlextern" title="http://www.w3.org/TR/selectors/#the-user-action-pseudo-classes-hover-act" rel="ugc nofollow">http://www.w3.org/TR/selectors/#the-user-action-pseudo-classes-hover-act</a> .
+</p>
+
+<p>
+2. Change event propagation for fragmented content to hop to the fragment container at the fragment context boundary.
+</p>
+
+<p>
+In the case of regions and named flows, events would propagate normally within the named flow content. But once they hit the named flow boundary, the event propagation would hop to the region where the user event originated, then up through the region&#039;s DOM parentage. In the case of a fragment container like a column (if/when columns are targetable) the effect would be to insert the column between the top content node and the multi-column element.
+</p>
+
+</div>
+</div>
+</body>
+</html>

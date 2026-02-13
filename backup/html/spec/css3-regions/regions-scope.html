@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:regions-scope</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,regions-scope"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/regions-scope?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/regions-scope"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/regions-scope"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/regions-scope"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:regions-scope","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css3-regions-scope">CSS3-Regions Scope</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#generating-regions">Generating Regions</a></div></li>
+<li class="level2"><div class="li"><a href="#overset-text">Overset Text</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css3-regions-scope">CSS3-Regions Scope</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS3-Regions Scope&quot;,&quot;hid&quot;:&quot;css3-regions-scope&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-34&quot;} -->
+<h2 class="sectionedit2" id="generating-regions">Generating Regions</h2>
+<div class="level2">
+
+<p>
+The issue of using region divs in <abbr title="HyperText Markup Language">HTML</abbr> markup has been around since the initial presentation to the <abbr title="Cascading Style Sheets">CSS</abbr> WG (<a href="http://lists.w3.org/Archives/Public/www-style/2011Mar/0189.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Mar/0189.html" rel="ugc nofollow">early feedback</a>). Everyone seems to agree that there should be additional mechanisms to create stylable boxes in the render tree from <abbr title="Cascading Style Sheets">CSS</abbr> itself (<a href="http://wiki.csswg.org/ideas/pseudo-elements" class="urlextern" title="http://wiki.csswg.org/ideas/pseudo-elements" rel="ugc nofollow">pseudo-elements</a>). Regions is not the only specification that could benefit from this addition to <abbr title="Cascading Style Sheets">CSS</abbr>.
+</p>
+
+<p>
+The question is whether Regions can progress before settling on a new box or slot generation mechanism.
+</p>
+
+</div>
+
+<h4 id="decision-on-generating-regions">Decision on Generating Regions</h4>
+<div class="level4">
+<ol>
+<li class="level1 node"><div class="li"> Is a new box-generation mechanism required for css3-regions to progress? If so, does it belong</div>
+<ol>
+<li class="level2"><div class="li"> in css3-regions, or </div>
+</li>
+<li class="level2"><div class="li"> a separate specification that css3-regions must reference?</div>
+</li>
+</ol>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Generating Regions&quot;,&quot;hid&quot;:&quot;generating-regions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;35-874&quot;} -->
+<h2 class="sectionedit3" id="overset-text">Overset Text</h2>
+<div class="level2">
+
+<p>
+The css3-regions <abbr title="specification">spec</abbr> currently does not do enough to address the problem of having more content than will fit in a region chain. While the last region in a chain can display overflow, that is not sufficient. What needs to be added to the regions <abbr title="specification">spec</abbr> to deal with this issue?
+</p>
+
+<p>
+Overflow can be addressed effectively with JavaScript. The <abbr title="specification">spec</abbr> intentionally provides enough OM for a script to detect overflow and either resize regions or create sets of regions from a page template.
+</p>
+
+<p>
+Several solutions or improvements have been suggested to allow a region chain to fit flow content without resorting to scripting or overflow. 
+</p>
+
+<p>
+A. Supporting height:auto on regions. Designs with no other region-generating mechanism can end with an height:auto region and be assured that all of the content will display. (This has been investigated before and issues with circular height calculations have been raised - <a href="http://www.w3.org/Style/CSS/Tracker/actions/351" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/351" rel="ugc nofollow">Action-351</a>)
+</p>
+
+<p>
+B. Allow multicol elements to be regions. If the last region in a chain was a multicol element, the column box generation algorithm would assure that all the content gets displayed.
+</p>
+
+<p>
+C. Full template functionality is required for css3-regions to progress (see <a href="http://wiki.csswg.org/spec/css3-region-templates" class="urlextern" title="http://wiki.csswg.org/spec/css3-region-templates" rel="ugc nofollow">http://wiki.csswg.org/spec/css3-region-templates</a> for some ideas)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Overset Text&quot;,&quot;hid&quot;:&quot;overset-text&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;875-&quot;} --></div>
+</body>
+</html>

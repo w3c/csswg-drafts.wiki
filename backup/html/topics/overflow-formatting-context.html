@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:overflow-formatting-context</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,overflow-formatting-context"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/overflow-formatting-context?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/overflow-formatting-context"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/overflow-formatting-context"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/overflow-formatting-context"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:overflow-formatting-context","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="define-formatting-context-and-fix-applies-to-line-of-overflow-property">Define &quot;formatting context&quot; and fix &#039;Applies to&#039; line of &#039;overflow&#039; property</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss21" title="Show pages matching 'css21'" class="wikilink1">css21</a><span class="sep">, </span><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-flexbox" title="Show pages matching 'css3-flexbox'" class="wikilink1">css3-flexbox</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dfantasai" title="Show pages matching 'fantasai'" class="wikilink1">fantasai</a><span class="sep">, </span><a href="/owner?dataflt%5B0%5D=owner_%3Dantonp" title="Show pages matching 'antonp'" class="wikilink1">antonp</a><span class="sep">, </span><a href="/owner?dataflt%5B0%5D=owner_%3DTabAtkins" title="Show pages matching 'TabAtkins'" class="wikilink1">TabAtkins</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DResolved" title="Show pages matching 'Resolved'" class="wikilink1">Resolved</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-05-15</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">React to CfC - http://lists.w3.org/Archives/Public/www-style/2012Jul/0342.html</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='https://www.w3.org/Bugs/Public/show_bug.cgi?id=15381' class='urlextern' rel="nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=15381</a></dd><dt class="proposal">Proposal<span class="sep">: </span></dt><dd class="proposal"><a href='http://lists.w3.org/Archives/Public/www-style/2012May/0494.html' class='urlextern' rel="nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0494.html</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;93-626&quot;} -->
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+The <code>overflow</code> property says it only applies to block containers, but it should also apply to tables and flex containers.  
+</p>
+
+</div>
+
+<h4 id="related-problems">Related Problems</h4>
+<div class="level4">
+
+<p>
+For non-root elements whose position is &#039;relative&#039; or &#039;static&#039;, the containing block is defined to be formed by the content edge of the nearest block container ancestor box [or table box], but it should be formed by other types of layout container for certain elements in other layout schemes (for example by the flexbox for flexbox items).
+</p>
+
+<p>
+Note that the issue of other layout schemes needing such adjustments to <code>overflow</code> and the containing block hierarchy already exists within CSS21 itself:
+</p>
+<ul>
+<li class="level1"><div class="li"> Bug 15381 - Incorrect “Applies To” line for &#039;overflow&#039; property (Error in resolution for Issue 120) - <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15381" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15381" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=15381</a></div>
+</li>
+<li class="level1"><div class="li"> Bug 15686 - Containing block for internal tables elements should be table not table wrapper (Error in resolution for Issue 120) - <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15686" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15686" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=15686</a></div>
+</li>
+</ul>
+
+<p>
+Both these issues arose through an oversight when introducing the terms “block container” etc, namely that table boxes were overlooked.  This illustrates the special-casing that <abbr title="specification">spec</abbr> editors must remember to perform in individual layout specs if the problem is not solved more generally.
+</p>
+
+</div>
+
+<h4 id="approach">Approach</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> Define the concept of a “formatting context”.  (Alternative possibility: redefine “block formatting context” to not only apply to blocks.  See Bug 17121 - Desire to introduce the concept of a “formatting context” for forwards compatibility - <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=17121" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=17121" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=17121</a> )</div>
+</li>
+<li class="level1"><div class="li"> Change the definition of <code>overflow</code></div>
+</li>
+<li class="level1"><div class="li"> Change the containing block hierarchy (optional addition to proposal)</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="proposal">Proposal</h4>
+<div class="level4">
+
+</div>
+
+<h5 id="formatting-context">Formatting context</h5>
+<div class="level5">
+
+<p>
+In 9.4 (Normal flow), replace:
+</p>
+<pre class="code"> # Boxes in the normal flow belong to a formatting context, which may
+ # be block or inline, but not both simultaneously. Block-level boxes
+ # participate in a block formatting context. Inline-level boxes
+ # participate in an inline formatting context.</pre>
+
+<p>
+with:
+</p>
+<pre class="code"> | Boxes in the normal flow belong to a formatting context, which in
+ | CSS21 may be block, inline or table. In future levels of CSS, other
+ | types of formatting context will be introduced. Block-level boxes
+ | participate in a block formatting context. Inline-level boxes
+ | participate in an inline formatting context. Table formatting
+ | contexts are described in the chapter on _tables_.</pre>
+
+<p>
+In 17.4 (Tables in the visual formatting model), replace:
+</p>
+<pre class="code"> # [...] The table wrapper box establishes a block formatting context.
+ # [...]</pre>
+
+<p>
+with:
+</p>
+<pre class="code"> | [...] The table wrapper box establishes a block formatting context,
+ | and the table box establishes a table formatting context. [...]</pre>
+
+<p>
+In 17.5 (Visual layout of table contents), replace:
+</p>
+<pre class="code"> # Internal table elements generate rectangular boxes with content and
+ # borders. Cells have padding as well. Internal table elements do not
+ # have margins.</pre>
+
+<p>
+with:
+</p>
+<pre class="code"> | Internal table elements generate rectangular boxes which
+ | participate in the table formatting context established by the
+ | table box. These boxes have content and borders, and cells have
+ | padding as well. Internal table elements do not have margins.</pre>
+
+</div>
+
+<h5 id="overflow">&#039;&#039;overflow&#039;&#039;</h5>
+<div class="level5">
+
+<p>
+In 11.1.1 (Overflow), replace:
+</p>
+<pre class="code"> # Applies to: block containers</pre>
+
+<p>
+with:
+</p>
+<pre class="code"> | Applies to: block containers and boxes that establish a formatting context</pre>
+
+</div>
+
+<h5 id="containing-block-hierarchy-optional-addition-to-proposal">Containing block hierarchy (optional addition to proposal)</h5>
+<div class="level5">
+
+<p>
+(This has neither been reviewed nor discussed on the public mailing list.)
+</p>
+
+<p>
+In 10.1 (Definition of “containing block”), replace:
+</p>
+<pre class="code"> # 2. For other elements, if the element&#039;s position is &#039;relative&#039; or
+ #    &#039;static&#039;, the containing block is formed by the content edge of
+ #    the nearest block container ancestor box. </pre>
+
+<p>
+with:
+</p>
+<pre class="code"> | 2. For other elements, if the element&#039;s position is &#039;relative&#039; or
+ |    &#039;static&#039;, the containing block is formed by the content edge of
+ |    the nearest ancestor box that is a block container or which
+ |    establishes a formatting context.</pre>
+
+</div>
+
+<h4 id="links-to-more-info">Links to More Info</h4>
+<div class="level4">
+<ol>
+<li class="level1"><div class="li"> Thread start: <a href="http://lists.w3.org/Archives/Public/www-style/2012May/0438.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/0438.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0438.html</a></div>
+</li>
+<li class="level1"><div class="li"> Bug 17122 - “Applies To” line for &#039;overflow&#039; property hinders forwards-compatibility - <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=17122" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=17122" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=17122</a></div>
+</li>
+<li class="level1"><div class="li"> Resolution: <a href="http://lists.w3.org/Archives/Public/www-style/2012Jun/0475.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jun/0475.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Jun/0475.html</a> , <a href="http://lists.w3.org/Archives/Public/www-style/2012Jun/0656.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jun/0656.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Jun/0656.html</a></div>
+</li>
+<li class="level1"><div class="li"> Call for Censensus on additional clarifying text: <a href="http://lists.w3.org/Archives/Public/www-style/2012Jul/0342.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jul/0342.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Jul/0342.html</a></div>
+</li>
+</ol>
+
+</div>
+</div>
+</body>
+</html>

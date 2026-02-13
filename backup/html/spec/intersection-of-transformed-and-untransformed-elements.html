@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:intersection-of-transformed-and-untransformed-elements</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,intersection-of-transformed-and-untransformed-elements"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/intersection-of-transformed-and-untransformed-elements?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/intersection-of-transformed-and-untransformed-elements"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/intersection-of-transformed-and-untransformed-elements"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/intersection-of-transformed-and-untransformed-elements"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:intersection-of-transformed-and-untransformed-elements","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#rendering-order-of-transformed-and-untransformed-elements">Rendering order of transformed and untransformed elements</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#summary">Summary</a></div></li>
+<li class="level3"><div class="li"><a href="#example-1">Example 1</a></div></li>
+<li class="level3"><div class="li"><a href="#example-2">Example 2</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="rendering-order-of-transformed-and-untransformed-elements">Rendering order of transformed and untransformed elements</h2>
+<div class="level2">
+
+<p>
+<a href="http://dev.w3.org/csswg/css-transforms/#3d-rendering-contexts" class="urlextern" title="http://dev.w3.org/csswg/css-transforms/#3d-rendering-contexts" rel="ugc nofollow">http://dev.w3.org/csswg/css-transforms/#3d-rendering-contexts</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Rendering order of transformed and untransformed elements&quot;,&quot;hid&quot;:&quot;rendering-order-of-transformed-and-untransformed-elements&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-133&quot;} -->
+<h3 class="sectionedit2" id="summary">Summary</h3>
+<div class="level3">
+
+<p>
+What&#039;s the rendering order of transformed and untransformed elements in a 3D rendering context? The <abbr title="specification">spec</abbr> currently describes a model that matches z-order rendering (transforms with negative z-offsets push you behind the content and untransformed children of the enclosing flattening element).
+</p>
+
+<p>
+However, this will require UAs to potentially allocate twice as much texture memory for flattening element rendering (one texture for background and borders, another for content and untransformed descendants).
+</p>
+
+<p>
+This layering order has implications for intersection between transformed and untransformed content (Example 2). The proposed text implies intersection, but UAs currently don&#039;t do that. [Firefox and Chrome don&#039;t seem to implement intersection at all.]
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Summary&quot;,&quot;hid&quot;:&quot;summary&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;134-910&quot;} -->
+<h3 class="sectionedit3" id="example-1">Example 1</h3>
+<div class="level3">
+
+<p>
+<a href="http://smfr.org/css/transforms/rendering-order.html" class="urlextern" title="http://smfr.org/css/transforms/rendering-order.html" rel="ugc nofollow">http://smfr.org/css/transforms/rendering-order.html</a>
+</p>
+
+</div>
+
+<h4 id="proposed-rendering">Proposed rendering</h4>
+<div class="level4">
+
+<p>
+Current (2014-10-25) / Alternate (<a href="http://lists.w3.org/Archives/Public/www-style/2014Oct/0483.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2014Oct/0483.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2014Oct/0483.html</a>)
+</p>
+
+<p>
+<a href="/lib/exe/fetch.php?cache=nocache&amp;tok=0612f2&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fproposed.png" class="media" title="http://smfr.org/css/transforms/render-order-images/proposed.png"><img src="/lib/exe/fetch.php?cache=nocache&amp;tok=0612f2&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fproposed.png" class="medialeft" loading="lazy" alt="" /></a> <a href="/lib/exe/fetch.php?cache=nocache&amp;tok=f0689c&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fproposed2.png" class="media" title="http://smfr.org/css/transforms/render-order-images/proposed2.png"><img src="/lib/exe/fetch.php?cache=nocache&amp;tok=f0689c&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fproposed2.png" class="medialeft" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+
+<h4 id="current-renderings">Current renderings</h4>
+<div class="level4">
+
+<p>
+WebKit/Chrome/Firefox:
+</p>
+
+<p>
+<a href="/lib/exe/fetch.php?cache=nocache&amp;tok=697c68&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fwebkit.png" class="media" title="http://smfr.org/css/transforms/render-order-images/webkit.png"><img src="/lib/exe/fetch.php?cache=nocache&amp;tok=697c68&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fwebkit.png" class="medialeft" loading="lazy" alt="" /></a> <a href="/lib/exe/fetch.php?cache=nocache&amp;tok=bb0e23&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fchrome.png" class="media" title="http://smfr.org/css/transforms/render-order-images/chrome.png"><img src="/lib/exe/fetch.php?cache=nocache&amp;tok=bb0e23&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Fchrome.png" class="medialeft" loading="lazy" alt="" /></a> <a href="/lib/exe/fetch.php?cache=nocache&amp;tok=226488&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Ffirefox.png" class="media" title="http://smfr.org/css/transforms/render-order-images/firefox.png"><img src="/lib/exe/fetch.php?cache=nocache&amp;tok=226488&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Frender-order-images%2Ffirefox.png" class="medialeft" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Example 1&quot;,&quot;hid&quot;:&quot;example-1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;911-1546&quot;} -->
+<h3 class="sectionedit4" id="example-2">Example 2</h3>
+<div class="level3">
+
+<p>
+<a href="http://smfr.org/css/transforms/parent-intersection.html" class="urlextern" title="http://smfr.org/css/transforms/parent-intersection.html" rel="ugc nofollow">http://smfr.org/css/transforms/parent-intersection.html</a>
+</p>
+
+</div>
+
+<h4 id="proposed-rendering1">Proposed rendering</h4>
+<div class="level4">
+
+<p>
+<a href="/lib/exe/fetch.php?cache=nocache&amp;tok=460533&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Fintersection-images%2Fproposed.png" class="media" title="http://smfr.org/css/transforms/intersection-images/proposed.png"><img src="/lib/exe/fetch.php?cache=nocache&amp;tok=460533&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Fintersection-images%2Fproposed.png" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+
+<h4 id="current-renderings1">Current renderings</h4>
+<div class="level4">
+
+<p>
+WebKit, Firefox, Chrome:
+</p>
+
+<p>
+<a href="/lib/exe/fetch.php?cache=nocache&amp;tok=3a9d8e&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Fintersection-images%2Fcurrent.png" class="media" title="http://smfr.org/css/transforms/intersection-images/current.png"><img src="/lib/exe/fetch.php?cache=nocache&amp;tok=3a9d8e&amp;media=http%3A%2F%2Fsmfr.org%2Fcss%2Ftransforms%2Fintersection-images%2Fcurrent.png" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Example 2&quot;,&quot;hid&quot;:&quot;example-2&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1547-&quot;} --></div>
+</body>
+</html>

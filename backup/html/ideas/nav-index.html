@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:nav-index</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,nav-index"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/nav-index?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/nav-index"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/nav-index"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/nav-index"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:nav-index","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#improving-tab-navigation">Improving Tab Navigation</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#external-issues-to-be-incorporated">External Issues To Be Incorporated</a></div></li>
+<li class="level2"><div class="li"><a href="#should-html-specify-something">Should HTML specify something</a></div></li>
+<li class="level2"><div class="li"><a href="#html-or-css-or-both">HTML or CSS or both</a></div></li>
+<li class="level2"><div class="li"><a href="#within-a-dialog-and-browsing-context">within a dialog and browsing context</a></div></li>
+<li class="level2"><div class="li"><a href="#contextual-scoping">contextual scoping</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="improving-tab-navigation">Improving Tab Navigation</h1>
+<div class="level1">
+
+<p>
+There have been a number of concerns raised with the current &#039;nav-index&#039; property. This page is to document them and the resulting discussions, with the aim of addressing these issues in a future revision of the UI module.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Improving Tab Navigation&quot;,&quot;hid&quot;:&quot;improving-tab-navigation&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-264&quot;} -->
+<h2 class="sectionedit2" id="external-issues-to-be-incorporated">External Issues To Be Incorporated</h2>
+<div class="level2">
+
+<p>
+Extract issues from these and document here as subsections explicitly:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Jun/0479.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jun/0479.html" rel="ugc nofollow">Visual vs. logical ordering switch</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0712.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0712.html" rel="ugc nofollow">Handling HTML5&#039;s new 0 and -1 behaviors</a></div>
+</li>
+<li class="level1"><div class="li"> Scoping tab navigation indices, so that it can be used in complex pages.</div>
+</li>
+</ul>
+
+<p>
+More issues:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/wai-xtech/2011Nov/0034.html" class="urlextern" title="http://lists.w3.org/Archives/Public/wai-xtech/2011Nov/0034.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/wai-xtech/2011Nov/0034.html</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/wai-xtech/2011Nov/0035.html" class="urlextern" title="http://lists.w3.org/Archives/Public/wai-xtech/2011Nov/0035.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/wai-xtech/2011Nov/0035.html</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/thread.html#msg440" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/thread.html#msg440" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/thread.html#msg440</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;External Issues To Be Incorporated&quot;,&quot;hid&quot;:&quot;external-issues-to-be-incorporated&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;265-906&quot;} -->
+<h2 class="sectionedit3" id="should-html-specify-something">Should HTML specify something</h2>
+<div class="level2">
+
+<p>
+<abbr title="HyperText Markup Language">HTML</abbr> has the tabindex attribute (with various levels of browser support) which has been specified there to some extent:
+* <a href="http://www.whatwg.org/specs/web-apps/current-work/#sequential-focus-navigation" class="urlextern" title="http://www.whatwg.org/specs/web-apps/current-work/#sequential-focus-navigation" rel="ugc nofollow">http://www.whatwg.org/specs/web-apps/current-work/#sequential-focus-navigation</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Should HTML specify something&quot;,&quot;hid&quot;:&quot;should-html-specify-something&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;907-1150&quot;} -->
+<h2 class="sectionedit4" id="html-or-css-or-both">HTML or CSS or both</h2>
+<div class="level2">
+
+<p>
+Does nav-index belong in <abbr title="HyperText Markup Language">HTML</abbr> or <abbr title="Cascading Style Sheets">CSS</abbr> or both?
+</p>
+
+<p>
+Current thinking: likely both.
+</p>
+
+<p>
+<abbr title="HyperText Markup Language">HTML</abbr> already has tabindex (see previous).
+</p>
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> should specify nav-index because:
+</p>
+<ul>
+<li class="level1"><div class="li"> CSS3-UI already specifies directional nav-* properties</div>
+</li>
+<li class="level1"><div class="li"> Any style sheet that explicitly specifies the 2 dimensional directional nav-* properties will likely want to also explicitly specify sequential navigation order as well.</div>
+</li>
+<li class="level1 node"><div class="li"> Keeping both sequential and directional nav-* in the same style sheet will help them stay “in sync” across site changes etc.</div>
+<ul>
+<li class="level2"><div class="li"> Or rather, having to do them separately in <abbr title="HyperText Markup Language">HTML</abbr> vs <abbr title="Cascading Style Sheets">CSS</abbr> will likely cause them to get out of sync.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+However, nav-index was in a CSS3-UI CR draft for MANY years and there was no implementation.
+</p>
+
+<p>
+Thus only when there is a strong demonstration of implementer interest (2+ commitment to implement) should we consider adding it to CSS4-UI.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;HTML or CSS or both&quot;,&quot;hid&quot;:&quot;html-or-css-or-both&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1151-2045&quot;} -->
+<h2 class="sectionedit5" id="within-a-dialog-and-browsing-context">within a dialog and browsing context</h2>
+<div class="level2">
+
+<p>
+We should define how to pick the next/previous element in sequential focus navigation, to make sure it&#039;s clear that it stays within a dialog and browsing context.
+</p>
+
+<p>
+More details and follow-up:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=24719" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=24719" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=24719</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;within a dialog and browsing context&quot;,&quot;hid&quot;:&quot;within-a-dialog-and-browsing-context&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2046-2344&quot;} -->
+<h2 class="sectionedit6" id="contextual-scoping">contextual scoping</h2>
+<div class="level2">
+
+<p>
+Need contextual scoping for sequential focus navigation.
+</p>
+
+<p>
+More details and follow-up:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=23960" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=23960" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=23960</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/thread.html#msg441" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/thread.html#msg441" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/thread.html#msg441</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;contextual scoping&quot;,&quot;hid&quot;:&quot;contextual-scoping&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;2345-&quot;} --></div>
+</body>
+</html>

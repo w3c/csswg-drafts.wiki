@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-writing-modes</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-writing-modes"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-writing-modes?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-writing-modes"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-writing-modes"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-writing-modes"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css3-writing-modes","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-writing-modes-level-3">CSS Writing Modes Level 3</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#data-table">Data Table</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#general-categories-without-exceptions">General Categories Without Exceptions</a></div></li>
+<li class="level3"><div class="li"><a href="#latin-1">Latin-1</a></div></li>
+<li class="level3"><div class="li"><a href="#general-punctuation">General Punctuation</a></div></li>
+<li class="level3"><div class="li"><a href="#arrows-and-box-drawing">Arrows and Box Drawing</a></div></li>
+<li class="level3"><div class="li"><a href="#special-numbers">Special numbers</a></div></li>
+<li class="level3"><div class="li"><a href="#all-other-symbols-so">All Other Symbols (So)</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css-writing-modes-level-3">CSS Writing Modes Level 3</h1>
+<div class="level1">
+
+<p>
+The biggest issue is the default text-orientation of common symbols and punctuation, so here&#039;s a table to start figuring it all out. :)
+</p>
+<div class="table sectionedit2"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Orientation Code</th><th class="col1">Meaning</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<td class="col0">U</td><td class="col1">always upright</td>
+	</tr>
+	<tr class="row2">
+		<td class="col0">S</td><td class="col1">always sideways</td>
+	</tr>
+	<tr class="row3">
+		<td class="col0">G</td><td class="col1">upright with alt glyph, else fallback to sideways</td>
+	</tr>
+	<tr class="row4">
+		<td class="col0">?</td><td class="col1">unknown, please fill in</td>
+	</tr>
+	<tr class="row5">
+		<td class="col0">[1]</td><td class="col1">Special Behavior #1 (see notes below table)</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;179-376&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Writing Modes Level 3&quot;,&quot;hid&quot;:&quot;css-writing-modes-level-3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-377&quot;} -->
+<h2 class="sectionedit3" id="data-table">Data Table</h2>
+<div class="level2">
+<div class="plugin_note noteclassic">If a column has different behavior for Japanese and Chinese, then write both with a slash: Ja/Zh.
+
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Data Table&quot;,&quot;hid&quot;:&quot;data-table&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;378-515&quot;} -->
+<h3 class="sectionedit4" id="general-categories-without-exceptions">General Categories Without Exceptions</h3>
+<div class="level3">
+
+<p>
+Name	CatCode	Char	CSSWG	Unicode	AH	InDesign	MSFT	Vrt2	Notes
+</p>
+
+<p>
+Currency Symbols	Sc	$£€	S	?	?	?	?	?	Except Fullwidth = Upright
+Math Symbols	Sm	+	S	?	?	?	?	?	Except Fullwidth = Upright
+Modifier Symbols	Sk	¸˦῁	S	?	?	?	?	?	
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General Categories Without Exceptions&quot;,&quot;hid&quot;:&quot;general-categories-without-exceptions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;516-791&quot;} -->
+<h3 class="sectionedit5" id="latin-1">Latin-1</h3>
+<div class="level3">
+
+<p>
+Name	Codepoint	Char	CSSWG	Unicode	AH	InDesign	MSFT	Vrt2	Notes
+</p>
+
+<p>
+Exclamation Mark	U+0021	!	S	?	?	?	?	?	Has fullwidth variant
+Middle Dot	U+00B7	⋅	[1]	?	?	?	?	?	Sideways in Japanese, Upright in Chinese
+</p>
+
+</div>
+
+<h4 id="notes">Notes</h4>
+<div class="level4">
+
+<p>
+[1] <strong>U</strong> if <code>lang=zh</code>, else <strong>S</strong>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Latin-1&quot;,&quot;hid&quot;:&quot;latin-1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;792-1065&quot;} -->
+<h3 class="sectionedit6" id="general-punctuation">General Punctuation</h3>
+<div class="level3">
+<pre class="code">U+2016 ( ‖ ) DOUBLE VERTICAL LINE                    U
+U+2017 ( ‗ ) DOUBLE LOW LINE                         U
+U+2020 ( † ) DAGGER                                  U
+U+2021 ( ‡ ) DOUBLE DAGGER                           U
+U+2022 ( • ) BULLET                                  U
+U+2023 ( ‣ ) TRIANGULAR BULLET                       U
+U+2024 ( ․ ) ONE DOT LEADER                          s
+U+2025 ( ‥ ) TWO DOT LEADER                          s
+U+2026 ( … ) HORIZONTAL ELLIPSIS                     s
+U+2027 ( ‧ ) HYPHENATION POINT
+U+2030 ( ‰ ) PER MILLE SIGN                          c
+U+2031 ( ‱ ) PER TEN THOUSAND SIGN                   c
+U+2032 ( ′ ) PRIME                                   c
+U+2033 ( ″ ) DOUBLE PRIME                            c
+U+2034 ( ‴ ) TRIPLE PRIME                            c
+U+2035 ( ‵ ) REVERSED PRIME                          c
+U+2036 ( ‶ ) REVERSED DOUBLE PRIME                   c
+U+2037 ( ‷ ) REVERSED TRIPLE PRIME                   c
+U+2038 ( ‸ ) CARET                                   S
+U+203B ( ※ ) REFERENCE MARK                         S
+U+203D ( ‽ ) INTERROBANG                             U
+U+203E ( ‾ ) OVERLINE                                S
+U+2041 ( ⁁ ) CARET INSERTION POINT                   S
+U+2042 ( ⁂ ) ASTERISM                                S
+U+2043 ( ⁃ ) HYPHEN BULLET                           S
+U+204A ( ⁊ ) TIRONIAN SIGN ET                        S
+U+204B ( ⁋ ) REVERSED PILCROW SIGN                   S
+U+204C ( ⁌ ) BLACK LEFTWARDS BULLET                  S
+U+204D ( ⁍ ) BLACK RIGHTWARDS BULLET                 S
+U+204E ( ⁎ ) LOW ASTERISK                            S
+U+204F ( ⁏ ) REVERSED SEMICOLON                      S
+U+2050 ( ⁐ ) CLOSE UP                                S
+U+2051 ( ⁑ ) TWO ASTERISKS ALIGNED VERTICALLY        S
+U+2053 ( ⁓ ) SWUNG DASH                              S
+U+2055 ( ⁕ ) FLOWER PUNCTUATION MARK                 S
+U+2057 ( ⁗ ) QUADRUPLE PRIME                         c
+
+# General Punctuation — Double punctuation for vertical text
+U+203C ( ‼ ) DOUBLE EXCLAMATION MARK                 U
+U+2047 ( ⁇ ) DOUBLE QUESTION MARK                    U
+U+2048 ( ⁈ ) QUESTION EXCLAMATION MARK               U
+U+2049 ( ⁉ ) EXCLAMATION QUESTION MARK               U
+
+# General Punctuation — Archaic punctuation
+U+2056 ( ⁖ ) THREE DOT PUNCTUATION                   S
+U+2058 ( ⁘ ) FOUR DOT PUNCTUATION                    S
+U+2059 ( ⁙ ) FIVE DOT PUNCTUATION                    S
+U+205A ( ⁚ ) TWO DOT PUNCTUATION                     S
+U+205B ( ⁛ ) FOUR DOT MARK                           S
+U+205C ( ⁜ ) DOTTED CROSS                            S
+U+205D ( ⁝ ) TRICOLON                                S
+U+205E ( ⁞ ) VERTICAL FOUR DOTS                      S
+
+# Supplemental Punctuation — Dictionary punctuation
+U+2E1B ( ⸛ ) TILDE WITH RING ABOVE
+U+2E1E ( ⸞ ) TILDE WITH DOT ABOVE
+U+2E1F ( ⸟ ) TILDE WITH DOT BELOW
+
+# Supplemental Punctuation — Archaic punctuation
+U+2E2A ( ⸪ ) TWO DOTS OVER ONE DOT PUNCTUATION
+U+2E2B ( ⸫ ) ONE DOT OVER TWO DOTS PUNCTUATION
+U+2E2C ( ⸬ ) SQUARED FOUR DOT PUNCTUATION
+U+2E2D ( ⸭ ) FIVE DOT MARK
+U+2E2E ( ⸮ ) REVERSED QUESTION MARK
+U+2E30 ( ⸰ ) RING POINT
+U+2E31 ( ⸱ ) WORD SEPARATOR MIDDLE DOT</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General Punctuation&quot;,&quot;hid&quot;:&quot;general-punctuation&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1066-4480&quot;} -->
+<h3 class="sectionedit7" id="arrows-and-box-drawing">Arrows and Box Drawing</h3>
+<div class="level3">
+
+<p>
+U+2190–U+21FF, U+261A–U+261F, U+2B00–U+2B11, U+2B45–U+2B46, U+2794–U+27BE
+</p>
+
+<p>
+U+2500–U+257F, U+2580–U+259F
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Arrows and Box Drawing&quot;,&quot;hid&quot;:&quot;arrows-and-box-drawing&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;4481-4637&quot;} -->
+<h3 class="sectionedit8" id="special-numbers">Special numbers</h3>
+<div class="level3">
+
+<p>
+U+00B2, U+00B3, U+00B9, U+20070, U+2074–U+2079, U+2080–U+2089, U+00BC–U+00BE, U+2150–U+215F, U+2189
+</p>
+
+<p>
+Anything else in No category?
+</p>
+
+<p>
+<strong>Unicode Error</strong>* Aegean numbers U+10107–U+10133 and North Indic fractions U+A830–U+A835 will be in ScriptExtensions.txt in Unicode 6.1, and therefore not Common, and therefore Sideways.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Special numbers&quot;,&quot;hid&quot;:&quot;special-numbers&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;4638-4998&quot;} -->
+<h3 class="sectionedit9" id="all-other-symbols-so">All Other Symbols (So)</h3>
+<div class="level3">
+
+<p>
+…
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;All Other Symbols (So)&quot;,&quot;hid&quot;:&quot;all-other-symbols-so&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;4999-&quot;} --></div>
+</body>
+</html>

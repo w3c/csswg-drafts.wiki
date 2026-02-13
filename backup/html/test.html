@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns="/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test"/>
+<link rel="canonical" href="https://wiki.csswg.org/test"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='';var JSINFO = {"id":"test","namespace":"","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#testing">Testing</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#contributing">Contributing</a></div></li>
+<li class="level2"><div class="li"><a href="#infrastructure">Infrastructure</a></div></li>
+<li class="level2"><div class="li"><a href="#test-suite-pages">Test Suite Pages</a></div></li>
+<li class="level2"><div class="li"><a href="#test-suite-pages-in-development">Test Suite Pages (in development)</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="testing">Testing</h1>
+<div class="level1">
+
+<p>
+Our conformance test suites: how to run them, known bugs, and how to contribute.
+</p>
+<div class="plugin_note noteclassic">The tests are maintained in the <a href="https://github.com/w3c/web-platform-tests" class="urlextern" title="https://github.com/w3c/web-platform-tests" rel="ugc nofollow">web-platform-tests</a> <a href="https://git-scm.com/" class="urlextern" title="https://git-scm.com/" rel="ugc nofollow">Git</a> repository, mostly in the <code>css</code> subdirectory.
+
+</div>
+<p>
+Test suite and test case discussion takes place primarily in <a href="https://github.com/w3c/web-platform-tests/issues" class="urlextern" title="https://github.com/w3c/web-platform-tests/issues" rel="ugc nofollow">GitHub issues</a>, with policy matters occasionally discussed on the <a href="http://lists.w3.org/Archives/Public/public-test-infra/" class="urlextern" title="http://lists.w3.org/Archives/Public/public-test-infra/" rel="ugc nofollow">public-test-infra mailing list</a>. The <a href="/tools/irc" class="wikilink1" title="tools:irc" data-wiki-id="tools:irc">#testing channel</a> on irc.w3.org:6665 is also available for discussion, and is recommended for anything where a quick response is desirable. The <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/" rel="ugc nofollow">public-css-testsuite mailing list</a> exists for <abbr title="Cascading Style Sheets">CSS</abbr>-specific discussion, excluding any policy matters around the repository, primarily tooling maintained by the <abbr title="Cascading Style Sheets">CSS</abbr> WG (i.e., the <abbr title="Cascading Style Sheets">CSS</abbr> testsuites&#039; build system and the <abbr title="Cascading Style Sheets">CSS</abbr> test harness).
+</p>
+
+<p>
+If this is your first time working with Web Platform Test, see this introduction and tutorial:
+</p>
+<ul>
+<li class="level1"><div class="li"> 2017-12-10 <a href="https://24ways.org/2017/testing-the-web-platform/" class="urlextern" title="https://24ways.org/2017/testing-the-web-platform/" rel="ugc nofollow">https://24ways.org/2017/testing-the-web-platform/</a> by Rachel Andrew</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Testing&quot;,&quot;hid&quot;:&quot;testing&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-1199&quot;} -->
+<h2 class="sectionedit2" id="contributing">Contributing</h2>
+<div class="level2">
+
+<p>
+If you want to contribute to <abbr title="Cascading Style Sheets">CSS</abbr> Tests:
+</p>
+<ul>
+<li class="level1"><div class="li"> General questions: Ask in #css in <abbr title="World Wide Web Consortium">W3C</abbr> <abbr title="Internet Relay Chat">IRC</abbr></div>
+</li>
+<li class="level1"><div class="li"> Problem with a test file: File an issue in <a href="https://github.com/w3c/web-platform-tests" class="urlextern" title="https://github.com/w3c/web-platform-tests" rel="ugc nofollow">https://github.com/w3c/web-platform-tests</a></div>
+</li>
+<li class="level1"><div class="li"> Contributing a new test file: Ask in #css in <abbr title="World Wide Web Consortium">W3C</abbr> <abbr title="Internet Relay Chat">IRC</abbr></div>
+</li>
+</ul>
+<hr />
+
+<p>
+The entire rest of this “Contributing” section below is double-obsolete, all the pages linked to say their own content is “ This page has been deprecated and is no longer being maintained.”, and then link to the apparently unmaintained (or so opaque it&#039;s hard to tell, including where to give feedback) testthewebforward.org/docs.
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="/test/faq" class="wikilink1" title="test:faq" data-wiki-id="test:faq">Frequently Asked Questions</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/fonts" class="wikilink1" title="test:fonts" data-wiki-id="test:fonts">Installing Fonts for CSS Testing</a> (required for running <abbr title="Cascading Style Sheets">CSS</abbr> tests)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/css2.1/contribute" class="wikilink1" title="test:css2.1:contribute" data-wiki-id="test:css2.1:contribute">How to Contribute</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/format" class="wikilink1" title="test:format" data-wiki-id="test:format">Format Template and Guidelines</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/reftest" class="wikilink1" title="test:reftest" data-wiki-id="test:reftest">Writing Reftests</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/scripttest" class="wikilink1" title="test:scripttest" data-wiki-id="test:scripttest">Writing Script Tests</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/review" class="wikilink1" title="test:review" data-wiki-id="test:review">Review Process</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/oversight" class="wikilink1" title="test:oversight" data-wiki-id="test:oversight">Test Suite Oversight and Governance</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/implementation-report" class="wikilink1" title="test:implementation-report" data-wiki-id="test:implementation-report">Implementation Report Format</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://fantasai.inkedblade.net/style/tests/about/css21ts/" class="urlextern" title="http://fantasai.inkedblade.net/style/tests/about/css21ts/" rel="ugc nofollow">Slideshow Overview</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Contributing&quot;,&quot;hid&quot;:&quot;contributing&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1200-2322&quot;} -->
+<h2 class="sectionedit3" id="infrastructure">Infrastructure</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <a href="https://hg.csswg.org/" class="urlextern" title="https://hg.csswg.org/" rel="ugc nofollow">CSSWG Test Suite Mercurial server</a> (obsolete, now part of web platform tests)</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://github.com/w3c/csswg-test" class="urlextern" title="https://github.com/w3c/csswg-test" rel="ugc nofollow">CSSWG Test Suite Github Mirror</a> (obsolete, now part of web platform tests)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/pullrequests" class="wikilink1" title="test:pullrequests" data-wiki-id="test:pullrequests">Merging Pull Requests</a> (obsolete, now part of web platform tests)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/css2.1/harness" class="wikilink1" title="test:css2.1:harness" data-wiki-id="test:css2.1:harness">Build System Documentation</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/harness" class="wikilink1" title="test:harness" data-wiki-id="test:harness">Browseable Test Harness</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/review-system" class="wikilink1" title="test:review-system" data-wiki-id="test:review-system">Submission and Review Tracker Planning</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/build-system" class="wikilink1" title="test:build-system" data-wiki-id="test:build-system">Build System Planning</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Infrastructure&quot;,&quot;hid&quot;:&quot;infrastructure&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;2323-2879&quot;} -->
+<h2 class="sectionedit4" id="test-suite-pages">Test Suite Pages</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/Style/CSS/Test/" class="urlextern" title="http://www.w3.org/Style/CSS/Test/" rel="ugc nofollow">Official W3C CSS Test Suites</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/css2.1" class="wikilink1" title="test:css2.1" data-wiki-id="test:css2.1">CSS2.1 Conformance Test Suite Wiki</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/paged-media" class="wikilink1" title="test:paged-media" data-wiki-id="test:paged-media">Paged Media Level 3 Conformance Test Suite Wiki</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Test Suite Pages&quot;,&quot;hid&quot;:&quot;test-suite-pages&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2880-3109&quot;} -->
+<h2 class="sectionedit5" id="test-suite-pages-in-development">Test Suite Pages (in development)</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <a href="/test/css3.0" class="wikilink1" title="test:css3.0" data-wiki-id="test:css3.0">CSS3 Test Suite Pages</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/css-writing-modes-3" class="wikilink1" title="test:css-writing-modes-3" data-wiki-id="test:css-writing-modes-3">CSS3 Testing Writing Modes Page (november 2014)</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Test Suite Pages (in development)&quot;,&quot;hid&quot;:&quot;test-suite-pages-in-development&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;3110-&quot;} --></div>
+</body>
+</html>

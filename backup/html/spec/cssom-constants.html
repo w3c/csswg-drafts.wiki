@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:cssom-constants</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,cssom-constants"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/cssom-constants?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/cssom-constants"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/cssom-constants"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/cssom-constants"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:cssom-constants","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="cssom-constants">CSSOM Constants</h1>
+<div class="level1">
+
+<p>
+This page previously listed the CSSRule constants, used to identify which rule a given <code>CSSRule.type</code> integer was associated with. It was intended to help with coordinating new integer additions across specifications.
+</p>
+
+<p>
+As the <code>.type</code> attribute is now deprecated and no new values will be minted for it (and all existing values have been inlined into the CSSOM <abbr title="specification">spec</abbr>), this page has been tombstoned. All new at-rules just return <code>0</code> for the attribute, and do not define constants on <code>CSSRule</code>.
+</p>
+
+<p>
+(If you&#039;re trying to identify which rule a given CSSRule-subclass object is, check <code>rule.constructor.name</code>, which returns the class name as a string.)
+</p>
+
+</div>
+</div>
+</body>
+</html>

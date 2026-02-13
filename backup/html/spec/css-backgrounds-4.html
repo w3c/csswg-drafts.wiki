@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css-backgrounds-4</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css-backgrounds-4"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css-backgrounds-4?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css-backgrounds-4"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css-backgrounds-4"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css-backgrounds-4"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css-backgrounds-4","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="css-backgrounds-and-borders-level-4">CSS Backgrounds and Borders Level 4</h1>
+<div class="level1">
+
+<p>
+This page is a scratchspace for recording issues and ideas for <abbr title="Cascading Style Sheets">CSS</abbr> Backgrounds and Borders Level 4.
+Send any formal proposals to www-style.
+</p>
+
+<p>
+Notes on issues that ultimately need a more formal description:
+</p>
+
+</div>
+
+<h5 id="border-image">border-image</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Can’t handle cases like <a href="http://dabblet.com/gist/55b5f131c45702a55684" class="urlextern" title="http://dabblet.com/gist/55b5f131c45702a55684" rel="ugc nofollow">http://dabblet.com/gist/55b5f131c45702a55684</a> where the border is a continuous image (perhaps should be solved with a way to <em>subtract</em> areas in background-clip? Maybe something like background-clip: border-box / padding-box; ?)</div>
+</li>
+<li class="level1"><div class="li"> Cases like <a href="http://dabblet.com/gist/0f6900d370f55ec9c975" class="urlextern" title="http://dabblet.com/gist/0f6900d370f55ec9c975" rel="ugc nofollow">http://dabblet.com/gist/0f6900d370f55ec9c975</a> are solved suboptimally (no ems supported in border-image-slice, need to match border-width with border-image-slice etc)</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="border-radius">border-radius</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Logical properties (e.g. <code>border-start-end-radius</code>)</div>
+</li>
+<li class="level1"><div class="li"> Side shorthands (e.g. <code>border-top-radius</code>, <code>border-right-radius</code> etc)</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="corner-shape">corner-shape</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Custom corner shapes? How?</div>
+</li>
+<li class="level1"><div class="li"> corners shorthand for corner-shape &amp; border-radius, to avoid clumsy fallback</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="border-clip">border-clip</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Current syntax is confusing. Need to make a list of use cases we need to address and come up with a better syntax.</div>
+</li>
+</ul>
+
+</div>
+</div>
+</body>
+</html>

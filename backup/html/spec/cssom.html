@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:cssom</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,cssom"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/cssom?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/cssom"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/cssom"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/cssom"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:cssom","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-object-model">CSS Object Model</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#general-to-do">General To Do</a></div></li>
+<li class="level2"><div class="li"><a href="#changes">Changes</a></div></li>
+<li class="level2"><div class="li"><a href="#author-requests">Author Requests</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#new-value-based-om">new value based om</a></div></li>
+<li class="level3"><div class="li"><a href="#variants-of-computed-style">variants of computed style</a></div></li>
+<li class="level3"><div class="li"><a href="#set-of-matched-rules-for-an-element">set of matched rules for an element</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css-object-model">CSS Object Model</h1>
+<div class="level1">
+
+<p>
+Editor&#039;s draft: <a href="http://dev.w3.org/csswg/cssom/" class="urlextern" title="http://dev.w3.org/csswg/cssom/" rel="ugc nofollow">http://dev.w3.org/csswg/cssom/</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Object Model&quot;,&quot;hid&quot;:&quot;css-object-model&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-80&quot;} -->
+<h2 class="sectionedit2" id="general-to-do">General To Do</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> CSSOM needs to define how Link:, &lt;?xml-stylesheet?&gt;, &lt;link rel=stylesheet&gt;, and &lt;style&gt; interact with the fetching algorithm, the event loop, and the parsers from HTML5.</div>
+</li>
+<li class="level1"><div class="li"> &lt;?xml-stylesheet?&gt; could do with a rewrite for integration with CSSOM; do &#039;load&#039; and &#039;error&#039; events fire on it?</div>
+</li>
+<li class="level1"><div class="li"> CSSOM should have a mechanism for taking elements full-screen</div>
+</li>
+<li class="level1 node"><div class="li"> it has been proposed that CSSOM have a mechanism for keeping track of when expensive-to-compute areas of the document (e.g. a canvas) are actually being rendered.</div>
+<ul>
+<li class="level2"><div class="li"> Add a pair of events that fire when an element is hidden and unhidden</div>
+</li>
+<li class="level2"><div class="li"> Add a pair of events that fire when an element is scrolled into and out of the view</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General To Do&quot;,&quot;hid&quot;:&quot;general-to-do&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;81-796&quot;} -->
+<h2 class="sectionedit3" id="changes">Changes</h2>
+<div class="level2">
+
+<p>
+Transition scenarios the CSSOM has to cope with somehow:
+</p>
+<ul>
+<li class="level1"><div class="li"> Property changes into a longhand property. E.g. some css3 text stuff..? Sometimes this only partially happens. E.g. with &#039;overflow&#039; the situation is weird iirc.</div>
+</li>
+<li class="level1"><div class="li"> Property value changes into a comma-separated list. E.g. background-image: &lt;uri&gt; becomes background-image: &lt;uri&gt; [, &lt;uri&gt;]*.</div>
+</li>
+<li class="level1"><div class="li"> Property value changes into accepting multiple component values. E.g. the &#039;cursor&#039; property now takes &lt;x&gt; and &lt;y&gt; in addition to &lt;uri&gt;. &#039;overflow&#039; now takes two values rather than one.</div>
+</li>
+<li class="level1"><div class="li"> Property component value changes. E.g. &lt;uri&gt; becomes &lt;image&gt;.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Changes&quot;,&quot;hid&quot;:&quot;changes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;797-1424&quot;} -->
+<h2 class="sectionedit4" id="author-requests">Author Requests</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Author Requests&quot;,&quot;hid&quot;:&quot;author-requests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1425-1452&quot;} -->
+<h3 class="sectionedit5" id="new-value-based-om">new value based om</h3>
+<div class="level3">
+
+<p>
+Per #css 2011-11-01: 
+</p>
+
+<p>
+Tab Atkins: “I know that there is demand for a new value based om that wouldn&#039;t be string-based. It&#039;s a popular author request that is currently done through libs like jQuery … we know that there is a use-case in that area.”
+</p>
+
+<p>
+David Baron: “Yes, i&#039;ve seen author demand for this…”
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;new value based om&quot;,&quot;hid&quot;:&quot;new-value-based-om&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1453-1789&quot;} -->
+<h3 class="sectionedit6" id="variants-of-computed-style">variants of computed style</h3>
+<div class="level3">
+
+<p>
+Per #css 2011-11-01:
+</p>
+
+<p>
+David Baron: “… as well as for variants of computed style …”
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;variants of computed style&quot;,&quot;hid&quot;:&quot;variants-of-computed-style&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1790-1914&quot;} -->
+<h3 class="sectionedit7" id="set-of-matched-rules-for-an-element">set of matched rules for an element</h3>
+<div class="level3">
+
+<p>
+Per #css 2011-11-01:
+</p>
+
+<p>
+David Baron: “… as well as some author demand for the set of matched rules for an element.”
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;set of matched rules for an element&quot;,&quot;hid&quot;:&quot;set-of-matched-rules-for-an-element&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;1915-&quot;} --></div>
+</body>
+</html>

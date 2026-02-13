@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:issues</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,issues"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/issues?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/issues"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/issues"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/issues"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:issues","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#best-practices-for-issue-resolution">Best Practices for Issue Resolution</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#pick-an-issue-tracker">1. Pick an Issue Tracker</a></div></li>
+<li class="level2"><div class="li"><a href="#find-your-issues-and-track-them">2. Find your Issues and Track Them</a></div></li>
+<li class="level2"><div class="li"><a href="#address-and-communicate-your-issues">3. Address (and communicate!) your Issues</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#choose-your-authority">Choose Your Authority</a></div></li>
+<li class="level3"><div class="li"><a href="#raising-issues-to-the-wg">Raising Issues to the WG</a></div></li>
+<li class="level3"><div class="li"><a href="#inform-the-commenter">Inform the Commenter!</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#save-your-progress">4. Save your Progress</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="best-practices-for-issue-resolution">Best Practices for Issue Resolution</h1>
+<div class="level1">
+
+<p>
+So you&#039;re a <abbr title="specification">spec</abbr> editor now. Congrats! You may think you will be spending your days drafting beautifully-crafted <abbr title="specification">spec</abbr> text to describe the newest features you&#039;ve just dreamed up, but in fact, you will <em>mostly </em> be living in a mailing list addressing all the bugs in what you (or your predecessor) have already written.
+</p>
+
+<p>
+Fear not! There is a (temporary) end to the issues (if you are diligent enough to hit Inbox Zero). Note: This is sometimes called Last Call. It will flood you with more issues.
+</p>
+
+<p>
+That aside, here are some tips from the trenches.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Best Practices for Issue Resolution&quot;,&quot;hid&quot;:&quot;best-practices-for-issue-resolution&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-602&quot;} -->
+<h2 class="sectionedit2" id="pick-an-issue-tracker">1. Pick an Issue Tracker</h2>
+<div class="level2">
+
+<p>
+Your primary weapon in the issue-whacking arts is the trusty Issue Tracker. There are many to choose from:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="https://www.w3.org/Bugs/Public/" class="urlextern" title="https://www.w3.org/Bugs/Public/" rel="ugc nofollow">Bugzilla</a></div>
+</li>
+<li class="level1"><div class="li"> Tracker (<a href="https://www.w3.org/Style/CSS/Tracker/" class="urlextern" title="https://www.w3.org/Style/CSS/Tracker/" rel="ugc nofollow">CSSWG</a>/<a href="https://www.w3.org/Graphics/fx/track/" class="urlextern" title="https://www.w3.org/Graphics/fx/track/" rel="ugc nofollow">FXTF</a>)</div>
+</li>
+<li class="level1"><div class="li"> This wiki&#039;s <a href="http://wiki.csswg.org/spec" class="urlextern" title="http://wiki.csswg.org/spec" rel="ugc nofollow">spec pages</a></div>
+</li>
+<li class="level1"><div class="li"> Plaintext files in your <abbr title="specification">spec</abbr> repository</div>
+</li>
+<li class="level1"><div class="li"> Your Inbox&#039;s message-tagging feature</div>
+</li>
+<li class="level1"><div class="li"> Inline comments (using <code>&lt;p class=“issue”&gt;</code>) in ths <abbr title="specification">spec</abbr>.</div>
+</li>
+</ul>
+
+<p>
+Note that in the CSSWG <strong>all issue-resolving discussion happens on the mailing list</strong> (or at a telecon/F2F whose minutes are posted to the mailing list). Which means your issue-tracker is primarily an index into <a href="http://lists.w3.org/Archives/Public/www-style/" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/" rel="ugc nofollow">www-style</a>/<a href="http://lists.w3.org/Archives/Public/public-fx/" class="urlextern" title="http://lists.w3.org/Archives/Public/public-fx/" rel="ugc nofollow">public-fx</a>, not a place to discuss the issue.
+</p>
+
+<p>
+The primary features of an issue tracker are:
+</p>
+<ul>
+<li class="level1"><div class="li"> Ability to link into the mailing list discussion.</div>
+</li>
+<li class="level1"><div class="li"> Ability to mark an issue as open or closed.</div>
+</li>
+</ul>
+
+<p>
+If you are preparing a Disposition of Comments (required for publications LCWD and higher), then you additionally need
+</p>
+<ul>
+<li class="level1"><div class="li"> Ability to publish the list of issues filed during this publication period and their resolutions.</div>
+</li>
+<li class="level1"><div class="li"> Ability to color-code issues as accepted or rejected once closed.</div>
+</li>
+</ul>
+
+<p>
+Currently, the only CSSWG issue-tracker that offers this feature is plaintext. See <a href="http://dev.w3.org/csswg/bin/issuegen.pl" class="urlextern" title="http://dev.w3.org/csswg/bin/issuegen.pl" rel="ugc nofollow">IssueGen</a>.
+</p>
+
+<p>
+Record your favored issue-tracker’s <abbr title="Uniform Resource Locator">URL</abbr> into the <abbr title="specification">spec</abbr>&#039;s header. You can change your mind later, but in that case don&#039;t forget to update that <abbr title="Uniform Resource Locator">URL</abbr>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;1. Pick an Issue Tracker&quot;,&quot;hid&quot;:&quot;pick-an-issue-tracker&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;603-2210&quot;} -->
+<h2 class="sectionedit3" id="find-your-issues-and-track-them">2. Find your Issues and Track Them</h2>
+<div class="level2">
+
+<p>
+Aside from the ones already in your tracker, there are more in the mailing list, usually tagged with your <abbr title="specification">spec</abbr>&#039;s shortname in brackets.
+</p>
+
+<p>
+Make sure you&#039;re tracking all of them. Or at least, all the open ones.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;2. Find your Issues and Track Them&quot;,&quot;hid&quot;:&quot;find-your-issues-and-track-them&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;2211-2466&quot;} -->
+<h2 class="sectionedit4" id="address-and-communicate-your-issues">3. Address (and communicate!) your Issues</h2>
+<div class="level2">
+
+<p>
+As the <abbr title="specification">spec</abbr> editor, you are charged with the responsibility of <strong>representing the CSSWG</strong> in the resolution of your issues.
+</p>
+
+<p>
+Part of this responsibility is the technical and editorial task of solving the issue consistent with CSS’s design principles and making edits accordingly.
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/CSS21/intro.html#design-principles" class="urlextern" title="http://www.w3.org/TR/CSS21/intro.html#design-principles" rel="ugc nofollow">CSS Design Principles</a>, as recorded in the CSS2.1 specification.</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://fantasai.inkedblade.net/weblog/2012/css-layout-evolution/#css3-overview" class="urlextern" title="http://fantasai.inkedblade.net/weblog/2012/css-layout-evolution/#css3-overview" rel="ugc nofollow">CSS Layout: Principles of Design</a>, as presented by fantasai</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://wiki.csswg.org/spec#coordination-between-specifications" class="urlextern" title="http://wiki.csswg.org/spec#coordination-between-specifications" rel="ugc nofollow">CSS Cross-module Coordination</a>, tips for cross-<abbr title="specification">spec</abbr> consistency</div>
+</li>
+</ul>
+
+<p>
+But another part of it is also creating a resolution that represents the common understanding (or consensus) of the <abbr title="Cascading Style Sheets">CSS</abbr> community, including various commenters, affected implementers, and the CSSWG. To do that you have to not only solicit and incorporate feedback, and but also communicate outwards the results.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;3. Address (and communicate!) your Issues&quot;,&quot;hid&quot;:&quot;address-and-communicate-your-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2467-3525&quot;} -->
+<h3 class="sectionedit5" id="choose-your-authority">Choose Your Authority</h3>
+<div class="level3">
+
+<p>
+As a <a href="http://fantasai.inkedblade.net/weblog/2011/inside-csswg/decisions" class="urlextern" title="http://fantasai.inkedblade.net/weblog/2011/inside-csswg/decisions" rel="ugc nofollow">delegate of the CSSWG</a>, you need to decide when it&#039;s appropriate to resolve an issue by yourself, and when it&#039;s appropriate to raise it to the CSSWG. Here are some guidelines:
+</p>
+
+</div>
+
+<h5 id="resolve-by-yourself">Resolve by yourself</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Editorial (non-substantive) changes.</div>
+</li>
+<li class="level1"><div class="li"> Bugfixes (problems with obvious solutions).</div>
+</li>
+<li class="level1"><div class="li"> No Change resolutions in cases where the commenter is clueless or the requested change would clearly violate a WG design principle. (In such cases, there is no reason to involve the WG.)</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="raise-to-wg">Raise to WG</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> <abbr title="Application Programming Interface">API</abbr>/syntax changes</div>
+</li>
+<li class="level1"><div class="li"> Controversial issues</div>
+</li>
+<li class="level1"><div class="li"> Cross-module issues (has cross-module impact, or may affect cross-module consistency)</div>
+</li>
+<li class="level1"><div class="li"> Issues that could affect implementation architecture</div>
+</li>
+<li class="level1"><div class="li"> Issues that could break compatibility with CSS2.1 or existing Web content</div>
+</li>
+<li class="level1"><div class="li"> Anything you&#039;re unsure of</div>
+</li>
+</ul>
+
+<p>
+Because the WG is a mix of experts and implementer reps, raising issues to the WG gives you access to more expertise when resolving the issue, and also communicates the resolved changes back to the implementation teams who will be impacted by them. WG meetings and agendas are also broadcasted to a wider audience, so even implementers not in the CSSWG will be more likely to follow an issue raised to the WG.
+</p>
+
+</div>
+
+<h5 id="resolve-with-your-peers">Resolve with your peers</h5>
+<div class="level5">
+
+<p>
+You can use your discretion as the editor to resolve by mailing list discussion cases where the solution isn&#039;t obvious or editorial but:
+</p>
+<ul>
+<li class="level1"><div class="li"> the impact of the solution is minor and localized</div>
+</li>
+<li class="level1"><div class="li"> no syntax/<abbr title="Application Programming Interface">API</abbr> is affected</div>
+</li>
+<li class="level1"><div class="li"> there is consensus on the mailing list, at least among the people involved in the discussion; and</div>
+</li>
+<li class="level1"><div class="li"> nobody not involved in the discussion is likely to care</div>
+</li>
+</ul>
+
+<p>
+In such cases, be sure to get a positive review of your changes from your co-editors, the commenter, and preferably also any known implementers.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Choose Your Authority&quot;,&quot;hid&quot;:&quot;choose-your-authority&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;3526-5410&quot;} -->
+<h3 class="sectionedit6" id="raising-issues-to-the-wg">Raising Issues to the WG</h3>
+<div class="level3">
+
+<p>
+You can look at the CSSWG as a bureacratic approval committee that you must appease. Or, you can look at it as a group of really smart and knowledgeable people who care about making your <abbr title="specification">spec</abbr> better but whose attention you need to cultivate because we&#039;re all way too overloaded to read every thread on www-style. Personally, I start with the assumption that the CSSWG’s review would be very useful on everything, but attention is a limited resource so my job is to
+</p>
+<ol>
+<li class="level1"><div class="li"> Filter out issues they don&#039;t need to care about because they&#039;re trivial.</div>
+</li>
+<li class="level1"><div class="li"> Do a really good job of summarizing the issue so as many people as possible can really understand the problem and the proposed solutions (if any) and help resolve the issue better than I could by myself.</div>
+</li>
+<li class="level1"><div class="li"> Communicate any major changes and additions at a high level so everyone is informed of what&#039;s going on, can adjust implementation plans as needed, allocate time for a detailed review if appropriate, coordinate their module’s design and development with mine, and give feedback on my work that incorporates experience, expertise, and implementation constraints that I&#039;m not aware of.</div>
+</li>
+</ol>
+
+<p>
+To raise an issue to the WG, simply ask one of the co-chairs to add it to the agenda!
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Raising Issues to the WG&quot;,&quot;hid&quot;:&quot;raising-issues-to-the-wg&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;5411-6674&quot;} -->
+<h3 class="sectionedit7" id="inform-the-commenter">Inform the Commenter!</h3>
+<div class="level3">
+
+<p>
+Once the issue has been resolved and edited in, tell the commenter what you&#039;ve decided and show off your <abbr title="specification">spec</abbr> text! Sometimes you&#039;ll get an A+. Other times, the commenter will follow up with concerns about your solution, the quality of your <abbr title="specification">spec</abbr> prose, details you&#039;ve forgotten, or tangential issues they notice once their attention is back on your prose.
+</p>
+
+<p>
+Be sure to CC the commenter, especially if they are not active members of www-style. Hitting Reply-All usually does the trick.
+</p>
+
+<p>
+If you&#039;re making changes to a CR-level <abbr title="specification">spec</abbr>, be sure to list any substantive changes, however minor, in the Changes section. This helps implementers make sure they&#039;re aligned with your <abbr title="specification">spec</abbr>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Inform the Commenter!&quot;,&quot;hid&quot;:&quot;inform-the-commenter&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;6675-7383&quot;} -->
+<h2 class="sectionedit8" id="save-your-progress">4. Save your Progress</h2>
+<div class="level2">
+
+<p>
+The <abbr title="World Wide Web Consortium">W3C</abbr> has an antiquated <abbr title="specification">spec</abbr>-publishing system that generally pisses everyone off (except, for some reason, Chaals). However it has a nice feature: Save Points.
+</p>
+
+<p>
+As a CSSWG editor, you are expected to periodically update the “TR copy”, that is, the dated snapshot listed on <a href="http://www.w3.org/TR/" class="urlextern" title="http://www.w3.org/TR/" rel="ugc nofollow">http://www.w3.org/TR/</a>. The <a href="/spec/publish" class="wikilink1" title="spec:publish" data-wiki-id="spec:publish">CSS Spec Publishing Process</a> is a somewhat tedius process which has three main phases:
+</p>
+<ol>
+<li class="level1"><div class="li"> Announcing your intent to publish to the WG.</div>
+</li>
+<li class="level1"><div class="li"> Fussing with the <abbr title="World Wide Web Consortium">W3C</abbr> publication process</div>
+</li>
+<li class="level1"><div class="li"> Announcing your publication as fait accompli.</div>
+</li>
+</ol>
+
+<p>
+Despite its much-maligned downsides, this process has some benefits:
+</p>
+<ul>
+<li class="level1"><div class="li"> It forces you to update the CSSWG, at a high level, on what&#039;s going on with your <abbr title="specification">spec</abbr>. This is good, because it pulls in the attention of some very busy experts, who can suggest design improvements, notice architectural fallacies, accommodate your changes in their own modules, and generally help us maintain consistency across all of <abbr title="Cascading Style Sheets">CSS</abbr> despite its fragmentation into modules.</div>
+</li>
+<li class="level1"><div class="li"> It helps you to engage with people who cannot keep up with your lightning speed of progress, such as the i18nWG, the authoring community, implementors who are currently paying attention to their other projects, and members of the CSSWG who aren&#039;t following your every brilliant typo fix. Slackers.</div>
+</li>
+<li class="level1"><div class="li"> It makes sure you fixed all those markup errors you accidentally introduced since the last publication. (Oops.)</div>
+</li>
+<li class="level1"><div class="li"> Gives you an opportunity to distill your progress and present it (via the CSSWG Blog and other news outlets) as exciting updates for which the authoring community can provide feedback.</div>
+</li>
+<li class="level1"><div class="li"> It helps with <abbr title="specification">spec</abbr> archaeology by providing easily-findable major revisions.</div>
+</li>
+</ul>
+
+<p>
+Publish early, publish often.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;4. Save your Progress&quot;,&quot;hid&quot;:&quot;save-your-progress&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;7384-&quot;} --></div>
+</body>
+</html>

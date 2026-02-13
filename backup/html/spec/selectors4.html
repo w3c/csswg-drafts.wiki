@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:selectors4</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,selectors4"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/selectors4?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/selectors4"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/selectors4"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/selectors4"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:selectors4","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#selectors-level-4">Selectors Level 4</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#ideas-considered-in-editor-s-draft-ed">Ideas considered in Editor’s Draft (ED)</a></div></li>
+<li class="level3"><div class="li"><a href="#ideas-to-consider">Ideas to consider</a></div></li>
+<li class="level3"><div class="li"><a href="#ideas-superseded-by-other-features">Ideas superseded by other features</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="selectors-level-4">Selectors Level 4</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/css3-selectors/" class="urlextern" title="http://www.w3.org/TR/css3-selectors/" rel="ugc nofollow">Selectors 3 PR</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/selectors4/" class="urlextern" title="http://dev.w3.org/csswg/selectors4/" rel="ugc nofollow">Selectors 4 ED</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Selectors Level 4&quot;,&quot;hid&quot;:&quot;selectors-level-4&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-151&quot;} -->
+<h3 class="sectionedit2" id="ideas-considered-in-editor-s-draft-ed">Ideas considered in Editor’s Draft (ED)</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <a href="/ideas/current-url-selector" class="wikilink1" title="ideas:current-url-selector" data-wiki-id="ideas:current-url-selector">Current URL Selector (with directory levels)</a> – <code>:local-link()</code></div>
+</li>
+<li class="level1"><div class="li"> IDREF combinators: <code><a href="http://lists.w3.org/Archives/Public/www-style/2000Jan/0152.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2000Jan/0152.html" rel="ugc nofollow">/attr/</a></code> syntax, <a href="http://lists.w3.org/Archives/Public/www-style/2005Oct/0173.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2005Oct/0173.html" rel="ugc nofollow">&#039;&#039;:friend(attribute, selector)&#039;&#039;</a> syntax — <code>/attr/</code> syntax chosen</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2008Mar/0193.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2008Mar/0193.html" rel="ugc nofollow">:rtl and :ltr pseudo-classes</a> (based on source <code>dir</code> attributes) (or maybe <code>:dir(rtl|ltr)</code>?) – <code>:dir()</code> chosen</div>
+</li>
+<li class="level1"><div class="li"> ability to <a href="http://www.w3.org/TR/2000/WD-css3-selectors-20001005/#subject-pseudo" class="urlextern" title="http://www.w3.org/TR/2000/WD-css3-selectors-20001005/#subject-pseudo" rel="ugc nofollow">choose subject in the selector</a> (<a href="http://lists.w3.org/Archives/Public/www-style/2000Oct/0182.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2000Oct/0182.html" rel="ugc nofollow">alternative syntax</a>) (<a href="http://lists.w3.org/Archives/Public/www-style/2002May/0018.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2002May/0018.html" rel="ugc nofollow">discussion of syntaxes</a>) – <code>$</code> marker</div>
+</li>
+<li class="level1"><div class="li"> <code><a href="http://lists.w3.org/Archives/Public/www-style/2009Mar/0146.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2009Mar/0146.html" rel="ugc nofollow">:nth-match(&lt;selector&gt;, &lt;an+b&gt;)</a></code></div>
+</li>
+<li class="level1"><div class="li"> <code><a href="http://lists.w3.org/Archives/Public/www-style/2003Apr/0146.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2003Apr/0146.html" rel="ugc nofollow">:matches()</a></code> pseudo-class (<a href="http://lists.w3.org/Archives/Public/www-style/2000Oct/0182.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2000Oct/0182.html" rel="ugc nofollow">alternate</a>) – <code>:matches()</code></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Jul/0415.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jul/0415.html" rel="ugc nofollow">case sensitivity in substring attribute selectors</a> – <code>[attr=val i]</code> notation</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Ideas considered in Editor\u2019s Draft (ED)&quot;,&quot;hid&quot;:&quot;ideas-considered-in-editor-s-draft-ed&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;152-1518&quot;} -->
+<h3 class="sectionedit3" id="ideas-to-consider">Ideas to consider</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <a href="http://wiki.csswg.org/spec/css4-ui#more-selectors" class="urlextern" title="http://wiki.csswg.org/spec/css4-ui#more-selectors" rel="ugc nofollow">CSS4-UI more selectors</a> (a potentially growing set of User Interface related selectors).</div>
+</li>
+<li class="level1"><div class="li"> pseudo-attribute selectors, e.g. to select cells that are in the second column of a table: <code>[#column=2]</code> – this example done with <code>:nth-column(2)</code></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Apr/0817.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Apr/0817.html" rel="ugc nofollow">numeric attribute selectors</a>, e.g. <code>[height&gt;2]</code>, <code>[count&lt;=5]</code>, <code>[balance&lt;0]</code>, <code>[#row&gt;1]</code></div>
+</li>
+<li class="level1"><div class="li"> <code>::quote-start</code> and <code>::quote-end</code>, to match characters with the Quotation_Mark property that are direct children of the element and that are  immediately inside the start and end (respectively) of the element, ignoring White_Space characters. (This would help a lot with <code>&lt;q&gt;</code> in HTML5.)</div>
+</li>
+<li class="level1"><div class="li"> <code><a href="https://developer.mozilla.org/en/CSS/%3a-moz-placeholder" class="urlextern" title="https://developer.mozilla.org/en/CSS/%3a-moz-placeholder" rel="ugc nofollow">:placeholder</a></code> - matches form elements displaying placeholder text. This allows web developers and theme designers to customize the appearance of placeholder text, which is a light grey color by default. This may not work well if you&#039;ve changed the background color of your form fields to be a similar color, for example, so you can use this pseudo-class to change the placeholder text color.</div>
+</li>
+<li class="level1"><div class="li"> <code><a href="http://lists.w3.org/Archives/Public/www-style/2008Nov/0466.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2008Nov/0466.html" rel="ugc nofollow">::window</a></code> pseudo-element</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2010Jan/0308.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Jan/0308.html" rel="ugc nofollow">limited descendant combinator</a> (<a href="http://www.onderhond.com/blog/work/missing-css-combinator" class="urlextern" title="http://www.onderhond.com/blog/work/missing-css-combinator" rel="ugc nofollow">more info</a>) – <code>foo&gt;bar, foo&gt;:not(bar)&gt;bar, …</code> comes hardly close</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2010Aug/0063.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Aug/0063.html" rel="ugc nofollow">Better definition of ::first-letter</a>, see also note in Selectors L3</div>
+</li>
+<li class="level1"><div class="li"> <code>::first-words(n)</code>, <code>::first-lines(n)</code>, <code>::nth-line(an+b)</code>, <code>::last-line</code> etc.</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2010Oct/0039.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Oct/0039.html" rel="ugc nofollow">semantic pseudo-class selectors</a> e.g. for headings or “visible” elements (i.e. not &lt;script&gt; or &lt;style&gt;) akin to <code>:link</code> etc.</div>
+</li>
+<li class="level1"><div class="li"> Clarify that first formatted line is not triggered when preceded by a block <a href="http://wiki.csswg.org/spec/css2.1#issue-268" class="urlextern" title="http://wiki.csswg.org/spec/css2.1#issue-268" rel="ugc nofollow">http://wiki.csswg.org/spec/css2.1#issue-268</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2010Oct/0849.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Oct/0849.html" rel="ugc nofollow">UA hint pseudo-element selectors</a> <code>::typo</code>, <code>::match</code> etc.</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Apr/0603.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Apr/0603.html" rel="ugc nofollow">empty input selector</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2007Nov/0108.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Nov/0108.html" rel="ugc nofollow">more of the user action pseudo-classes</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Ideas to consider&quot;,&quot;hid&quot;:&quot;ideas-to-consider&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1519-4029&quot;} -->
+<h3 class="sectionedit4" id="ideas-superseded-by-other-features">Ideas superseded by other features</h3>
+<div class="level3">
+<ul>
+<li class="level1 node"><div class="li"> relationship selectors, e.g.:</div>
+<ul>
+<li class="level2"><div class="li"> to select cells in a column: <code>col.foo // td</code> – done with <code>td:column(col.foo)</code></div>
+</li>
+<li class="level2"><div class="li"> to select labels applying to an input control: <code>input // label</code> – done without further knowledge of markup language, i.e. <code>$label /for/ input, $label input</code></div>
+</li>
+<li class="level2"><div class="li"> to select map elements associated with an image: <code>img // map</code> – opposite of <code>input</code>–<code>label</code> situation, <code>img /usemap/ map</code></div>
+</li>
+<li class="level2"><div class="li"> to select arbitrary associated elements: <code>x[href#] // y[id#]</code> – always any ID in target, <code>x /href/ y</code></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0339.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0339.html" rel="ugc nofollow">only-child-parent</a> Most use cases for the parent selector care only about the only child. This doesn&#039;t have the same perf implications as a general parent selector. – solved with <code>:matches()</code> and <code>$</code></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.whatwg.org/pipermail/whatwg-whatwg.org/2008-October/016544.html" class="urlextern" title="http://lists.whatwg.org/pipermail/whatwg-whatwg.org/2008-October/016544.html" rel="ugc nofollow">dynamic values selector</a> - already handled by <code>::value</code> pseudo-element in CSS3-UI.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Ideas superseded by other features&quot;,&quot;hid&quot;:&quot;ideas-superseded-by-other-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;4030-&quot;} --></div>
+</body>
+</html>

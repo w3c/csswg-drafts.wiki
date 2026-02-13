@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:sequestering-regions</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,sequestering-regions"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/sequestering-regions?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/sequestering-regions"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/sequestering-regions"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/sequestering-regions"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:sequestering-regions","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<p>
+Using <abbr title="HyperText Markup Language">HTML</abbr> elements to produce the boxes for a region chain is a point of contention. The point made against the current version of the <abbr title="specification">spec</abbr> is that combining content and presentational code should be avoided when possible. At TPAC 2012, <a href="http://lists.w3.org/Archives/Public/www-style/2012Nov/0260.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Nov/0260.html" rel="ugc nofollow">Bert mentioned</a> that using an external file to define the presentational boxes would be OK.
+</p>
+
+<p>
+One way to use an external file for presentational purposes is being defined by the <a href="http://dvcs.w3.org/hg/webcomponents/raw-file/tip/explainer/index.html" class="urlextern" title="http://dvcs.w3.org/hg/webcomponents/raw-file/tip/explainer/index.html" rel="ugc nofollow">Web Components</a> effort, so it may be a useful experiment to see how we could define regions using custom elements and/or decorators from Web Components
+</p>
+
+<p>
+Let&#039;s take a very simple example of regions use, so that the different versions are more easily compared. This simple example just has two regions, the first being 60% of the height of the viewport. The named flow is then interrupted by an image, and resumes afterwards in a second region. You can take this basic structure and scale it up to a more complex layout such as the one found in <a href="http://dev.w3.org/csswg/css3-regions/#intro-example-code" class="urlextern" title="http://dev.w3.org/csswg/css3-regions/#intro-example-code" rel="ugc nofollow">Appendix A</a> where the regions again flow around an image, but are positioned inside and outside a grid element.
+</p>
+
+<p>
+Here&#039;s the starting point with empty presentational elements in the content markup:
+</p>
+<dl class="code">
+<dt><a href="/_export/code/spec/css3-regions/sequestering-regions?codeblock=0" title="Download Snippet" class="mediafile mf_html">raw-elements.html</a></dt>
+<dd><pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+  article {
+    flow-into: article_flow;
+  }
+&nbsp;
+  .region {
+    flow-from: article_flow;
+  }
+&nbsp;
+  .start {
+    height: 60vh;
+  }
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+  <span class="sc2">&lt;article&gt;</span>
+    ...
+  <span class="sc2">&lt;<span class="sy0">/</span>article&gt;</span>
+&nbsp;
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region start&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/img.html"><span class="kw2">img</span></a> <span class="kw3">src</span><span class="sy0">=</span><span class="st0">&quot;foo&quot;</span> <span class="kw3">alt</span><span class="sy0">=</span><span class="st0">&quot;separate content&quot;</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span></pre>
+</dd></dl>
+
+<p>
+Using custom elements, you could put the presentational elements in a separate <abbr title="HyperText Markup Language">HTML</abbr> file. I have extended the img element here, but you could instead extend the body element.
+</p>
+<dl class="code">
+<dt><a href="/_export/code/spec/css3-regions/sequestering-regions?codeblock=1" title="Download Snippet" class="mediafile mf_html">content.html</a></dt>
+<dd><pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/link.html"><span class="kw2">link</span></a> <span class="kw3">rel</span><span class="sy0">=</span><span class="st0">&quot;components&quot;</span> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;article-splitter.html&quot;</span>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+  article {
+    flow-into: article_flow;
+  }
+&nbsp;
+  .region {
+    flow-from: article_flow;
+  }
+&nbsp;
+  .start {
+    height: 60vh;
+  }
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+  <span class="sc2">&lt;article&gt;</span>
+    ...
+  <span class="sc2">&lt;<span class="sy0">/</span>article&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/img.html"><span class="kw2">img</span></a> is<span class="sy0">=</span><span class="st0">&quot;x-article-splitter&quot;</span> <span class="kw3">src</span><span class="sy0">=</span><span class="st0">&quot;foo&quot;</span> <span class="kw3">alt</span><span class="sy0">=</span><span class="st0">&quot;separate content&quot;</span>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span></pre>
+</dd></dl>
+<dl class="code">
+<dt><a href="/_export/code/spec/css3-regions/sequestering-regions?codeblock=2" title="Download Snippet" class="mediafile mf_html">article-splitter.html</a></dt>
+<dd><pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+  <span class="sc2">&lt;element <span class="kw3">name</span><span class="sy0">=</span><span class="st0">&quot;x-article-splitter&quot;</span> extends<span class="sy0">=</span><span class="st0">&quot;img&quot;</span>&gt;</span>
+    <span class="sc2">&lt;template&gt;</span>
+      <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region start&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+      <span class="sc2">&lt;content&gt;&lt;<span class="sy0">/</span>content&gt;</span>
+      <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<span class="sy0">/</span>template&gt;</span>
+  <span class="sc2">&lt;<span class="sy0">/</span>element&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span></pre>
+</dd></dl>
+
+<p>
+Or you could use decorators. Again, I chose to add a class to the img element, but you could decorate the body element if that&#039;s your preference.
+</p>
+<dl class="code">
+<dt><a href="/_export/code/spec/css3-regions/sequestering-regions?codeblock=3" title="Download Snippet" class="mediafile mf_html">contents.html</a></dt>
+<dd><pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+  article {
+    flow-into: article_flow;
+  }
+&nbsp;
+  .region {
+    flow-from: article_flow;
+  }
+&nbsp;
+  .start {
+    height: 60vh;
+  }
+&nbsp;
+  .bar {
+    decorator: url(region-layout.html/#region-layout);
+  }
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+  <span class="sc2">&lt;article&gt;</span>
+    ...
+  <span class="sc2">&lt;<span class="sy0">/</span>article&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/img.html"><span class="kw2">img</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;bar&quot;</span> <span class="kw3">src</span><span class="sy0">=</span><span class="st0">&quot;foo&quot;</span> <span class="kw3">alt</span><span class="sy0">=</span><span class="st0">&quot;separate content&quot;</span>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span></pre>
+</dd></dl>
+<dl class="code">
+<dt><a href="/_export/code/spec/css3-regions/sequestering-regions?codeblock=4" title="Download Snippet" class="mediafile mf_html">region-layout.html</a></dt>
+<dd><pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+  <span class="sc2">&lt;decorator <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region-layout&quot;</span>&gt;</span>
+    <span class="sc2">&lt;template&gt;</span>
+      <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region start&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+      <span class="sc2">&lt;content&gt;&lt;<span class="sy0">/</span>content&gt;</span>
+      <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<span class="sy0">/</span>template&gt;</span>
+  <span class="sc2">&lt;<span class="sy0">/</span>decorator&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span></pre>
+</dd></dl>
+</div>
+</body>
+</html>

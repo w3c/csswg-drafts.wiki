@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:css3-flexbox-default-shrink-when-grow-is-0</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,css3-flexbox-default-shrink-when-grow-is-0"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/css3-flexbox-default-shrink-when-grow-is-0?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/css3-flexbox-default-shrink-when-grow-is-0"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/css3-flexbox-default-shrink-when-grow-is-0"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/css3-flexbox-default-shrink-when-grow-is-0"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:css3-flexbox-default-shrink-when-grow-is-0","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="default-for-flex-shrink-when-flex-grow-is-0-in-the-shorthand">Default for flex-shrink when flex-grow is 0 in the shorthand</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-flexbox" title="Show pages matching 'css3-flexbox'" class="wikilink1">css3-flexbox</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dtabatkins" title="Show pages matching 'tabatkins'" class="wikilink1">tabatkins</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DClosed" title="Show pages matching 'Closed'" class="wikilink1">Closed</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-05-17</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Approve the proposal?</dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;77-279&quot;} -->
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+To address other issues, we changed the default for &#039;flex-shrink&#039; from 0 to 1 during the F2F.
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+The behavior of “flex: 0 &lt;length&gt;;” changes - it can now shrink, where before it couldn&#039;t.
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Proposal A</span></dt>
+<dd>flex-shrink always gets reset to 1, even if flex-grow is 0.</dd>
+<dt><span class="term"> Proposal B</span></dt>
+<dd>Make an omitted flex-shrink default to 0 if the flex-grow is given as 0 in the flex shorthand.</dd>
+</dl>
+
+<p>
+This issue ties in with the <a href="/topics/flex-initial-value" class="wikilink1" title="topics:flex-initial-value" data-wiki-id="topics:flex-initial-value">initial values of flex</a>, whose outcome may affect what&#039;s sensible here.
+</p>
+
+</div>
+</div>
+</body>
+</html>

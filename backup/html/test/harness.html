@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:harness</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,harness"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/harness?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/harness"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/harness"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/harness"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test';var JSINFO = {"id":"test:harness","namespace":"test","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#browseable-test-harness">Browseable Test Harness</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#harness-resources">Harness Resources</a></div></li>
+<li class="level2"><div class="li"><a href="#harness-wishlist">Harness Wishlist</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#new-harnesses">New Harnesses</a></div></li>
+<li class="level3"><div class="li"><a href="#better-reporting">Better Reporting</a></div></li>
+<li class="level3"><div class="li"><a href="#data-cleanup">Data cleanup</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#other-notes">Other Notes</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="browseable-test-harness">Browseable Test Harness</h1>
+<div class="level1">
+
+<p>
+In 2007, Dominique Hazael-Massieux created a CGI-based harness for the Mobile Web Initiative&#039;s test suites. One of the very neat things about the MWI test harness is that it associates the results with a user agent string. This means there&#039;s no need for users to log in or to select their UA. They just load a test and click Pass/Fail/Can&#039;t Tell.
+</p>
+
+<p>
+An easy-to-use harness for reporting tests like this would be useful across all of <abbr title="World Wide Web Consortium">W3C</abbr>&#039;s Interaction Domain working groups. It has the potential to make the process of creating implementation reports much, much easier, and it would allow more involvement from the community outside <abbr title="World Wide Web Consortium">W3C</abbr>.
+</p>
+
+<p>
+The <abbr title="Cascading Style Sheets">CSS</abbr> Working Group planned to extend this harness and use it for the <abbr title="Cascading Style Sheets">CSS</abbr> conformance tests and implementation reports. HP took Dominique&#039;s source code, created a more flexible back-end and implementing some of the <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2008Apr/0027.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2008Apr/0027.html" rel="ugc nofollow">improvements</a> we felt were needed. Dominique posted the results of HP&#039;s work on the <abbr title="World Wide Web Consortium">W3C</abbr> site, along with a working prototype. But HP then disengaged from the project after a company reorganization.
+</p>
+
+<p>
+The current state of the project is that nobody here knows how the harness works, whether it&#039;s reliable, or how to set it up with a new set of tests. The reporting half of the improvements were not implemented, and the output is mostly unhelpful in its current state.
+</p>
+
+<p>
+The source code, bug database, and prototype <abbr title="Uniform Resource Locator">URL</abbr> are all listed below. If you are interested in taking ownership of this project, and have any questions, please contact the <a href="http://lists.w3.org/Archives/Public/public-css-testsuite" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite" rel="ugc nofollow">public-css-testuite</a> or <a href="http://lists.w3.org/Archives/Public/public-test-infra/" class="urlextern" title="http://lists.w3.org/Archives/Public/public-test-infra/" rel="ugc nofollow">public-test-infra</a> mailing list.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Browseable Test Harness&quot;,&quot;hid&quot;:&quot;browseable-test-harness&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-1787&quot;} -->
+<h2 class="sectionedit2" id="harness-resources">Harness Resources</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <strong><a href="http://test.csswg.org/harness/" class="urlextern" title="http://test.csswg.org/harness/" rel="ugc nofollow">Current Harness for CSS2.1</a></strong></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/2007/03/mth/harness" class="urlextern" title="http://www.w3.org/2007/03/mth/harness" rel="ugc nofollow">MWI&#039;s harness</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/cvsweb/2007/mobile-test-harness/" class="urlextern" title="http://dev.w3.org/cvsweb/2007/mobile-test-harness/" rel="ugc nofollow">MWI&#039;s harness source code</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/2008/07/test-harness-css/" class="urlextern" title="http://www.w3.org/2008/07/test-harness-css/" rel="ugc nofollow">Harness prototype</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/cvsweb/2008/test-harness/" class="urlextern" title="http://dev.w3.org/cvsweb/2008/test-harness/" rel="ugc nofollow">Harness source code</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/Bugs/Public/buglist.cgi?query_format=advanced&amp;short_desc_type=allwordssubstr&amp;short_desc=&amp;product=Test+Harness+for+Browser+testing&amp;long_desc_type=allwordssubstr&amp;long_desc=&amp;bug_file_loc_type=allwordssubstr&amp;bug_file_loc=&amp;status_whiteboard_type=allwordssubstr&amp;status_whiteboard=&amp;keywords_type=allwords&amp;keywords=&amp;bug_status=NEW&amp;bug_status=ASSIGNED&amp;bug_status=REOPENED&amp;emailtype1=substring&amp;email1=&amp;emailtype2=substring&amp;email2=&amp;bugidtype=include&amp;bug_id=&amp;votes=&amp;chfieldfrom=&amp;chfieldto=Now&amp;chfieldvalue=&amp;cmdtype=doit&amp;order=Reuse+same+sort+as+last+time&amp;field0-0-0=noop&amp;type0-0-0=noop&amp;value0-0-0=" class="urlextern" title="http://www.w3.org/Bugs/Public/buglist.cgi?query_format=advanced&amp;short_desc_type=allwordssubstr&amp;short_desc=&amp;product=Test+Harness+for+Browser+testing&amp;long_desc_type=allwordssubstr&amp;long_desc=&amp;bug_file_loc_type=allwordssubstr&amp;bug_file_loc=&amp;status_whiteboard_type=allwordssubstr&amp;status_whiteboard=&amp;keywords_type=allwords&amp;keywords=&amp;bug_status=NEW&amp;bug_status=ASSIGNED&amp;bug_status=REOPENED&amp;emailtype1=substring&amp;email1=&amp;emailtype2=substring&amp;email2=&amp;bugidtype=include&amp;bug_id=&amp;votes=&amp;chfieldfrom=&amp;chfieldto=Now&amp;chfieldvalue=&amp;cmdtype=doit&amp;order=Reuse+same+sort+as+last+time&amp;field0-0-0=noop&amp;type0-0-0=noop&amp;value0-0-0=" rel="ugc nofollow">Harness bug database</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Harness Resources&quot;,&quot;hid&quot;:&quot;harness-resources&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1788-2809&quot;} -->
+<h2 class="sectionedit3" id="harness-wishlist">Harness Wishlist</h2>
+<div class="level2">
+
+<p>
+These are the improvements we&#039;d like to see, numbered roughly by priority.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Harness Wishlist&quot;,&quot;hid&quot;:&quot;harness-wishlist&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;2810-2915&quot;} -->
+<h3 class="sectionedit4" id="new-harnesses">New Harnesses</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> (1) Harness using <code>&lt;object&gt;</code> to contain the test and pass/fail buttons on the containing page rather than inside the test file. (This format is good for browsers.) The <code>&lt;object&gt;</code> will contain a hypertext link to the test as fallback.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> (2) Harness using links to open the test and pass/fail buttons on the page containing the link rather than inside the test file. This format will also allow the tester to enter the UA string manually, for cases where the UA being tested is non-interactive. (This format is necessary for printers.)</div>
+</li>
+</ul>
+
+<p>
+In both cases the test itself should be referenced as a link, not fed through the CGI script. (This avoids tampering with the HTTP headers that normally get served up with the tests.)
+</p>
+<ul>
+<li class="level1"><div class="li"> (8) It would be nice if these harnesses could include some meta information about the test in addition to the buttons. E.g. the test ID (filename  before extension), test title, any requirements documented in the test (“Warning: Must install Ahem font.” etc). (We can extract this information into a flat-file database during the test suite build process so the harness doesn&#039;t have to do any analysis of the tests themselves.)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;New Harnesses&quot;,&quot;hid&quot;:&quot;new-harnesses&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2916-4105&quot;} -->
+<h3 class="sectionedit5" id="better-reporting">Better Reporting</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> (3) Ability to consolidate results for various user agent strings under one category name. E.g. consolidate results for all UA strings that represent Opera 9.25 Beta 1 regardless of <abbr title="Operating System">OS</abbr> and localization.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> (4) Pass/fail scores for the whole test suite</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> (5) Ability to report consolidated pass/fail scores for a named groups of tests. (To create e.g. a summary of what features are supported and to what level.)</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> (6) Interface for generating reports based on various parameters. URLs to these reports should be short and clean so they can be passed around in blogs/IM/email etc.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> (9) Prettier reports. :)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Better Reporting&quot;,&quot;hid&quot;:&quot;better-reporting&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;4106-4756&quot;} -->
+<h3 class="sectionedit6" id="data-cleanup">Data cleanup</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> (7) Ability to delete all data for a given test (so that when a test is changed we can invalidate the results for that test). This process could be triggered manually on the command line rather than via CGI—that avoids the need for a login system.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Data cleanup&quot;,&quot;hid&quot;:&quot;data-cleanup&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;4757-5035&quot;} -->
+<h2 class="sectionedit7" id="other-notes">Other Notes</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Put requirements up front</div>
+</li>
+<li class="level1"><div class="li"> Add Skip button</div>
+</li>
+<li class="level1"><div class="li"> Track session so that a bad user&#039;s data can be deleted</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Other Notes&quot;,&quot;hid&quot;:&quot;other-notes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;5036-&quot;} --></div>
+</body>
+</html>

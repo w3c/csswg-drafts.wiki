@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-flexbox:use-cases</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-flexbox,use-cases"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-flexbox/use-cases?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-flexbox"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-flexbox/use-cases"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-flexbox/use-cases"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-flexbox/use-cases"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-flexbox';var JSINFO = {"id":"spec:css3-flexbox:use-cases","namespace":"spec:css3-flexbox","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-flexible-box-layout-use-cases">CSS Flexible Box Layout - Use Cases</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#toolbar-where-items-images-labels-are-evenly-spaced">1. toolbar, where items (images + labels) are evenly spaced</a></div></li>
+<li class="level3"><div class="li"><a href="#toolbar-where-items-are-split-into-groups-and-groups-are-evenly-spaced">2. toolbar, where items are split into groups, and groups are evenly spaced</a></div></li>
+<li class="level3"><div class="li"><a href="#vertical-and-horizontal-toolbars">3. Vertical and horizontal toolbars</a></div></li>
+<li class="level3"><div class="li"><a href="#multiline-toolbar-exampletool-menus-in-gimp-with-items-in-different-lines-aligned">4. Multiline toolbar (example: tool menus in GIMP), with items in different lines aligned</a></div></li>
+<li class="level3"><div class="li"><a href="#horizontal-navbar-with-all-items-equal-width-filling-the-width-of-the-page">5. Horizontal navbar with all items equal width, filling the width of the page.</a></div></li>
+<li class="level3"><div class="li"><a href="#horizontal-navbar-with-all-items-equally-spaced-widths-can-be-different">6. Horizontal navbar with all items equally spaced (widths can be different)</a></div></li>
+<li class="level3"><div class="li"><a href="#b6b-horizontal-navbar-with-the-active-item-indicated-by-positioning-it-differently-most-items-on-bottom-but-active-item-is-high-for-example">5b/6b. Horizontal navbar, with the active item indicated by positioning it differently (most items on bottom but active item is high, for example)</a></div></li>
+<li class="level3"><div class="li"><a href="#accordion-style-list-normally-only-headers-are-visible-when-you-expand-a-section-previous-headers-are-pushed-up-later-headers-are-pushed-down">7. &quot;Accordion&quot;-style list - normally, only headers are visible.  When you expand a section, previous headers are pushed up, later headers are pushed down.</a></div></li>
+<li class="level3"><div class="li"><a href="#tab-stack-for-cardstack-style-displays-like-many-os-options-screen-have-tabs-should-be-baseline-aligned-should-fill-the-width-available-the-current-active-tab-may-be-shifted-to-the-start-of-the-list-tabs-may-occupy-multiple-lines">8. Tab stack, for cardstack-style displays like many OS options screen have.  Tabs should be baseline aligned, should fill the width available.  The current active tab may be shifted to the start of the list.  Tabs may occupy multiple lines.</a></div></li>
+<li class="level3"><div class="li"><a href="#the-html-center-element-its-effects-are-extremely-useful-and-still-unduplicable-in-css">9. The HTML &lt;center&gt; element (its effects are extremely useful and still unduplicable in CSS).</a></div></li>
+<li class="level3"><div class="li"><a href="#gmail-message-display-with-small-indicators-pressed-against-the-leftright-and-the-message-title-as-wide-as-possible-in-the-middle">10. Gmail message display, with small indicators pressed against the left/right and the message title as wide as possible in the middle.</a></div></li>
+<li class="level3"><div class="li"><a href="#chatroom-input-line-with-a-submit-button-on-one-side-and-an-input-or-textarea-filling-all-the-remaining-space-on-the-line-in-the-case-of-a-textarea-the-button-is-usually-as-tall-as-the-textarea-as-well">11. Chatroom input line, with a submit button on one side, and an &lt;input&gt; or &lt;textarea&gt; filling all the remaining space on the line. (In the case of a textarea, the button is usually as tall as the textarea as well.)</a></div></li>
+<li class="level3"><div class="li"><a href="#footer-with-small-bits-of-info-on-the-left-and-right-and-the-main-info-centered-between-them-for-some-reason-this-was-very-popular-in-ui-mockups-at-my-old-job">12. Footer with small bits of info on the left and right, and the main info centered between them.  (For some reason this was very popular in UI mockups at my old job.)</a></div></li>
+<li class="level3"><div class="li"><a href="#in-an-article-like-a-recipe-blog-have-sections-of-picture-discription-where-the-image-is-on-one-side-and-the-text-is-on-the-other-and-the-text-may-be-shorter-or-longer-than-the-picture-text-shouldn-t-wrap-under-the-picture">13. In an article, like a recipe blog, have sections of picture+discription where the image is on one side and the text is on the other, and the text may be shorter or longer than the picture. Text shouldn&#039;t wrap under the picture.</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css-flexible-box-layout-use-cases">CSS Flexible Box Layout - Use Cases</h1>
+<div class="level1">
+
+<p>
+This section is for documenting several flexbox usecases, and their solutions.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Flexible Box Layout - Use Cases&quot;,&quot;hid&quot;:&quot;css-flexible-box-layout-use-cases&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-131&quot;} -->
+<h3 class="sectionedit2" id="toolbar-where-items-images-labels-are-evenly-spaced">1. toolbar, where items (images + labels) are evenly spaced</h3>
+<div class="level3">
+
+<p>
+&lt;html&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;/html&gt;
+</p>
+
+</div>
+
+<h4 id="current-draft">current draft</h4>
+<div class="level4">
+
+<p>
+&lt;html&gt;&lt;/td&gt;&lt;td&gt;&lt;/html&gt;
+</p>
+
+</div>
+
+<h4 id="spec">2009 spec</h4>
+<div class="level4">
+
+<p>
+<em>requires a spacer element</em>
+</p>
+
+<p>
+&lt;html&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/html&gt;
+</p>
+<pre class="code">&lt;toolbar&gt;
+	&lt;tool&gt;
+		&lt;icon&gt;
+		&lt;label&gt;foo&lt;/label&gt;
+	&lt;/tool&gt;
+	&lt;tool&gt;
+		&lt;icon&gt;
+		&lt;label&gt;foo&lt;/label&gt;
+	&lt;/tool&gt;
+	...
+&lt;/toolbar&gt;
+&lt;style&gt;
+toolbar {
+	display: flex;
+	flex-direction: lr;
+	padding: 3px;
+}
+tool {
+	margin: 0 1fl;
+}
+&lt;/style&gt;</pre>
+
+<p>
+&lt;html&gt;&lt;/td&gt;&lt;td&gt;&lt;/html&gt;
+</p>
+<pre class="code">&lt;toolbar&gt;
+	&lt;tool&gt;
+		&lt;icon&gt;
+		&lt;label&gt;foo&lt;/label&gt;
+	&lt;/tool&gt;
+	&lt;spacer&gt;&lt;/spacer&gt;
+	&lt;tool&gt;
+		&lt;icon&gt;
+		&lt;label&gt;foo&lt;/label&gt;
+	&lt;/tool&gt;
+	...
+&lt;/toolbar&gt;
+&lt;style&gt;
+toolbar {
+	display: box;
+	box-orient: horizontal;
+	padding: 3px;
+}
+spacer {
+	box-flex: 1;
+}
+&lt;/style&gt;</pre>
+
+<p>
+&lt;html&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/html&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;1. toolbar, where items (images + labels) are evenly spaced&quot;,&quot;hid&quot;:&quot;toolbar-where-items-images-labels-are-evenly-spaced&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;132-936&quot;} -->
+<h3 class="sectionedit3" id="toolbar-where-items-are-split-into-groups-and-groups-are-evenly-spaced">2. toolbar, where items are split into groups, and groups are evenly spaced</h3>
+<div class="level3">
+<pre class="code">&lt;toolbar&gt;
+	&lt;toolgroup&gt;
+		&lt;tool&gt;
+			&lt;icon&gt;
+			&lt;label&gt;foo&lt;/label&gt;
+		&lt;/tool&gt;
+		...
+	&lt;/toolgroup&gt;
+	&lt;toolgroup&gt;
+		&lt;tool&gt;
+			&lt;icon&gt;
+			&lt;label&gt;foo&lt;/label&gt;
+		&lt;/tool&gt;
+		...
+	&lt;/toolgroup&gt;
+  ...
+&lt;/toolbar&gt;
+&lt;style&gt;
+toolbar {
+	display: flex;
+	flex-direction: lr;
+	padding: 3px;
+	flex-pack: justify;
+}
+toolgroup {
+	display: flex;
+	flex-direction: lr;
+}
+&lt;/style&gt;</pre>
+
+<p>
+Or:
+</p>
+<pre class="code">&lt;toolbar&gt;
+	&lt;tool class=groupstart&gt;
+		&lt;icon&gt;
+		&lt;label&gt;foo&lt;/label&gt;
+	&lt;/tool&gt;
+	&lt;tool class=groupend&gt;
+		&lt;icon&gt;
+		&lt;label&gt;foo&lt;/label&gt;
+	&lt;/tool&gt;
+	&lt;tool class=groupstart&gt;
+		&lt;icon&gt;
+		&lt;label&gt;foo&lt;/label&gt;
+	&lt;/tool&gt;
+	...
+&lt;/toolbar&gt;
+&lt;style&gt;
+toolbar {
+	display: flex;
+	flex-direction: lr;
+	padding: 3px;
+}
+tool.groupstart:not(:first-child) {
+	margin-left: 1fl;
+}
+tool.groupend:not(:last-child) {
+	margin-right: 1fl;
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;2. toolbar, where items are split into groups, and groups are evenly spaced&quot;,&quot;hid&quot;:&quot;toolbar-where-items-are-split-into-groups-and-groups-are-evenly-spaced&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;937-1847&quot;} -->
+<h3 class="sectionedit4" id="vertical-and-horizontal-toolbars">3. Vertical and horizontal toolbars</h3>
+<div class="level3">
+
+<p>
+Same as before, except change &#039;flex-direction&#039; appropriately, and adjust which 
+margins are flexible.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;3. Vertical and horizontal toolbars&quot;,&quot;hid&quot;:&quot;vertical-and-horizontal-toolbars&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1848-2000&quot;} -->
+<h3 class="sectionedit5" id="multiline-toolbar-exampletool-menus-in-gimp-with-items-in-different-lines-aligned">4. Multiline toolbar (example: tool menus in GIMP), with items in different lines aligned</h3>
+<div class="level3">
+
+<p>
+Explicitly not handled; will wait for some later flexgrid or improvements to table or something.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;4. Multiline toolbar (example: tool menus in GIMP), with items in different lines aligned&quot;,&quot;hid&quot;:&quot;multiline-toolbar-exampletool-menus-in-gimp-with-items-in-different-lines-aligned&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2001-2201&quot;} -->
+<h3 class="sectionedit6" id="horizontal-navbar-with-all-items-equal-width-filling-the-width-of-the-page">5. Horizontal navbar with all items equal width, filling the width of the page.</h3>
+<div class="level3">
+<pre class="code">&lt;ul&gt;
+	&lt;li&gt;&lt;a&gt;Home&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;&lt;a&gt;Products&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;&lt;a&gt;About Us&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;style&gt;
+ul {
+	display: flex;
+	flex-direction: lr;
+}
+li {
+	width: 1fl;
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;5. Horizontal navbar with all items equal width, filling the width of the page.&quot;,&quot;hid&quot;:&quot;horizontal-navbar-with-all-items-equal-width-filling-the-width-of-the-page&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;2202-2476&quot;} -->
+<h3 class="sectionedit7" id="horizontal-navbar-with-all-items-equally-spaced-widths-can-be-different">6. Horizontal navbar with all items equally spaced (widths can be different)</h3>
+<div class="level3">
+<pre class="code">&lt;ul&gt;
+	&lt;li&gt;&lt;a&gt;Home&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;&lt;a&gt;Products&lt;/a&gt;&lt;/li&gt;
+	&lt;li&gt;&lt;a&gt;About Us&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;style&gt;
+ul {
+	display: flex;
+	flex-direction: lr;
+}
+li {
+	width: flex(auto, 1fl);
+	text-align: center;
+}
+&lt;/style&gt;</pre>
+
+<p>
+In here, the flex() function is for creating flexible lengths with a preferred 
+length other than 0.  The first argument specifies the preferred length, the second
+specifies the growing flexibility and optionally the maximum length, the third (optional)
+argument specifies the shrinking flexibility and optionally the minimum length.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;6. Horizontal navbar with all items equally spaced (widths can be different)&quot;,&quot;hid&quot;:&quot;horizontal-navbar-with-all-items-equally-spaced-widths-can-be-different&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;2477-3117&quot;} -->
+<h3 class="sectionedit8" id="b6b-horizontal-navbar-with-the-active-item-indicated-by-positioning-it-differently-most-items-on-bottom-but-active-item-is-high-for-example">5b/6b. Horizontal navbar, with the active item indicated by positioning it differently (most items on bottom but active item is high, for example)</h3>
+<div class="level3">
+
+<p>
+Same as above, but with:
+</p>
+<pre class="code">&lt;style&gt;
+li {
+  padding: 1fl 0 0;
+}
+li.active {
+  padding: 0 0 1fl;
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;5b\/6b. Horizontal navbar, with the active item indicated by positioning it differently (most items on bottom but active item is high, for example)&quot;,&quot;hid&quot;:&quot;b6b-horizontal-navbar-with-the-active-item-indicated-by-positioning-it-differently-most-items-on-bottom-but-active-item-is-high-for-example&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;3118-3389&quot;} -->
+<h3 class="sectionedit9" id="accordion-style-list-normally-only-headers-are-visible-when-you-expand-a-section-previous-headers-are-pushed-up-later-headers-are-pushed-down">7. &quot;Accordion&quot;-style list - normally, only headers are visible.  When you expand a section, previous headers are pushed up, later headers are pushed down.</h3>
+<div class="level3">
+<pre class="code">&lt;list&gt;
+	&lt;h1&gt;foo&lt;/h1&gt;
+	&lt;section&gt;foo foo&lt;/section&gt;
+	&lt;h1&gt;bar&lt;/h1&gt;
+	&lt;section&gt;bar bar&lt;/section&gt;
+	&lt;h1&gt;baz&lt;/h1&gt;
+	&lt;section&gt;baz baz&lt;/section&gt;
+&lt;/list&gt;
+&lt;style&gt;
+list {
+	display: flex;
+	flex-direction: tb;
+}
+section {
+	height: 0;
+}
+h1.active + section {
+	height: 1fl;
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;7. \&quot;Accordion\&quot;-style list - normally, only headers are visible.  When you expand a section, previous headers are pushed up, later headers are pushed down.&quot;,&quot;hid&quot;:&quot;accordion-style-list-normally-only-headers-are-visible-when-you-expand-a-section-previous-headers-are-pushed-up-later-headers-are-pushed-down&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;3390-3844&quot;} -->
+<h3 class="sectionedit10" id="tab-stack-for-cardstack-style-displays-like-many-os-options-screen-have-tabs-should-be-baseline-aligned-should-fill-the-width-available-the-current-active-tab-may-be-shifted-to-the-start-of-the-list-tabs-may-occupy-multiple-lines">8. Tab stack, for cardstack-style displays like many OS options screen have.  Tabs should be baseline aligned, should fill the width available.  The current active tab may be shifted to the start of the list.  Tabs may occupy multiple lines.</h3>
+<div class="level3">
+<pre class="code">&lt;tabs&gt;
+	&lt;tab&gt;foo&lt;/tab&gt;
+	&lt;tab&gt;bar&lt;/tab&gt;
+	&lt;tab class=active&gt;baz&lt;/tab&gt;
+	&lt;tab&gt;qux&lt;/tab&gt;
+&lt;/tabs&gt;
+&lt;style&gt;
+tabs {
+	display: flex;
+	flex-direction: inline;
+	flex-align: baseline;
+}
+tab {
+	width: flex(auto, 1fl);
+}
+tab.active {
+	flex-index: 0;
+}
+&lt;/style&gt;</pre>
+
+<p>
+Again, I am explicitly not addressing multiple lines right now.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;8. Tab stack, for cardstack-style displays like many OS options screen have.  Tabs should be baseline aligned, should fill the width available.  The current active tab may be shifted to the start of the list.  Tabs may occupy multiple lines.&quot;,&quot;hid&quot;:&quot;tab-stack-for-cardstack-style-displays-like-many-os-options-screen-have-tabs-should-be-baseline-aligned-should-fill-the-width-available-the-current-active-tab-may-be-shifted-to-the-start-of-the-list-tabs-may-occupy-multiple-lines&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;3845-4431&quot;} -->
+<h3 class="sectionedit11" id="the-html-center-element-its-effects-are-extremely-useful-and-still-unduplicable-in-css">9. The HTML &lt;center&gt; element (its effects are extremely useful and still unduplicable in CSS).</h3>
+<div class="level3">
+<pre class="code">&lt;center&gt;
+	&lt;p&gt;foo foo foo foo&lt;/p&gt;
+	&lt;p&gt;bar bar&lt;br&gt;bar bar&lt;/p&gt;
+	&lt;p&gt;baz baz baz baz baz baz baz baz baz baz&lt;/p&gt;
+&lt;/center&gt;
+&lt;style&gt;
+center {
+	display: flex;
+	flex-direction: tb;
+	text-align: center;
+}
+center &gt; * {
+	margin-left: 1fl;
+	margin-right: 1fl;
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;9. The HTML &lt;center&gt; element (its effects are extremely useful and still unduplicable in CSS).&quot;,&quot;hid&quot;:&quot;the-html-center-element-its-effects-are-extremely-useful-and-still-unduplicable-in-css&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;4432-4814&quot;} -->
+<h3 class="sectionedit12" id="gmail-message-display-with-small-indicators-pressed-against-the-leftright-and-the-message-title-as-wide-as-possible-in-the-middle">10. Gmail message display, with small indicators pressed against the left/right and the message title as wide as possible in the middle.</h3>
+<div class="level3">
+<pre class="code">&lt;message&gt;
+	&lt;grabber&gt;
+	&lt;input type=checkbox&gt;
+	&lt;star&gt;
+	&lt;attachment&gt;
+	&lt;recipients&gt;you, me, them&lt;/recipients&gt;
+	&lt;important&gt;
+	&lt;subject&gt;Is your foo not bar enough for your lady?&lt;/subject&gt;
+	&lt;time&gt;10:04 am&lt;/time&gt;
+&lt;/message&gt;
+&lt;style&gt;
+message {
+	display: flex;
+	flex-direction: lr;
+}
+recipients {
+	width: 145px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+subject {
+	width: 1fl;
+	min-width: 200px;
+	/* or */
+	width: flex(200px, 1fl);
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;10. Gmail message display, with small indicators pressed against the left\/right and the message title as wide as possible in the middle.&quot;,&quot;hid&quot;:&quot;gmail-message-display-with-small-indicators-pressed-against-the-leftright-and-the-message-title-as-wide-as-possible-in-the-middle&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;4815-5429&quot;} -->
+<h3 class="sectionedit13" id="chatroom-input-line-with-a-submit-button-on-one-side-and-an-input-or-textarea-filling-all-the-remaining-space-on-the-line-in-the-case-of-a-textarea-the-button-is-usually-as-tall-as-the-textarea-as-well">11. Chatroom input line, with a submit button on one side, and an &lt;input&gt; or &lt;textarea&gt; filling all the remaining space on the line. (In the case of a textarea, the button is usually as tall as the textarea as well.)</h3>
+<div class="level3">
+<pre class="code">&lt;chatroom&gt;
+	&lt;messages&gt;
+	&lt;entry&gt;
+		&lt;input type=text&gt;
+		&lt;button type=submit&gt;Enter&lt;/button&gt;
+	&lt;/entry&gt;
+&lt;/chatroom&gt;
+&lt;style&gt;
+chatroom {
+	display: flex;
+	flex-direction: tb;
+	min-width: 40em;
+}
+messages {
+	height: flex(10em, 1fl);
+}
+entry {
+	display: flex;
+	flex-direction: lr;
+}
+entry &gt; input {
+	width: 1fl;
+	height: flex(auto, 1fl);
+}
+entry &gt; button {
+	display: block;
+	height: flex(auto, 1fl);
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;11. Chatroom input line, with a submit button on one side, and an &lt;input&gt; or &lt;textarea&gt; filling all the remaining space on the line. (In the case of a textarea, the button is usually as tall as the textarea as well.)&quot;,&quot;hid&quot;:&quot;chatroom-input-line-with-a-submit-button-on-one-side-and-an-input-or-textarea-filling-all-the-remaining-space-on-the-line-in-the-case-of-a-textarea-the-button-is-usually-as-tall-as-the-textarea-as-well&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;5430-6091&quot;} -->
+<h3 class="sectionedit14" id="footer-with-small-bits-of-info-on-the-left-and-right-and-the-main-info-centered-between-them-for-some-reason-this-was-very-popular-in-ui-mockups-at-my-old-job">12. Footer with small bits of info on the left and right, and the main info centered between them.  (For some reason this was very popular in UI mockups at my old job.)</h3>
+<div class="level3">
+<pre class="code">&lt;footer&gt;
+	&lt;leftinfo&gt;foo&lt;/leftinfo&gt;
+	&lt;rightinfo&gt;bar&lt;/leftinfo&gt;
+	&lt;maininfo&gt;baz&lt;/maininfo&gt;
+&lt;/footer&gt;
+&lt;style&gt;
+footer {
+	display: flex;
+	flex-direction: lr;
+}
+leftinfo {
+	flex-index: 1;
+	width: 200px;
+}
+rightinfo {
+	flex-index: 3;
+	width: 200px;
+}
+maininfo {
+	flex-index: 2;
+	width: flex(200px, 1fl);
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;12. Footer with small bits of info on the left and right, and the main info centered between them.  (For some reason this was very popular in UI mockups at my old job.)&quot;,&quot;hid&quot;:&quot;footer-with-small-bits-of-info-on-the-left-and-right-and-the-main-info-centered-between-them-for-some-reason-this-was-very-popular-in-ui-mockups-at-my-old-job&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;6092-6605&quot;} -->
+<h3 class="sectionedit15" id="in-an-article-like-a-recipe-blog-have-sections-of-picture-discription-where-the-image-is-on-one-side-and-the-text-is-on-the-other-and-the-text-may-be-shorter-or-longer-than-the-picture-text-shouldn-t-wrap-under-the-picture">13. In an article, like a recipe blog, have sections of picture+discription where the image is on one side and the text is on the other, and the text may be shorter or longer than the picture. Text shouldn&#039;t wrap under the picture.</h3>
+<div class="level3">
+<pre class="code">&lt;figure&gt;
+	&lt;figcaption&gt;foo bar baz&lt;/figcaption&gt;
+	&lt;img&gt;
+&lt;/figure&gt;
+&lt;style&gt;
+figure {
+	display: flex;
+	flex-direction: lr;
+}
+figure &gt; img {
+	flex-index: 1;
+}
+figure &gt; figcaption {
+	flex-index: 2;
+	width: 1fl;
+	min-width: 20em;
+}
+&lt;/style&gt;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;13. In an article, like a recipe blog, have sections of picture+discription where the image is on one side and the text is on the other, and the text may be shorter or longer than the picture. Text shouldn&#039;t wrap under the picture.&quot;,&quot;hid&quot;:&quot;in-an-article-like-a-recipe-blog-have-sections-of-picture-discription-where-the-image-is-on-one-side-and-the-text-is-on-the-other-and-the-text-may-be-shorter-or-longer-than-the-picture-text-shouldn-t-wrap-under-the-picture&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;6606-&quot;} --></div>
+</body>
+</html>

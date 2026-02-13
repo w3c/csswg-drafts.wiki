@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css-shapes</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css-shapes"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css-shapes?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css-shapes"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css-shapes"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css-shapes"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css-shapes","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<p>
+The Shapes portions of <abbr title="Cascading Style Sheets">CSS</abbr> Exclusions and Shapes are now their own module.
+</p>
+
+<p>
+Currently, level 1 of <abbr title="Cascading Style Sheets">CSS</abbr> Shapes only includes shape-outside on floats with values from Basic Shapes and image URLs.
+</p>
+
+<p>
+The intent is for the shape-inside property and defining shapes with SVG elements to be defined in a future level of <abbr title="Cascading Style Sheets">CSS</abbr> Shapes, as well as defining how Shapes contribute to exclusion areas in either a future level of <abbr title="Cascading Style Sheets">CSS</abbr> Shapes or <abbr title="Cascading Style Sheets">CSS</abbr> Exclusions. Given the postponement of shape-inside, it will need to default to &#039;auto&#039; for backwards compatibility.
+</p>
+
+<h4 id="next-level-functionality">Next-Level Functionality</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> shape-inside property. This takes the same values as shape-outside, with an additional shape-outside value to have the shape-inside match the shape-outside. The initial value will be &#039;auto&#039;). The property defines a shape to wrap the element&#039;s content inside.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> shape-padding property. This is the padding equivalent of shape-margin, and modifies the shape given by shape-inside.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Referencing SVG shapes. The &lt;uri&gt; value for shape-inside can reference an SVG shape.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Adding path() to Basic Shapes. A path() function could be added to the Basic Shapes section.</div>
+</li>
+<li class="level1"><div class="li"> Creating a shape from rendered content <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=16716" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=16716" rel="ugc nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=16716</a></div>
+</li>
+<li class="level1"><div class="li"> Creating a shape using an element&#039;s border box <a href="http://lists.w3.org/Archives/Public/www-style/2013Jun/0282.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2013Jun/0282.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2013Jun/0282.html</a></div>
+</li>
+<li class="level1"><div class="li"> Add an &#039;image&#039; keyword to shape-outside <a href="http://lists.w3.org/Archives/Public/www-style/2013Jun/0282.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2013Jun/0282.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2013Jun/0282.html</a></div>
+</li>
+</ul>
+
+</div>
+</div>
+</body>
+</html>

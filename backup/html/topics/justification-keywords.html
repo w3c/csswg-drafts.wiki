@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:justification-keywords</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,justification-keywords"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/justification-keywords?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/justification-keywords"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/justification-keywords"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/justification-keywords"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:justification-keywords","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="justification-keywords-for-alignment">Justification Keywords for Alignment</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-align" title="Show pages matching 'css3-align'" class="wikilink1">css3-align</a><span class="sep">, </span><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-flexbox" title="Show pages matching 'css3-flexbox'" class="wikilink1">css3-flexbox</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dfantasai" title="Show pages matching 'fantasai'" class="wikilink1">fantasai</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DClosed" title="Show pages matching 'Closed'" class="wikilink1">Closed</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-05-16</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Pick proposal A, B, or C</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='http://lists.w3.org/Archives/Public/www-style/2012May/0554.html' class='urlextern' rel="nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0554.html</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;53-464&quot;} -->
+</div>
+
+<h4 id="resolved">RESOLVED</h4>
+<div class="level4">
+
+<p>
+The WG resolved to go with another option brought up during the call, and use &#039;space-between&#039; and &#039;space-around&#039; for the “Edges flush” and “Equal margins” cases, respectively.
+</p>
+
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+There are three possible behaviors for distributing items evenly along an axis:
+</p>
+
+<p>
+<strong>Edges flush</strong>
+</p>
+<pre class="code"> |[item]&lt;--------&gt;[item]&lt;--------&gt;[item]|</pre>
+
+<p>
+<strong>Equal spacing</strong>
+</p>
+<pre class="code"> |&lt;---&gt;[item]&lt;---&gt;[item]&lt;---&gt;[item]&lt;---&gt;|</pre>
+
+<p>
+<strong>Equal margins</strong>
+</p>
+<pre class="code"> |&lt;--&gt;[item]&lt;----&gt;[item]&lt;----&gt;[item]&lt;--&gt;|</pre>
+
+<p>
+Note: In Flexbox, you can get the equal-margins effect with <code>auto</code> margins, but only if you want the minimum spacing to be zero. Which might be sufficient for this level, but would be a candidate for future extension.
+</p>
+
+<p>
+Related prior art:
+</p>
+<ul>
+<li class="level1"><div class="li"> <code>text-justify: distribute;        /* edges flush */</code></div>
+</li>
+<li class="level1"><div class="li"> <code>ruby-align: distribute-letter;   /* edges flush */</code></div>
+</li>
+<li class="level1"><div class="li"> <code>ruby-align: distribute-space;    /* equal margins */</code></div>
+</li>
+<li class="level1"><div class="li"> <code>background-repeat: space;        /* edges flush */</code></div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+Flexbox currently uses <code>justify</code> to mean “edges flush” and <code>distribute</code> to mean “equal margins”. This has two problems:
+</p>
+<ul>
+<li class="level1"><div class="li"> It&#039;s unclear from the names which is which.</div>
+</li>
+<li class="level1"><div class="li"> The <code>distribute</code> value of <code>text-justify</code> means “edges flush”, which is inconsistent.</div>
+</li>
+</ul>
+
+<p>
+We need keywords that clearly and unambiguously specify each of the behaviors (or at least two, really, since only two are wanted).
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+
+<p>
+There are several proposals for distinguishing “edges flush” vs. “equal margins” behavior:
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Proposal 0 (current <abbr title="specification">spec</abbr>)</span></dt>
+<dd><code>justify</code> vs. <code>distribute</code></dd>
+<dt><span class="term"> Proposal A</span></dt>
+<dd><code>distribute</code> vs. <code>distribute-space</code></dd>
+<dt><span class="term"> Proposal B</span></dt>
+<dd><code>distribute-flush</code> vs. <code>distribute-space</code></dd>
+<dt><span class="term"> Proposal C</span></dt>
+<dd><code>distribute</code> vs. <code>space</code></dd>
+</dl>
+
+</div>
+
+<h4 id="links-to-more-info">Links to More Info</h4>
+<div class="level4">
+<ol>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/css3-ruby/#rubyalign" class="urlextern" title="http://www.w3.org/TR/css3-ruby/#rubyalign" rel="ugc nofollow">http://www.w3.org/TR/css3-ruby/#rubyalign</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/css3-background/#the-background-repeat" class="urlextern" title="http://www.w3.org/TR/css3-background/#the-background-repeat" rel="ugc nofollow">http://www.w3.org/TR/css3-background/#the-background-repeat</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/css3-text/#text-justify" class="urlextern" title="http://www.w3.org/TR/css3-text/#text-justify" rel="ugc nofollow">http://www.w3.org/TR/css3-text/#text-justify</a></div>
+</li>
+</ol>
+
+</div>
+</div>
+</body>
+</html>

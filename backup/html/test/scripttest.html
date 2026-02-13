@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:scripttest</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,scripttest"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/scripttest?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/scripttest"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/scripttest"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/scripttest"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test';var JSINFO = {"id":"test:scripttest","namespace":"test","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#script-tests">Script Tests</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#components-of-a-script-test">Components of a Script Test</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#test-harness">Test Harness</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#basic-usage">Basic Usage</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#writing-tests">Writing tests</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#bug-reporting">Bug Reporting</a></div></li>
+<li class="level3"><div class="li"><a href="#per-test-metadata">Per-Test Metadata</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<p>
+&lt;html&gt;
+&lt;strong&gt;
+&lt;div style=“color: red; font-size: 20px; border: 2px solid red; padding: 10px; line-height: 1.5; text-align: center;”&gt;
+This page has been deprecated and is no longer being maintained. 
+&lt;br&gt;For up to date information on contributing and authoring <abbr title="Cascading Style Sheets">CSS</abbr> Test suites, see: 
+&lt;br&gt;&lt;a href=“<a href="http://testthewebforward.org/docs/testharness-tutorial.html" class="urlextern" title="http://testthewebforward.org/docs/testharness-tutorial.html" rel="ugc nofollow">http://testthewebforward.org/docs/testharness-tutorial.html</a>”&gt;<a href="http://testthewebforward.org/docs/testharness-tutorial.html" class="urlextern" title="http://testthewebforward.org/docs/testharness-tutorial.html" rel="ugc nofollow">http://testthewebforward.org/docs/testharness-tutorial.html</a>&lt;/a&gt;
+&lt;/strong&gt;
+&lt;/div&gt;
+&lt;/html&gt;
+</p>
+
+<h1 class="sectionedit1" id="script-tests">Script Tests</h1>
+<div class="level1">
+
+<p>
+A <em>script test</em> is a test that uses JavaScript to programmatically verify one or more specific functionalities.  Unlike <a href="/test/selftest" class="wikilink1" title="test:selftest" data-wiki-id="test:selftest">self-describing tests</a> and <a href="/test/reftest" class="wikilink1" title="test:reftest" data-wiki-id="test:reftest">reftests</a>, script tests do not verify rendering.
+</p>
+
+<p>
+Script tests should be used to verify functionalities that do not require rendering, for example, a JavaScript <abbr title="Application Programming Interface">API</abbr>.  Script tests can also be used to add automation to <a href="/test/reftest" class="wikilink1" title="test:reftest" data-wiki-id="test:reftest">reftests</a> for clients that do not support <a href="/test/reftest" class="wikilink1" title="test:reftest" data-wiki-id="test:reftest">reftests</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Script Tests&quot;,&quot;hid&quot;:&quot;script-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;450-963&quot;} -->
+<h3 class="sectionedit2" id="components-of-a-script-test">Components of a Script Test</h3>
+<div class="level3">
+
+<p>
+A script test can be written as a single file with a script block that contains the JavaScript, or the JavaScript can be contained in a separate .js file that is imported by the test file.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Components of a Script Test&quot;,&quot;hid&quot;:&quot;components-of-a-script-test&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;964-1192&quot;} -->
+<h2 class="sectionedit3" id="test-harness">Test Harness</h2>
+<div class="level2">
+
+<p>
+The test harness (written and maintained by James Graham) is a JavaScript file that facilitates writing test cases.  Specifically, test harness offers test authors:
+</p>
+<ul>
+<li class="level1"><div class="li"> A convenient <abbr title="Application Programming Interface">API</abbr> for making common test assertions</div>
+</li>
+<li class="level1"><div class="li"> Support for testing synchronous and asynchronous DOM features in a way that promotes clear, robust, tests</div>
+</li>
+</ul>
+
+<p>
+Script tests written for the CSSWG <em>should</em> use test harness whenever possible.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Test Harness&quot;,&quot;hid&quot;:&quot;test-harness&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1193-1632&quot;} -->
+<h3 class="sectionedit4" id="basic-usage">Basic Usage</h3>
+<div class="level3">
+
+<p>
+The basic usage of the test harness (<a href="http://w3c-test.org/resources/testharness.js" class="urlextern" title="http://w3c-test.org/resources/testharness.js" rel="ugc nofollow">testharness.js</a>) is described in the beginning of the file.
+</p>
+<ul>
+<li class="level1"><div class="li"> To use the harness, import both scripts into the test document per the script tag below. Note that an expectation is that all tests must be run-able in place in the <abbr title="World Wide Web Consortium">W3C</abbr>&#039;s test repository. As such, an absolute path to the script file must be used and the script file will be in resources directory at the root of the repository.</div>
+</li>
+</ul>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/script.html"><span class="kw2">script</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/javascript&quot;</span> <span class="kw3">src</span><span class="sy0">=</span><span class="st0">&quot;/resources/testharness.js&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/script.html"><span class="kw2">script</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/script.html"><span class="kw2">script</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/javascript&quot;</span> <span class="kw3">src</span><span class="sy0">=</span><span class="st0">&quot;/resources/testharnessreport.js&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/script.html"><span class="kw2">script</span></a>&gt;</span></pre>
+<ul>
+<li class="level1"><div class="li"> Each test can have one or more asserts. Note: some prefer a test is limited to a single assert but that is not mandatory.</div>
+</li>
+<li class="level1"><div class="li"> Each test is atomic in the sense that a single test has a single result (pass/fail/timeout).</div>
+</li>
+<li class="level1"><div class="li"> Within each test one may have a number of asserts.</div>
+</li>
+<li class="level1"><div class="li"> A test fails at the first failing assert, and the remainder of the test is (typically) not run.</div>
+</li>
+<li class="level1"><div class="li"> If the file containing the tests is a <abbr title="HyperText Markup Language">HTML</abbr> file with an element of id “log”, this will be populated with a table containing the test results after all the tests have run.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Basic Usage&quot;,&quot;hid&quot;:&quot;basic-usage&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1633-2860&quot;} -->
+<h2 class="sectionedit5" id="writing-tests">Writing tests</h2>
+<div class="level2">
+
+<p>
+The full <abbr title="Application Programming Interface">API</abbr> of testharness.js is documented within the <a href="http://w3c-test.org/resources/testharness.js" class="urlextern" title="http://w3c-test.org/resources/testharness.js" rel="ugc nofollow">file</a> itself. <a href="http://documentup.com/paulirish/testharness.js" class="urlextern" title="http://documentup.com/paulirish/testharness.js" rel="ugc nofollow">The API is also documented here</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Writing tests&quot;,&quot;hid&quot;:&quot;writing-tests&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:5,&quot;range&quot;:&quot;2861-3090&quot;} -->
+<h3 class="sectionedit6" id="bug-reporting">Bug Reporting</h3>
+<div class="level3">
+
+<p>
+The discussion forum for the test harness is the <abbr title="World Wide Web Consortium">W3C</abbr>&#039;s cross-WG <a href="http://lists.w3.org/Archives/Public/public-test-infra/" class="urlextern" title="http://lists.w3.org/Archives/Public/public-test-infra/" rel="ugc nofollow">public-test-infra</a> mail list. This list is also used to report testharness.js bugs or bugs can also be directly added to the <abbr title="World Wide Web Consortium">W3C</abbr>&#039;s Bugzilla: <a href="https://www.w3.org/Bugs/Public/describecomponents.cgi?product=Testing" class="urlextern" title="https://www.w3.org/Bugs/Public/describecomponents.cgi?product=Testing" rel="ugc nofollow">Product = Testing; Component = testharness.js</a> (James Graham is the “default assignee”).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Bug Reporting&quot;,&quot;hid&quot;:&quot;bug-reporting&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:6,&quot;range&quot;:&quot;3091-3541&quot;} -->
+<h3 class="sectionedit7" id="per-test-metadata">Per-Test Metadata</h3>
+<div class="level3">
+
+<p>
+Test-specific metadata can be passed in the properties object to the test constructor. These are used when an individual test has different metadata from that stored in the &lt;head&gt;. The recognized metadata properties are:
+</p>
+<ul>
+<li class="level1"><div class="li"> help - The url for the part of the specification being tested</div>
+</li>
+<li class="level1"><div class="li"> assert - A human readable description of what the test is attempting to prove</div>
+</li>
+<li class="level1"><div class="li"> author - Name and contact information for the author of the test in the format: “Name &lt;email_addr&gt;” or “Name <a href="http://contact/url" class="urlextern" title="http://contact/url" rel="ugc nofollow">http://contact/url</a>”</div>
+</li>
+</ul>
+
+<p>
+Example:
+</p>
+<pre class="code html4strict">test(function() { assert_true(true); },
+     'test_name', 
+     { help: 'http://www.w3.org/TR/spec#section', 
+       assert: ['This tests something.', 'This also tests something else.'],
+       author: ['John Doe <span class="sc2">&lt;john@doe.com&gt;</span>', 'Jane Doe http://example.com/doe/jane'] }
+);</pre>
+
+<p>
+Each value can be either a single string, or an array of strings if multiple values need to be specified. These values would override any metadata set in the &lt;head&gt; of the test and are only needed when the individual test&#039;s metadata is different from what&#039;s in the &lt;head&gt;.
+</p>
+
+<p>
+If there is only a single script test in a file, all metadata should be in the &lt;head&gt; rather than the test constructor. 
+</p>
+
+</div>
+
+<h4 id="metadata-cache">Metadata Cache</h4>
+<div class="level4">
+
+<p>
+The metadata cache exposes the names of the script tests and all associated per-test metadata to our testing tool suite. Using this data we can track the testing coverage of each specification as well as generate testing statistics and reports. If there are multiple script tests in a file, the metadata cache must be present, even if there is no test-specific metadata present (to list the names of each script test).
+</p>
+
+<p>
+The version of testharnessreport.js on <a href="http://test.csswg.org/resources" class="urlextern" title="http://test.csswg.org/resources" rel="ugc nofollow">http://test.csswg.org/resources</a> now contains code that reads your per-test metadata and compares it to the cached version stored in the &lt;head&gt;. If the cache is not present, or is out of sync, it&#039;ll display a message to that effect and generate a link which, when clicked, will generate the appropriate source code for the cached metadata suitable for copy/paste into the test&#039;s &lt;head&gt;. The metadata cache need only be generated once just before submitting a test to suites that care about metadata, and regenerated only when the metadata changes.
+</p>
+
+<p>
+To access this functionality, launch your script test in a browser and follow the link that appears at the top of the page.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Per-Test Metadata&quot;,&quot;hid&quot;:&quot;per-test-metadata&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:7,&quot;range&quot;:&quot;3542-&quot;} --></div>
+</body>
+</html>

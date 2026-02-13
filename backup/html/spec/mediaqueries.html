@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:mediaqueries</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,mediaqueries"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/mediaqueries?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/mediaqueries"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/mediaqueries"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/mediaqueries"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:mediaqueries","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#media-queries-issues">Media Queries Issues</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#issue-1">Issue 1</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-2">Issue 2</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-3">Issue 3</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-4">Issue 4</a></div></li>
+<li class="level2"><div class="li"><a href="#more-issues">More Issues</a></div></li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#media-queries-syntax">Media Queries Syntax</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="media-queries-issues">Media Queries Issues</h1>
+<div class="level1">
+
+<p>
+This page is only preserved for historical interest. Current issues for Media Queries are tracked here:
+</p>
+
+<p>
+<a href="http://www.w3.org/Style/CSS/Tracker/products/7" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/products/7" rel="ugc nofollow">http://www.w3.org/Style/CSS/Tracker/products/7</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Media Queries Issues&quot;,&quot;hid&quot;:&quot;media-queries-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-190&quot;} -->
+<h2 class="sectionedit2" id="issue-1">Issue 1</h2>
+<div class="level2">
+
+<p>
+RESOLVED. The draft addresses all of this now. You can use <abbr title="Cascading Style Sheets">CSS</abbr> escapes, however.
+</p>
+
+<p>
+The syntax for media queries needs some clarification:
+</p>
+<ul>
+<li class="level1"><div class="li"> It should be made clear that media queries are split on “,” and then parsed.</div>
+</li>
+<li class="level1"><div class="li"> It should be made clear that media=“ ” is valid and that media=“all, ” is not.</div>
+</li>
+<li class="level1"><div class="li"> It should be made clear where whitespace is required and where it is optional.</div>
+</li>
+<li class="level1"><div class="li"> It should be made clear what case-insensitive means.</div>
+</li>
+<li class="level1"><div class="li"> It should be made clear that you can not use <abbr title="Cascading Style Sheets">CSS</abbr> escapes. (No IDENTS!)</div>
+</li>
+</ul>
+
+<p>
+Came up in discussion: <abbr title="HyperText Markup Language">HTML</abbr>, <abbr title="Cascading Style Sheets">CSS</abbr>, and XML differ in their definition of whitespace. XML has U+0020, U+0009, U+000D, and U+000A. <abbr title="Cascading Style Sheets">CSS</abbr> adds U+000C to that list. <abbr title="HyperText Markup Language">HTML</abbr> adds U+000B on top of the <abbr title="Cascading Style Sheets">CSS</abbr> list. Is the notion of whitespace languages dependent? @media uses <abbr title="Cascading Style Sheets">CSS</abbr> and media=“” uses <abbr title="HyperText Markup Language">HTML</abbr>? (The current proposal seems to be that <abbr title="HyperText Markup Language">HTML</abbr> adds a pre-processing steps that replaces U+000B with U+0020. In that case the notion of whitespace can remain what <abbr title="Cascading Style Sheets">CSS</abbr> says.)
+</p>
+
+<p>
+Related e-mail thread: <a href="http://lists.w3.org/Archives/Public/www-style/2007Nov/thread.html#msg125" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Nov/thread.html#msg125" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2007Nov/thread.html#msg125</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 1&quot;,&quot;hid&quot;:&quot;issue-1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;191-1286&quot;} -->
+<h2 class="sectionedit3" id="issue-2">Issue 2</h2>
+<div class="level2">
+
+<p>
+What to do with the &#039;resolution&#039; feature? See e-mail thread: <a href="http://lists.w3.org/Archives/Public/www-style/2007Jan/thread.html#msg63" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Jan/thread.html#msg63" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2007Jan/thread.html#msg63</a> Use cases, what if horizontal and vertical resolution differ, et cetera.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 2&quot;,&quot;hid&quot;:&quot;issue-2&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1287-1516&quot;} -->
+<h2 class="sectionedit4" id="issue-3">Issue 3</h2>
+<div class="level2">
+
+<p>
+RESOLVED <a href="http://lists.w3.org/Archives/Public/www-style/2007Dec/0038.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Dec/0038.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2007Dec/0038.html</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> whitespace is as defined by <abbr title="Cascading Style Sheets">CSS</abbr></div>
+</li>
+<li class="level1"><div class="li"> where whitespace is required and optional is clear in the syntax</div>
+</li>
+<li class="level1"><div class="li"> <abbr title="End of file">EOF</abbr> handling is handled by “malformed media query” (we don&#039;t want style sheet <abbr title="End of file">EOF</abbr> handling as you might get style sheets applying to the wrong device)</div>
+</li>
+<li class="level1"><div class="li"> <abbr title="HyperText Markup Language">HTML</abbr> needs to deal with media=“” and media=“ ” etc.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 3&quot;,&quot;hid&quot;:&quot;issue-3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1517-1928&quot;} -->
+<h2 class="sectionedit5" id="issue-4">Issue 4</h2>
+<div class="level2">
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2007Nov/0209.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Nov/0209.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2007Nov/0209.html</a>
+</p>
+
+<p>
+Can you use a media feature with a media type for which it is not applicable? I vote yes. (I being Anne.)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 4&quot;,&quot;hid&quot;:&quot;issue-4&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1929-2122&quot;} -->
+<h2 class="sectionedit6" id="more-issues">More Issues</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> RESOLVED <a href="http://lists.w3.org/Archives/Public/www-style/2007Dec/0005.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Dec/0005.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2007Dec/0005.html</a> (we now reference <abbr title="Cascading Style Sheets">CSS</abbr> 2.1)</div>
+</li>
+<li class="level1"><div class="li"> RESOLVED <a href="http://lists.w3.org/Archives/Public/www-style/2007Nov/0212.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Nov/0212.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2007Nov/0212.html</a> (grid no longer applies to aural)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;More Issues&quot;,&quot;hid&quot;:&quot;more-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;2123-2364&quot;} -->
+<h1 class="sectionedit7" id="media-queries-syntax">Media Queries Syntax</h1>
+<div class="level1">
+
+<p>
+RESOLVED - syntax is now part of the draft.
+</p>
+
+<p>
+An idea based on the <abbr title="Cascading Style Sheets">CSS</abbr> 2.1 grammar:
+</p>
+<pre class="code">media_query_list
+ : S* media_query [ COMMA S* media_query]*
+ ;
+media_query
+ : [[ONLY | NOT] S+ media_type [S+ AND S+ expression ]*] | expression [ S+ AND S+ expression ]*
+ ;
+media_type
+ : IDENT
+ ;
+expression
+ : media_feature [&#039;:&#039; S* term]?
+ ;
+media_feature
+ : IDENT S*
+ ;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Media Queries Syntax&quot;,&quot;hid&quot;:&quot;media-queries-syntax&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;2365-&quot;} --></div>
+</body>
+</html>

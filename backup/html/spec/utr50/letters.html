@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:utr50:letters</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,utr50,letters"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/utr50/letters?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:utr50"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/utr50/letters"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/utr50/letters"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/utr50/letters"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:utr50';var JSINFO = {"id":"spec:utr50:letters","namespace":"spec:utr50","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#letters-and-numbers-orientation-by-codepoint">Letters and Numbers Orientation By Codepoint</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#letters-l-and-script-specific-numbers-n">Letters (L*) and Script-Specific Numbers (N*)</a></div></li>
+<li class="level2"><div class="li"><a href="#letterlike-symbols-block-letters">Letterlike Symbols Block Letters</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="letters-and-numbers-orientation-by-codepoint">Letters and Numbers Orientation By Codepoint</h1>
+<div class="level1">
+
+<p>
+This page is intended to help analyze Unicode wrt text orientation. It is not comprehensive at all yet.
+</p>
+
+<p>
+Category Codes:
+</p>
+<div class="table sectionedit2"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Code</th><th class="col1">UTR50</th><th class="col2">MSFT</th><th class="col3">Meaning</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">U</th><td class="col1">U</td><td class="col2">S</td><td class="col3">Upright; translates between horizontal and vertical</td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">R</th><td class="col1">S</td><td class="col2">R</td><td class="col3">Sideways; rotates between horizontal and vertical</td>
+	</tr>
+	<tr class="row3">
+		<th class="col0">T<sub>U</sub></th><td class="col1">T</td><td class="col2">ST</td><td class="col3">Typeset upright with alternate glyph. Best fallback is just upright.</td>
+	</tr>
+	<tr class="row4">
+		<th class="col0">T<sub>R</sub></th><td class="col1">SB</td><td class="col2">RT</td><td class="col3">Typeset upright with alternate glyph. Best fallback is just sideways.</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;183-508&quot;} -->
+<p>
+Two modes are presented: Stacking (<code>text-orientation: upright</code>) and Default (TBD).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Letters and Numbers Orientation By Codepoint&quot;,&quot;hid&quot;:&quot;letters-and-numbers-orientation-by-codepoint&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-595&quot;} -->
+<h2 class="sectionedit3" id="letters-l-and-script-specific-numbers-n">Letters (L*) and Script-Specific Numbers (N*)</h2>
+<div class="level2">
+
+<p>
+Letters and script-specific (non-Common) numbers are classified by using their script property (including <a href="http://www.unicode.org/Public/UNIDATA/ScriptExtensions.txt" class="urlextern" title="http://www.unicode.org/Public/UNIDATA/ScriptExtensions.txt" rel="ugc nofollow">Script Extensions property</a>). <a href="/spec/utr50/numbers" class="wikilink1" title="spec:utr50:numbers" data-wiki-id="spec:utr50:numbers">Common numbers</a> are listed separately.
+</p>
+<div class="table sectionedit4"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Code</th><th class="col1">Name</th><th class="col2">Stack</th><th class="col3">Mixed</th><th class="col4">Memo</th><th class="col5">UTR</th><th class="col6">MS</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<td class="col0">Bopo</td><td class="col1">Bopomofo</td><td class="col2">U</td><td class="col3">U</td><td class="col4"> </td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row2">
+		<td class="col0">Brai</td><td class="col1">Braille</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Checking with DAISY but haven&#039;t got back yet. Most resources say Braille cannot flow vertical. <a href="http://www.design-thinking.jp/2011/04/blog-post.html" class="urlextern" title="http://www.design-thinking.jp/2011/04/blog-post.html" rel="ugc nofollow">This page</a> indicates <a href="http://en.wikipedia.org/wiki/Sanada_Yukimura" class="urlextern" title="http://en.wikipedia.org/wiki/Sanada_Yukimura" rel="ugc nofollow">Yukimura Sanada</a> developed vertical Braille as R in 16th century, but this is probably different from the today&#039;s Braille. <a href="http://www6.ocn.ne.jp/~takut/tenjiehon.html" class="urlextern" title="http://www6.ocn.ne.jp/~takut/tenjiehon.html" rel="ugc nofollow">This book</a> has vertical modern Braille, but can&#039;t identify if it&#039;s U or R from the picture. A definite scan of Mongolian Braille, however, shows that it is R.</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row3">
+		<td class="col0">Egyp</td><td class="col1">Egyptian Hieroglyphs</td><td class="col2">U</td><td class="col3">U</td><td class="col4">Egypgian hieroglyhs are upright when written in columns</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row4">
+		<td class="col0">Hira</td><td class="col1">Hiragana</td><td class="col2">U</td><td class="col3">U</td><td class="col4"> </td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row5">
+		<td class="col0">Kana</td><td class="col1">Katakana</td><td class="col2">U</td><td class="col3">U</td><td class="col4">Unclear whether halfwidth katakana should be upright or sideways; voice marks are broken if set upright.</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row6">
+		<td class="col0">Hani</td><td class="col1">Han</td><td class="col2">U</td><td class="col3">U</td><td class="col4"> </td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row7">
+		<td class="col0">Hang</td><td class="col1">Hangul</td><td class="col2">U</td><td class="col3">U</td><td class="col4"> </td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row8">
+		<td class="col0">Lisu</td><td class="col1">Lisu</td><td class="col2">U</td><td class="col3">R</td><td class="col4">Lisu-script characters are used intermixed with Latin, so their orientations <strong>must</strong> match</td><td class="col5">UR</td><td class="col6">UU</td>
+	</tr>
+	<tr class="row9">
+		<td class="col0">Merc</td><td class="col1">Meroitic Cursive</td><td class="col2">U</td><td class="col3">U</td><td class="col4">Egypgian hieroglyhs are upright when written in columns</td><td class="col5">UR</td><td class="col6">UR</td>
+	</tr>
+	<tr class="row10">
+		<td class="col0">Mero</td><td class="col1">Meroitic Hieroglyphs</td><td class="col2">U</td><td class="col3">U</td><td class="col4">Egypgian hieroglyhs are upright when written in columns</td><td class="col5">UR</td><td class="col6">UU</td>
+	</tr>
+	<tr class="row11">
+		<td class="col0">Mong</td><td class="col1">Mongolian</td><td class="col2">V</td><td class="col3">V</td><td class="col4">Mongolian in Unicode code chart shows vertical glyphs and most font today has glyphs in 90 degree CCW rotated, so they are U from Unicode point of view, but R from UA point of view. Call it V.</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row12">
+		<td class="col0">Ogam</td><td class="col1">Ogham</td><td class="col2">R</td><td class="col3">R</td><td class="col4"> </td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row13">
+		<td class="col0">Orkh</td><td class="col1">Old Turkic</td><td class="col2">R</td><td class="col3">R</td><td class="col4">Old Turkic has a strong tradition of vertical writing. Unclear whether it rotates clockwise or counter-clockwise, but it definitely rotates.</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row14">
+		<td class="col0">Phag</td><td class="col1">Phags Pa</td><td class="col2">V</td><td class="col3">V</td><td class="col4">Same as Mongolian.</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row15">
+		<td class="col0">Yiii</td><td class="col1">Yi</td><td class="col2">U</td><td class="col3">U</td><td class="col4">Old documents show Yi rotated sideways (as vertical script), but one example of modern Yi (typeset horizontally) uses upright-stacked captions</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+	<tr class="row16">
+		<td class="col0">Arab</td><td class="col1">Arabic</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Still debating how to handle cursive RTL in stacked mode</td><td class="col5">UR</td><td class="col6">RR</td>
+	</tr>
+	<tr class="row17">
+		<td class="col0">Mand</td><td class="col1">Mandaic</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Still debating how to handle cursive RTL in stacked mode</td><td class="col5">UR</td><td class="col6">RR</td>
+	</tr>
+	<tr class="row18">
+		<td class="col0">Miao</td><td class="col1">Maio</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Needs some research to determine whether U/R or U/U</td><td class="col5">UR</td><td class="col6">UU</td>
+	</tr>
+	<tr class="row19">
+		<td class="col0">Syrc</td><td class="col1">Syriac</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Still debating how to handle cursive RTL in stacked mode</td><td class="col5">UR</td><td class="col6">RR</td>
+	</tr>
+	<tr class="row20">
+		<td class="col0">–</td><td class="col1">Canadian_Aboriginal</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> UTR#50 has U/U, unclear why</td><td class="col5">UU</td><td class="col6">UU</td>
+	</tr>
+	<tr class="row21">
+		<td class="col0" colspan="2">Oriya, Telugu, Kannada, Malayalam, Sinhala, Myanmar, Khmer, Tai_Tham, Javanese, Cham</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Unclear why MSFT chose R/R, seems wrong</td><td class="col5">UR</td><td class="col6">RR</td>
+	</tr>
+	<tr class="row22">
+		<td class="col0" colspan="2">Linear_B, Ugaritic, Old_Persian, Avestan</td><td class="col2">U</td><td class="col3">R</td><td class="col4"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Unclear why MSFT chose U/U. Cuneiform in particular derives (via rotation) from vertical writing, so U/U seems an illogical choice</td><td class="col5">UR</td><td class="col6">UU</td>
+	</tr>
+	<tr class="row23">
+		<td class="col0">–</td><td class="col1">All others</td><td class="col2">U</td><td class="col3">R</td><td class="col4">Unless the script has a vertical tradition, it is sideways in mixed mode and upright in stacked</td><td class="col5"></td><td class="col6"></td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table1&quot;,&quot;secid&quot;:4,&quot;range&quot;:&quot;904-3543&quot;} -->
+<p>
+There are some exceptions:
+</p>
+<div class="table sectionedit5"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Code</th><th class="col1">Description</th><th class="col2">Char</th><th class="col3">Stack</th><th class="col4">Mix</th><th class="col5">Memo</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<td class="col0"><a href="http://www.fileformat.info/info/unicode/char/30FC/index.htm" class="urlextern" title="http://www.fileformat.info/info/unicode/char/30FC/index.htm" rel="ugc nofollow">U+30FC</a></td><td class="col1">KATAKANA-HIRAGANA PROLONGED SOUND MARK</td><td class="col2">ー</td><td class="col3">T<sub>R</sub></td><td class="col4">T<sub>R</sub></td><td class="col5"> </td>
+	</tr>
+	<tr class="row2">
+		<td class="col0"><a href="http://www.fileformat.info/info/unicode/char/FF70/index.htm" class="urlextern" title="http://www.fileformat.info/info/unicode/char/FF70/index.htm" rel="ugc nofollow">U+FF70</a></td><td class="col1">HALFWIDTH KATAKANA-HIRAGANA PROLONGED SOUND MARK</td><td class="col2">ｰ</td><td class="col3">T<sub>R</sub></td><td class="col4">R</td><td class="col5"><img src="/lib/images/smileys/question.svg" class="icon smiley" alt=":?:" /> Halfwidth? </td>
+	</tr>
+	<tr class="row3">
+		<td class="col0" colspan="2">U+FF61-FFDF, U+FFE8-FFEF</td><td class="col2">All halfwidth letters</td><td class="col3">U</td><td class="col4">R</td><td class="col5"></td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table2&quot;,&quot;secid&quot;:5,&quot;range&quot;:&quot;3572-3968&quot;} -->
+<p>
+Some interesting cases:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3AGeneral_Category%3D%2F%5EL%2F%3A%5D%26%5B%3AScript%3DCommon%3A%5D&amp;g=" class="urlextern" title="http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3AGeneral_Category%3D%2F%5EL%2F%3A%5D%26%5B%3AScript%3DCommon%3A%5D&amp;g=" rel="ugc nofollow">L* &amp; Script=Common</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3AGeneral_Category%3D%2F%5EN%2F%3A%5D%26%5B%3AScript%3DCommon%3A%5D&amp;g=" class="urlextern" title="http://unicode.org/cldr/utility/list-unicodeset.jsp?a=%5B%3AGeneral_Category%3D%2F%5EN%2F%3A%5D%26%5B%3AScript%3DCommon%3A%5D&amp;g=" rel="ugc nofollow">N* &amp; Script=Common</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Letters (L*) and Script-Specific Numbers (N*)&quot;,&quot;hid&quot;:&quot;letters-l-and-script-specific-numbers-n&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;596-4307&quot;} -->
+<h2 class="sectionedit6" id="letterlike-symbols-block-letters">Letterlike Symbols Block Letters</h2>
+<div class="level2">
+
+<p>
+See also <a href="/spec/utr50/symbols/textual" class="wikilink1" title="spec:utr50:symbols:textual" data-wiki-id="spec:utr50:symbols:textual">Symbols from this block</a> and <a href="/spec/utr50/symbols/math" class="wikilink1" title="spec:utr50:symbols:math" data-wiki-id="spec:utr50:symbols:math">Math symbols from this block</a>
+</p>
+<div class="table sectionedit7"><table class="inline">
+	<tr class="row0">
+		<td class="col0">U+2102</td><td class="col1">DOUBLE-STRUCK CAPITAL C</td><td class="col2">ℂ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical double-struck set</td>
+	</tr>
+	<tr class="row1">
+		<td class="col0">U+2107</td><td class="col1">EULER CONSTANT</td><td class="col2">ℇ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match PLANCK CONSTANT</td>
+	</tr>
+	<tr class="row2">
+		<td class="col0">U+210A</td><td class="col1">SCRIPT SMALL G</td><td class="col2">ℊ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row3">
+		<td class="col0">U+210B</td><td class="col1">SCRIPT CAPITAL H</td><td class="col2">ℋ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row4">
+		<td class="col0">U+210C</td><td class="col1">BLACK-LETTER CAPITAL H</td><td class="col2">ℌ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match other math letters</td>
+	</tr>
+	<tr class="row5">
+		<td class="col0">U+210D</td><td class="col1">DOUBLE-STRUCK CAPITAL H</td><td class="col2">ℍ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical double-struck set</td>
+	</tr>
+	<tr class="row6">
+		<td class="col0">U+210E</td><td class="col1">PLANCK CONSTANT</td><td class="col2">ℎ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical italic set</td>
+	</tr>
+	<tr class="row7">
+		<td class="col0">U+210F</td><td class="col1">PLANCK CONSTANT OVER TWO PI</td><td class="col2">ℏ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match PLANCK CONSTANT</td>
+	</tr>
+	<tr class="row8">
+		<td class="col0">U+2110</td><td class="col1">SCRIPT CAPITAL I</td><td class="col2">ℐ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row9">
+		<td class="col0">U+2111</td><td class="col1">BLACK-LETTER CAPITAL I</td><td class="col2">ℑ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match other math letters</td>
+	</tr>
+	<tr class="row10">
+		<td class="col0">U+2112</td><td class="col1">SCRIPT CAPITAL L</td><td class="col2">ℒ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row11">
+		<td class="col0">U+2113</td><td class="col1">SCRIPT SMALL L</td><td class="col2">ℓ</td><td class="col3">U</td><td class="col4">U</td><td class="col5">EA compatibility unit is upright. Not unified with mathematical script l.</td>
+	</tr>
+	<tr class="row12">
+		<td class="col0">U+2115</td><td class="col1">DOUBLE-STRUCK CAPITAL N</td><td class="col2">ℕ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical double-struck set</td>
+	</tr>
+	<tr class="row13">
+		<td class="col0">U+2119</td><td class="col1">DOUBLE-STRUCK CAPITAL P</td><td class="col2">ℙ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical double-struck set</td>
+	</tr>
+	<tr class="row14">
+		<td class="col0">U+211A</td><td class="col1">DOUBLE-STRUCK CAPITAL Q</td><td class="col2">ℚ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical double-struck set</td>
+	</tr>
+	<tr class="row15">
+		<td class="col0">U+211B</td><td class="col1">SCRIPT CAPITAL R</td><td class="col2">ℛ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row16">
+		<td class="col0">U+211C</td><td class="col1">BLACK-LETTER CAPITAL R</td><td class="col2">ℜ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match other math letters</td>
+	</tr>
+	<tr class="row17">
+		<td class="col0">U+211D</td><td class="col1">DOUBLE-STRUCK CAPITAL R</td><td class="col2">ℝ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical double-struck set</td>
+	</tr>
+	<tr class="row18">
+		<td class="col0">U+2124</td><td class="col1">DOUBLE-STRUCK CAPITAL Z</td><td class="col2">ℤ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical double-struck set</td>
+	</tr>
+	<tr class="row19">
+		<td class="col0">U+2126</td><td class="col1">OHM SIGN</td><td class="col2">Ω</td><td class="col3">U</td><td class="col4">U</td><td class="col5">EA compatibility unit is upright. <img src="/lib/images/smileys/exclaim.svg" class="icon smiley" alt=":!:" /> NFC-folds to omega</td>
+	</tr>
+	<tr class="row20">
+		<td class="col0">U+2128</td><td class="col1">BLACK-LETTER CAPITAL Z</td><td class="col2">ℨ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match other math letters</td>
+	</tr>
+	<tr class="row21">
+		<td class="col0">U+212A</td><td class="col1">KELVIN SIGN</td><td class="col2">K</td><td class="col3">U</td><td class="col4">U</td><td class="col5">EA compatibility unit is upright. <img src="/lib/images/smileys/exclaim.svg" class="icon smiley" alt=":!:" /> NFC-folds to K</td>
+	</tr>
+	<tr class="row22">
+		<td class="col0">U+212B</td><td class="col1">ANGSTROM SIGN</td><td class="col2">Å</td><td class="col3">U</td><td class="col4">U</td><td class="col5">EA compatibility unit is upright. <img src="/lib/images/smileys/exclaim.svg" class="icon smiley" alt=":!:" /> NFC-folds to Aring</td>
+	</tr>
+	<tr class="row23">
+		<td class="col0">U+212C</td><td class="col1">SCRIPT CAPITAL B</td><td class="col2">ℬ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row24">
+		<td class="col0">U+212D</td><td class="col1">BLACK-LETTER CAPITAL C</td><td class="col2">ℭ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match other math letters</td>
+	</tr>
+	<tr class="row25">
+		<td class="col0">U+212F</td><td class="col1">SCRIPT SMALL E</td><td class="col2">ℯ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row26">
+		<td class="col0">U+2130</td><td class="col1">SCRIPT CAPITAL E</td><td class="col2">ℰ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row27">
+		<td class="col0">U+2131</td><td class="col1">SCRIPT CAPITAL F</td><td class="col2">ℱ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row28">
+		<td class="col0">U+2132</td><td class="col1">TURNED CAPITAL F</td><td class="col2">Ⅎ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Claudian must match Latin</td>
+	</tr>
+	<tr class="row29">
+		<td class="col0">U+2133</td><td class="col1">SCRIPT CAPITAL M</td><td class="col2">ℳ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row30">
+		<td class="col0">U+2134</td><td class="col1">SCRIPT SMALL O</td><td class="col2">ℴ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Part of mathematical script set</td>
+	</tr>
+	<tr class="row31">
+		<td class="col0">U+2139</td><td class="col1">INFORMATION SOURCE</td><td class="col2">ℹ</td><td class="col3">U</td><td class="col4">U</td><td class="col5">Symbolic, not math</td>
+	</tr>
+	<tr class="row32">
+		<td class="col0">U+213C</td><td class="col1">DOUBLE-STRUCK SMALL PI</td><td class="col2">ℼ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match double-struck Latin</td>
+	</tr>
+	<tr class="row33">
+		<td class="col0">U+213D</td><td class="col1">DOUBLE-STRUCK SMALL GAMMA</td><td class="col2">ℽ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match double-struck Latin</td>
+	</tr>
+	<tr class="row34">
+		<td class="col0">U+213E</td><td class="col1">DOUBLE-STRUCK CAPITAL GAMMA</td><td class="col2">ℾ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match double-struck Latin</td>
+	</tr>
+	<tr class="row35">
+		<td class="col0">U+213F</td><td class="col1">DOUBLE-STRUCK CAPITAL PI</td><td class="col2">ℿ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Match double-struck Latin</td>
+	</tr>
+	<tr class="row36">
+		<td class="col0">U+2135</td><td class="col1">ALEF SYMBOL</td><td class="col2">ℵ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol</td>
+	</tr>
+	<tr class="row37">
+		<td class="col0">U+2136</td><td class="col1">BET SYMBOL</td><td class="col2">ℶ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol</td>
+	</tr>
+	<tr class="row38">
+		<td class="col0">U+2137</td><td class="col1">GIMEL SYMBOL</td><td class="col2">ℷ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol</td>
+	</tr>
+	<tr class="row39">
+		<td class="col0">U+2138</td><td class="col1">DALET SYMBOL</td><td class="col2">ℸ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol</td>
+	</tr>
+	<tr class="row40">
+		<td class="col0">U+2145</td><td class="col1">DOUBLE-STRUCK ITALIC CAPITAL D</td><td class="col2">ⅅ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol, match double-struck Latin</td>
+	</tr>
+	<tr class="row41">
+		<td class="col0">U+2146</td><td class="col1">DOUBLE-STRUCK ITALIC SMALL D</td><td class="col2">ⅆ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol, match double-struck Latin</td>
+	</tr>
+	<tr class="row42">
+		<td class="col0">U+2147</td><td class="col1">DOUBLE-STRUCK ITALIC SMALL E</td><td class="col2">ⅇ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol, match double-struck Latin</td>
+	</tr>
+	<tr class="row43">
+		<td class="col0">U+2148</td><td class="col1">DOUBLE-STRUCK ITALIC SMALL I</td><td class="col2">ⅈ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol, match double-struck Latin</td>
+	</tr>
+	<tr class="row44">
+		<td class="col0">U+2149</td><td class="col1">DOUBLE-STRUCK ITALIC SMALL J</td><td class="col2">ⅉ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Math symbol, match double-struck Latin</td>
+	</tr>
+	<tr class="row45">
+		<td class="col0">U+214E</td><td class="col1">TURNED SMALL F</td><td class="col2">ⅎ</td><td class="col3">U</td><td class="col4">R</td><td class="col5">Claudian must match Latin</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table3&quot;,&quot;secid&quot;:7,&quot;range&quot;:&quot;4483-7667&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Letterlike Symbols Block Letters&quot;,&quot;hid&quot;:&quot;letterlike-symbols-block-letters&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;4308-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:constants</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,constants"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/constants?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/constants"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/constants"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/constants"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:constants","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#constants-for-css">Constants for CSS</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#previous-discussion">Previous Discussion</a></div></li>
+<li class="level2"><div class="li"><a href="#use-cases">Use Cases</a></div></li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#implementation-proposals">Implementation proposals</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#const-at-rule">@const at-rule</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#declaration-of-the-const">Declaration of the const.</a></div></li>
+<li class="level3"><div class="li"><a href="#constant-insertion">Constant insertion.</a></div></li>
+<li class="level3"><div class="li"><a href="#undefined-constant-insertion">Undefined constant insertion.</a></div></li>
+<li class="level3"><div class="li"><a href="#const-are-constants">@const are constants.</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#overriding-keywords">Overriding keywords</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="constants-for-css">Constants for CSS</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Constants for CSS&quot;,&quot;hid&quot;:&quot;constants-for-css&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-33&quot;} -->
+<h2 class="sectionedit2" id="previous-discussion">Previous Discussion</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2007Aug/0167.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2007Aug/0167.html" rel="ugc nofollow">Most recent request for constants in CSS</a>, www-style, August 2007</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2006Oct/0137.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2006Oct/0137.html" rel="ugc nofollow">A proposal for color palettes</a>, www-style, October 2006</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2008Apr/0108.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2008Apr/0108.html" rel="ugc nofollow">Proposal for overridable keywords</a>, www-style, April 2008</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2010Dec/0242.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Dec/0242.html" rel="ugc nofollow">Proposal for named color constants</a>, www-style, December 2010</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Previous Discussion&quot;,&quot;hid&quot;:&quot;previous-discussion&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;34-594&quot;} -->
+<h2 class="sectionedit3" id="use-cases">Use Cases</h2>
+<div class="level2">
+
+<p>
+<strong> This feature proposal needs specific, realistic use cases, please add yours here. </strong>
+</p>
+
+<p>
+Theme support:
+</p>
+
+<p>
+Theme is usually parametrized by set of colors,images,border widths, etc.
+</p>
+
+<p>
+Example:
+</p>
+<pre class="code css"><span class="re2">@const</span> THEME_DARK_COLOR<span class="sy0">:</span> <span class="re0">#FAA</span>
+&nbsp;
+<span class="re0">#sidebar</span>
+<span class="br0">&#123;</span>
+  <span class="kw1">background-color</span><span class="sy0">:</span> @THEME_DARK_COLOR<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+&nbsp;
+#<span class="kw2">content</span> h1
+<span class="br0">&#123;</span>
+  <span class="kw1">border-bottom</span><span class="sy0">:</span> <span class="re2">@THEME_DARK_COLOR</span> <span class="re3">1px</span> <span class="kw2">solid</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+
+<p>
+Another example is style sheet of this wiki installation. For example it has following declaration:
+</p>
+<pre class="code css"><span class="re0">#config__manager</span> fieldset <span class="br0">&#123;</span>
+  <span class="kw1">margin</span><span class="sy0">:</span> <span class="re3">1em</span><span class="sy0">;</span>
+  <span class="kw1">width</span><span class="sy0">:</span> <span class="kw2">auto</span><span class="sy0">;</span>
+  <span class="kw1">margin-bottom</span><span class="sy0">:</span> <span class="re3">2em</span><span class="sy0">;</span>
+  <span class="kw1">background-color</span><span class="sy0">:</span> <span class="re0">#dee7ec</span><span class="sy0">;</span>
+  <span class="kw1">color</span><span class="sy0">:</span> <span class="re0">#000</span><span class="sy0">;</span>
+  <span class="kw1">padding</span><span class="sy0">:</span> <span class="nu0">0</span> <span class="re3">1em</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+
+<p>
+There are 10 rules more in the same style sheet that use color value #dee7ec. Clearly this has to be declared once to make this style sheet maintainable.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Use Cases&quot;,&quot;hid&quot;:&quot;use-cases&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;595-1392&quot;} -->
+<h1 class="sectionedit4" id="implementation-proposals">Implementation proposals</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Implementation proposals&quot;,&quot;hid&quot;:&quot;implementation-proposals&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:4,&quot;range&quot;:&quot;1393-1432&quot;} -->
+<h2 class="sectionedit5" id="const-at-rule">@const at-rule</h2>
+<div class="level2">
+
+<p>
+Author: Andrew Fedoniouk. Implementation below is used in h-smile core engine.
+(Do I need to put links here for real life demo?)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;@const at-rule&quot;,&quot;hid&quot;:&quot;const-at-rule&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:5,&quot;range&quot;:&quot;1433-1590&quot;} -->
+<h3 class="sectionedit6" id="declaration-of-the-const">Declaration of the const.</h3>
+<div class="level3">
+<pre class="code css"><span class="re2">@const</span> name<span class="sy0">:</span> <span class="kw5">value</span><span class="br0">&#40;</span>s<span class="br0">&#41;</span><span class="sy0">;</span></pre>
+
+<p>
+Where:
+</p>
+<ul>
+<li class="level1"><div class="li"> <em>name</em> is a symbolic name (nmtoken?);</div>
+</li>
+<li class="level1"><div class="li"> <em>value(s)</em> - single or sequence of values.</div>
+</li>
+</ul>
+
+<p>
+Example:
+</p>
+<pre class="code css"><span class="re2">@const</span>  THEME-BORDER-WIDTH<span class="sy0">:</span>  <span class="re3">1px</span> <span class="re3">1px</span> <span class="re3">1px</span> <span class="re3">1px</span><span class="sy0">;</span>
+<span class="re2">@const</span>  THEME-BACKGROUND-COLOR<span class="sy0">:</span>  <span class="kw4">orange</span><span class="sy0">;</span>
+<span class="re2">@const</span>  THEME-DEFAULT-FONT<span class="sy0">:</span>  <span class="re3">12pt</span> arial<span class="sy0">,</span> helvetica<span class="sy0">,</span> <span class="kw2">sans-serif</span><span class="sy0">;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Declaration of the const.&quot;,&quot;hid&quot;:&quot;declaration-of-the-const&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:6,&quot;range&quot;:&quot;1591-1949&quot;} -->
+<h3 class="sectionedit7" id="constant-insertion">Constant insertion.</h3>
+<div class="level3">
+
+<p>
+const insertion point may appear in attribute value production and is marked by &#039;@&#039; symbol immediately followed by the name of the constant:
+</p>
+<pre class="code css"><span class="re0">#something</span> <span class="br0">&#123;</span>
+   <span class="kw1">border-width</span><span class="sy0">:</span> @THEME-BORDER-WIDTH<span class="sy0">;</span>
+   left-border<span class="sy0">:</span> <span class="re2">@THEME-BORDER-WIDTH</span> <span class="kw2">solid</span> <span class="kw4">black</span><span class="sy0">;</span>
+   <span class="kw1">font</span><span class="sy0">:</span> @THEME-DEFAULT-FONT<span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+<div class="plugin_note noteclassic">Daniel Glazman prefer to use const(name) as a marker of constant insertion point.
+fantasai prefers to use some kind of punctuation that is not @ :)
+
+</div><div class="plugin_note noteclassic">Brad Kemper prefers to no marker of constant insertion point. The UA should just look at the constant definitions before it tries to resolve the values in other ways. Then you can also use it to override existing values, such as color words.
+
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Constant insertion.&quot;,&quot;hid&quot;:&quot;constant-insertion&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:7,&quot;range&quot;:&quot;1950-2694&quot;} -->
+<h3 class="sectionedit8" id="undefined-constant-insertion">Undefined constant insertion.</h3>
+<div class="level3">
+
+<p>
+non-existent constants produce empty insertion. So
+</p>
+<pre class="code css"><span class="re0">#something</span> <span class="br0">&#123;</span>
+   left-border<span class="sy0">:</span> <span class="re2">@DOES_NOT_EXIST</span> <span class="kw2">solid</span> <span class="kw4">black</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+
+<p>
+will be transformed to 
+</p>
+<pre class="code css"><span class="re0">#something</span> <span class="br0">&#123;</span>
+   left-border<span class="sy0">:</span> <span class="kw2">solid</span> <span class="kw4">black</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Undefined constant insertion.&quot;,&quot;hid&quot;:&quot;undefined-constant-insertion&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:8,&quot;range&quot;:&quot;2695-2953&quot;} -->
+<h3 class="sectionedit9" id="const-are-constants">@const are constants.</h3>
+<div class="level3">
+
+<p>
+values of @const are immutable in runtime - once parsed they cannot be changed.
+If there are multiple declarations of constant with the same name then only first is used.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;@const are constants.&quot;,&quot;hid&quot;:&quot;const-are-constants&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:9,&quot;range&quot;:&quot;2954-3158&quot;} -->
+<h2 class="sectionedit10" id="overriding-keywords">Overriding keywords</h2>
+<div class="level2">
+
+<p>
+Simple, absolute keywords, like those for colors, might be allowed to be overridden by the author, with no other constants or variables allowed. No special syntax (“const(foo)”, “@foo” or the like) would be required for instances of use. There would always be a simple fallback to the meaning of the keyword set out in the specification.
+</p>
+
+<p>
+The problem here is that different properties may take keywords of the same name but with different meaning, e.g. ‘normal’. Overriding therefore needs scoping on either properties or value types. That means declaring them would be more complicated than in other proposals, but using them would be easier and more backward compatible. To make it simpler, overriding could be limited to certain value types, like colors and lengths, which are the most requested by far. People might demand more keywords though.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Overriding keywords&quot;,&quot;hid&quot;:&quot;overriding-keywords&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:10,&quot;range&quot;:&quot;3159-&quot;} --></div>
+</body>
+</html>

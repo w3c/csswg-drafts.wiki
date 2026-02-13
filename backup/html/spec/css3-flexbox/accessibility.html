@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-flexbox:accessibility</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-flexbox,accessibility"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-flexbox/accessibility?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-flexbox"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-flexbox/accessibility"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-flexbox/accessibility"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-flexbox/accessibility"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-flexbox';var JSINFO = {"id":"spec:css3-flexbox:accessibility","namespace":"spec:css3-flexbox","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#flexbox-accessibility-implications-and-solution-suggestion">Flexbox Accessibility Implications and Solution Suggestion</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#trivial-example-of-how-flexbox-causes-problems-for-tabbing-and-assistive-technology-at">Trivial Example of How Flexbox causes problems for Tabbing and Assistive Technology (AT)</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#author-creates-nested-containers-boxes-in-html">1.) Author creates nested containers (boxes) in html</a></div></li>
+<li class="level3"><div class="li"><a href="#author-changes-the-visual-order-to-3-2-1-with-css-using-flexbox">2.) Author changes the visual order to 3, 2, 1 with CSS using Flexbox</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#the-holy-grail-web-layout">The Holy Grail web layout</a></div></li>
+<li class="level2"><div class="li"><a href="#the-power-of-flexbox-for-designers-and-front-end-devs">The Power of Flexbox for Designers and Front-end Devs</a></div></li>
+<li class="level2"><div class="li"><a href="#solution">Solution</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#when-the-visual-order-is-changed-via-flexbox-the-ua-tab-order-should-have-the-opportunity-to-logically-follow-the-newly-arranged-box-tree">1.) When the visual order is changed via Flexbox, the UA Tab order should have the opportunity to logically follow the newly arranged box tree</a></div></li>
+<li class="level3"><div class="li"><a href="#the-box-tree-visual-change-should-have-the-ability-to-be-mapped-to-the-accessibility-api-so-that-at-s-have-the-same-experience">2.) The Box Tree visual change should have the ability to be mapped to the Accessibility API so that AT’s have the same experience.</a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#proposal-statement">Proposal Statement</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#proposal">Proposal</a></div></li>
+<li class="level3"><div class="li"><a href="#arguments-against-the-proposal">Arguments Against the Proposal</a></div></li>
+<li class="level3"><div class="li"><a href="#rebuttals-to-arguments-against">Rebuttals to Arguments Against</a></div></li>
+<li class="level3"><div class="li"><a href="#additional-arguments-for-the-proposal">Additional Arguments for the Proposal</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="flexbox-accessibility-implications-and-solution-suggestion">Flexbox Accessibility Implications and Solution Suggestion</h1>
+<div class="level1">
+
+<p>
+This page is a research page to discuss pros and cons of UA&#039;s changing the tab order and screen reader flow (through the a11y <abbr title="Application Programming Interface">API</abbr>) to match the new visual layout when flexbox order rearranges elements on a page.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Flexbox Accessibility Implications and Solution Suggestion&quot;,&quot;hid&quot;:&quot;flexbox-accessibility-implications-and-solution-suggestion&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-287&quot;} -->
+<h2 class="sectionedit2" id="trivial-example-of-how-flexbox-causes-problems-for-tabbing-and-assistive-technology-at">Trivial Example of How Flexbox causes problems for Tabbing and Assistive Technology (AT)</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Trivial Example of How Flexbox causes problems for Tabbing and Assistive Technology (AT)&quot;,&quot;hid&quot;:&quot;trivial-example-of-how-flexbox-causes-problems-for-tabbing-and-assistive-technology-at&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;288-388&quot;} -->
+<h3 class="sectionedit3" id="author-creates-nested-containers-boxes-in-html">1.) Author creates nested containers (boxes) in html</h3>
+<div class="level3">
+
+</div>
+
+<h5 id="dom-order">DOM order</h5>
+<div class="level5">
+
+<p>
+box 1, box 2, box 3
+</p>
+
+</div>
+
+<h5 id="visual-order">Visual order</h5>
+<div class="level5">
+
+<p>
+box 1, box 2, box 3
+</p>
+
+</div>
+
+<h5 id="tab-and-accessibility-tree-order">Tab and Accessibility Tree order</h5>
+<div class="level5">
+
+<p>
+box 1, box 2, box 3
+</p>
+
+</div>
+
+<h5 id="diagram">Diagram</h5>
+<div class="level5">
+
+<p>
+﻿﻿<a href="/_detail/spec/css3-flexbox/flexbox1.jpg?id=spec%3Acss3-flexbox%3Aaccessibility" class="media" title="spec:css3-flexbox:flexbox1.jpg"><img src="/_media/spec/css3-flexbox/flexbox1.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;1.) Author creates nested containers (boxes) in html&quot;,&quot;hid&quot;:&quot;author-creates-nested-containers-boxes-in-html&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;389-648&quot;} -->
+<h3 class="sectionedit4" id="author-changes-the-visual-order-to-3-2-1-with-css-using-flexbox">2.) Author changes the visual order to 3, 2, 1 with CSS using Flexbox</h3>
+<div class="level3">
+
+</div>
+
+<h5 id="dom-order-unchanged">DOM order (unchanged)</h5>
+<div class="level5">
+
+<p>
+box 1, box 2, box 3
+</p>
+
+</div>
+
+<h5 id="visual-order-changed">Visual order (**changed**)</h5>
+<div class="level5">
+
+<p>
+box 3, box 2, box 1
+</p>
+
+</div>
+
+<h5 id="tab-and-accessibility-tree-order-unchanged">Tab and Accessibility Tree order (unchanged)</h5>
+<div class="level5">
+
+<p>
+box 1, box 2, box 3
+</p>
+
+</div>
+
+<h5 id="diagram1">Diagram</h5>
+<div class="level5">
+
+<p>
+﻿﻿<a href="/_detail/spec/css3-flexbox/flexbox2.jpg?id=spec%3Acss3-flexbox%3Aaccessibility" class="media" title="spec:css3-flexbox:flexbox2.jpg"><img src="/_media/spec/css3-flexbox/flexbox2.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+<p>
+<strong>Problem:</strong> The visual order (Box Tree) is now opposite the DOM order and subsequently, the Tab Order and Screen Reader order 
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;2.) Author changes the visual order to 3, 2, 1 with CSS using Flexbox&quot;,&quot;hid&quot;:&quot;author-changes-the-visual-order-to-3-2-1-with-css-using-flexbox&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;649-1092&quot;} -->
+<h2 class="sectionedit5" id="the-holy-grail-web-layout">The Holy Grail web layout</h2>
+<div class="level2">
+
+<p>
+The holy grail web layout is mentioned in WCAG as following success criteria regardless of tab order because the sequence of the containers (header, footer, nav, main, sidebar) do not have meaning. This assumption by WCAG is also under review as it is apparent that if an author must start a tab order in the middle of the sequence, it has some sort of meaning.
+</p>
+
+<p>
+The holy grail layout is mentioned in example 7 of the Flexbox <abbr title="specification">spec</abbr>, acting as the go-to example of tab order not following visual order.
+<a href="http://www.w3.org/TR/css3-flexbox/#order-accessibility" class="urlextern" title="http://www.w3.org/TR/css3-flexbox/#order-accessibility" rel="ugc nofollow">http://www.w3.org/TR/css3-flexbox/#order-accessibility</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;The Holy Grail web layout&quot;,&quot;hid&quot;:&quot;the-holy-grail-web-layout&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1093-1689&quot;} -->
+<h2 class="sectionedit6" id="the-power-of-flexbox-for-designers-and-front-end-devs">The Power of Flexbox for Designers and Front-end Devs</h2>
+<div class="level2">
+
+<p>
+Outside of the intended use for Flexbox to create a “Holy Grail” web page layout, teams are finding powerful ways to use Flexbox so that they don&#039;t have to update code for all changes. This saves time and effort and also creates a much faster user experience in lieu of slow Javascript DOM-changing.
+</p>
+
+<p>
+Reason 1: Many people and teams may be contributing to the code and Flexbox allows the interface to change when needed without possibly losing more than a week to get updated code.
+</p>
+
+<p>
+Reason 2: A/B testing can easily be done without having two sets of code
+</p>
+
+<p>
+Example 1: Data coming in from the database can easily be arranged on a page without having to have code updated. In this real-world example, the UX designer is able to move a link to report a defect to the end of a bunch of menu links.
+</p>
+
+<p>
+Example 2: Data is rearranged on an page so that the number of messages a person has comes after his name rather than before. This is easily done by the designer.
+</p>
+
+<p>
+<a href="http://www.w3.org/TR/css3-flexbox/images/flex-order-page.svg" class="urlextern" title="http://www.w3.org/TR/css3-flexbox/images/flex-order-page.svg" rel="ugc nofollow">http://www.w3.org/TR/css3-flexbox/images/flex-order-page.svg</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;The Power of Flexbox for Designers and Front-end Devs&quot;,&quot;hid&quot;:&quot;the-power-of-flexbox-for-designers-and-front-end-devs&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1690-2778&quot;} -->
+<h2 class="sectionedit7" id="solution">Solution</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Solution&quot;,&quot;hid&quot;:&quot;solution&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;2779-2800&quot;} -->
+<h3 class="sectionedit8" id="when-the-visual-order-is-changed-via-flexbox-the-ua-tab-order-should-have-the-opportunity-to-logically-follow-the-newly-arranged-box-tree">1.) When the visual order is changed via Flexbox, the UA Tab order should have the opportunity to logically follow the newly arranged box tree</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;1.) When the visual order is changed via Flexbox, the UA Tab order should have the opportunity to logically follow the newly arranged box tree&quot;,&quot;hid&quot;:&quot;when-the-visual-order-is-changed-via-flexbox-the-ua-tab-order-should-have-the-opportunity-to-logically-follow-the-newly-arranged-box-tree&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;2801-2952&quot;} -->
+<h3 class="sectionedit9" id="the-box-tree-visual-change-should-have-the-ability-to-be-mapped-to-the-accessibility-api-so-that-at-s-have-the-same-experience">2.) The Box Tree visual change should have the ability to be mapped to the Accessibility API so that AT’s have the same experience.</h3>
+<div class="level3">
+
+</div>
+
+<h5 id="dom-order-unchanged1">DOM order (unchanged)</h5>
+<div class="level5">
+
+<p>
+box 1, box 2, box 3
+</p>
+
+</div>
+
+<h5 id="visual-order-changed1">Visual order (**changed**)</h5>
+<div class="level5">
+
+<p>
+box 3, box 2, box 1
+</p>
+
+</div>
+
+<h5 id="tab-and-accessibility-tree-order-changed">Tab and Accessibility Tree order (**changed**)</h5>
+<div class="level5">
+
+<p>
+box 3, box 2, box 1
+</p>
+
+</div>
+
+<h5 id="diagram2">Diagram</h5>
+<div class="level5">
+
+<p>
+﻿﻿<a href="/_detail/spec/css3-flexbox/flexbox3.jpg?id=spec%3Acss3-flexbox%3Aaccessibility" class="media" title="spec:css3-flexbox:flexbox3.jpg"><img src="/_media/spec/css3-flexbox/flexbox3.jpg" class="media" loading="lazy" alt="" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;2.) The Box Tree visual change should have the ability to be mapped to the Accessibility API so that AT\u2019s have the same experience.&quot;,&quot;hid&quot;:&quot;the-box-tree-visual-change-should-have-the-ability-to-be-mapped-to-the-accessibility-api-so-that-at-s-have-the-same-experience&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;2953-3337&quot;} -->
+<h1 class="sectionedit10" id="proposal-statement">Proposal Statement</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Proposal Statement&quot;,&quot;hid&quot;:&quot;proposal-statement&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;3338-3374&quot;} -->
+<h3 class="sectionedit11" id="proposal">Proposal</h3>
+<div class="level3">
+
+<p>
+If Flexbox is used to rearrange content that has a meaningful sequence, there should be a parameter that states that the sequence of the boxes is meaningful and the box tree and accessibility <abbr title="Application Programming Interface">API</abbr> should be updated to also change the keyboard and screen reader flow to match the new visual layout.
+</p>
+
+<p>
+<strong>Original <abbr title="World Wide Web Consortium">W3C</abbr> Working Draft</strong> <a href="http://www.w3.org/TR/css-flexbox-1/#order-accessibility" class="urlextern" title="http://www.w3.org/TR/css-flexbox-1/#order-accessibility" rel="ugc nofollow">http://www.w3.org/TR/css-flexbox-1/#order-accessibility</a>
+</p>
+
+<p>
+The order property does not affect ordering in non-visual media (such as speech). Likewise, order does not affect the default traversal order of sequential navigation modes (such as cycling through links, see e.g. nav-index [CSS3UI] or tabindex [HTML40]). Authors must use order only for visual, not logical, reordering of content; style sheets that use order to perform logical reordering are non-conforming.
+</p>
+
+<p>
+<strong>Proposed Change (wording needs work)</strong>
+</p>
+
+<p>
+The order property <strong>is able to affect the</strong> ordering in non-visual media (such as speech). Likewise, order <strong>may affect</strong> the default traversal order of sequential navigation modes (such as cycling through links, see e.g. nav-index [CSS3UI] or tabindex [HTML40]). <del>Authors must use order only for visual, not logical, reordering of content; style sheets that use order to perform logical reordering are non-conforming.</del> Authors my use order for both visual and logical reordering of content by using <strong>the parameter</strong> to establish the reordering of tab sequence for meaningful sequences.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Proposal&quot;,&quot;hid&quot;:&quot;proposal&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;3375-4834&quot;} -->
+<h3 class="sectionedit12" id="arguments-against-the-proposal">Arguments Against the Proposal</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> The interaction will not be consistent with content that has been similarly visually rearranged with Float and does not change the logical order</div>
+</li>
+<li class="level1"><div class="li"> Flexbox will lose the intended opportunity to rearrange the visual order without changing the logical tabbing order for keyboard users</div>
+</li>
+<li class="level1"><div class="li"> It will be difficult to implement and track the logical order change to the box tree and the accessibility tree</div>
+</li>
+<li class="level1"><div class="li"> Flexbox is strongly hierarchal thus limiting the damage that can be done</div>
+</li>
+<li class="level1"><div class="li"> Visual scanning order is not always the same as the logical order so it’s not possible to insure a common experience</div>
+</li>
+<li class="level1"><div class="li"> Devs should not be using Flexbox to fix problems with the layouts</div>
+</li>
+<li class="level1"><div class="li"> Blind users will end up with a different experience on mobile than desktop</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Arguments Against the Proposal&quot;,&quot;hid&quot;:&quot;arguments-against-the-proposal&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;4835-5630&quot;} -->
+<h3 class="sectionedit13" id="rebuttals-to-arguments-against">Rebuttals to Arguments Against</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> Float is already recognized as a risk for keyboard users and only advised if the logical order already makes sense without any <abbr title="Cascading Style Sheets">CSS</abbr> <a href="http://www.w3.org/TR/2005/WD-WCAG20-CSS-TECHS-20050630/#float" class="urlextern" title="http://www.w3.org/TR/2005/WD-WCAG20-CSS-TECHS-20050630/#float" rel="ugc nofollow">http://www.w3.org/TR/2005/WD-WCAG20-CSS-TECHS-20050630/#float</a></div>
+</li>
+<li class="level1"><div class="li"> No evidence or example that this is a desirable outcome</div>
+</li>
+<li class="level1"><div class="li"> This is the direction <abbr title="Cascading Style Sheets">CSS</abbr> is moving and the risk is too great to ignore due to effort</div>
+</li>
+<li class="level1"><div class="li"> We have examples of Flexbox creating terrible, non-compliant visual layouts, especially in complex applications</div>
+</li>
+<li class="level1"><div class="li"> The conventional order of tabbing through a document is still desired rather than jumping around</div>
+</li>
+<li class="level1"><div class="li"> Devs will continue to do this regardless of best practices. It’s easy and has major performance implications</div>
+</li>
+<li class="level1"><div class="li"> Blind users want the same experience that visual users get in each context</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Rebuttals to Arguments Against&quot;,&quot;hid&quot;:&quot;rebuttals-to-arguments-against&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;5631-6430&quot;} -->
+<h3 class="sectionedit14" id="additional-arguments-for-the-proposal">Additional Arguments for the Proposal</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> Developers recognize Flexbox as a performance enhancer and are using it in lieu of javascript</div>
+</li>
+<li class="level1"><div class="li"> High Contrast mode users are at risk of jumping around a screen causing confusion as they see only a small portion of the screen</div>
+</li>
+<li class="level1"><div class="li"> Visual Keyboard users have difficulty tabbing to information that visually shows up early but is logically near the end. Example: navigation list that is logically at the end but moved to the middle left using flexbox</div>
+</li>
+<li class="level1"><div class="li"> Description of location for blind users will be impossible if the location of the information does not match visually. Example: Blind user calling a help line to describe an issue in a portion of a page. Example: Blind user having a conversation with coworkers about a screen layout</div>
+</li>
+<li class="level1"><div class="li"> PF Group is already concerned with this issue <a href="http://lists.w3.org/Archives/Public/www-style/2014May/0247.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2014May/0247.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2014May/0247.html</a></div>
+</li>
+<li class="level1"><div class="li"> IBM has an extremely strong stance on this</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Additional Arguments for the Proposal&quot;,&quot;hid&quot;:&quot;additional-arguments-for-the-proposal&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;6431-&quot;} --></div>
+</body>
+</html>

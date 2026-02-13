@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:build-system</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,build-system"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/build-system?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/build-system"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/build-system"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/build-system"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test';var JSINFO = {"id":"test:build-system","namespace":"test","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#build-system-planning">Build System Planning</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#build-script-problems-and-missing-features">Build Script Problems and Missing Features</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#major-issues">Major Issues</a></div></li>
+<li class="level3"><div class="li"><a href="#tooling-issues">Tooling Issues</a></div></li>
+<li class="level3"><div class="li"><a href="#minor-issues">Minor issues</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="build-system-planning">Build System Planning</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Build System Planning&quot;,&quot;hid&quot;:&quot;build-system-planning&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-38&quot;} -->
+<h2 class="sectionedit2" id="build-script-problems-and-missing-features">Build Script Problems and Missing Features</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Build Script Problems and Missing Features&quot;,&quot;hid&quot;:&quot;build-script-problems-and-missing-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;39-94&quot;} -->
+<h3 class="sectionedit3" id="major-issues">Major Issues</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> output structured directories?</div>
+</li>
+<li class="level1"><div class="li"> Figure out how to build a cross 2.1 / 3 test suite that doesn&#039;t require hosting multiple copies on w3.org or has some other way of letting us identify common test results in the results system?	</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Major Issues&quot;,&quot;hid&quot;:&quot;major-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;95-353&quot;} -->
+<h3 class="sectionedit4" id="tooling-issues">Tooling Issues</h3>
+<div class="level3">
+
+<p>
+Changes to the build system should make its parts easier to use for other purposes, and to generally improve its usefulness to testers and test writers.
+</p>
+<ul>
+<li class="level1"><div class="li"> incremental builds</div>
+</li>
+<li class="level1"><div class="li"> live copy of test suite</div>
+</li>
+<li class="level1"><div class="li"> break-downable list of all filenames</div>
+</li>
+<li class="level1"><div class="li"> search on test metadata</div>
+</li>
+<li class="level1"><div class="li"> sync support files (and reftest supports)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tooling Issues&quot;,&quot;hid&quot;:&quot;tooling-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;354-700&quot;} -->
+<h3 class="sectionedit5" id="minor-issues">Minor issues</h3>
+<div class="level3">
+
+<p>
+Minor improvements that don&#039;t affect architecture.
+</p>
+<ul>
+<li class="level1"><div class="li"> generate <abbr title="HyperText Markup Language">HTML</abbr> comments corresponding to requirements</div>
+</li>
+<li class="level1"><div class="li"> have build scripts add title to rel=“help” links</div>
+</li>
+<li class="level1"><div class="li"> add UTF-8 charset metatags to <abbr title="HyperText Markup Language">HTML</abbr> files</div>
+</li>
+<li class="level1"><div class="li"> build zip file</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Minor issues&quot;,&quot;hid&quot;:&quot;minor-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;701-&quot;} --></div>
+</body>
+</html>

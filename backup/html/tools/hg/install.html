@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>tools:hg:install</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="tools,hg,install"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/tools/hg/install?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=tools:hg"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/tools/hg/install"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/tools/hg/install"/>
+<link rel="canonical" href="https://wiki.csswg.org/tools/hg/install"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='tools:hg';var JSINFO = {"id":"tools:hg:install","namespace":"tools:hg","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#installing-mercurial">Installing Mercurial</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#windows">Windows</a></div></li>
+<li class="level2"><div class="li"><a href="#linux-debian-based">Linux (Debian-based)</a></div></li>
+<li class="level2"><div class="li"><a href="#linux-fedora-based">Linux (Fedora-based)</a></div></li>
+<li class="level2"><div class="li"><a href="#mac-os-x-simple-install">Mac OS X Simple Install</a></div></li>
+<li class="level2"><div class="li"><a href="#mac-os-x-macports-install">Mac OS X MacPorts Install</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#mercurial-updates">Mercurial Updates</a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#return-to-hg-setup">Return to hg setup</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="installing-mercurial">Installing Mercurial</h1>
+<div class="level1">
+
+<p>
+This guide will focus on the command-line Mercurial client hg, but there are <abbr title="Graphical User Interface">GUI</abbr>-based Mercurial clients available for many platforms. Here is a <a href="http://mercurial.selenic.com/wiki/OtherTools" class="urlextern" title="http://mercurial.selenic.com/wiki/OtherTools" rel="ugc nofollow">list of other Mercurial clients</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Installing Mercurial&quot;,&quot;hid&quot;:&quot;installing-mercurial&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-264&quot;} -->
+<h2 class="sectionedit2" id="windows">Windows</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Install <a href="http://tortoisehg.bitbucket.org/" class="urlextern" title="http://tortoisehg.bitbucket.org/" rel="ugc nofollow">TortoiseHg</a> to get both <abbr title="Graphical User Interface">GUI</abbr> and command line tools installed.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Windows&quot;,&quot;hid&quot;:&quot;windows&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;265-396&quot;} -->
+<h2 class="sectionedit3" id="linux-debian-based">Linux (Debian-based)</h2>
+<div class="level2">
+<pre class="code">$ sudo apt-get install mercurial</pre>
+
+<p>
+or
+</p>
+<pre class="code">$ sudo add-apt-repository ppa:mercurial-ppa/releases
+
+$ sudo apt-get update
+
+$ sudo apt-get install mercurial</pre>
+
+<p>
+That way, you will install the latest stable version of Mercurial and such version will be updated on an automatic basis.
+</p>
+
+<p>
+More info: <a href="https://launchpad.net/~mercurial-ppa/+archive/releases" class="urlextern" title="https://launchpad.net/~mercurial-ppa/+archive/releases" rel="ugc nofollow"> Mercurial PPA Packagers: Releases</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Linux (Debian-based)&quot;,&quot;hid&quot;:&quot;linux-debian-based&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;397-828&quot;} -->
+<h2 class="sectionedit4" id="linux-fedora-based">Linux (Fedora-based)</h2>
+<div class="level2">
+<pre class="code"># yum install mercurial</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Linux (Fedora-based)&quot;,&quot;hid&quot;:&quot;linux-fedora-based&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;829-889&quot;} -->
+<h2 class="sectionedit5" id="mac-os-x-simple-install">Mac OS X Simple Install</h2>
+<div class="level2">
+
+<p>
+A simple Mercurial installer is available on <a href="http://mercurial.selenic.com/" class="urlextern" title="http://mercurial.selenic.com/" rel="ugc nofollow">the Mercurial web site</a>. Download and open this file, once unzipped you&#039;ll find a folder with a Mercurial .mpkg file, double click this file and follow the instructions to install.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Mac OS X Simple Install&quot;,&quot;hid&quot;:&quot;mac-os-x-simple-install&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;890-1186&quot;} -->
+<h2 class="sectionedit6" id="mac-os-x-macports-install">Mac OS X MacPorts Install</h2>
+<div class="level2">
+
+<p>
+Developers may find it preferable to use MacPorts to install Mercurial. While more complicated for a simple install, having MacPorts makes it easier to install additional packages that you may find useful, such as Mercurial&#039;s <a href="http://mercurial.selenic.com/wiki/KeyringExtension" class="urlextern" title="http://mercurial.selenic.com/wiki/KeyringExtension" rel="ugc nofollow">Keyring Extension</a> for simple password management or other developer tools for working with the test suites, etc. If you choose to go this route, do not install from the installer above and follow the instructions below instead, otherwise skip to “Configuring Mercurial for use with <abbr title="World Wide Web Consortium">W3C</abbr> specs”.
+</p>
+<ul>
+<li class="level1"><div class="li"> install XCode. It helps if you&#039;re using a fairly new <abbr title="Operating System">OS</abbr> X version (e.g. 10.6 Snow Leopard or 10.7 Lion) and XCode. XCode is available in the App Store. </div>
+</li>
+<li class="level1"><div class="li"> install MacPorts <a href="https://distfiles.macports.org/MacPorts/MacPorts-2.0.3-10.6-SnowLeopard.dmg" class="urlextern" title="https://distfiles.macports.org/MacPorts/MacPorts-2.0.3-10.6-SnowLeopard.dmg" rel="ugc nofollow">(OSX 10.6)</a> <a href="https://distfiles.macports.org/MacPorts/MacPorts-2.0.3-10.7-Lion.dmg" class="urlextern" title="https://distfiles.macports.org/MacPorts/MacPorts-2.0.3-10.7-Lion.dmg" rel="ugc nofollow">(OSX 10.7)</a> (see <a href="http://www.macports.org/install.php" class="urlextern" title="http://www.macports.org/install.php" rel="ugc nofollow">Installing MacPorts</a> for other installs). You do not need to install X11. If you already have MacPorts installed, be sure to update it by entering this command into a Terminal window:</div>
+</li>
+</ul>
+<pre class="code bash"><span class="kw2">sudo</span> port selfupdate</pre>
+
+<p>
+You may be prompted to enter your password (as with any “sudo” command).
+</p>
+
+<p>
+If you get an error message like:
+</p>
+<pre class="code">sudo: port: command not found</pre>
+
+<p>
+Then you haven&#039;t successfully installed MacPorts. See above instructions to:
+</p>
+<ul>
+<li class="level1"><div class="li"> download the MacPorts installer</div>
+</li>
+<li class="level1"><div class="li"> open it (e.g. if you&#039;re on <abbr title="Operating System">OS</abbr> X 10.7 Lion, open the file “MacPorts-2.0.3.pkg” inside the volume “MacPorts-2.0.3”)</div>
+</li>
+<li class="level1"><div class="li"> click all the obvious default install buttons, enter your password if requested and wait for the install to finish (should take less than a minute).</div>
+</li>
+</ul>
+
+<p>
+The MacPorts installer will run a program to determine if it can be installed.
+</p>
+
+<p>
+If you get an error alert like:
+</p>
+
+<p>
+&lt;html&gt;&lt;pre&gt;
++—————————————————-+
+</p>
+<div class="table sectionedit7"><table class="inline">
+	<tr class="row0">
+		<td class="col0 leftalign"> MacPorts-2.0.3 can&#039;t be installed on this          </td>
+	</tr>
+	<tr class="row1">
+		<td class="col0 leftalign"> computer.                                          </td>
+	</tr>
+	<tr class="row2">
+		<td class="col0 leftalign">                                                    </td>
+	</tr>
+	<tr class="row3">
+		<td class="col0"> Xcode is not installed, or was installed with UNIX </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0 leftalign"> Development (10.5+) or Command Line Support        </td>
+	</tr>
+	<tr class="row5">
+		<td class="col0 leftalign"> (10.4) deselected.                                 </td>
+	</tr>
+	<tr class="row6">
+		<td class="col0 rightalign">                                          <sup><a href="#fn__1" id="fnt__1" class="fn_top">1)</a></sup> </td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:7,&quot;range&quot;:&quot;3141-3525&quot;} -->
+<p>
++—————————————————-+
+&lt;/pre&gt;&lt;/html&gt;
+</p>
+
+<p>
+Then go back and make sure you&#039;ve installed XCode.
+If you have installed XCode, make sure you&#039;ve updated it to the latest version.
+You may need to check the <a href="http://itunes.apple.com/us/app/xcode/id448457090" class="urlextern" title="http://itunes.apple.com/us/app/xcode/id448457090" rel="ugc nofollow">XCode page in the Apple Mac App store</a> - if you see a button to “Update” or “Upgrade”, click it.
+</p>
+
+<p>
+Now retry installing MacPorts again.
+</p>
+<ul>
+<li class="level1"><div class="li"> open a *new* Terminal window. You can also quit/reopen your Terminal application.</div>
+</li>
+</ul>
+
+<p>
+Now you should be ready to install Mercurial:
+</p>
+<ul>
+<li class="level1"><div class="li"> Install Mercurial by entering this command into a Terminal window:</div>
+</li>
+</ul>
+<pre class="code bash"><span class="kw2">sudo</span> port <span class="kw2">install</span> mercurial</pre>
+
+<p>
+If you get an error message like:
+</p>
+<pre class="code">sudo: port: command not found</pre>
+
+<p>
+Then open a *new* Terminal window and try the command again:
+</p>
+<pre class="code bash"><span class="kw2">sudo</span> port <span class="kw2">install</span> mercurial</pre>
+
+<p>
+You will be asked for your “Password:” - enter it.
+</p>
+
+<p>
+You should then see a bunch of messages like:
+</p>
+<pre class="code">Computing dependencies for mercurial
+---&gt;  Dependencies to be installed: curl-ca-bundle perl5 perl5.12 gdbm gettext expat libiconv gperf ncurses ncursesw python27 bzip2 db46 libedit openssl zlib python_select sqlite3
+---&gt;  Fetching archive for expat
+---&gt;  Attempting to fetch expat-2.0.1_1.darwin_11.x86_64.tbz2 from http://packages.macports.org/expat
+---&gt;  Fetching expat
+---&gt;  Attempting to fetch expat-2.0.1.tar.gz from http://lil.fr.distfiles.macports.org/expat
+---&gt;  Verifying checksum(s) for expat
+---&gt;  Extracting expat
+---&gt;  Configuring expat
+---&gt;  Building expat
+---&gt;  Staging expat into destroot
+---&gt;  Installing expat @2.0.1_1
+---&gt;  Activating expat @2.0.1_1
+---&gt;  Cleaning expat
+---&gt;  Fetching archive for gperf
+...</pre>
+
+<p>
+In order to supply all the packages Mercurial depends on, MacPorts may install or upgrade a number of additional packages prior to installing Mercurial.
+</p>
+
+<p>
+You may get an alert dialog that says something like:
+</p>
+
+<p>
+&lt;html&gt;&lt;pre&gt;
++———————————————–+
+</p>
+<div class="table sectionedit8"><table class="inline">
+	<tr class="row0">
+		<td class="col0 leftalign"> To open “javac,” you need a Java runtime.     </td>
+	</tr>
+	<tr class="row1">
+		<td class="col0 leftalign"> Would you like to install one now?            </td>
+	</tr>
+	<tr class="row2">
+		<td class="col0 leftalign">                                               </td>
+	</tr>
+	<tr class="row3">
+		<td class="col0 rightalign">                         (Not Now) <sup><a href="#fn__2" id="fnt__2" class="fn_top">2)</a></sup> </td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table1&quot;,&quot;secid&quot;:8,&quot;range&quot;:&quot;5497-5696&quot;} -->
+<p>
++———————————————–+
+&lt;/pre&gt;&lt;/html&gt;
+</p>
+
+<p>
+Click (Not Now). 
+</p>
+
+<p>
+Note: Mercurial DOES NOT depend on Java. No idea why MacPorts makes you jump through this hoop. Java is no longer distributed with <abbr title="Operating System">OS</abbr> X Lion by default, if you need to install it (which you shouldn&#039;t), it can be downloaded from <a href="http://support.apple.com/kb/DL1421" class="urlextern" title="http://support.apple.com/kb/DL1421" rel="ugc nofollow">here</a>.
+</p>
+
+<p>
+Avoid installing Java as it is the #1 source of exploits and commercially available exploit kits. See <a href="http://tantek.com/2010/300/b1/disable-java-now" class="urlextern" title="http://tantek.com/2010/300/b1/disable-java-now" rel="ugc nofollow">http://tantek.com/2010/300/b1/disable-java-now</a> for details/citations. 
+</p>
+
+<p>
+After clicking (Not Now), you might also get messages like this:
+</p>
+<pre class="code">To make python 2.7 the default (i.e. the version you get when you run
+&#039;python&#039;), please run:
+    	sudo port select --set python python27</pre>
+
+<p>
+This is not necessary unless you want to use the MacPorts Python 2.7 environment when invoking Python from the command line. Mercurial will automatically use the MacPorts Python 2.7 environment regardless of which Python version is in your path.
+</p>
+
+<p>
+Note: Mercurial is a Python application. Although <abbr title="Operating System">OS</abbr> X has Python pre-instaled, MacPorts will install its own version of Python into /opt/local/bin so that it can manage dependencies between packages. This will not interfere with your normal Python installation. Currently, on <abbr title="Operating System">OS</abbr> X Mercurial will use Python version 2.7. Note that if you install any extensions to Mercurial via MacPorts, you&#039;ll need to use the py27- version of the extension.
+</p>
+
+<p>
+Congratulations, you&#039;ve installed the command-line hg tool on your Mac!
+</p>
+
+<p>
+Verify this with the command line:
+</p>
+<pre class="code">hg --version</pre>
+
+<p>
+You should see something like:
+</p>
+<pre class="code">Mercurial Distributed SCM (version 3.2)
+(see http://mercurial.selenic.com for more information)</pre>
+
+<p>
+As long as the version number you see is 2.1 or higher, you have a new enough version of Mercurial.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Mac OS X MacPorts Install&quot;,&quot;hid&quot;:&quot;mac-os-x-macports-install&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1187-7521&quot;} -->
+<h3 class="sectionedit9" id="mercurial-updates">Mercurial Updates</h3>
+<div class="level3">
+
+<p>
+Mercurial updates frequently, you can upgrade to the latest version of Mercurial at any time by entering the following commands:
+</p>
+<pre class="code bash"><span class="kw2">sudo</span> port selfupdate</pre>
+
+<p>
+You might be asked for your “Password:” again here to sudo. Enter it and press return.
+</p>
+
+<p>
+You should then see messages like:
+</p>
+<pre class="code">---&gt;  Updating MacPorts base sources using rsync
+MacPorts base version 2.0.3 installed,
+MacPorts base version 2.0.3 downloaded.
+---&gt;  Updating the ports tree
+---&gt;  MacPorts base is already the latest version
+
+The ports tree has been updated. To upgrade your installed ports, you should run
+  port upgrade outdated</pre>
+
+<p>
+Ignore it (unless you want to upgrade all the packages installed on your system by MacPorts).
+</p>
+
+<p>
+Now do:
+</p>
+<pre class="code bash"><span class="kw2">sudo</span> port upgrade mercurial</pre>
+
+<p>
+If you already have the latest version of Mercurial, you should not get any messages, just another terminal prompt. If a newer version of Mercurial, or any other packages it depends on, is available, you will see installation messages similar to what you saw during the initial install, but perhaps “cleaning” a previous version:
+</p>
+<pre class="code">---&gt;  Computing dependencies for mercurial
+---&gt;  Fetching archive for mercurial
+---&gt;  Attempting to fetch mercurial-2.2.1_0.darwin_11.x86_64.tbz2 from http://packages.macports.org/mercurial
+---&gt;  Fetching distfiles for mercurial
+---&gt;  Attempting to fetch mercurial-2.2.1.tar.gz from http://distfiles.macports.org/mercurial
+---&gt;  Verifying checksum(s) for mercurial
+---&gt;  Extracting mercurial
+---&gt;  Applying patches to mercurial
+---&gt;  Configuring mercurial
+---&gt;  Building mercurial
+---&gt;  Staging mercurial into destroot
+---&gt;  Installing mercurial @2.2.1_0
+---&gt;  Cleaning mercurial
+---&gt;  Computing dependencies for mercurial
+---&gt;  Deactivating mercurial @2.0.1_0
+---&gt;  Cleaning mercurial
+---&gt;  Activating mercurial @2.2.1_0
+---&gt;  Cleaning mercurial
+---&gt;  Updating database of binaries: 100.0%
+---&gt;  Scanning binaries for linking errors: 100.0%
+---&gt;  No broken files found.</pre>
+
+<p>
+If newer packages are installed, you can remove the old ones that are no longer needed by entering:
+</p>
+<pre class="code bash"><span class="kw2">sudo</span> port uninstall outdated</pre>
+
+<p>
+You might see some packages deactivated/cleaned/uninstalled like this:
+</p>
+<pre class="code">---&gt;  Deactivating cvs @1.11.23_0
+---&gt;  Cleaning cvs
+---&gt;  Uninstalling cvs @1.11.23_0
+---&gt;  Cleaning cvs</pre>
+
+<p>
+Check the version of Mercurial you now have with the command line:
+</p>
+<pre class="code">hg --version</pre>
+
+<p>
+You should see something like:
+</p>
+<pre class="code">Mercurial Distributed SCM (version 2.2.1)
+(see http://mercurial.selenic.com for more information)</pre>
+
+<p>
+As long as the version number you see is 2.1 or higher, you have a new enough version of Mercurial.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Mercurial Updates&quot;,&quot;hid&quot;:&quot;mercurial-updates&quot;,&quot;codeblockOffset&quot;:9,&quot;secid&quot;:9,&quot;range&quot;:&quot;7522-10226&quot;} -->
+<h1 class="sectionedit10" id="return-to-hg-setup">Return to hg setup</h1>
+<div class="level1">
+
+<p>
+Continue with <a href="/tools/hg#setting-up-mercurial-preferences" class="wikilink1" title="tools:hg" data-wiki-id="tools:hg">Setting up Mercurial Preferences</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Return to hg setup&quot;,&quot;hid&quot;:&quot;return-to-hg-setup&quot;,&quot;codeblockOffset&quot;:17,&quot;secid&quot;:10,&quot;range&quot;:&quot;10227-&quot;} --><div class="footnotes">
+<div class="fn"><sup><a href="#fnt__1" id="fn__1" class="fn_bot">1)</a></sup> 
+<div class="content">Close</div></div>
+<div class="fn"><sup><a href="#fnt__2" id="fn__2" class="fn_bot">2)</a></sup> 
+<div class="content">Install</div></div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:margin-collapsing</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,margin-collapsing"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/margin-collapsing?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/margin-collapsing"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/margin-collapsing"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/margin-collapsing"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:margin-collapsing","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="margin-collapse-controls">Margin Collapse Controls</h1>
+<div class="level1">
+
+<p>
+This page is recording ideas on margin controls.
+</p>
+
+</div>
+
+<h4 id="syntax-summary">Syntax Summary</h4>
+<div class="level4">
+<pre class="code">margin-trim: none | block | inline | &lt;logical-sides&gt;
+margin-trim-skip: &lt;&#039;margin-trim&#039;&gt;
+margin-break: [ auto | keep | discard ] keep?
+margin-collapse: [ auto | separate | discard ]{1,2}
+  margin-start-collapse
+  margin-end-collapse
+
+&lt;logical-sides&gt; = inline-start || inline-end || block-start || block-end</pre>
+
+</div>
+
+<h4 id="margin-trim">margin-trim</h4>
+<div class="level4">
+
+<p>
+<code>margin-trim</code> suppresses child margins at the specified edges of the box. <a href="https://github.com/w3c/csswg-drafts/issues/6643" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/6643" rel="ugc nofollow">Issue 6643</a>
+</p>
+
+<p>
+When applied to a box generating a fragmentation context, it trims also at the start and end of each generated fragmentation container unless those margins have <code>margin-break: keep</code>.
+</p>
+<ul>
+<li class="level1"><div class="li"> applied to multicol, trims at block-start and block-end of each column</div>
+</li>
+<li class="level1"><div class="li"> applied to the root, trims at the block-start and block-end of each page when printing</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="margin-trim-skip">margin-trim-skip</h4>
+<div class="level4">
+
+<p>
+<code>margin-trim-skip</code> gives child boxes a way to opt the specified side margins out of any margin-trimming imposed by their parent.
+</p>
+
+</div>
+
+<h4 id="margin-break">margin-break</h4>
+<div class="level4">
+
+<p>
+<code>margin-break</code> allows boxes to control whether their margins are kept or discarded when appearing at the start or end of a fragmentation container (such as a page, column).
+</p>
+<ul>
+<li class="level1"><div class="li"> <code>auto</code> - keeps at the beginning of the context and after any forced breaks, discards at unforced breaks</div>
+</li>
+<li class="level1"><div class="li"> <code>keep</code> - keeps always</div>
+</li>
+<li class="level1"><div class="li"> <code>discards</code> - discards always</div>
+</li>
+</ul>
+
+<p>
+The second value applies to the end axis. It otherwise defaults to <code>discard</code> (as block-end margins are always truncated at fragmentation breaks).
+</p>
+
+<p>
+ISSUE: Should <code>margin-break</code> also apply to the inline axis? The initial value&#039;s behavior would have to be different, since inline boxes currently keep always (maybe a <code>normal</code> initial value? or disallow <code>auto</code> behavior for inlines and make it compute to <code>keep</code>?). Also in the case of inline layout, we&#039;d want the second keyword to default to the first.
+</p>
+
+</div>
+
+<h4 id="margin-collapse">margin-collapse</h4>
+<div class="level4">
+
+<p>
+margin-*-collapse is the standard “I want to control whether margins collapse” rule that people request all the time.
+</p>
+<ul>
+<li class="level1"><div class="li"> <code>auto</code> - do what we&#039;re doing now</div>
+</li>
+<li class="level1"><div class="li"> <code>separate</code> - margins cannot collapse with this one (as it were padding, but on the outside of the box)</div>
+</li>
+<li class="level1"><div class="li"> <code>discard</code> - margins that collapse with this one are set to zero</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="future-extension">Future Extension</h5>
+<div class="level5">
+<ul>
+<li class="level1 node"><div class="li"> <code>collapse</code> - collapse even where we don&#039;t collapse today, specifically:</div>
+<ul>
+<li class="level2"><div class="li"> block-axis block margins</div>
+</li>
+<li class="level2"><div class="li"> main-axis flex margins</div>
+</li>
+<li class="level2"><div class="li"> inline-axis inline margins</div>
+</li>
+<li class="level2"><div class="li"> masonry-axis margins</div>
+</li>
+<li class="level2"><div class="li"> in future layout models, in any axis where each item is positioned flush with the previous</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+(This is marked as a future extension, because it would be the hardest one to implement.)
+</p>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:css2.1:harness</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,css2.1,harness"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/css2.1/harness?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test:css2.1"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/css2.1/harness"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/css2.1/harness"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/css2.1/harness"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test:css2.1';var JSINFO = {"id":"test:css2.1:harness","namespace":"test:css2.1","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#test-suite-build-system">Test Suite Build System</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#build-requirements">Build Requirements</a></div></li>
+<li class="level2"><div class="li"><a href="#build-instructions">Build Instructions</a></div></li>
+<li class="level2"><div class="li"><a href="#write-access">Write Access</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="test-suite-build-system">Test Suite Build System</h1>
+<div class="level1">
+
+<p>
+The CSS2.1 Test Suite&#039;s final format is generated from the XHTML 1.1 source files with a set of Python scripts. These can be found in the tools/ directory of the <a href="http://test.csswg.org/" class="urlextern" title="http://test.csswg.org/" rel="ugc nofollow">test suite repository</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Test Suite Build System&quot;,&quot;hid&quot;:&quot;test-suite-build-system&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-252&quot;} -->
+<h2 class="sectionedit2" id="build-requirements">Build Requirements</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Python 2.7 (note ucs4 support is required, on OSX, use &#039;port install python27 +ucs4&#039; to install with MacPorts)</div>
+</li>
+<li class="level1"><div class="li"> The <a href="http://tt2.org/python/" class="urlextern" title="http://tt2.org/python/" rel="ugc nofollow">Template-Python module</a></div>
+</li>
+<li class="level1"><div class="li"> The <a href="http://lxml.de/installation.html" class="urlextern" title="http://lxml.de/installation.html" rel="ugc nofollow">lxml Python module</a></div>
+</li>
+<li class="level1"><div class="li"> The <a href="https://github.com/html5lib/html5lib-python" class="urlextern" title="https://github.com/html5lib/html5lib-python" rel="ugc nofollow">html5lib Python module</a> </div>
+</li>
+<li class="level1"><div class="li"> <a href="http://mercurial.selenic.com/" class="urlextern" title="http://mercurial.selenic.com/" rel="ugc nofollow">Mercurial</a></div>
+</li>
+<li class="level1"><div class="li"> A full clone of the <a href="http://test.csswg.org/" class="urlextern" title="http://test.csswg.org/" rel="ugc nofollow">test repository</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Build Requirements&quot;,&quot;hid&quot;:&quot;build-requirements&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;253-717&quot;} -->
+<h2 class="sectionedit3" id="build-instructions">Build Instructions</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> To build all tests, run the <code>tools/build.py</code> script from the root of your test repository checkout.</div>
+</li>
+<li class="level1"><div class="li"> To build only specific test suites, list their names as arguments to <code>tools/build.py</code>.</div>
+</li>
+<li class="level1"><div class="li"> In both cases, the built test suite will be in <code>dist/</code>.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Build Instructions&quot;,&quot;hid&quot;:&quot;build-instructions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;718-1011&quot;} -->
+<h2 class="sectionedit4" id="write-access">Write Access</h2>
+<div class="level2">
+
+<p>
+If you want to hack the w3ctestlib, you&#039;ll need to request write access from Peter Linss <a href="mailto:&#112;&#101;&#116;&#101;&#114;&#46;&#108;&#105;&#110;&#115;&#115;&#64;&#104;&#112;&#46;&#99;&#111;&#109;" class="mail" title="&#112;&#101;&#116;&#101;&#114;&#46;&#108;&#105;&#110;&#115;&#115;&#64;&#104;&#112;&#46;&#99;&#111;&#109;">&#112;&#101;&#116;&#101;&#114;&#46;&#108;&#105;&#110;&#115;&#115;&#64;&#104;&#112;&#46;&#99;&#111;&#109;</a>.
+</p>
+
+<p>
+The w3ctestlib/ folder is a subrepo. To write to it, add to tools/w3ctestlib/.hg/hgrc the following:
+</p>
+<pre class="code">[paths]
+default-push = https://hg.csswg.org/dev/w3ctestlib</pre>
+
+<p>
+and make sure you commit and push first inside w3ctestlib (to update the subrepo), then above it in the test repository (to update the test repository&#039;s versioned link to the subrepo).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Write Access&quot;,&quot;hid&quot;:&quot;write-access&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1012-&quot;} --></div>
+</body>
+</html>

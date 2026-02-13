@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-region-templates</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-region-templates"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-region-templates?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-region-templates"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-region-templates"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-region-templates"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css3-region-templates","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-region-templates">CSS Region Templates</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#goals">Goals</a></div></li>
+<li class="level2"><div class="li"><a href="#ideas">Ideas</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#element-per-region">1. Element-per-region</a></div></li>
+<li class="level3"><div class="li"><a href="#flow-intoelement-vs-content">2. &#039;flow-into&#039;: element vs. content</a></div></li>
+<li class="level3"><div class="li"><a href="#template-from-named-flow">3. Template from named flow</a></div></li>
+<li class="level3"><div class="li"><a href="#page-view-with-generated-pages">4. Page view with generated pages</a></div></li>
+<li class="level3"><div class="li"><a href="#selecting-page-templates">5.       Selecting page templates</a></div></li>
+<li class="level3"><div class="li"><a href="#integration-with-overflowpaged">6.       Integration with &quot;overflow:paged&quot;</a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#references">References:</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css-region-templates">CSS Region Templates</h1>
+<div class="level1">
+
+<p>
+<em>This is a collection of ideas spawned from discussions at TPAC2011. Not very organized yet. This may evolve into zero or more new <abbr title="specification">spec</abbr> modules. May overlap with existing modules too.</em>
+</p>
+
+<p>
+<em>Related: <a href="/spec/page-view" class="wikilink1" title="spec:page-view" data-wiki-id="spec:page-view">Paged View</a></em><br/>
+
+<em>Related: <a href="/spec/fragments-columns-regions-pages" class="wikilink1" title="spec:fragments-columns-regions-pages" data-wiki-id="spec:fragments-columns-regions-pages">Fragments, Columns, Regions, Pages</a></em>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Region Templates&quot;,&quot;hid&quot;:&quot;css-region-templates&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-305&quot;} -->
+<h2 class="sectionedit2" id="goals">Goals</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Define a declarative way to generate regions or pages based on (a) amount of content in paged presentation and (b) some description of page design</div>
+</li>
+<li class="level1"><div class="li"> Make it easy to produce a simple paginated view without script</div>
+</li>
+<li class="level1"><div class="li"> Provide a way to generate pages with different layout, based on document design and available content</div>
+</li>
+<li class="level1"><div class="li"> Have appropriate extensiblity to enable custom design and custom logic for page generation</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Goals&quot;,&quot;hid&quot;:&quot;goals&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;306-743&quot;} -->
+<h2 class="sectionedit3" id="ideas">Ideas</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Ideas&quot;,&quot;hid&quot;:&quot;ideas&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;744-761&quot;} -->
+<h3 class="sectionedit4" id="element-per-region">1. Element-per-region</h3>
+<div class="level3">
+
+<p>
+Peter&#039;s template design [1] relies on region functionality where a region consumes exactly one element from flow. This is close to what would have happen if there was a forced break after each element, but region auto sizing doesn&#039;t work that way now.
+</p>
+
+<p>
+This calls for a special kind of region, and it will work better than manipulating with forced breaks.
+</p>
+
+<p>
+How about this:
+</p>
+
+<p>
+<strong>region-type</strong>: page | column | box | slot | frame | auto (initial: auto)
+</p>
+
+<p>
+Region types have this meaning:
+</p>
+<ul>
+<li class="level1"><div class="li"> <strong>page</strong> - paginate the flow (“region-overflow:break”); “break-*:page” treats region as a page</div>
+</li>
+<li class="level1"><div class="li"> <strong>column</strong> - same as page, but “break-*:column” moves to next region and content can be balanced (TBD how to tell which columns are on same page)</div>
+</li>
+<li class="level1"><div class="li"> <strong>box</strong> - consuming one element at a time from the flow. No pagination, layout works as if the element from flow was the only child of the region</div>
+</li>
+<li class="level1"><div class="li"> <strong>slot</strong> - same as &#039;box&#039; but the element from flow replaces the region. Useful for incompatible containers (e.g. region is &lt;p&gt; and element is &lt;div&gt;). TBD how region and content properties are merged.</div>
+</li>
+<li class="level1"><div class="li"> <strong>frame</strong> - consume all of the flow content, layout as if it was actual content</div>
+</li>
+<li class="level1"><div class="li"> <strong>auto</strong> - page (if content doesn&#039;t fit) or frame (if it does) - as defined currently for “region-overflow:auto”</div>
+</li>
+</ul>
+
+<p>
+This would replace &#039;region-overflow&#039; property.
+</p>
+<div class="plugin_note notewarning">This idea is confusing for most who asked about it. It may still make sense if one property can solve multiple issues, but it will need better naming then and better description. There are other ideas on the way, this to be updated
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;1. Element-per-region&quot;,&quot;hid&quot;:&quot;element-per-region&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;762-2382&quot;} -->
+<h3 class="sectionedit5" id="flow-intoelement-vs-content">2. &#039;flow-into&#039;: element vs. content</h3>
+<div class="level3">
+
+<p>
+The issue of nested containers in regions (“region-type:box” vs. “region-type:slot”) can also be addressed by named flow source element sending its content to the flow – by adding a flow property to control that, or a new value for &#039;display&#039; property <strong>“display:content”</strong>:
+</p>
+<pre class="code">   &lt;div style=&quot;flow-into:title; display:content&quot;&gt;Lorem Revisited&lt;/div&gt;</pre>
+
+<p>
+Then if template has a region for “title” flow
+</p>
+<pre class="code">   &lt;h1 style=&quot;flow-from:title; region-type: box&quot;&gt;&lt;/h1&gt;</pre>
+
+<p>
+it will not get an extra div in the heading.
+</p>
+
+<p>
+This can solve other issues of regions adding hierarchy that gets in the way:
+</p>
+<ul>
+<li class="level1"><div class="li"> Combine multiple &lt;OL&gt; elements in a flow and merge numbering</div>
+</li>
+<li class="level1"><div class="li"> Remove semantic grouping elements which don&#039;t have rendering (and allow content to be laid out by parent layout, e.g. grid)</div>
+</li>
+</ul>
+
+<p>
+Note that “display:content” can have effect when applied to any element (not necessarily related with flows and regions) – it has the same effect as if the element would be replaced in the DOM tree with its content.
+</p>
+
+<p>
+And of course this is a way to solve the problem of &lt;iframe&gt; special behavior:
+</p>
+<pre class="code">   &lt;iframe style=&quot;flow-into:article; &quot;&gt; -- iframe is named flow
+   &lt;iframe style=&quot;flow-into:article; display:content&quot;&gt; -- iframe content is named flow
+   &lt;iframe style=&quot;display:content&quot;&gt; -- similar to &quot;seamless&quot; iframe, but not transparent for dom and styles.</pre>
+
+<p>
+Effect on replaced elements is undefined, but at least should reset any non-default properties (e.g. &lt;img style=“border:medium solid red; display:content”&gt; would probably display the image but no border).
+</p>
+<div class="plugin_note notewarning">Issue: It may not be a good idea to reuse &#039;display&#039; property, as it will create same kind of issues as &#039;display:none&#039; – it overrides the display type that would be used if &#039;flow-into&#039; property was removed. A special property would be safer, maybe <strong>&#039;flow-content-into&#039;</strong> or <strong>flow-content-type:node|content</strong>
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;2. &#039;flow-into&#039;: element vs. content&quot;,&quot;hid&quot;:&quot;flow-intoelement-vs-content&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2383-4306&quot;} -->
+<h3 class="sectionedit6" id="template-from-named-flow">3. Template from named flow</h3>
+<div class="level3">
+
+<p>
+This should work without any new features:
+</p>
+<pre class="code">&lt;div style=&quot;flow-into:template&quot;&gt;
+   &lt;div style=&quot;flow-from:header; region-type:frame;&quot;&gt;&lt;/div&gt;
+   &lt;div style=&quot;flow-from:page; region-type:page;&quot;&gt;&lt;/div&gt;
+   &lt;div style=&quot;flow-from:footer; region-type:frame;&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+
+<p>
+Since regions and flow content are in the same document, nested flows must work (but for iframe-based flow it would not work without allowing flows to be shared across documents).
+</p>
+
+<p>
+Note: this style of headers/footers require that “region-type:frame” can render multiple copies of the flow.
+</p>
+<div class="plugin_note notewarning">Add a complete example, showing how named-flow template would work
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;3. Template from named flow&quot;,&quot;hid&quot;:&quot;template-from-named-flow&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;4307-4996&quot;} -->
+<h3 class="sectionedit7" id="page-view-with-generated-pages">4. Page view with generated pages</h3>
+<div class="level3">
+
+<p>
+There may be many ways to generate pages from templates, but the outcome is reasonable to expect to be something like this:
+</p>
+<pre class="code">&lt;div id=&quot;page-view&quot;&gt;
+   &lt;!-- custom UI for page fiew --&gt;
+   &lt;div id=&quot;page-container&quot;&gt;
+         &lt;!-- generated pages, may or may not be in DOM --&gt;
+         &lt;div id=&quot;page1&quot;&gt;&lt;/div&gt;
+         &lt;div id=&quot;page2&quot;&gt;&lt;/div&gt;
+         ...
+         &lt;div id=&quot;pageN&quot;&gt;&lt;/div&gt;
+   &lt;/div&gt;
+&lt;/div&gt;</pre>
+<div class="plugin_note notewarning">this example is probably misplaced, it doesn&#039;t help define a page
+</div>
+</div>
+
+<h4 id="gc-option-pages-as-generated-content">4.1. GC option - pages as generated content</h4>
+<div class="level4">
+
+<p>
+There could be a construct like this:
+</p>
+<pre class="code">   Div#page-container { content:pages(first-template-flow-name) }</pre>
+
+<p>
+or even something more advanced, perhaps matching actual flows with flow placeholders in templates.
+</p>
+
+<p>
+Generated pages are not visible in DOM, but selectors should work:
+</p>
+<pre class="code">   #page-container * { border: 1px solid black; }
+   #page-container::nth-child(even) { position:relative; left:&lt;page-width&gt; }</pre>
+
+<p>
+Selectors will work, but dynamically changing page properties from script needs something better than tweaking stylesheet. Perhaps R/W access to style of generated content elements via selector. Or perhaps a generic way to access content in “shadow dom”.
+</p>
+
+</div>
+
+<h4 id="script-option-pages-in-dom">4.2. Script option - pages in DOM</h4>
+<div class="level4">
+
+<p>
+Generating pages by script doesn&#039;t need any new statndards. Not sure if there is middle ground of generating pages with some kind of databinding and then leaving in dom for scrip to modify if needed. To be explored.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;4. Page view with generated pages&quot;,&quot;hid&quot;:&quot;page-view-with-generated-pages&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;4997-6527&quot;} -->
+<h3 class="sectionedit8" id="selecting-page-templates">5.       Selecting page templates</h3>
+<div class="level3">
+
+</div>
+
+<h4 id="automatic-template-selection">5.1. Automatic template selection</h4>
+<div class="level4">
+
+<p>
+Peter&#039;s page templates proposal [1] describes in detail one way of matching position in multi-stream content to the most appropriate next template. Formalizing such algorithm belongs to a much longer discussion, but in general the idea is to describe what a template can handle and match a template to available content.
+</p>
+
+<p>
+The template properties could be defined like this:
+</p>
+<pre class="code">@page-template cover {
+    min-width:600px;
+    max-width:1200px;
+    flows:author title subtitle publisher;
+    flow-from:cover-page-template;
+}</pre>
+
+<p>
+Then at every new page currently available flows are matched with a template that can display some or all of the flows.
+</p>
+
+</div>
+
+<h4 id="event-for-page-template-selection">5.2. Event for page template selection</h4>
+<div class="level4">
+
+<p>
+It is very likely that advanced applications will require custom logic for content selection. That logic would need to be invoked when a new page is created.
+</p>
+
+<p>
+Could be like this:
+</p>
+<pre class="code">function onNewPage(e) {
+    if (e.pageNumber == 1) {
+        e.pageTemplate = &quot;template-cover&quot;;
+    } else {
+        e.pageTemplate = &quot;template-two-column&quot;;
+    }
+}</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;5.       Selecting page templates&quot;,&quot;hid&quot;:&quot;selecting-page-templates&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;6528-7681&quot;} -->
+<h3 class="sectionedit9" id="integration-with-overflowpaged">6.       Integration with &quot;overflow:paged&quot;</h3>
+<div class="level3">
+
+<p>
+Built-in page view (“overflow:paged”) could be defined as a set of paged generated from default empty template, binding to default flow (there is no such thing as “default flow” currently but it would make sense for such purpose).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;6.       Integration with \&quot;overflow:paged\&quot;&quot;,&quot;hid&quot;:&quot;integration-with-overflowpaged&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;7682-7967&quot;} -->
+<h1 class="sectionedit10" id="references">References:</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="http://epub-revision.googlecode.com/svn/trunk/src/proposals/css_page_templates/csspgt-doc.xhtml" class="urlextern" title="http://epub-revision.googlecode.com/svn/trunk/src/proposals/css_page_templates/csspgt-doc.xhtml" rel="ugc nofollow">http://epub-revision.googlecode.com/svn/trunk/src/proposals/css_page_templates/csspgt-doc.xhtml</a> – templates proposal from IDPF/Adobe</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0123.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0123.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Nov/0123.html</a> – post-tpac-11 “thoughts on page templates” from Alex</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;References:&quot;,&quot;hid&quot;:&quot;references&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;7968-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:qanda</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,qanda"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/qanda?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/qanda"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/qanda"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/qanda"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:qanda","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#css-regions-q-a">CSS Regions Q &amp; A</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#is-it-possible-for-an-element-to-be-both-a-region-and-to-be-added-to-a-named-flow">Is it possible for an element to be both a region and to be added to a named flow?</a></div></li>
+<li class="level3"><div class="li"><a href="#is-it-possible-for-an-element-to-be-both-a-region-and-to-be-added-to-a-named-flow-that-is-then-assigned-to-that-same-region">Is it possible for an element to be both a region and to be added to a named flow that is then assigned to that same region?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-a-region-display-content-from-multiple-flows">Can a region display content from multiple flows?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-a-multi-column-element-be-a-region">Can a multi-column element be a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-the-individual-columns-boxes-of-a-multi-column-element-be-regions">Can the individual columns (boxes) of a multi-column element be regions?</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-to-floated-elements-in-a-region">What happens to floated elements in a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-to-the-content-of-an-element-that-gets-assigned-to-a-named-flow">What happens to the content of an element that gets assigned to a named flow?</a></div></li>
+<li class="level3"><div class="li"><a href="#how-can-i-concatenate-_extra-content_-to-an-element-without-overwriting-its-original-content">How can I concatenate _extra content_ to an element without overwriting its original content</a></div></li>
+<li class="level3"><div class="li"><a href="#can-one-element-be-assigned-to-multiple-named-flows">Can one element be assigned to multiple named flows</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-to-content-that-doesn-t-fit-a-region">What happens to content that doesn&#039;t fit a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-to-elements-in-a-region-which-have-dimensions-defined-as-percentages">What happens to elements in a region which have dimensions defined as percentages?</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-to-background-repeat-properties-on-an-element-that-is-broken-down-across-multiple-regions">What happens to background-repeat properties on an element that is broken down across multiple regions?</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-if-i-assign-an-element-to-a-named-flow-then-assign-some-of-its-descendants-to-the-same-flow">What happens if I assign an element to a named flow, then assign some of its descendants to the same flow?</a></div></li>
+<li class="level3"><div class="li"><a href="#how-can-i-style-content-inside-a-region">How can I style content inside a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-to-lists-broken-across-regions">What happens to lists broken across regions?</a></div></li>
+<li class="level3"><div class="li"><a href="#what-happens-to-hyperlinks-that-get-broken-across-regions">What happens to hyperlinks that get broken across regions?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-i-designate-an-iframe-as-a-region">Can I designate an iframe as a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-i-designate-a-table-element-as-a-region">Can I designate a table element as a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-i-designate-a-list-ol-ul-dl-as-a-region">Can I designate a list (ol, ul, dl) as a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-i-designate-a-image-as-a-region">Can I designate a image as a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-i-designate-a-pre-element-as-a-region">Can I designate a pre element as a region?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-i-assign-a-table-rowstable-cells-to-a-named-flow">Can I assign a table rows / table cells to a named flow?</a></div></li>
+<li class="level3"><div class="li"><a href="#can-i-assign-list-elements-li-to-a-named-flow">Can I assign list elements (li) to a named flow?</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="css-regions-q-a">CSS Regions Q &amp; A</h2>
+<div class="level2">
+
+<p>
+This Q &amp; A is in sync. with the following version of the specification: <a href="http://www.w3.org/TR/2011/WD-css3-regions-20110609/" class="urlextern" title="http://www.w3.org/TR/2011/WD-css3-regions-20110609/" rel="ugc nofollow">http://www.w3.org/TR/2011/WD-css3-regions-20110609/</a>
+</p>
+
+<p>
+TODO: add Q&amp;A for:
+* absolutely positioned elements
+* iframes as named flow elements
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Regions Q &amp; A&quot;,&quot;hid&quot;:&quot;css-regions-q-a&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-244&quot;} -->
+<h3 class="sectionedit2" id="is-it-possible-for-an-element-to-be-both-a-region-and-to-be-added-to-a-named-flow">Is it possible for an element to be both a region and to be added to a named flow?</h3>
+<div class="level3">
+
+<p>
+Yes, that would be possible.
+</p>
+
+<p>
+<strong>Example</strong>
+</p>
+<pre class="code">#article {
+        content: from-flow(article);
+        flow: sidebar;
+}
+
+#sidebar {
+        content: from-flow(sidebar);
+}</pre>
+
+<p>
+#article is a region element whose content comes from a flow named “article” but itself belongs to a flow named “sidebar” which renders those elements.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Is it possible for an element to be both a region and to be added to a named flow?&quot;,&quot;hid&quot;:&quot;is-it-possible-for-an-element-to-be-both-a-region-and-to-be-added-to-a-named-flow&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;245-674&quot;} -->
+<h3 class="sectionedit3" id="is-it-possible-for-an-element-to-be-both-a-region-and-to-be-added-to-a-named-flow-that-is-then-assigned-to-that-same-region">Is it possible for an element to be both a region and to be added to a named flow that is then assigned to that same region?</h3>
+<div class="level3">
+
+<p>
+Not exactly. 
+</p>
+
+<p>
+Setting the &#039;flow&#039; property on an element moves it to the named flow where it is concatenated with other content (that have their &#039;flow&#039; property set to the same named flow. Then, the &#039;content:from-flow(&lt;flow-name&gt;)&#039; property specifies that the element is a region and should pull its content from the given named flow. So if the flow contains A, B and C, we could represent the flow as:
+</p>
+
+<p>
+A → B → C
+</p>
+
+<p>
+If B now gets content from the flow, that means that it would potentially need to layout itself. 
+That does not work and we should mention in the <abbr title="specification">spec</abbr> that it is an error. 
+</p>
+
+<p>
+*This is NOT VALID!*
+Having a circular dependency on between “from-flow” and “flow” on the same element is an error and is not supported.
+{code}
+#B{
+</p>
+<pre class="code">    content: from-flow(&quot;article&quot;);
+    flow: &quot;article&quot;;</pre>
+
+<p>
+}
+{code}
+</p>
+
+<p>
+However, pulling _the child nodes_ from an element (region) into a named flow, and then flowing it so that it reaches the same element (region) again is valid.
+</p>
+
+<p>
+<strong>This is VALID</strong>
+</p>
+<pre class="code">/* using B&#039;s descendants, not B itself */
+#B * {
+      flow: &quot;article&quot;;
+}
+
+#B {
+      content: from-flow(&quot;article&quot;);
+}</pre>
+
+<p>
+The flow is now:
+</p>
+
+<p>
+A → B&#039;s descendants → C
+</p>
+
+<p>
+and there is no issue with having B layout some, all or none of its children along with some of A/C.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Is it possible for an element to be both a region and to be added to a named flow that is then assigned to that same region?&quot;,&quot;hid&quot;:&quot;is-it-possible-for-an-element-to-be-both-a-region-and-to-be-added-to-a-named-flow-that-is-then-assigned-to-that-same-region&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:3,&quot;range&quot;:&quot;675-2079&quot;} -->
+<h3 class="sectionedit4" id="can-a-region-display-content-from-multiple-flows">Can a region display content from multiple flows?</h3>
+<div class="level3">
+
+<p>
+No, it is not possible to assign multiple named flows to a region.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can a region display content from multiple flows?&quot;,&quot;hid&quot;:&quot;can-a-region-display-content-from-multiple-flows&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:4,&quot;range&quot;:&quot;2080-2209&quot;} -->
+<h3 class="sectionedit5" id="can-a-multi-column-element-be-a-region">Can a multi-column element be a region?</h3>
+<div class="level3">
+
+<p>
+No, only block container boxes can be regions. Multi-column elements do not meet that criteria. 
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can a multi-column element be a region?&quot;,&quot;hid&quot;:&quot;can-a-multi-column-element-be-a-region&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:5,&quot;range&quot;:&quot;2210-2357&quot;} -->
+<h3 class="sectionedit6" id="can-the-individual-columns-boxes-of-a-multi-column-element-be-regions">Can the individual columns (boxes) of a multi-column element be regions?</h3>
+<div class="level3">
+
+<p>
+No. Multi-column boxes are not addressable and therefore cannot be made regions.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can the individual columns (boxes) of a multi-column element be regions?&quot;,&quot;hid&quot;:&quot;can-the-individual-columns-boxes-of-a-multi-column-element-be-regions&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:6,&quot;range&quot;:&quot;2358-2523&quot;} -->
+<h3 class="sectionedit7" id="what-happens-to-floated-elements-in-a-region">What happens to floated elements in a region?</h3>
+<div class="level3">
+
+<p>
+Floats affects content laid out in regions in the same way they affect other content. Floats within a flow are positioned in the same way as floats in the normal <abbr title="Cascading Style Sheets">CSS</abbr> layout
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens to floated elements in a region?&quot;,&quot;hid&quot;:&quot;what-happens-to-floated-elements-in-a-region&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:7,&quot;range&quot;:&quot;2524-2753&quot;} -->
+<h3 class="sectionedit8" id="what-happens-to-the-content-of-an-element-that-gets-assigned-to-a-named-flow">What happens to the content of an element that gets assigned to a named flow?</h3>
+<div class="level3">
+
+<p>
+The element&#039;s content is pulled from the normal document flow and not rendered anymore. It no longer affects the document layout. The content will be rendered again when flowed into a region using the &#039;from-flow&#039; property associated with the named flow that the content was pulled into.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens to the content of an element that gets assigned to a named flow?&quot;,&quot;hid&quot;:&quot;what-happens-to-the-content-of-an-element-that-gets-assigned-to-a-named-flow&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:8,&quot;range&quot;:&quot;2754-3128&quot;} -->
+<h3 class="sectionedit9" id="how-can-i-concatenate-_extra-content_-to-an-element-without-overwriting-its-original-content">How can I concatenate _extra content_ to an element without overwriting its original content</h3>
+<div class="level3">
+
+<p>
+Begin by selecting the element&#039;s children and assigning them to a named flow. Then, assign the extra content to the same named flow. Finally, flow the content from the named flow into the original element.
+</p>
+
+<p>
+<strong>Example</strong>
+</p>
+
+<p>
+Taken from Anton Prowse&#039;s suggestion.
+</p>
+<pre class="code">#article &gt; * {
+	flow: article
+}
+#elsewhere {
+	flow: article
+}
+#article {
+	content: from-flow(&quot;article&quot;)
+}</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;How can I concatenate _extra content_ to an element without overwriting its original content&quot;,&quot;hid&quot;:&quot;how-can-i-concatenate-_extra-content_-to-an-element-without-overwriting-its-original-content&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:9,&quot;range&quot;:&quot;3129-3614&quot;} -->
+<h3 class="sectionedit10" id="can-one-element-be-assigned-to-multiple-named-flows">Can one element be assigned to multiple named flows</h3>
+<div class="level3">
+
+<p>
+No. Only one named flow may contain a specific element and its contents. Content duplication is not supported.
+</p>
+<pre class="code">/* 
+The flow property is overwritten, not concatenated.
+The element will be assigned to flow named &#039;other-article&#039;.
+*/
+#article{
+	flow: &quot;article&quot;;
+	flow: &quot;another-article&quot;;
+
+}</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can one element be assigned to multiple named flows&quot;,&quot;hid&quot;:&quot;can-one-element-be-assigned-to-multiple-named-flows&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:10,&quot;range&quot;:&quot;3615-3980&quot;} -->
+<h3 class="sectionedit11" id="what-happens-to-content-that-doesn-t-fit-a-region">What happens to content that doesn&#039;t fit a region?</h3>
+<div class="level3">
+
+<p>
+Content that doesn&#039;t fit the region chain is not rendered. Use the &#039;region-overflow&#039; property on the last region from the region chain to alter this behavior.  
+</p>
+
+<p>
+* region-overflow: auto;
+follow the &#039;overflow&#039; property defined on the current element.
+By default &#039;overflow&#039; properties are ignored on all region elements.
+</p>
+
+<p>
+* region-overflow: break;
+follow the &#039;region-break&#039; property defined on the current element.
+</p>
+
+<p>
+<strong>Example</strong>
+</p>
+<pre class="code">/* Allow the content that overflows the last region to be visible. */
+#last_region{
+	content: from-flow(&quot;article&quot;);
+	region-overflow: auto;
+	overflow: visible; 
+} </pre>
+<pre class="code">/* Add a scroll bar to the last region so that all remaining content is visible */
+#last_region{
+	content: from-flow(&quot;article&quot;);
+	region-overflow: auto;
+	overflow: scroll; 
+} 
+&lt;code&gt;
+
+
+====What happens to oversized elements in a region?====
+
+Oversized content, such as images and fixed width / height elements are clipped if they do not fit the region.
+
+
+**Example**
+&lt;code&gt;
+/*
+All images will be clipped horizontally to the region&#039;s width.
+Behavior similar to &quot;overflow: hidden&quot;.
+*/
+img{
+	width: 1000px;
+	flow: &quot;images&quot;;
+}   
+
+#region{               
+	width: 50px;
+	content: from-flow(&quot;images&quot;);
+} </pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens to content that doesn&#039;t fit a region?&quot;,&quot;hid&quot;:&quot;what-happens-to-content-that-doesn-t-fit-a-region&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:11,&quot;range&quot;:&quot;3981-5262&quot;} -->
+<h3 class="sectionedit12" id="what-happens-to-elements-in-a-region-which-have-dimensions-defined-as-percentages">What happens to elements in a region which have dimensions defined as percentages?</h3>
+<div class="level3">
+
+<p>
+Elements from a thread are laid out according to the containing block defined by the first region in the chain. Percentage width will be calculated according to the first region&#039;s width.
+</p>
+
+<p>
+<strong>Example</strong>
+</p>
+<pre class="code">
+/* Markup */
+
+&lt;html&gt;
+&lt;body&gt;
+&lt;div id=&quot;article&quot;&gt;
+    ...
+&lt;/div&gt;
+
+&lt;div id=&quot;region&quot;&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+/* CSS */
+#article{
+    flow: &quot;article&quot;;
+    width: 50%;
+}   
+
+#region{               
+    width: 100px;
+    content: from-flow(&quot;article&quot;);
+}
+</pre>
+
+<p>
+In this example, #article&#039;s width will be half of its containing block;
+When inside the #region, #article&#039;s width will be 50px, half of #region&#039;s width.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens to elements in a region which have dimensions defined as percentages?&quot;,&quot;hid&quot;:&quot;what-happens-to-elements-in-a-region-which-have-dimensions-defined-as-percentages&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:12,&quot;range&quot;:&quot;5263-5973&quot;} -->
+<h3 class="sectionedit13" id="what-happens-to-background-repeat-properties-on-an-element-that-is-broken-down-across-multiple-regions">What happens to background-repeat properties on an element that is broken down across multiple regions?</h3>
+<div class="level3">
+
+<p>
+The background will be broken across regions, along with the element. The behavior is similar to background-repeat on elements inside a multi-column element or paged media.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens to background-repeat properties on an element that is broken down across multiple regions?&quot;,&quot;hid&quot;:&quot;what-happens-to-background-repeat-properties-on-an-element-that-is-broken-down-across-multiple-regions&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:13,&quot;range&quot;:&quot;5974-6260&quot;} -->
+<h3 class="sectionedit14" id="what-happens-if-i-assign-an-element-to-a-named-flow-then-assign-some-of-its-descendants-to-the-same-flow">What happens if I assign an element to a named flow, then assign some of its descendants to the same flow?</h3>
+<div class="level3">
+
+<p>
+The former descendant nodes of the element become its sibling nodes. <abbr title="Cascading Style Sheets">CSS</abbr> cascade is not affected by manipulating objects inside a flow.
+</p>
+
+<p>
+<strong>Example</strong>
+</p>
+<pre class="code">&lt;div class=&quot;nested&quot; id=&quot;level1&quot;&gt;
+	&lt;div class=&quot;nested&quot; id=&quot;level2&quot;&gt;
+	&lt;/div&gt;
+&lt;/div&gt;
+
+.nested{
+	color: green;
+}
+
+.nested .nested{
+	color:red;
+}
+
+#level1, #level2{
+	-webkit-flow: &quot;article&quot;;
+}</pre>
+
+<p>
+#leve2 would be #level1&#039;s sibling when inside the “article” named flow. 
+However, the styling of #level2 would still be red, because the regular <abbr title="Cascading Style Sheets">CSS</abbr> cascade is not affected by the flow behavior.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens if I assign an element to a named flow, then assign some of its descendants to the same flow?&quot;,&quot;hid&quot;:&quot;what-happens-if-i-assign-an-element-to-a-named-flow-then-assign-some-of-its-descendants-to-the-same-flow&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:14,&quot;range&quot;:&quot;6261-6929&quot;} -->
+<h3 class="sectionedit15" id="how-can-i-style-content-inside-a-region">How can I style content inside a region?</h3>
+<div class="level3">
+
+<p>
+Regular <abbr title="Cascading Style Sheets">CSS</abbr> cascade is not affected when elements are put into a named flow. 
+A proposal for styling content that falls inside a region is still under discussion. (::region-styling)
+</p>
+
+<p>
+Currently, styling a region does not affect its children.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;How can I style content inside a region?&quot;,&quot;hid&quot;:&quot;how-can-i-style-content-inside-a-region&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:15,&quot;range&quot;:&quot;6930-7220&quot;} -->
+<h3 class="sectionedit16" id="what-happens-to-lists-broken-across-regions">What happens to lists broken across regions?</h3>
+<div class="level3">
+
+<p>
+The indentation and indexes, if ordered lists, are maintained across regions.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens to lists broken across regions?&quot;,&quot;hid&quot;:&quot;what-happens-to-lists-broken-across-regions&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:16,&quot;range&quot;:&quot;7221-7352&quot;} -->
+<h3 class="sectionedit17" id="what-happens-to-hyperlinks-that-get-broken-across-regions">What happens to hyperlinks that get broken across regions?</h3>
+<div class="level3">
+
+<p>
+Hyperlinks are broken across regions but behave as a single element on hover, visited and active states.
+</p>
+
+<p>
+The current definition of region-styling does not allow an element to be styled differently if it is broken across regions, so the element will keep its original styles it had before being pulled into the region chain.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;What happens to hyperlinks that get broken across regions?&quot;,&quot;hid&quot;:&quot;what-happens-to-hyperlinks-that-get-broken-across-regions&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:17,&quot;range&quot;:&quot;7353-7747&quot;} -->
+<h3 class="sectionedit18" id="can-i-designate-an-iframe-as-a-region">Can I designate an iframe as a region?</h3>
+<div class="level3">
+
+<p>
+No. Only block container boxes can be regions. Iframes are replaced elements, not block containers.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can I designate an iframe as a region?&quot;,&quot;hid&quot;:&quot;can-i-designate-an-iframe-as-a-region&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:18,&quot;range&quot;:&quot;7748-7895&quot;} -->
+<h3 class="sectionedit19" id="can-i-designate-a-table-element-as-a-region">Can I designate a table element as a region?</h3>
+<div class="level3">
+
+<p>
+No. Only block container boxes can be regions. Tables are not block containers.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can I designate a table element as a region?&quot;,&quot;hid&quot;:&quot;can-i-designate-a-table-element-as-a-region&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:19,&quot;range&quot;:&quot;7896-8029&quot;} -->
+<h3 class="sectionedit20" id="can-i-designate-a-list-ol-ul-dl-as-a-region">Can I designate a list (ol, ul, dl) as a region?</h3>
+<div class="level3">
+
+<p>
+No. Only block container boxes can be regions.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can I designate a list (ol, ul, dl) as a region?&quot;,&quot;hid&quot;:&quot;can-i-designate-a-list-ol-ul-dl-as-a-region&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:20,&quot;range&quot;:&quot;8030-8135&quot;} -->
+<h3 class="sectionedit21" id="can-i-designate-a-image-as-a-region">Can I designate a image as a region?</h3>
+<div class="level3">
+
+<p>
+No. Only block container boxes can be regions. Images are replaced elements, not block containers.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can I designate a image as a region?&quot;,&quot;hid&quot;:&quot;can-i-designate-a-image-as-a-region&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:21,&quot;range&quot;:&quot;8136-8280&quot;} -->
+<h3 class="sectionedit22" id="can-i-designate-a-pre-element-as-a-region">Can I designate a pre element as a region?</h3>
+<div class="level3">
+
+<p>
+It depends on the computed value for the pre element&#039;s display property. If it computes to a value that makes it an block container box, then it can be a region.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can I designate a pre element as a region?&quot;,&quot;hid&quot;:&quot;can-i-designate-a-pre-element-as-a-region&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:22,&quot;range&quot;:&quot;8281-8495&quot;} -->
+<h3 class="sectionedit23" id="can-i-assign-a-table-rowstable-cells-to-a-named-flow">Can I assign a table rows / table cells to a named flow?</h3>
+<div class="level3">
+
+<p>
+Yes. Table rows or cells can be pulled into a named flow independently of their parent. However, the row or cell&#039;s formatting model would be the same as regular <abbr title="Cascading Style Sheets">CSS</abbr> 2.1 when the elements are lacking the proper table or table row parent. See section 17.2.1 of the <abbr title="Cascading Style Sheets">CSS</abbr> 2.1 specification (Anonymous table objects).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can I assign a table rows \/ table cells to a named flow?&quot;,&quot;hid&quot;:&quot;can-i-assign-a-table-rowstable-cells-to-a-named-flow&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:23,&quot;range&quot;:&quot;8496-8876&quot;} -->
+<h3 class="sectionedit24" id="can-i-assign-list-elements-li-to-a-named-flow">Can I assign list elements (li) to a named flow?</h3>
+<div class="level3">
+
+<p>
+Yes. List elements can be pulled into a named flow without independently of their parent. However, the list items&#039; formatting model would be the same as regular <abbr title="Cascading Style Sheets">CSS</abbr> 2.1 where an element with &#039;display: list-item&#039; may not be under a parent with &#039;display:list&#039;.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Can I assign list elements (li) to a named flow?&quot;,&quot;hid&quot;:&quot;can-i-assign-list-elements-li-to-a-named-flow&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:24,&quot;range&quot;:&quot;8877-&quot;} --></div>
+</body>
+</html>

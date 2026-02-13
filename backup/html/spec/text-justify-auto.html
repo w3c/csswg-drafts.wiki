@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:text-justify-auto</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,text-justify-auto"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/text-justify-auto?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/text-justify-auto"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/text-justify-auto"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/text-justify-auto"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:text-justify-auto","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#summary">Summary</a></div></li>
+<li class="level1"><div class="li"><a href="#options">Options</a></div></li>
+<li class="level1"><div class="li"><a href="#current-behavior">Current Behavior</a></div></li>
+<li class="level1"><div class="li"><a href="#future-possibilities">Future Possibilities</a></div></li>
+<li class="level1"><div class="li"><a href="#regressions">Regressions</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="summary">Summary</h1>
+<div class="level1">
+
+<p>
+Documents with “text-align: justify” are not interoperable today, so any specs involves some costs. We need to make a choice which costs to take and which not to.
+</p>
+
+<p>
+Following criteria are out of scope of this discussion:
+</p>
+<ul>
+<li class="level1"><div class="li"> text-align is not justify. The choice does not make any differences in this case.</div>
+</li>
+<li class="level1"><div class="li"> has lang attribute. The <abbr title="specification">spec</abbr> says UA <strong>may</strong> tailor by the content language.</div>
+</li>
+<li class="level1"><div class="li"> text-jusitfy: inter-word. The <abbr title="specification">spec</abbr> defines behavior in this case.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Summary&quot;,&quot;hid&quot;:&quot;summary&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-481&quot;} -->
+<h1 class="sectionedit2" id="options">Options</h1>
+<div class="level1">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Expand CJ</span></dt>
+<dd>Expand ideograph (i.e., between ideograph and any), but not Hangul</dd>
+<dt><span class="term">Solid CJK</span></dt>
+<dd>Not expand ideograph nor Hangul</dd>
+<dt><span class="term">Compromise</span></dt>
+<dd>A compromised algorithm, spacing varies by the content of line</dd>
+<dt><span class="term">Reintroduce inter-ideograph</span></dt>
+<dd>Add text-justify: inter-ideograph back</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Options&quot;,&quot;hid&quot;:&quot;options&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;482-785&quot;} -->
+<h1 class="sectionedit3" id="current-behavior">Current Behavior</h1>
+<div class="level1">
+
+<p>
+Table of expansions:
+</p>
+<div class="table sectionedit4"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0" rowspan="2"> Test </th><th class="col1" rowspan="2"> Gecko Expands </th><th class="col2" rowspan="2"> Trident </th><th class="col3" rowspan="2"> Webkit </th><th class="col4" colspan="2"> Blink </th>
+	</tr>
+	<tr class="row1">
+		<th class="col0">Mac</th><th class="col1"><a href="http://www.browserstack.com/screenshots/3fda60f8b95314f648a1baf75c6a882896e73a3d" class="urlextern" title="http://www.browserstack.com/screenshots/3fda60f8b95314f648a1baf75c6a882896e73a3d" rel="ugc nofollow">Win</a>/Android/Opera</th>
+	</tr>
+	</thead>
+	<tr class="row2">
+		<td class="col0"> <a href="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" class="urlextern" title="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" rel="ugc nofollow">untagged default</a> (<a href="http://www.browserstack.com/screenshots/ef8a83c8c36c1999b919a6896dc9c8eda98984e9" class="urlextern" title="http://www.browserstack.com/screenshots/ef8a83c8c36c1999b919a6896dc9c8eda98984e9" rel="ugc nofollow">screenshots</a>) </td><td class="col1"> None </td><td class="col2" rowspan="3"> None </td><td class="col3" colspan="2" rowspan="4"> +Han +Kana -Hangul </td><td class="col5" rowspan="4"> None </td>
+	</tr>
+	<tr class="row3">
+		<td class="col0"> <a href="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20%20lang%3Dja%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" class="urlextern" title="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20%20lang%3Dja%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" rel="ugc nofollow">Japanese default</a> (<a href="http://www.browserstack.com/screenshots/377813b111b48d80a6f6fb609540706896c2d638" class="urlextern" title="http://www.browserstack.com/screenshots/377813b111b48d80a6f6fb609540706896c2d638" rel="ugc nofollow">screenshots</a>) </td><td class="col1"> +Han +Kana -Hangul </td>
+	</tr>
+	<tr class="row4">
+		<td class="col0"> <a href="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20%20lang%3Dko%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" class="urlextern" title="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20%20lang%3Dko%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" rel="ugc nofollow">Korean default </a> (<a href="http://www.browserstack.com/screenshots/95a35f86a1813a18f52541a1e21d209aceaa15b8" class="urlextern" title="http://www.browserstack.com/screenshots/95a35f86a1813a18f52541a1e21d209aceaa15b8" rel="ugc nofollow">screenshots</a>) </td><td class="col1"> None </td>
+	</tr>
+	<tr class="row5">
+		<td class="col0"> <a href="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%3B%20text-justify%3A%20inter-ideographic%3B%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" class="urlextern" title="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cp%20style%3D%22width%3A%2010em%3B%20border%3A%20solid%3B%20text-align%3A%20justify%3B%20text-justify%3A%20inter-ideographic%3B%22%3E%0A%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%E7%89%B9%E5%88%A5supercalifragilisticexpialidocious%3C%2Fp%3E" rel="ugc nofollow">untagged inter-ideographic</a> (<a href="http://www.browserstack.com/screenshots/8d1cc9ba0566c221e88b7e5280b293eac78d1740" class="urlextern" title="http://www.browserstack.com/screenshots/8d1cc9ba0566c221e88b7e5280b293eac78d1740" rel="ugc nofollow">screenshots</a>) </td><td class="col1"> None </td><td class="col2"> +Han +Kana +Hangul </td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:4,&quot;range&quot;:&quot;840-2883&quot;} --><ul>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css-text/text-justify-tests/text-justify-compat.htm" class="urlextern" title="http://dev.w3.org/csswg/css-text/text-justify-tests/text-justify-compat.htm" rel="ugc nofollow">All cases in single HTML file</a> (<a href="http://www.browserstack.com/screenshots/9db0c605fd40164b55e6ecc51b9f6c762c2cc1cb" class="urlextern" title="http://www.browserstack.com/screenshots/9db0c605fd40164b55e6ecc51b9f6c762c2cc1cb" rel="ugc nofollow">screenshots</a>)</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css-text/text-justify-tests/index.html" class="urlextern" title="http://dev.w3.org/csswg/css-text/text-justify-tests/index.html" rel="ugc nofollow">List of all test files and screenshots</a> (or <a href="https://dl.dropboxusercontent.com/u/8812114/w3c/text-justify/index.html" class="urlextern" title="https://dl.dropboxusercontent.com/u/8812114/w3c/text-justify/index.html" rel="ugc nofollow">in Dropbox</a> if unstable)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Current Behavior&quot;,&quot;hid&quot;:&quot;current-behavior&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;786-3311&quot;} -->
+<h1 class="sectionedit5" id="future-possibilities">Future Possibilities</h1>
+<div class="level1">
+<div class="table sectionedit6"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Document Type</th><th class="col1">Expand CJ not K</th><th class="col2">Solid CJK</th><th class="col3">Compromise</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<td class="col0">text-justify: inter-ideograph (for IE5+)</td><td class="col1">A</td><td class="col2">D*</td><td class="col3">B*</td>
+	</tr>
+	<tr class="row2">
+		<td class="col0">Chinese/Japanese (100%)</td><td class="col1">A</td><td class="col2">D</td><td class="col3">B</td>
+	</tr>
+	<tr class="row3">
+		<td class="col0">Korean (Hangul only, 70-80%)</td><td class="col1">A</td><td class="col2">A</td><td class="col3">B</td>
+	</tr>
+	<tr class="row4">
+		<td class="col0">Korean (Hangul+Han, 20-30%)</td><td class="col1">C</td><td class="col2">A</td><td class="col3">B</td>
+	</tr>
+	<tr class="row5">
+		<td class="col0">Korean (Han only, 1-10%)</td><td class="col1">A</td><td class="col2">D</td><td class="col3">B</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table1&quot;,&quot;secid&quot;:6,&quot;range&quot;:&quot;3348-3589&quot;} -->
+<p>
+Letters represent quality of results
+</p>
+
+<p>
+* Adding inter-ideograph can make this A.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Future Possibilities&quot;,&quot;hid&quot;:&quot;future-possibilities&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;3312-3671&quot;} -->
+<h1 class="sectionedit7" id="regressions">Regressions</h1>
+<div class="level1">
+<div class="table sectionedit8"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Document Type</th><th class="col1">Engine</th><th class="col2">Expand CJ not K</th><th class="col3">Solid CJK</th><th class="col4">Compromise</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<td class="col0" rowspan="4">text-justify: inter-ideograph (for IE5+)</td><td class="col1">Webkit</td><td class="col2">o</td><td class="col3">-*</td><td class="col4">-*</td>
+	</tr>
+	<tr class="row2">
+		<td class="col0">Trident</td><td class="col1">o</td><td class="col2">-*</td><td class="col3">-*</td>
+	</tr>
+	<tr class="row3">
+		<td class="col0">Blink</td><td class="col1">o/+</td><td class="col2">-*/o</td><td class="col3">-*/+</td>
+	</tr>
+	<tr class="row4">
+		<td class="col0">Gecko</td><td class="col1">+</td><td class="col2">o</td><td class="col3">+</td>
+	</tr>
+	<tr class="row5">
+		<td class="col0" rowspan="4">Chinese/Japanese (100%)</td><td class="col1">Webkit</td><td class="col2">o</td><td class="col3">-</td><td class="col4">-</td>
+	</tr>
+	<tr class="row6">
+		<td class="col0">Trident</td><td class="col1">+</td><td class="col2">o</td><td class="col3">+</td>
+	</tr>
+	<tr class="row7">
+		<td class="col0">Blink</td><td class="col1">o/+</td><td class="col2">-/o</td><td class="col3">-/+</td>
+	</tr>
+	<tr class="row8">
+		<td class="col0">Gecko</td><td class="col1">+</td><td class="col2">o</td><td class="col3">+</td>
+	</tr>
+	<tr class="row9">
+		<td class="col0" rowspan="4">Korean (Hangul only, 70-80%)</td><td class="col1">Webkit</td><td class="col2">o</td><td class="col3">o</td><td class="col4">-</td>
+	</tr>
+	<tr class="row10">
+		<td class="col0">Trident</td><td class="col1">o</td><td class="col2">o</td><td class="col3">-</td>
+	</tr>
+	<tr class="row11">
+		<td class="col0">Blink</td><td class="col1">o</td><td class="col2">o</td><td class="col3">-</td>
+	</tr>
+	<tr class="row12">
+		<td class="col0">Gecko</td><td class="col1">o</td><td class="col2">o</td><td class="col3">-</td>
+	</tr>
+	<tr class="row13">
+		<td class="col0" rowspan="4">Korean (Hangul+Han, 20-30%)</td><td class="col1">Webkit</td><td class="col2">o</td><td class="col3">+</td><td class="col4">+ and -</td>
+	</tr>
+	<tr class="row14">
+		<td class="col0">Trident</td><td class="col1">-</td><td class="col2">o</td><td class="col3">-</td>
+	</tr>
+	<tr class="row15">
+		<td class="col0">Blink</td><td class="col1">o/-</td><td class="col2">+/o</td><td class="col3">+ and -/-</td>
+	</tr>
+	<tr class="row16">
+		<td class="col0">Gecko</td><td class="col1">-</td><td class="col2">o</td><td class="col3">-</td>
+	</tr>
+	<tr class="row17">
+		<td class="col0" rowspan="4">Korean (Han only, 1-10%)</td><td class="col1">Webkit</td><td class="col2">o</td><td class="col3">-</td><td class="col4">-</td>
+	</tr>
+	<tr class="row18">
+		<td class="col0">Trident</td><td class="col1">+</td><td class="col2">o</td><td class="col3">+</td>
+	</tr>
+	<tr class="row19">
+		<td class="col0">Blink</td><td class="col1">o/+</td><td class="col2">-/o</td><td class="col3">-/+</td>
+	</tr>
+	<tr class="row20">
+		<td class="col0">Gecko</td><td class="col1">+</td><td class="col2">o</td><td class="col3">+</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table2&quot;,&quot;secid&quot;:8,&quot;range&quot;:&quot;3698-4301&quot;} --><ul>
+<li class="level1"><div class="li"> <code>+</code> indicates better</div>
+</li>
+<li class="level1"><div class="li"> <code>-</code> indicates worse</div>
+</li>
+<li class="level1"><div class="li"> <code>o</code> indicates same</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Regressions&quot;,&quot;hid&quot;:&quot;regressions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;3672-&quot;} --></div>
+</body>
+</html>

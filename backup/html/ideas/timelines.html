@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:timelines</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,timelines"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/timelines?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/timelines"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/timelines"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/timelines"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:timelines","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#interpolation-timelines">Interpolation Timelines</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#time-linked-animations">Time-linked Animations</a></div></li>
+<li class="level2"><div class="li"><a href="#scroll-linked-animations">Scroll-linked Animations</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#animations-linked-to-scroll-progress-as-timeline">Animations linked to scroll progress as timeline</a></div></li>
+<li class="level3"><div class="li"><a href="#animations-linked-to-view-progress-as-timeline">Animations linked to view progress as timeline</a></div></li>
+<li class="level3"><div class="li"><a href="#scope-of-scroll-linked-timelines">Scope of Scroll-linked Timelines</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#query-linked-timelines">Query-linked Timelines</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#defining-the-query-timeline">Defining the Query Timeline</a></div></li>
+<li class="level3"><div class="li"><a href="#value-interpolation">Value Interpolation</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#scroll-triggered-animations">Scroll-triggered Animations</a></div></li>
+<li class="level2"><div class="li"><a href="#appendixminor-details">Appendix: Minor Details</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="interpolation-timelines">Interpolation Timelines</h1>
+<div class="level1">
+
+<p>
+This page explores some ideas about integrating animations, interpolation, and timelines.
+</p>
+<div class="plugin_note noteimportant">These ideas have been drafted into and superseded by <a href="https://www.w3.org/TR/css-animations-2/" class="urlextern" title="https://www.w3.org/TR/css-animations-2/" rel="ugc nofollow">CSS Animations Level 2</a>, <a href="https://www.w3.org/TR/scroll-animations/" class="urlextern" title="https://www.w3.org/TR/scroll-animations/" rel="ugc nofollow">Scroll Animations Level 1</a>, and <a href="https://www.w3.org/TR/css-values-5/" class="urlextern" title="https://www.w3.org/TR/css-values-5/" rel="ugc nofollow">CSS Values Level 5</a>
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Interpolation Timelines&quot;,&quot;hid&quot;:&quot;interpolation-timelines&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-410&quot;} -->
+<h2 class="sectionedit2" id="time-linked-animations">Time-linked Animations</h2>
+<div class="level2">
+
+<p>
+These are the classic form of <a href="https://www.w3.org/TR/css-animations-1/" class="urlextern" title="https://www.w3.org/TR/css-animations-1/" rel="ugc nofollow">CSS animations</a>, linked to a time-based timeline.
+</p>
+<ul>
+<li class="level1"><div class="li"> <strong>animation-name</strong> - names set of keyframes to use (which are defined using @keyframes)</div>
+</li>
+<li class="level1"><div class="li"> <strong>animation-duration</strong> - sets duration of animation (assigns 0%-100% to the start/end of the given duration)</div>
+</li>
+<li class="level1"><div class="li"> <strong>animation-timing-function</strong> - easing function between keyframes</div>
+</li>
+<li class="level1"><div class="li"> <strong>animation-delay</strong> - delays start of first keyframe</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Time-linked Animations&quot;,&quot;hid&quot;:&quot;time-linked-animations&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;411-903&quot;} -->
+<h2 class="sectionedit3" id="scroll-linked-animations">Scroll-linked Animations</h2>
+<div class="level2">
+
+<p>
+Scroll-linked animations use a timeline based on scroll position, rather than one based on actual time. This proposal is based off of the current <a href="https://drafts.csswg.org/scroll-animations-1/" class="urlextern" title="https://drafts.csswg.org/scroll-animations-1/" rel="ugc nofollow">Scroll-linked Animations ED</a>, but shifts away from the more fragile explicit calculations to implicit offsets based on element positions and local context. (The logic is similar to how our latest scroll-snap <abbr title="specification">spec</abbr> shifted its approach compared to the original Microsoft <abbr title="specification">spec</abbr>.)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Scroll-linked Animations&quot;,&quot;hid&quot;:&quot;scroll-linked-animations&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;904-1413&quot;} -->
+<h3 class="sectionedit4" id="animations-linked-to-scroll-progress-as-timeline">Animations linked to scroll progress as timeline</h3>
+<div class="level3">
+
+<p>
+These are animations whose timeline goes from 0% to 100% based on the scroll position of an ancestor scroll container. Proposal is to use an inline functional notation to identify the timeline using the <code>animation-timeline</code> property.
+</p>
+<pre class="code">animation-timeline: auto | scroll(DIRECTION? SCROLLERNAME?);
+DIRECTION = block | inline | vertical | horizontal
+SCROLLERNAME = root | nearest | IDENT</pre>
+
+<p>
+<strong>nearest</strong> (the default) references the nearest ancestor scroll container; <strong>root</strong> references the main viewport scroller. IDENT references the <code>container-name</code> property: it filters the lookup to the nearest scroll container with the given <code>container-name</code>. The default direction is <code>block</code>.
+</p>
+
+<p>
+(<code>auto</code> is the initial value, and behaves as animations have always done, triggering on application of the animation and lasting for the specified duration and delay.)
+</p>
+
+<p>
+Alternately, some <code>scroll-timeline</code> properties could be defined, which when used on a scroll container would allow naming its timeline for a more indirect but reusable approach.
+</p>
+<pre class="code">scroll-timeline-name: IDENT#;
+scroll-timeline-direction: DIRECTION#;
+scroll-timeline: [DIRECTION? IDENT]#;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Animations linked to scroll progress as timeline&quot;,&quot;hid&quot;:&quot;animations-linked-to-scroll-progress-as-timeline&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1414-2652&quot;} -->
+<h3 class="sectionedit5" id="animations-linked-to-view-progress-as-timeline">Animations linked to view progress as timeline</h3>
+<div class="level3">
+
+<p>
+Often animations are desired to start and end while a particular element is in view within the scroller. This timeline is essentially a snippet of the scroller&#039;s complete timeline, with 0% and 100% pinned to the moment the element comes into view and the moment it leaves view.
+</p>
+<ul>
+<li class="level1"><div class="li"> <strong><code>view-timeline-name = IDENT</code></strong> - Specifies a name for this element&#039;s in-view timeline, so that it can be referenced by descendant and sibling elements as their <code>animation-timeline</code>.</div>
+</li>
+<li class="level1"><div class="li"> <strong><code>view-timeline-inset = [ auto | LENGTH-PERCENTAGE ]{1,4}</code></strong> - Specifies an inset (positive) or outset (negative) adjustment of the scrollport when considering whether the element is in view. <code>auto</code> indicates to use the value of <code>scroll-padding</code>. Initial value is zero. Percentages are with reference to the scrollport.</div>
+</li>
+<li class="level1"><div class="li"> <strong><code>view-timeline-fit = [ cover | contain | PERCENTAGE ]</code></strong> - Specifies whether the in-view timeline is measured from the moment any part of the box comes into view until all parts leave it (<code>cover</code>/<code>0%</code>) or whether it is measured from the moment all parts of the box come into view until any part leaves it (<code>contain</code>/<code>100%</code>). Initial value is 100% (<code>cover</code>).</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Animations linked to view progress as timeline&quot;,&quot;hid&quot;:&quot;animations-linked-to-view-progress-as-timeline&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:5,&quot;range&quot;:&quot;2653-3889&quot;} -->
+<h3 class="sectionedit6" id="scope-of-scroll-linked-timelines">Scope of Scroll-linked Timelines</h3>
+<div class="level3">
+
+<p>
+The scope of a scroll-linked timeline (which elements can call it by name via <code>animation-timeline</code>) is defined as:
+* its descendants
+* its siblings (and their descendants)
+</p>
+
+<p>
+This basically means its scope is attached to its parent, but the parent can&#039;t use it. In case of multiple timelines with the same name being in scope, the timeline associated with its nearest ancestor wins.
+</p>
+
+<p>
+(It might also be useful to allow the scope to expand outside this parent, giving ancestors and far cousins access to the timeline across the document. In all cases the timeline reached via the closest ancestor should win in case of conflict. But this kind of global scoping from descendant elements might be difficult to implement.)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Scope of Scroll-linked Timelines&quot;,&quot;hid&quot;:&quot;scope-of-scroll-linked-timelines&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:6,&quot;range&quot;:&quot;3890-4652&quot;} -->
+<h2 class="sectionedit7" id="query-linked-timelines">Query-linked Timelines</h2>
+<div class="level2">
+
+<p>
+Query-linked interpolation uses a set of keyframes (minimally, two) to interpolate values along an easing curve based on the value of a query (such as a media query or container query). The timeline is therefore defined by the value of the query, and can be referenced by an interpolation function in individual property declarations.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Query-linked Timelines&quot;,&quot;hid&quot;:&quot;query-linked-timelines&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:7,&quot;range&quot;:&quot;4653-5024&quot;} -->
+<h3 class="sectionedit8" id="defining-the-query-timeline">Defining the Query Timeline</h3>
+<div class="level3">
+
+<p>
+The <code>@timeline</code> rule defines a named timeline. It can be expanded later to define other types of timelines, but here we&#039;re defining only two types: media query timelines and container query timelines.
+</p>
+<pre class="code">@timeline NAME {
+  type: media | container;
+  feature: &lt;media-feature-name&gt; | &lt;container-feature-name&gt;;
+  from: &lt;value&gt;; /* 0% of the timeline */
+  to: &lt;value&gt;; /* 100% of the timeline */
+  container: &lt;&#039;container&#039;&gt;; /* only applies to container query timelines,
+                               same seeking function as container queries */
+}</pre>
+
+<p>
+A typical example might look like:
+</p>
+<pre class="code">@timeline font-size-timeline {
+  type: media;
+  feature: width;
+  from: 20em;
+  to: 60em;
+}</pre>
+
+<p>
+Query-linked timelines are allowed by naming them in <code>animation-timeline</code>, but it&#039;s not recommended to use this method in most cases because it would cause cascading problems—where anyone using query-based interpolation via animation properties would override all affected properties at levels of the cascade. They can instead be referenced by an interpolation function within the affected property declarations, which allows the interpolated value to cascade the same as any other declared value.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Defining the Query Timeline&quot;,&quot;hid&quot;:&quot;defining-the-query-timeline&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:8,&quot;range&quot;:&quot;5025-6270&quot;} -->
+<h3 class="sectionedit9" id="value-interpolation">Value Interpolation</h3>
+<div class="level3">
+
+<p>
+Value interpolation uses a percentage value to indicate how close or far from the start/end points to calculate the interpolated value. Interpolation is interpreted through an easing curve, and the input percentage can be selected based on the current position on a timeline such as a query timeline.
+</p>
+
+</div>
+
+<h4 id="basic-generic-value-interpolation">Basic Generic Value Interpolation</h4>
+<div class="level4">
+
+<p>
+[See <a href="https://github.com/w3c/csswg-drafts/issues/581" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/581" rel="ugc nofollow">Native interpolation function in CSS</a> issue.]
+</p>
+<pre class="code">  mix( [ PERCENT &amp;&amp; [ by EASING ]? ] ; STARTVALUE ; ENDVALUE)</pre>
+
+<p>
+PERCENT represents the percent of progress between STARTVALUE and ENDVALUE, and EASE is used to calculate the mix ratio represented by that amount of progress. The default easing function is linear.
+</p>
+<pre class="code">  opacity: mix( 70% by ease ; 0% ; 100% )</pre>
+
+<p>
+Note: The generic <code>mix()</code> function needs to use semicolons instead of commas, because commas can be part of the value space of various properties. (Since one key use case for the generic interpolation function is used to represent intermediate states in the OM, it has to be able to represent the interpolation of any two values on any two properties.)
+</p>
+
+</div>
+
+<h4 id="timeline-based-value-interpolation">Timeline-based Value Interpolation</h4>
+<div class="level4">
+
+<p>
+[See <a href="https://github.com/w3c/csswg-drafts/issues/6245" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/6245" rel="ugc nofollow">Interpolate values between breakpoints</a> issue.]
+</p>
+<pre class="code">  mix( [ TIMELINE &amp;&amp; [ by EASE ]? ] ; STARTVALUE ; ENDVALUE)</pre>
+
+<p>
+By naming a timeline instead of giving a percentage directly, the author can use progress along a timeline as the progress percentage. Any value valid for <code>animation-timeline</code> or any timeline name defined via <code>@timeline</code> is valid, which allows the mix() to respond to query-linked timelines and scroll-linked timelines.
+</p>
+
+</div>
+
+<h4 id="value-interpolation-with-keyframes">Value Interpolation with Keyframes</h4>
+<div class="level4">
+
+<p>
+For more complex interpolation curves, the STARTVALUE and ENDVALUE can be replaced by a reference to a named set of keyframes.
+</p>
+<pre class="code">  mix( [ TIMELINE &amp;&amp; [ by EASE ]? &amp;&amp; of KEYFRAMES ] )</pre>
+
+<p>
+Note: Using keyword markers (as in gradients) allows the arguments to be reordered, so that authors don&#039;t have to memorize positions of arguments.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Value Interpolation&quot;,&quot;hid&quot;:&quot;value-interpolation&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:9,&quot;range&quot;:&quot;6271-8381&quot;} -->
+<h2 class="sectionedit10" id="scroll-triggered-animations">Scroll-triggered Animations</h2>
+<div class="level2">
+
+<p>
+Scroll-triggered animations are started or ended based on scroll positions, but their progress through animation is linked to time. This is distinct from scroll-linked animations, in which progress through animation is linked to the scroll position and has no relation to time.
+</p>
+
+<p>
+<a href="https://birtles.github.io/scroll-animations-triggers/#scroll-triggered-animations-usecases" class="urlextern" title="https://birtles.github.io/scroll-animations-triggers/#scroll-triggered-animations-usecases" rel="ugc nofollow">Brian Birtles proposed</a> using an <strong>animation-trigger</strong> property to specify when to trigger the start of a time-based animation timeline. The default (current) behavior is to trigger when the element the animation property is applied, but new values would allow triggering when it is scrolled or snapped into view. There might be some possibilities for simplifying it by using snap positions or view timeline start/end points as triggers.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Scroll-triggered Animations&quot;,&quot;hid&quot;:&quot;scroll-triggered-animations&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:10,&quot;range&quot;:&quot;8382-9234&quot;} -->
+<h2 class="sectionedit11" id="appendixminor-details">Appendix: Minor Details</h2>
+<div class="level2">
+
+<p>
+Some details we need to make sure to <abbr title="specification">spec</abbr> correctly:
+</p>
+<ul>
+<li class="level1"><div class="li"> If the timeline has zero length. (Animations currently land on the last keyframe, so probably other timelines should follow this precedent.)</div>
+</li>
+<li class="level1"><div class="li"> If <code>view-timeline-fit</code> is 100% but the element is larger than the viewport. (Probably the fit should be clamped by fitting the requested percentage of the element or filling the size of the viewport, whichever is smaller.)</div>
+</li>
+<li class="level1"><div class="li"> All timelines share the same namespace.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Appendix: Minor Details&quot;,&quot;hid&quot;:&quot;appendixminor-details&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:11,&quot;range&quot;:&quot;9235-&quot;} --></div>
+</body>
+</html>

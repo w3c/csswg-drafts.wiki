@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:om-apis</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,om-apis"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/om-apis?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/om-apis"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/om-apis"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/om-apis"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:om-apis","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h2 class="sectionedit1" id="use-strings-not-numeric-constants">Use Strings, not Numeric Constants</h2>
+<div class="level2">
+
+<p>
+When an <abbr title="Application Programming Interface">API</abbr> needs to take or return an enumerated value, many older APIs follow the C convention and use numeric constants, stored on some interface object.  Modern <abbr title="Application Programming Interface">API</abbr> practice is instead to use strings directly.  See, for example, the <code>responseType</code> property used in XHR.
+</p>
+
+<p>
+An anti-example can be found in CSSTransformValue, which returns a list of transforms that expose an <code>operationType</code> property.  This is currently specified to contain an integer, with the intent that authors testing the value will use the constants like <code>CSSTransformValue.<abbr title="Cascading Style Sheets">CSS</abbr>_TRANSLATE3D</code>.
+</p>
+
+<p>
+There are multiple problems with this:
+</p>
+<ol>
+<li class="level1"><div class="li"> it is much longer to type than a string like “translate3d”</div>
+</li>
+<li class="level1"><div class="li"> the name of the constant is different than the name of the function it corresponds to, while a string can be the same.</div>
+</li>
+<li class="level1"><div class="li"> simply printing or storing the value reveals an opaque integer like <code>13</code>, which can&#039;t be translated back into a transform type without testing against every constant</div>
+</li>
+<li class="level1"><div class="li"> long experience shows that, given the choice of using a named constant or an integer, authors will end up using the integer form instead, often due to cargo-cult “speed improvements”</div>
+</li>
+</ol>
+
+<p>
+Instead of code like:
+</p>
+<pre class="code">  if (list.operationType == CSSTransformValue.CSS_TRANSLATE3D)</pre>
+
+<p>
+You can instead have code like:
+</p>
+<pre class="code">  if (list.operationType == &quot;translate3d&quot;)</pre>
+
+</div>
+</div>
+</body>
+</html>

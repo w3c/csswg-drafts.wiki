@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:regions-use-cases</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,regions-use-cases"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/regions-use-cases?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/regions-use-cases"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/regions-use-cases"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/regions-use-cases"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:regions-use-cases","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#flowing-content-between-arbitrary-areas">Flowing content between arbitrary areas</a></div></li>
+<li class="level3"><div class="li"><a href="#flowing-content-between-areas-of-a-non-grid-layout">Flowing content between areas of a non-grid layout</a></div></li>
+<li class="level3"><div class="li"><a href="#flowing-content-between-areas-and-overlapping-pull-quote-exclusion">Flowing content between areas and overlapping pull quote exclusion</a></div></li>
+<li class="level3"><div class="li"><a href="#flowing-content-into-transformed-areas">Flowing content into transformed areas</a></div></li>
+<li class="level3"><div class="li"><a href="#filtering-content-breaking-news">Filtering content - &quot;Breaking news&quot;</a></div></li>
+<li class="level3"><div class="li"><a href="#converting-hard-breaks-to-named-flows">Converting hard breaks to named flows</a></div></li>
+<li class="level3"><div class="li"><a href="#capturing-region-overflow-content">Capturing region overflow content</a></div></li>
+<li class="level3"><div class="li"><a href="#fancy-illustration-layout">Fancy illustration layout</a></div></li>
+<li class="level3"><div class="li"><a href="#multi-lingual-in-parallel-columns">Multi-lingual in parallel columns</a></div></li>
+<li class="level3"><div class="li"><a href="#content-re-ordering-on-the-client">Content re-ordering on the client</a></div></li>
+<li class="level3"><div class="li"><a href="#cssom-use-cases">CSSOM use cases</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h4 id="introduction">Introduction</h4>
+<div class="level4">
+
+<p>
+This page captures use cases for <abbr title="Cascading Style Sheets">CSS</abbr> Regions (and exclusions).
+</p>
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> Regions can be coupled with <a href="/ideas/css3-exclusions-use-cases" class="wikilink1" title="ideas:css3-exclusions-use-cases" data-wiki-id="ideas:css3-exclusions-use-cases">CSS Exclusions and Shapes use cases</a> for rich layouts with non-rectangular and intruding boxes.
+</p>
+
+</div>
+
+<h3 class="sectionedit1" id="flowing-content-between-arbitrary-areas">Flowing content between arbitrary areas</h3>
+<div class="level3">
+
+<p>
+The following image illustrates flowing the same content across regions of different widths. As the content is resized, so are the various regions and the content simply flows between the different regions.
+</p>
+
+<p>
+<a href="/_detail/spec/css3-regions/simple_single_thread.png?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:simple_single_thread.png"><img src="/_media/spec/css3-regions/simple_single_thread.png?w=600&amp;tok=5c6e9a" class="media" loading="lazy" alt="" width="600" /></a>
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the content of #source into a named flow - 'article' */</span>
+<span class="re0">#source</span> <span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="coMULTI">/* page template arranges columns using a flexbox */</span>
+<span class="re1">.page</span> <span class="br0">&#123;</span> 
+  <span class="kw1">display</span><span class="sy0">:</span>flexbox<span class="sy0">;</span> 
+  <span class="kw1">padding</span><span class="sy0">:</span><span class="re3">0.5em</span>
+<span class="br0">&#125;</span>
+<span class="coMULTI">/* render the content from the 'article' named flow into .region */</span>
+<span class="re1">.region</span> <span class="br0">&#123;</span>
+  flow-from<span class="sy0">:</span> article<span class="sy0">;</span> 
+  <span class="kw1">background</span><span class="sy0">:</span> <span class="kw4">lightblue</span><span class="sy0">;</span>
+  <span class="kw1">margin</span><span class="sy0">:</span><span class="re3">0.5em</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#region_1</span><span class="sy0">,</span> <span class="re0">#region_3</span> <span class="br0">&#123;</span> <span class="kw1">width</span><span class="sy0">:</span>flex<span class="br0">&#40;</span><span class="nu0">1</span><span class="br0">&#41;</span><span class="sy0">;</span> <span class="br0">&#125;</span>
+<span class="re0">#region_2</span> <span class="br0">&#123;</span> <span class="kw1">width</span><span class="sy0">:</span>flex<span class="br0">&#40;</span><span class="nu0">1.7</span><span class="br0">&#41;</span><span class="sy0">;</span> <span class="kw1">height</span><span class="sy0">:</span><span class="re3">40%</span><span class="sy0">;</span> <span class="br0">&#125;</span></pre>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;source&quot;</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Lorem ipsum dolor sit amet ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;page&quot;</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_1&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_2&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_3&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Flowing content between arbitrary areas&quot;,&quot;hid&quot;:&quot;flowing-content-between-arbitrary-areas&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;251-1256&quot;} -->
+<h3 class="sectionedit2" id="flowing-content-between-areas-of-a-non-grid-layout">Flowing content between areas of a non-grid layout</h3>
+<div class="level3">
+
+<p>
+<a href="/_detail/spec/css3-regions/regions_non-grid-layout.jpg?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:regions_non-grid-layout.jpg"><img src="/_media/spec/css3-regions/regions_non-grid-layout.jpg?w=600&amp;tok=a0a3be" class="media" loading="lazy" alt="" width="600" /></a>
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the content of #source into a named flow - 'article' */</span>
+<span class="re0">#source</span> <span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="coMULTI">/* render the content from the 'article' named flow into .region */</span>
+<span class="re1">.region</span> <span class="br0">&#123;</span>
+  flow-from<span class="sy0">:</span> article<span class="sy0">;</span> 
+<span class="br0">&#125;</span>
+<span class="re0">#region_1</span><span class="sy0">,</span> 
+<span class="re0">#region_2</span><span class="sy0">,</span> 
+<span class="re0">#region_3</span> <span class="br0">&#123;</span>
+  <span class="kw1">position</span><span class="sy0">:</span> <span class="kw2">absolute</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#region_1</span> <span class="br0">&#123;</span>
+  <span class="kw1">width</span><span class="sy0">:</span>   <span class="re3">22%</span><span class="sy0">;</span>
+  <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">100px</span><span class="sy0">;</span> 
+  <span class="kw1">top</span><span class="sy0">:</span>      <span class="nu0">0</span><span class="sy0">;</span>
+  <span class="kw1">left</span><span class="sy0">:</span>     <span class="nu0">0</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>     
+<span class="re0">#region_2</span> <span class="br0">&#123;</span>
+  <span class="kw1">width</span><span class="sy0">:</span>   <span class="re3">15%</span><span class="sy0">;</span> 
+  <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">250px</span><span class="sy0">;</span>
+  <span class="kw1">bottom</span><span class="sy0">:</span>   <span class="nu0">0</span><span class="sy0">;</span>
+  <span class="kw1">left</span><span class="sy0">:</span>     <span class="re3">30%</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>            
+<span class="re0">#region3</span> <span class="br0">&#123;</span>
+  <span class="kw1">width</span><span class="sy0">:</span>    <span class="re3">200px</span><span class="sy0">;</span>
+  <span class="kw1">height</span><span class="sy0">:</span>   <span class="re3">320px</span><span class="sy0">;</span>
+  <span class="kw1">top</span><span class="sy0">:</span>      <span class="re3">40px</span><span class="sy0">;</span>
+  <span class="kw1">right</span><span class="sy0">:</span>    <span class="nu0">0</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;source&quot;</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Lorem ipsum dolor sit amet ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>  
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_1&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_2&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_3&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Flowing content between areas of a non-grid layout&quot;,&quot;hid&quot;:&quot;flowing-content-between-areas-of-a-non-grid-layout&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:2,&quot;range&quot;:&quot;1257-2128&quot;} -->
+<h3 class="sectionedit3" id="flowing-content-between-areas-and-overlapping-pull-quote-exclusion">Flowing content between areas and overlapping pull quote exclusion</h3>
+<div class="level3">
+
+<p>
+Use case from Korean News Paper layout: <a href="http://lists.w3.org/Archives/Public/www-archive/2011Oct/att-0033/KoreanNewspapers-exclusionAreas.pdf" class="urlextern" title="http://lists.w3.org/Archives/Public/www-archive/2011Oct/att-0033/KoreanNewspapers-exclusionAreas.pdf" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-archive/2011Oct/att-0033/KoreanNewspapers-exclusionAreas.pdf</a>.
+<a href="/_detail/spec/css3-regions/exclusions_pullquote_offset.jpg?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:exclusions_pullquote_offset.jpg"><img src="/_media/spec/css3-regions/exclusions_pullquote_offset.jpg?w=600&amp;tok=f6bd3d" class="media" loading="lazy" alt="" width="600" /></a>
+</p>
+
+<p>
+Sample with <abbr title="Cascading Style Sheets">CSS</abbr> Regions and Exclusions
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the content of #source into a named flow - 'article' */</span>
+<span class="re0">#source</span> <span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="coMULTI">/* render the content from the 'article' named flow into .region */</span>
+<span class="re1">.region</span> <span class="br0">&#123;</span>
+  flow-from<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#region_1</span><span class="sy0">,</span> 
+<span class="re0">#region_2</span> <span class="br0">&#123;</span>
+  <span class="kw1">float</span><span class="sy0">:</span> <span class="kw2">left</span><span class="sy0">;</span> 
+  <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">100%</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>   
+<span class="re0">#region1</span> <span class="br0">&#123;</span>
+  <span class="kw1">width</span><span class="sy0">:</span>   <span class="re3">60%</span>
+<span class="br0">&#125;</span>
+<span class="re0">#region_2</span> <span class="br0">&#123;</span>
+  <span class="kw1">width</span><span class="sy0">:</span>   <span class="re3">30%</span>
+  <span class="kw1">margin-left</span><span class="sy0">:</span> <span class="re3">10%</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+blockquote <span class="br0">&#123;</span>          
+  <span class="kw1">position</span><span class="sy0">:</span><span class="kw2">absolute</span><span class="sy0">;</span>
+  <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">200px</span><span class="sy0">;</span>   
+  <span class="kw1">width</span><span class="sy0">:</span>   <span class="re3">50%</span><span class="sy0">;</span>
+  <span class="kw1">left</span><span class="sy0">:</span>    <span class="re3">25%</span><span class="sy0">;</span>
+  <span class="kw1">top</span><span class="sy0">:</span>     <span class="re3">35%</span><span class="sy0">;</span>   
+  <span class="coMULTI">/* exclude surrounding content */</span>
+  wrap-flow<span class="sy0">:</span> <span class="kw2">both</span><span class="sy0">;</span> 
+  <span class="coMULTI">/* prevent the content from touching the edges of the box */</span>
+  shape-padding<span class="sy0">:</span> <span class="re3">20px</span><span class="sy0">;</span>
+  <span class="kw1">color</span><span class="sy0">:</span> <span class="kw4">lightblue</span><span class="sy0">;</span>
+  <span class="kw1">font-size</span><span class="sy0">:</span> <span class="re3">2em</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+<pre class="code html4strict">    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;source&quot;</span>&gt;</span>
+        <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Lorem ipsum dolor sit amet ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+    <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_1&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_2&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/blockquote.html"><span class="kw2">blockquote</span></a>&gt;</span>Lorem ipsum dolor ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/blockquote.html"><span class="kw2">blockquote</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Flowing content between areas and overlapping pull quote exclusion&quot;,&quot;hid&quot;:&quot;flowing-content-between-areas-and-overlapping-pull-quote-exclusion&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:3,&quot;range&quot;:&quot;2129-3347&quot;} -->
+<h3 class="sectionedit4" id="flowing-content-into-transformed-areas">Flowing content into transformed areas</h3>
+<div class="level3">
+
+<p>
+See Stagger and Swagger at <a href="http://24ways.org/2009/type-inspired-interfaces" class="urlextern" title="http://24ways.org/2009/type-inspired-interfaces" rel="ugc nofollow">http://24ways.org/2009/type-inspired-interfaces</a>
+</p>
+
+<p>
+<a href="/_detail/spec/css3-regions/regions_rotated_columns.jpg?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:regions_rotated_columns.jpg"><img src="/_media/spec/css3-regions/regions_rotated_columns.jpg?w=600&amp;tok=8a7997" class="media" loading="lazy" alt="" width="600" /></a>
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the content of #source into a named flow - 'article' */</span>
+<span class="re0">#source</span> <span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="coMULTI">/* render the content from the 'article' named flow into .region */</span>
+<span class="re1">.region</span> <span class="br0">&#123;</span>
+  flow-from<span class="sy0">:</span> article<span class="sy0">;</span> 
+<span class="br0">&#125;</span>
+<span class="re0">#region_1</span><span class="sy0">,</span> 
+<span class="re0">#region_2</span> <span class="br0">&#123;</span>
+  <span class="kw1">float</span><span class="sy0">:</span> <span class="kw2">left</span><span class="sy0">;</span>  
+  <span class="kw1">width</span><span class="sy0">:</span>  <span class="re3">45%</span><span class="sy0">;</span>
+  <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">70%</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#region_1</span> <span class="br0">&#123;</span>
+  <span class="kw1">transform</span><span class="sy0">:</span> <span class="kw3">rotate</span><span class="br0">&#40;</span><span class="re3">6.5deg</span><span class="br0">&#41;</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#region_2</span> <span class="br0">&#123;</span>
+  <span class="kw1">transform</span><span class="sy0">:</span> <span class="kw3">rotate</span><span class="br0">&#40;</span><span class="re3">-5.5deg</span><span class="br0">&#41;</span> <span class="kw3">translate</span><span class="br0">&#40;</span><span class="nu0">0</span><span class="sy0">,</span> <span class="re3">40px</span><span class="br0">&#41;</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+<pre class="code html4strict">    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;source&quot;</span>&gt;</span>
+        <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Lorem ipsum dolor sit amet ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+    <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_1&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region_2&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Flowing content into transformed areas&quot;,&quot;hid&quot;:&quot;flowing-content-into-transformed-areas&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:4,&quot;range&quot;:&quot;3348-4122&quot;} -->
+<h3 class="sectionedit5" id="filtering-content-breaking-news">Filtering content - &quot;Breaking news&quot;</h3>
+<div class="level3">
+
+<p>
+With <abbr title="Cascading Style Sheets">CSS</abbr> Regions I can filter the content and surface it. Possible use cases: “breaking news” lists, terms of content summary, collecting references from a page, such as bugs or external links.
+</p>
+
+<p>
+<a href="/_detail/spec/css3-regions/screeny-shot-feb-5-2012-8.14.34-pm.png?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:screeny-shot-feb-5-2012-8.14.34-pm.png"><img src="/_media/spec/css3-regions/screeny-shot-feb-5-2012-8.14.34-pm.png?w=600&amp;tok=995638" class="media" loading="lazy" alt="" width="600" /></a>
+</p>
+
+<p>
+<strong>Example with extra container</strong>
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the breaking news into a separate named flow - 'breaking-news' */</span>
+.breaking<span class="br0">&#123;</span>
+    <span class="kw1">background</span><span class="sy0">:</span> <span class="kw4">yellow</span><span class="sy0">;</span>
+    flow-into<span class="sy0">:</span> breaking-news<span class="sy0">;</span>
+<span class="br0">&#125;</span> 
+&nbsp;
+<span class="re1">.stories</span><span class="sy0">,</span> 
+.breaking-news<span class="br0">&#123;</span>
+    <span class="kw1">width</span><span class="sy0">:</span><span class="re3">20ex</span><span class="sy0">;</span>
+    <span class="kw1">height</span><span class="sy0">:</span><span class="re3">5ex</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>                     
+&nbsp;
+<span class="coMULTI">/* show only breaking news */</span>
+<span class="re1">.breaking-news</span><span class="br0">&#123;</span> 
+    flow-from<span class="sy0">:</span> breaking-news<span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span>Surfacing breaking news<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/ul.html"><span class="kw2">ul</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;breaking-news&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/ul.html"><span class="kw2">ul</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/ul.html"><span class="kw2">ul</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;stories&quot;</span>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/1&quot;</span>&gt;</span>A story<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/2&quot;</span>&gt;</span>Another story<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;breaking&quot;</span>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/3&quot;</span>&gt;</span>Something notable<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/4&quot;</span>&gt;</span>Slow news day<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;breaking&quot;</span>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/5&quot;</span>&gt;</span>Critical story<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/ul.html"><span class="kw2">ul</span></a>&gt;</span></pre>
+
+<p>
+<strong>Example with pseudo-element overload</strong>
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the breaking news into a separate named flow - 'breaking-news' */</span>
+.breaking<span class="br0">&#123;</span>
+    <span class="kw1">background</span><span class="sy0">:</span> <span class="kw4">yellow</span><span class="sy0">;</span>
+    flow-into<span class="sy0">:</span> breaking-news<span class="sy0">;</span>
+<span class="br0">&#125;</span> 
+&nbsp;
+<span class="re1">.stories</span><span class="sy0">,</span> 
+<span class="re1">.stories</span><span class="sy0">::</span><span class="kw5">before</span><span class="br0">&#123;</span>
+    <span class="kw1">width</span><span class="sy0">:</span><span class="re3">20ex</span><span class="sy0">;</span>
+    <span class="kw1">height</span><span class="sy0">:</span><span class="re3">5ex</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>                     
+&nbsp;
+<span class="coMULTI">/* show the breaking news before the other news */</span>
+<span class="re1">.stories</span><span class="sy0">::</span><span class="kw5">before</span><span class="br0">&#123;</span>  
+    flow-from<span class="sy0">:</span> breaking-news<span class="sy0">;</span>
+&nbsp;
+    <span class="coMULTI">/* allow scrolling when content overflows the last region in the named flow */</span>
+    region-fragment<span class="sy0">:</span> <span class="kw2">auto</span><span class="sy0">;</span>
+    <span class="kw1">overflow</span><span class="sy0">:</span> <span class="kw2">auto</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>    </pre>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span>Surfacing breaking news<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span>
+&nbsp;
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/ul.html"><span class="kw2">ul</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;stories&quot;</span>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/1&quot;</span>&gt;</span>A story<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/2&quot;</span>&gt;</span>Another story<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;breaking&quot;</span>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/3&quot;</span>&gt;</span>Something notable<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/4&quot;</span>&gt;</span>Slow news day<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;breaking&quot;</span>&gt;&lt;<a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a> <span class="kw3">href</span><span class="sy0">=</span><span class="st0">&quot;//example.com/story/5&quot;</span>&gt;</span>Critical story<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/a.html"><span class="kw2">a</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/li.html"><span class="kw2">li</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/ul.html"><span class="kw2">ul</span></a>&gt;</span></pre>
+
+<p>
+Idea from <a href="https://dvcs.w3.org/hg/webcomponents/raw-file/tip/spec/shadow/index.html#shadow-dom-example" class="urlextern" title="https://dvcs.w3.org/hg/webcomponents/raw-file/tip/spec/shadow/index.html#shadow-dom-example" rel="ugc nofollow">Shadow DOM Example</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Filtering content - \&quot;Breaking news\&quot;&quot;,&quot;hid&quot;:&quot;filtering-content-breaking-news&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:5,&quot;range&quot;:&quot;4123-6351&quot;} -->
+<h3 class="sectionedit6" id="converting-hard-breaks-to-named-flows">Converting hard breaks to named flows</h3>
+<div class="level3">
+
+<p>
+Some pages (see <a href="http://ilovetypography.com/2012/04/06/type-camp-india/" class="urlextern" title="http://ilovetypography.com/2012/04/06/type-camp-india/" rel="ugc nofollow">Type Camp India</a>) break up a single article into segments in order to create the layout they want. Instead of using these hard breaks, the content could go into a named flow and the sections could be turned into regions. The regions can then be sized and arranged according to the layout desired and the content flowed smoothly between them.
+</p>
+
+<p>
+If you have markup like this:
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;segment&quot;</span>&gt;&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Some segment of the content...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/img.html"><span class="kw2">img</span></a><span class="sy0">/</span>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;segment&quot;</span>&gt;&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...next segment of the content...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/img.html"><span class="kw2">img</span></a><span class="sy0">/</span>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;segment&quot;</span>&gt;&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>...next segment of the content...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+...</pre>
+
+<p>
+You can take the contents of each segment and place them into a named flow:
+</p>
+<pre class="code css"><span class="re1">.segment</span> <span class="sy0">&gt;</span> <span class="sy0">*</span> <span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> combined-segments<span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+
+<p>
+Then create a region chain out of the segments, usually giving them a height to take up in the layout:
+</p>
+<pre class="code css"><span class="re1">.segment</span> <span class="br0">&#123;</span>
+  flow-from<span class="sy0">:</span> combined-segments<span class="sy0">;</span>
+  <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">50vh</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+
+<p>
+This works only if the class=“segment” elements have no direct content, because we only have &gt; * to work with. It would be better if there was an “all content” selector we could use.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Converting hard breaks to named flows&quot;,&quot;hid&quot;:&quot;converting-hard-breaks-to-named-flows&quot;,&quot;codeblockOffset&quot;:12,&quot;secid&quot;:6,&quot;range&quot;:&quot;6352-7602&quot;} -->
+<h3 class="sectionedit7" id="capturing-region-overflow-content">Capturing region overflow content</h3>
+<div class="level3">
+
+<p>
+<a href="/_detail/spec/css3-regions/regions_region-overflow.jpg?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:regions_region-overflow.jpg"><img src="/_media/spec/css3-regions/regions_region-overflow.jpg?w=600&amp;tok=692079" class="media" loading="lazy" alt="" width="600" /></a>
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the content of #source into a named flow - 'article' */</span>
+<span class="re0">#source</span> <span class="br0">&#123;</span>
+    flow-into<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>   
+&nbsp;
+.region<span class="br0">&#123;</span>
+    flow-from<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>                      
+&nbsp;
+<span class="re0">#region1</span><span class="br0">&#123;</span>
+    <span class="kw1">width</span><span class="sy0">:</span><span class="re3">25%</span><span class="sy0">;</span>
+    <span class="kw1">height</span><span class="sy0">:</span><span class="re3">30%</span><span class="sy0">;</span>
+    <span class="kw1">float</span><span class="sy0">:</span><span class="kw2">left</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>             
+&nbsp;
+<span class="re0">#region2</span><span class="br0">&#123;</span>
+    <span class="kw1">width</span><span class="sy0">:</span><span class="re3">65%</span><span class="sy0">;</span>    
+    <span class="kw1">height</span><span class="sy0">:</span><span class="re3">30%</span><span class="sy0">;</span>
+    <span class="kw1">float</span><span class="sy0">:</span><span class="kw2">right</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+&nbsp;
+<span class="re0">#region3</span><span class="br0">&#123;</span>       
+    <span class="kw1">width</span><span class="sy0">:</span><span class="re3">100%</span><span class="sy0">;</span>
+    <span class="kw1">height</span><span class="sy0">:</span><span class="re3">60%</span><span class="sy0">;</span>
+    <span class="kw1">margin-top</span><span class="sy0">:</span><span class="re3">10%</span><span class="sy0">;</span>
+&nbsp;
+    <span class="coMULTI">/* Control the overflow behavior of the last region in the named flow */</span>
+    region-fragment<span class="sy0">:</span><span class="kw2">auto</span><span class="sy0">;</span>
+    <span class="kw1">overflow</span><span class="sy0">:</span><span class="kw2">auto</span><span class="sy0">;</span>
+<span class="br0">&#125;</span> </pre>
+<pre class="code html4strict">    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;source&quot;</span>&gt;</span>
+        <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Lorem ipsum dolor sit amet ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+    <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>  
+&nbsp;
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region1&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region2&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region3&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Capturing region overflow content&quot;,&quot;hid&quot;:&quot;capturing-region-overflow-content&quot;,&quot;codeblockOffset&quot;:15,&quot;secid&quot;:7,&quot;range&quot;:&quot;7603-8457&quot;} -->
+<h3 class="sectionedit8" id="fancy-illustration-layout">Fancy illustration layout</h3>
+<div class="level3">
+
+<p>
+<a href="/_detail/spec/css3-regions/advanced_piechart.jpg?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:advanced_piechart.jpg"><img src="/_media/spec/css3-regions/advanced_piechart.jpg?w=600&amp;tok=8670fb" class="media" loading="lazy" alt="" width="600" /></a>
+</p>
+<pre class="code css"><span class="coMULTI">/* extract the content of #source into a named flow - 'article' */</span>
+<span class="re0">#source</span><span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> article<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="coMULTI">/* render the content from the 'article' named flow into .region */</span>
+<span class="re1">.region</span> <span class="br0">&#123;</span>
+  flow-from<span class="sy0">:</span> article<span class="sy0">;</span> 
+<span class="br0">&#125;</span>
+<span class="re0">#piechart</span> <span class="br0">&#123;</span>
+  <span class="kw1">position</span><span class="sy0">:</span> <span class="kw2">absolute</span><span class="sy0">;</span>
+  <span class="kw1">width</span><span class="sy0">:</span>  <span class="re3">500px</span><span class="sy0">;</span> 
+  <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">500px</span><span class="sy0">;</span>
+  <span class="kw1">right</span><span class="sy0">:</span>    <span class="nu0">0</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#slice_1</span><span class="sy0">,</span> 
+<span class="re0">#slice_2</span><span class="sy0">,</span> 
+<span class="re0">#slice_3</span><span class="sy0">,</span> 
+<span class="re0">#slice_4</span> <span class="br0">&#123;</span>
+  <span class="kw1">position</span><span class="sy0">:</span> <span class="kw2">absolute</span><span class="sy0">;</span>
+  <span class="coMULTI">/* prevent text from touching the edges of the slices */</span> 
+  shape-padding<span class="sy0">:</span> <span class="re3">10px</span><span class="sy0">;</span>
+<span class="br0">&#125;</span> 
+<span class="re0">#slice_1</span> <span class="br0">&#123;</span>
+  <span class="coMULTI">/* set the shape of the slice */</span>
+  shape-inside<span class="sy0">:</span> <span class="kw3">polygon</span><span class="br0">&#40;</span>x1<span class="sy0">,</span> y1<span class="sy0">,</span> x2<span class="sy0">,</span> y2<span class="sy0">,</span> x3<span class="sy0">,</span> y3<span class="sy0">,</span> ... xn<span class="sy0">,</span> yn<span class="br0">&#41;</span><span class="sy0">;</span>   
+  <span class="coMULTI">/* using SVG for background. shape-inside doesn't affect the box background so background-color won't work */</span>
+  <span class="kw1">background-image</span><span class="sy0">:</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">green_slice.svg</span><span class="br0">&#41;</span><span class="sy0">;</span>
+  <span class="kw1">top</span><span class="sy0">:</span>    <span class="re3">-10px</span><span class="sy0">;</span>
+  <span class="kw1">left</span><span class="sy0">:</span>   <span class="re3">-10px</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#slice_2</span> <span class="br0">&#123;</span>
+  shape-inside<span class="sy0">:</span> <span class="kw3">polygon</span><span class="br0">&#40;</span>x1<span class="sy0">,</span> y1<span class="sy0">,</span> x2<span class="sy0">,</span> y2<span class="sy0">,</span> x3<span class="sy0">,</span> y3<span class="sy0">,</span> ... xn<span class="sy0">,</span> yn<span class="br0">&#41;</span><span class="sy0">;</span> 
+  <span class="kw1">background-image</span><span class="sy0">:</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">tan_slice.svg</span><span class="br0">&#41;</span><span class="sy0">;</span>
+  <span class="kw1">top</span><span class="sy0">:</span>    <span class="re3">200px</span><span class="sy0">;</span>
+  <span class="kw1">left</span><span class="sy0">:</span>   <span class="re3">-20px</span><span class="sy0">;</span> 
+<span class="br0">&#125;</span>
+<span class="re0">#slice_3</span> <span class="br0">&#123;</span>
+  shape-inside<span class="sy0">:</span> <span class="kw3">polygon</span><span class="br0">&#40;</span>x1<span class="sy0">,</span> y1<span class="sy0">,</span> x2<span class="sy0">,</span> y2<span class="sy0">,</span> x3<span class="sy0">,</span> y3<span class="sy0">,</span> ... xn<span class="sy0">,</span> yn<span class="br0">&#41;</span><span class="sy0">;</span>   
+  <span class="kw1">background-image</span><span class="sy0">:</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">orange_slice.svg</span><span class="br0">&#41;</span><span class="sy0">;</span>
+  <span class="kw1">top</span><span class="sy0">:</span>    <span class="re3">350px</span><span class="sy0">;</span>
+  <span class="kw1">bottom</span><span class="sy0">:</span> <span class="re3">-10px</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="re0">#slice_4</span> <span class="br0">&#123;</span>
+  shape-inside<span class="sy0">:</span> <span class="kw3">polygon</span><span class="br0">&#40;</span>x1<span class="sy0">,</span> y1<span class="sy0">,</span> x2<span class="sy0">,</span> y2<span class="sy0">,</span> x3<span class="sy0">,</span> y3<span class="sy0">,</span> ... xn<span class="sy0">,</span> yn<span class="br0">&#41;</span><span class="sy0">;</span>   
+  <span class="kw1">background-image</span><span class="sy0">:</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">yellow_slice.svg</span><span class="br0">&#41;</span><span class="sy0">;</span>
+  <span class="kw1">top</span><span class="sy0">:</span>      <span class="nu0">0</span><span class="sy0">;</span>
+  <span class="kw1">right</span><span class="sy0">:</span>    <span class="nu0">0</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span>The <span class="sc2">&lt;<a href="http://december.com/html/4/element/em.html"><span class="kw2">em</span></a>&gt;</span>not so hidden<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/em.html"><span class="kw2">em</span></a>&gt;</span> Cost$<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;source&quot;</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Not every meal is going to be ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>       
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span> 
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;piechart&quot;</span>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;slice_1&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;slice_2&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span> 
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;slice_3&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span> 
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;slice_4&quot;</span> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;region&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>    
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span> </pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Fancy illustration layout&quot;,&quot;hid&quot;:&quot;fancy-illustration-layout&quot;,&quot;codeblockOffset&quot;:17,&quot;secid&quot;:8,&quot;range&quot;:&quot;8458-10101&quot;} -->
+<h3 class="sectionedit9" id="multi-lingual-in-parallel-columns">Multi-lingual in parallel columns</h3>
+<div class="level3">
+
+<p>
+Pages showing multicolumn layout with two flows, one French and the other English text.
+</p>
+
+<p>
+See this real-life example of an airline magazine with english/french side by side. 
+</p>
+
+<p>
+<a href="/_detail/spec/css3-regions/multi-lingual.png?id=spec%3Acss3-regions%3Aregions-use-cases" class="media" title="spec:css3-regions:multi-lingual.png"><img src="/_media/spec/css3-regions/multi-lingual.png?w=700&amp;tok=52c05f" class="media" loading="lazy" alt="" width="700" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Multi-lingual in parallel columns&quot;,&quot;hid&quot;:&quot;multi-lingual-in-parallel-columns&quot;,&quot;codeblockOffset&quot;:19,&quot;secid&quot;:9,&quot;range&quot;:&quot;10102-10368&quot;} -->
+<h3 class="sectionedit10" id="content-re-ordering-on-the-client">Content re-ordering on the client</h3>
+<div class="level3">
+
+<p>
+There are content management systems that assemble markup on demand, but have limited options for changing the markup (and therefore the layout) based on the capabilities of the client that requests a page. One not-so-good solution is to offer a separate &#039;mobile&#039; page using a different <abbr title="Uniform Resource Locator">URL</abbr> if there are layout considerations that require re-ordering the markup to achieve the layout desired on mobile. Using named flows and region chains allows you to define radically different layouts based on media queries in your <abbr title="Cascading Style Sheets">CSS</abbr> without changing the underlying markup.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Content re-ordering on the client&quot;,&quot;hid&quot;:&quot;content-re-ordering-on-the-client&quot;,&quot;codeblockOffset&quot;:19,&quot;secid&quot;:10,&quot;range&quot;:&quot;10369-10977&quot;} -->
+<h3 class="sectionedit11" id="cssom-use-cases">CSSOM use cases</h3>
+<div class="level3">
+
+<p>
+The <abbr title="specification">spec</abbr> includes more than the usual amount of CSSOM, as the basic capabilities of named flows and region chains are very well suited to being extended via script. Here are some use cases for the scripting access included in the <abbr title="specification">spec</abbr>.
+</p>
+<ol>
+<li class="level1"><div class="li"> Modifying the region chain based on content changes or window resizing. This could involve adding or removing <abbr title="Cascading Style Sheets">CSS</abbr> Regions, or changing region geometry. This case makes use of the regionLayoutUpdate event for noticing when changes may be required Then the NamedFlow.overset, NamedFlow.firstEmptyRegionIndex, and Region.regionOverset properties are used to determine what needs done.</div>
+</li>
+<li class="level1"><div class="li"> Modifying the content based on the region chain. This is the reverse of the first use case. If the size and position of the region chain is fixed, script can modify the contents (usually through font-size) to make it fit. This can take the form of enlarging headlines to fill the available space, or slightly reducing body text size to bring in a few lines of overset text. NamedFlow.overset is particularly useful here.</div>
+</li>
+<li class="level1"><div class="li"> Handing events on named flow contents - using the OM to determine the <abbr title="Cascading Style Sheets">CSS</abbr> Region(s) that contain the content. NamedFlow.getRegionsByContent() allows you to move from the contents to the containers.</div>
+</li>
+<li class="level1"><div class="li"> Layout extensions implemented via script (script-based layout constraints). If you have a script-based layout system that uses a different set of constraints than existing <abbr title="Cascading Style Sheets">CSS</abbr> layout modes, script access to the region chain through NamedFlow.getRegions() and NamedFlow.getRegionsByContent() is required to solve the layout puzzle. </div>
+</li>
+<li class="level1"><div class="li"> Paginated views. Until pagination has an agreed-upon solution, script-based paginated views will need OM access to named flow contents and region chains. And the eventual agreed-upon pagination solution will likely have some voids that can be filled by script, so OM access will continue to be useful (for a smaller set of requirements).</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSSOM use cases&quot;,&quot;hid&quot;:&quot;cssom-use-cases&quot;,&quot;codeblockOffset&quot;:19,&quot;secid&quot;:11,&quot;range&quot;:&quot;10978-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:transform-interpolation</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,transform-interpolation"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/transform-interpolation?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/transform-interpolation"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/transform-interpolation"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/transform-interpolation"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:transform-interpolation","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="premultiply-transform-functions-before-interpolation-on-unequal-transform-function-primitives">Premultiply transform functions before interpolation on unequal transform function primitives</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-transforms" title="Show pages matching 'css3-transforms'" class="wikilink1">css3-transforms</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dkrit" title="Show pages matching 'krit'" class="wikilink1">krit</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DResolved" title="Show pages matching 'Resolved'" class="wikilink1">Resolved</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-07-24</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Resolve if current spec behavior or the behavior suggested by Mozilla should be chosen.</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='https://www.w3.org/Bugs/Public/show_bug.cgi?id=18366' class='urlextern' rel="nofollow">https://www.w3.org/Bugs/Public/show_bug.cgi?id=18366</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;110-709&quot;} -->
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+If two transforms lists should be interpolated but transform function pairs don&#039;t equal, the <abbr title="specification">spec</abbr> currently wants the UA to premultiply all functions on each list and interpolate the resulting matrices.
+</p>
+<pre class="code">translate() rotate()
+translate() scale()</pre>
+
+<p>
+get to 
+</p>
+<pre class="code">matrix()
+matrix()</pre>
+
+<p>
+and interpolated.
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+Mozilla asks if we can do the decision on a per transform function pair basis. For the example above:
+</p>
+<pre class="code">translate() rotate()
+translate() scale()</pre>
+
+<p>
+get to
+</p>
+<pre class="code">translate() matrix()
+translate() matrix()</pre>
+
+<p>
+The first function pair gets interpolated numerically, the second needs matrix interpolation.
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+
+<p>
+I would suggest keeping the specified behavior for performance reasons.
+</p>
+
+<p>
+Imagine following example:
+</p>
+<pre class="code">translate() rotate() scale()
+scale() translate() rotate()</pre>
+
+<p>
+would get to
+</p>
+<pre class="code">matrix() matrix() matrix()
+matrix() matrix() matrix()</pre>
+
+<p>
+Each function pair would need matrix decomposing and interpolation. I also don&#039;t see any benefit of this way.
+</p>
+
+<p>
+Note: For WebKit (for Safari) the HW acceleration needs premultiplied transform functions. Therefore WebKit can&#039;t switch to the preferred way from Mozilla anyway.
+</p>
+
+</div>
+
+<h4 id="links-to-more-info">Links to More Info</h4>
+<div class="level4">
+<ol>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Jul/0460.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jul/0460.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Jul/0460.html</a></div>
+</li>
+</ol>
+
+</div>
+
+<h4 id="resolution">Resolution</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> Unordered List Itemtransform functions should be interpolated per pair, if the number of transforms and the types match. Independent of the actual transform function. That means special cases in the <abbr title="specification">spec</abbr> like premultiplying transform functions if one value is perspective need to get removed.</div>
+</li>
+<li class="level1"><div class="li"> Check interpolation behavior on rotate3d on current browsers. Consider numerical interpolation of rotate3d on certain cases.</div>
+</li>
+</ul>
+
+</div>
+</div>
+</body>
+</html>

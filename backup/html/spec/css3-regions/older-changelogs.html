@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:older-changelogs</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,older-changelogs"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/older-changelogs?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/older-changelogs"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/older-changelogs"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/older-changelogs"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:older-changelogs","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<p>
+&lt;html&gt;
+</p>
+<pre class="code">&lt;h3 id=&quot;changes_from_November_29_2011&quot;&gt;&lt;span class=secno&gt;12.3.
+ &lt;/span&gt;Changes from &lt;a
+ href=&quot;http://www.w3.org/TR/2011/WD-css3-regions-20111129/&quot;&gt;November
+ 29&lt;sup&gt;th&lt;/sup&gt; 2011&lt;/a&gt; version&lt;/h3&gt;</pre>
+<pre class="code">&lt;ul&gt;
+ &lt;li&gt;Modified region styling examples to use element selector instead of of
+  pseudo-code selectors (this had been omitted in the previous pass at
+  removing pseudo-code from the examples).</pre>
+<pre class="code"> &lt;li&gt;Removed divs with class set to &quot;issue moved&quot;, &quot;issue stale&quot; and &quot;issue
+  resolved&quot; since these divs where not displayed.</pre>
+<pre class="code"> &lt;li&gt;Minor updates to the alternate stylesheet.</pre>
+<pre class="code"> &lt;li&gt;Removed &quot;This section is normative&quot; paragraphs since in CSS
+  specifications, sections are normative unless otherwise specified.</pre>
+<pre class="code"> &lt;li&gt;Removed &quot;This section is informative&quot; paragraphs since in CSS
+  specifications notes are always informative.</pre>
+<pre class="code"> &lt;li&gt;Reworded the text about flow-into: &amp;lt;ident&amp;gt; and removed obsolete
+  text about the interaction with the ‘&lt;code
+  class=property&gt;content&lt;/code&gt;’ property.</pre>
+<pre class="code"> &lt;li&gt;Removed &quot;this section is non-normative&quot; from the &quot;Regions Concepts&quot;
+  section.</pre>
+<pre class="code"> &lt;li&gt;In the section on region breaks, removed descriptions of break values
+  normatively defined in external specifications. Removed the section about
+  split boxes and replaced with paragraph referencing the page breaking
+  behavior. Removed the discussion about how the ‘&lt;code
+  class=property&gt;overflow&lt;/code&gt;’ property applies to content flown in
+  regions from the break section, since this is covered in the section on
+  ‘&lt;code class=property&gt;region-overflow&lt;/code&gt;’ already. See &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Dec/0477.html&quot;&gt;mailing
+  list feedback.&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Clarified that @region style rules only apply to the ‘&lt;code
+  class=property&gt;portion&lt;/code&gt;’ of an element that falls into the
+  corresponding region and added an issue that the model for ‘&lt;code
+  class=property&gt;partial&lt;/code&gt;’ styling needs to be defined. See &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Dec/0480.html&quot;&gt;mailing
+  list feedback&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Clarified that the &lt;code&gt;NodeList&lt;/code&gt; returned by
+  &lt;code&gt;getRegionsByContentNode&lt;/code&gt; is live.</pre>
+<pre class="code"> &lt;li&gt;Added a name property to the &lt;a
+  href=&quot;#dom-named-flow&quot;&gt;&lt;code&gt;NamedFlow&lt;/code&gt;&lt;/a&gt; interface. Added a &lt;a
+  href=&quot;#dom-named-flow-collection&quot;&gt;&lt;code&gt;NamedFlowCollection&lt;/code&gt;&lt;/a&gt;
+  interface and added a &lt;code&gt;getNamedFlows&lt;/code&gt; method on the
+  &lt;code&gt;Document&lt;/code&gt; interface, as per &lt;a
+  href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=15828&quot;&gt;Bug
+  15828&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Modified wording about containing block resolution for absolutely
+  positioned elements in a named flow.</pre>
+<pre class="code"> &lt;li&gt;Modified initial examples as per &lt;a
+  href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=15131&quot;&gt;Bug 15131&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Multiple editorial changes following &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2012Feb/0001.html&quot;&gt;mailing
+  list review comments&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Fixed DOM references to now point to the DOM TR</pre>
+<pre class="code"> &lt;li&gt;Fixed Web IDL issues as reported in &lt;a
+  href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=15931&quot;&gt;Issue
+  15931&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Added text to explain support for multi-column elements as required by
+  &lt;a href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=15191&quot;&gt;Issue
+  15191&lt;/a&gt; and &lt;a
+  href=&quot;http://www.w3.org/Style/CSS/Tracker/actions/375&quot;&gt;Action 375&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Renamed ‘&lt;code class=property&gt;regionOverflow&lt;/code&gt;’ to ‘&lt;a
+  href=&quot;#dom-region-regionoverset&quot;&gt;&lt;code
+  class=property&gt;regionOverset&lt;/code&gt;&lt;/a&gt;’ to avoid confusion between
+  fitting a flow in regions and the concept of visual overflow that the
+  word ‘&lt;code class=property&gt;overflow&lt;/code&gt;’ (and the property) carry.</pre>
+<pre class="code"> &lt;li&gt;Reworked the partial document interface following the &lt;a
+  href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=14948&quot;&gt;Issue
+  14948&lt;/a&gt; on &lt;code&gt;getFlowByName&lt;/code&gt;.</pre>
+<pre class="code"> &lt;li&gt;Updated the object model section as proposed on the &lt;a
+  href=&quot;http://wiki.csswg.org/spec/css3-regions/css-om&quot;&gt;wiki&lt;/a&gt; and in
+  particular:
+  &lt;ul&gt;
+   &lt;li&gt;introduced a &lt;a href=&quot;#css-region&quot;&gt;&lt;code&gt;Region&lt;/code&gt;&lt;/a&gt; interface
+    to replace the supplemental Element interface</pre>
+<pre class="code">   &lt;li&gt;Added a ‘&lt;code class=property&gt;flowFrom&lt;/code&gt;’ attribute on the
+    Region interface</pre>
+<pre class="code">   &lt;li&gt;NamedFlow.getRegions() was added</pre>
+<pre class="code">   &lt;li&gt;Renamed getContentNode to getContent and getRegionsByContentNode to
+    getRegionsByContent as per &lt;a
+    href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=15879&quot;&gt;Isseu
+    15879&lt;/a&gt;</pre>
+<pre class="code">   &lt;li&gt;NamedFlow now returns static lists (see &lt;a
+    href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=16286&quot;&gt;Issue
+    16286&lt;/a&gt;)
+  &lt;/ul&gt;</pre>
+<pre class="code"> &lt;li&gt;Modified region layout event to be dispatched on &lt;a
+  href=&quot;#dom-named-flow&quot;&gt;&lt;code&gt;NamedFlow&lt;/code&gt;&lt;/a&gt; instead of region as
+  before. Was requested by &lt;a
+  href=&quot;https://www.w3.org/Bugs/Public/show_bug.cgi?id=15938&quot;&gt;Issue
+  15938&lt;/a&gt; and required in the general effort to have the DOM APIs work
+  with non-element regions.</pre>
+<pre class="code"> &lt;li&gt;Changed paragraph on pseudo-elements to disallow ‘&lt;a
+  href=&quot;#flow-into&quot;&gt;&lt;code class=property&gt;flow-into&lt;/code&gt;&lt;/a&gt;’ on all
+  pseudo-elements because moving a ‘&lt;code class=css&gt;::before&lt;/code&gt;’
+  element (for a example) to a named flow does not seem useful and causes
+  specification and implementation complexity.</pre>
+<pre class="code"> &lt;li&gt;Added section about getClientRects(), getBoundingClientRect(),
+  offsetWidth, offsetHeight, offsetTop and offsetLeft.</pre>
+<pre class="code"> &lt;li&gt;Added ‘&lt;code class=css&gt;Regions visual formatting details&lt;/code&gt;’
+  section to better describe the model for resolving auto sizing on
+  regions.</pre>
+<pre class="code"> &lt;li&gt;Reworked the initial specification example.</pre>
+<pre class="code"> &lt;li&gt;Changed break and region-overflow properties to apply to visual media
+  instead of paged.</pre>
+<pre class="code"> &lt;li&gt;Added opacity to region styling.</pre>
+<pre class="code"> &lt;li&gt;Added possibility of ::before content contributing to overflow.</pre>
+<pre class="code"> &lt;li&gt;Added CSSRegionStyleRule
+&lt;/ul&gt;</pre>
+<pre class="code">&lt;h3 id=&quot;changes_from_June_09_2011&quot;&gt;&lt;span class=secno&gt;12.4. &lt;/span&gt;Changes
+ from &lt;a href=&quot;http://www.w3.org/TR/2011/WD-css3-regions-20110609/&quot;&gt;June
+ 09&lt;sup&gt;th&lt;/sup&gt; 2011&lt;/a&gt; version&lt;/h3&gt;</pre>
+<pre class="code">&lt;ul&gt;
+ &lt;li&gt;Editorial changes (typos, rephrasings).</pre>
+<pre class="code"> &lt;li&gt;Made ‘&lt;code class=property&gt;content-order&lt;/code&gt;’ a &amp;lt;integer&amp;gt;
+  and not a &amp;lt;float&amp;gt; following a working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jun/0329.html&quot;&gt;resolution&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Added Alex Mogilevsky as an editor</pre>
+<pre class="code"> &lt;li&gt;Flow names became &amp;lt;ident&amp;gt; instead of &amp;lt;string&amp;gt; following a
+  working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jun/0413.html&quot;&gt;resolution&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Removed issue about possibly altering the DOM Events model for region
+  events following a working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jun/0413.html&quot;&gt;resolution&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Made the &quot;relation to document events&quot; section informative following a
+  working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jun/0413.html&quot;&gt;resolution&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Removed issue in section &quot;The NamedFlow interface&quot; following the
+  working group&#039;s &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jun/0413.html&quot;&gt;resolution&lt;/a&gt;
+  to have both NamedFlow and the Element interface extension</pre>
+<pre class="code"> &lt;li&gt;Following a working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jun/0413.html&quot;&gt;resolution&lt;/a&gt;:</pre>
+<pre class="code">  &lt;ul&gt;
+   &lt;li&gt;Turned the first issue in the &quot;Extensions to the Element interface&quot;
+    into a note explaining that the NamedFlow interface can be used when
+    regions are pseudo-elements.</pre>
+<pre class="code">   &lt;li&gt;Added NamedFlowUpdate
+  &lt;/ul&gt;</pre>
+<pre class="code"> &lt;li&gt;Excluded ‘&lt;code class=property&gt;none&lt;/code&gt;’, ‘&lt;code
+  class=property&gt;inherit&lt;/code&gt;’ and ‘&lt;code
+  class=property&gt;initial&lt;/code&gt;’ from the possible identifier names on
+  the flow property following &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jun/0583.html&quot;&gt;discussion&lt;/a&gt;
+  on the mailing list.</pre>
+<pre class="code"> &lt;li&gt;Simplified integration discussion on multi-column layout and just
+  state that since column boxes are not addressable by selectors, they
+  cannot be regions.</pre>
+<pre class="code"> &lt;li&gt;Added specification of how the ‘&lt;a href=&quot;#flow-into&quot;&gt;&lt;code
+  class=property&gt;flow-into&lt;/code&gt;&lt;/a&gt;’ property interacts with object,
+  embed and iframe elements.</pre>
+<pre class="code"> &lt;li&gt;Excluded ‘&lt;code class=property&gt;default&lt;/code&gt;’ from the possible
+  identifier names on the flow property because it &lt;a
+  href=&quot;http://www.w3.org/TR/2006/WD-css3-values-20060919/#keywords&quot;&gt;may
+  get reserved&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Added to the definition of ‘&lt;code class=property&gt;auto&lt;/code&gt;’ on
+  ‘&lt;code class=property&gt;region-overflow&lt;/code&gt;’ specifying that region
+  breaks must be ignored.</pre>
+<pre class="code"> &lt;li&gt;Renamed ‘&lt;code class=css&gt;Document.flowWithName&lt;/code&gt;’ to ‘&lt;code
+  class=css&gt;Document.getFlowByName&lt;/code&gt;’ since it is not a property.</pre>
+<pre class="code"> &lt;li&gt;Added a note that a ‘&lt;a href=&quot;#dom-named-flow&quot;&gt;&lt;code
+  class=property&gt;NamedFlow&lt;/code&gt;&lt;/a&gt;’ instance is live.</pre>
+<pre class="code"> &lt;li&gt;Added an ‘&lt;code class=property&gt;undefined&lt;/code&gt;’ string value to
+  the regionOverflow property on the Element interface extension.</pre>
+<pre class="code"> &lt;li&gt;Renamed NamedFlowEvent to regionLayoutUpdate to avoid having ‘&lt;code
+  class=property&gt;Event&lt;/code&gt;’ in the event name.</pre>
+<pre class="code"> &lt;li&gt;Added description for special behavior of iframe/object/embed as flow
+  source</pre>
+<pre class="code"> &lt;li&gt;Removed issue on copying content to a named flow instead of moving
+  elements to named flow following working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html&quot;&gt;resolution&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Removed issue on content:flow-from v.s., flow-from property following
+  working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html&quot;&gt;resolution&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Renamed ‘&lt;code class=property&gt;flow&lt;/code&gt;’ to ‘&lt;a
+  href=&quot;#flow-into&quot;&gt;&lt;code class=property&gt;flow-into&lt;/code&gt;&lt;/a&gt;’ following
+  working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html&quot;&gt;resolution&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Updated the css3-grid-align example following working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html&quot;&gt;resolution&lt;/a&gt;
+  that it should use &amp;lt;div&amp;gt; instead of grid-cell pseudo elements that
+  were removed from the CSS Grid Layout specification.</pre>
+<pre class="code"> &lt;li&gt;Renamed ‘&lt;code class=property&gt;from-flow&lt;/code&gt;’ to ‘&lt;a
+  href=&quot;#flow-from&quot;&gt;&lt;code class=property&gt;flow-from&lt;/code&gt;&lt;/a&gt;’ following
+  a working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html&quot;&gt;resolution&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Limited the applicability of ‘&lt;code class=css&gt;content:
+  flow-from()&lt;/code&gt;’ to block container box and added a note that this
+  might be expanded in the future, following a working group &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0069.html&quot;&gt;resolution&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Removed issue about API to find which region displays an element in a
+  named flow since &lt;a
+  href=&quot;http://www.w3.org/Style/CSS/Tracker/actions/350&quot;&gt;ACTION-350&lt;/a&gt; was
+  created to add this API.</pre>
+<pre class="code"> &lt;li&gt;In the ‘&lt;code class=property&gt;flow&lt;/code&gt;’ property description,
+  removed the required wrapper anonymous block as agreed on &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0161.html&quot;&gt;mailing
+  list discussion&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Reworded the paragraph on how regions create a new stacking context,
+  as per the &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0025.html&quot;&gt;mailing
+  list discussion&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Reworked the &quot;CSS regions Model&quot; section to now be &quot;CSS regions
+  Layout&quot;. Moved the definition of a region as the first sub-section.</pre>
+<pre class="code"> &lt;li&gt;Removed the &quot;Visual Formatting Model and Flows&quot; section to match the
+  new Regions Model (now CSS regions Layout) section.</pre>
+<pre class="code"> &lt;li&gt;Moved the sections on allowed region breaks, forced region breaks and
+  &quot;best&quot; regions breaks to follow the property definitions to follow the
+  formatting of the paged media section in CSS 2.1.</pre>
+<pre class="code"> &lt;li&gt;Added note about why regions create a new stacking context following
+  the discussion on the &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jul/0158.html&quot;&gt;mailing
+  list&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Removed sentence about content:none making elements disconnected
+  following the discussion on the &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jul/0158.html&quot;&gt;mailing
+  list&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Removed sentence about content:none making elements disconnected
+  following the discussion on the &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jul/0158.html&quot;&gt;mailing
+  list&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Added the ::region-before and a ::region-after pseudo-elements.</pre>
+<pre class="code"> &lt;li&gt;Added note of caution when using selectors and the ‘&lt;a
+  href=&quot;#flow-into&quot;&gt;&lt;code class=property&gt;flow-into&lt;/code&gt;&lt;/a&gt;’ property
+  following a &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Jul/0191.html&quot;&gt;mailing
+  list discussion&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Removed sections about allowed, forced and best region breaks to align
+  with the multi-column specification approach and until the group agrees
+  on where and how the general issue of breaks (regions/pages/columns)
+  should be addressed.</pre>
+<pre class="code"> &lt;li&gt;Removed the section on Integration with other specifications since
+  specifications that was superfluous especially since there is no specific
+  integration with multi column, grid or template layout.</pre>
+<pre class="code"> &lt;li&gt;Added a note that regions establish a new block formatting context.</pre>
+<pre class="code"> &lt;li&gt;Renamed content-order to region-order.</pre>
+<pre class="code"> &lt;li&gt;Added a note about overflowing content in regions (e.g., for content
+  with borders).</pre>
+<pre class="code"> &lt;li&gt;Added a note that a region cannot layout content it is part of (to
+  avoid creating a circular dependency) in the flow-from description,
+  specifying that if flow-from references the flow an element is part of,
+  then the element does not format anything visually.</pre>
+<pre class="code"> &lt;li&gt;Replaced ‘&lt;code class=css&gt;content:flow-from(&amp;lt;ident&amp;gt;)&lt;/code&gt;’
+  with ‘&lt;code class=css&gt;flow-from: &amp;lt;ident&amp;gt;&lt;/code&gt;’ following a &lt;a
+  href=&quot;http://krijnhoetmer.nl/irc-logs/css/20110824&quot;&gt;working group
+  resolution&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Added more specific wording about auto width and auto height,
+  following &lt;a
+  href=&quot;http://www.w3.org/Style/CSS/Tracker/actions/351&quot;&gt;ACTION 351&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Reworked section on region markers to now use ‘&lt;code
+  class=css&gt;::before&lt;/code&gt;’ and ‘&lt;code class=css&gt;::after&lt;/code&gt;’ and
+  explain how ‘&lt;code class=css&gt;display:run-in&lt;/code&gt;’ works with
+  regions.</pre>
+<pre class="code"> &lt;li&gt;Modified the @region style rule to remove the ::region-lines
+  pseudo-selector.</pre>
+<pre class="code"> &lt;li&gt;Removed the ‘&lt;code class=property&gt;region-order&lt;/code&gt;’ property
+  following implementation feedback.</pre>
+<pre class="code"> &lt;li&gt;Specified that region-overflow does not influence a region&#039;s size.</pre>
+<pre class="code"> &lt;li&gt;Specified that the flow&#039;s writing mode is defined by the first
+  region&#039;s writing mode following &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Aug/0306.html&quot;&gt;mailing
+  list discussion&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Made iframe, object and embed support of flow-into optional following
+  &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Sep/0073.html&quot;&gt;mailing
+  list discussion&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Clarified that flow content following the last break in the last
+  region is not rendered, following &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Oct/0167.html&quot;&gt;mailing
+  list discussions.&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Modified the rule for computing the width and height of a region when
+  they are set to auto, following &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Oct/0216.html&quot;&gt;a
+  mailing list discussion.&lt;/a&gt;</pre>
+<pre class="code"> &lt;li&gt;Added ‘&lt;code class=property&gt;auto&lt;/code&gt;’ to the list of invalid
+  flow identifiers.</pre>
+<pre class="code"> &lt;li&gt;Made ‘&lt;code class=property&gt;none&lt;/code&gt;’ the initial value for
+  ‘&lt;a href=&quot;#flow-into&quot;&gt;&lt;code class=property&gt;flow-into&lt;/code&gt;&lt;/a&gt;’ and
+  aligned with ‘&lt;a href=&quot;#flow-from&quot;&gt;&lt;code
+  class=property&gt;flow-from&lt;/code&gt;&lt;/a&gt;’, as explained in this &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Oct/0576.html&quot;&gt;email&lt;/a&gt;.
+  Also allowed the ‘&lt;code class=property&gt;inherit&lt;/code&gt;’ value on ‘&lt;a
+  href=&quot;#flow-from&quot;&gt;&lt;code class=property&gt;flow-from&lt;/code&gt;&lt;/a&gt;’ and ‘&lt;a
+  href=&quot;#flow-into&quot;&gt;&lt;code class=property&gt;flow-into&lt;/code&gt;&lt;/a&gt;’ (same
+  email).</pre>
+<pre class="code"> &lt;li&gt;Added note about nested region styling following &lt;a
+  href=&quot;http://lists.w3.org/Archives/Public/www-style/2011Oct/0650.html&quot;&gt;a
+  mailing list discussion&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Added additional DOM interface following &lt;a
+  href=&quot;http://www.w3.org/Style/CSS/Tracker/actions/350&quot;&gt;Action 350&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Clarified that a region becomes a region only if its ‘&lt;code
+  class=property&gt;content&lt;/code&gt;’ property computes to normal, following
+  the resolution of &lt;a
+  href=&quot;http://wiki.csswg.org/spec/css3-regions#issue-22content-vs-flow-from-precedence&quot;&gt;Issue
+  22&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Removed text about special iframe behavior as a result of &lt;a
+  href=&quot;http://www.w3.org/Style/CSS/Tracker/actions/376&quot;&gt;ACTION 376&lt;/a&gt;.</pre>
+<pre class="code"> &lt;li&gt;Made the selectors explicit in the initial section code examples,
+  following discussion in &lt;a
+  href=&quot;http://krijnhoetmer.nl/irc-logs/css/20111030&quot;&gt;San Jose, October
+  2011&lt;/a&gt; face to face meeting.</pre>
+<pre class="code"> &lt;li&gt;Added section on use cases following &lt;a
+  href=&quot;http://www.w3.org/Style/CSS/Tracker/actions/377&quot;&gt;ACTION-377&lt;/a&gt;.
+&lt;/ul&gt;</pre>
+
+<p>
+&lt;/html&gt;
+</p>
+</div>
+</body>
+</html>

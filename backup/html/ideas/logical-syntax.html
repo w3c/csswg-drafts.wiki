@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:logical-syntax</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,logical-syntax"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/logical-syntax?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/logical-syntax"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/logical-syntax"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/logical-syntax"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:logical-syntax","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#logical-flow-relative-syntax">Logical (Flow-relative Syntax)</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#use-cases">Use Cases</a></div></li>
+<li class="level2"><div class="li"><a href="#goal">Goal</a></div></li>
+<li class="level2"><div class="li"><a href="#plan">Plan</a></div></li>
+<li class="level2"><div class="li"><a href="#phase-oneper-property-switch">Phase One: Per-property Switch</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="logical-flow-relative-syntax">Logical (Flow-relative Syntax)</h1>
+<div class="level1">
+
+<p>
+See <a href="https://github.com/w3c/csswg-drafts/issues/1282" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/1282" rel="ugc nofollow">Flow-relative syntax for margin-like shorthands</a> and related issues.
+</p>
+<div class="plugin_note noteimportant">This wiki page is a recording of ideas <strong>under the presumption that <abbr title="Cascading Style Sheets">CSS</abbr> should, in the future, be easy and pleasant to author</strong> when working primarily in flow-relative coordinates.
+<p>
+The CSSWG has yet to adopt this principle. We hope it will.
+</p>
+
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Logical (Flow-relative Syntax)&quot;,&quot;hid&quot;:&quot;logical-flow-relative-syntax&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-439&quot;} -->
+<h2 class="sectionedit2" id="use-cases">Use Cases</h2>
+<div class="level2">
+
+<p>
+Logical-first authoring is important for the following use cases:
+</p>
+<ul>
+<li class="level1"><div class="li"> Multilingual websites</div>
+</li>
+<li class="level1"><div class="li"> Automatic translation of web pages</div>
+</li>
+<li class="level1"><div class="li"> Component libraries that might be used in a variety of written language contexts</div>
+</li>
+<li class="level1"><div class="li"> Accommodating reading preferences (horizontal vs vertical writing, which is already offered as a feature in the Japanese eBook market)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Use Cases&quot;,&quot;hid&quot;:&quot;use-cases&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;440-819&quot;} -->
+<h2 class="sectionedit3" id="goal">Goal</h2>
+<div class="level2">
+
+<p>
+To make logical-first stylesheets easy and pleasant to author, we will ultimately need some kind of lexical switch. Relying solely on a per-property syntax, such as those proposed so far, would make logical mappings a second-class citizen to physical mappings.
+</p>
+
+<p>
+Overall the proposal that seems to make the most sense is to provide an at-rule that switches the entire stylesheet file—or a designated block of it—to logical mode for every property that has both, and to also provide per-declaration syntaxes for targetted exceptions.
+</p>
+
+<p>
+Note: A mode switch that is not lexically scoped would cause declarations written without knowledge of this style sheet to be re-interpreted in an unexpected coordinate mode. This is bad.
+</p>
+
+<p>
+For example:
+</p>
+<pre class="code">&lt;coordinate-mode&gt; = [ logical | physical ] or [ relative | absolute ] or ...
+
+@mode &lt;coordinate-mode&gt;; /* must come after @import and before any style rules */
+
+@mode &lt;coordinate-mode&gt; { &lt;stylesheet&gt; }
+
+selector {
+  property: value  !&lt;coordinate-mode&gt;;
+}</pre>
+
+<p>
+For example, if a box has a margin to avoid drawing over part of a background image, this needs to be a physical margin even if the stylesheet is written in logical coordinates overall in order to accommodate translations.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Goal&quot;,&quot;hid&quot;:&quot;goal&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;820-2075&quot;} -->
+<h2 class="sectionedit4" id="plan">Plan</h2>
+<div class="level2">
+
+<p>
+Realistically speaking, moving to this new world is a 7-10-year project:
+</p>
+<ol>
+<li class="level1"><div class="li"> Adopt per-declaration syntax switch, to be defined as valid on a property-by-property basis.</div>
+</li>
+<li class="level1"><div class="li"> Make sure everything that can have logical/physical variants has both. (Years-long process.)</div>
+</li>
+<li class="level1"><div class="li"> Adopt @rule for switching syntax at a higher level.</div>
+</li>
+</ol>
+
+<p>
+For compatibility reasons, we can&#039;t adopt an @rule until we&#039;ve defined the impact of switching every declaration to logical mode.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Plan&quot;,&quot;hid&quot;:&quot;plan&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2076-2549&quot;} -->
+<h2 class="sectionedit5" id="phase-oneper-property-switch">Phase One: Per-property Switch</h2>
+<div class="level2">
+
+<p>
+If we&#039;re to adopt the plan of having a lexical switch, this presents several constraints on our choice of syntax:
+</p>
+<ul>
+<li class="level1"><div class="li"> It has to be possible to apply to any property grammar, so that all properties have a consistent syntax for this switch.</div>
+</li>
+<li class="level1"><div class="li"> It has to be possible to be valid or invalid per property, so that properties that don&#039;t have their logical behavior defined yet cannot accept the notation.</div>
+</li>
+<li class="level1"><div class="li"> It might be nice if this syntax can also fit within a functional syntax, e.g. for gradients.</div>
+</li>
+</ul>
+
+<p>
+Using the <code>!keyword</code> proposal fits these requirements. Using a bare keyword does not.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Phase One: Per-property Switch&quot;,&quot;hid&quot;:&quot;phase-oneper-property-switch&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2550-&quot;} --></div>
+</body>
+</html>

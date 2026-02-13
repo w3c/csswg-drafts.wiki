@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:rename-before-after</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,rename-before-after"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/rename-before-after?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/rename-before-after"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/rename-before-after"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/rename-before-after"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:rename-before-after","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="rename-block-relative-logical-directions-beforeafter">Rename Block-relative Logical Directions (Before/After)</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3DALL" title="Show pages matching 'ALL'" class="wikilink1">ALL</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dfantasai" title="Show pages matching 'fantasai'" class="wikilink1">fantasai</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DClosed" title="Show pages matching 'Closed'" class="wikilink1">Closed</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-05-28</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Discuss and approve?</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='http://www.w3.org/mid/4FA0248F.7010406@inkedblade.net' class='urlextern' rel="nofollow">http://www.w3.org/mid/4FA0248F.7010406@inkedblade.net</a></dd><dt class="proposal">Proposal<span class="sep">: </span></dt><dd class="proposal"><a href='http://www.w3.org/mid/E3737B6E-B4C7-4226-A5F9-54AC1FF9B94E@crissov.de' class='urlextern' rel="nofollow">http://www.w3.org/mid/E3737B6E-B4C7-4226-A5F9-54AC1FF9B94E@crissov.de</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;72-626&quot;} -->
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+Like XSL:FO, <abbr title="Cascading Style Sheets">CSS</abbr> uses the terms <code>start</code> and <code>end</code> to distinguish the two logical inline-axis directions. Lacking any better proposals, we&#039;ve been using XSL:FO&#039;s <code>before</code>/<code>after</code> to distinguish the two logical block-axis directions. People generally aren&#039;t thrilled with these terms: they are not distinct, and the two pairs are therefore confusable. But there haven&#039;t been any compelling alternatives… until now.
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+Rename the terms we are using for the two logical block-axis directions,, <code>before</code>/<code>after</code>, to make them more obvious and less confusable with the inline-axis <code>start</code>/<code>end</code>.
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+
+<p>
+Christoph posted <a href="http://lists.w3.org/Archives/Public/www-style/2012May/1046.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/1046.html" rel="ugc nofollow">several suggestions</a>, and the pair <code>head</code>/<code>foot</code> has gotten some traction.
+</p>
+
+</div>
+
+<h4 id="summary-of-discussion">Summary of Discussion</h4>
+<div class="level4">
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2012May/1051.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/1051.html" rel="ugc nofollow">Tab Atkins</a>:
+</p>
+<blockquote><div class="no">
+ &#039;head&#039; / &#039;foot&#039; actually makes some sense to me, as it corresponds to<br/>
+ the directions of the header/footer in a document.  That&#039;s<br/>
+ writing-mode dependent, and easy to explain.  (Plus, it always makes<br/>
+ me strangely happy when keyword pairs are the same length.)</div></blockquote>
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2012May/1055.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/1055.html" rel="ugc nofollow">Remy</a>:
+</p>
+<blockquote><div class="no">
+ I like head/foot, too.</div></blockquote>
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2012May/1065.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/1065.html" rel="ugc nofollow">fantasai</a>:
+</p>
+<blockquote><div class="no">
+ I like head/foot as well. Unlike before/after, it&#039;s immediately obvious<br/>
+ which directions it corresponds to, and it&#039;s not confusable with start/end.<br/>
+ And given a pile of head/foot/start/end keywords, it makes it easy to map<br/>
+ all of them to directions: once head/foot is assigned, start/end are easy.<br/>
+ <br/>
+ It doesn&#039;t have the confusion with :before/:after that Sylvain noted [1].<br/>
+ And as terminology in the specs it&#039;ll also avoid any confusion with DOM/<br/>
+ source order terms. It seems to work well as values for &#039;caption-side&#039; and<br/>
+ &#039;float&#039;, and &#039;margin-head&#039;/&#039;margin-foot&#039; makes perfect sense as well.<br/>
+ <br/>
+ The one problem we&#039;ve had with fixing the confusion of before/after was<br/>
+ finding another pair that was clearly better. And I think this is *clearly*<br/>
+ better.<br/>
+ <br/>
+ I&#039;m in favor of switching over! We haven&#039;t released any CR specs with any<br/>
+ before/after syntax yet, so we still have the opportunity…<br/>
+ <br/>
+ [1] <a href="http://lists.w3.org/Archives/Public/www-style/2012May/0071.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/0071.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0071.html</a></div></blockquote>
+
+</div>
+
+<h4 id="resolution">Resolution</h4>
+<div class="level4">
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2012May/1149.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/1149.html" rel="ugc nofollow">Resolved on head/foot</a>
+</p>
+
+</div>
+</div>
+</body>
+</html>

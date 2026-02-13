@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:css2.1:blocking</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,css2.1,blocking"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/css2.1/blocking?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test:css2.1"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/css2.1/blocking"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/css2.1/blocking"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/css2.1/blocking"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test:css2.1';var JSINFO = {"id":"test:css2.1:blocking","namespace":"test:css2.1","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css21-test-suite-blocked-tests">CSS2.1 Test Suite Blocked Tests</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#tests-currently-blocking">Tests Currently Blocking</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#tests-expecting-implementation-updates">Tests Expecting Implementation Updates</a></div></li>
+<li class="level3"><div class="li"><a href="#tests-needing-breakup-or-implementation">Tests Needing Breakup or Implementation</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#tests-no-longer-blocking">Tests No Longer Blocking</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#implementations-found">Implementations Found</a></div></li>
+<li class="level3"><div class="li"><a href="#invalid-tests-fixed">Invalid Tests Fixed</a></div></li>
+<li class="level3"><div class="li"><a href="#tests-changed-to-may">Tests changed to MAY</a></div></li>
+<li class="level3"><div class="li"><a href="#run-in-tests">Run-in Tests</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css21-test-suite-blocked-tests">CSS2.1 Test Suite Blocked Tests</h1>
+<div class="level1">
+
+<p>
+The CSS2.1 Test Suite results are tracked by the submission of formal implementation reports and from the data in the test suite harness. [add links]
+</p>
+
+<p>
+See notes on <a href="http://wiki.csswg.org/test/css2.1/results" class="urlextern" title="http://wiki.csswg.org/test/css2.1/results" rel="ugc nofollow">previous list</a>.
+</p>
+
+<p>
+This page tracks tests that have failures blocking CR exit.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS2.1 Test Suite Blocked Tests&quot;,&quot;hid&quot;:&quot;css21-test-suite-blocked-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-334&quot;} -->
+<h2 class="sectionedit2" id="tests-currently-blocking">Tests Currently Blocking</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> bidi-breaking-002 - Test was split into bidi-breaking-002 and bidi-breaking-003, still fails. Passed by WebKit.</div>
+</li>
+<li class="level1"><div class="li"> block-in-inline-relpos-002 - Test was invalid, fixed, now fails. Passed by Gecko.</div>
+</li>
+<li class="level1"><div class="li"> content-computed-value-001 - Waiting for rewrite from Fantasai</div>
+</li>
+<li class="level1"><div class="li"> dynamic-top-change-005 - Accepted failure, functionality covered by sub tests</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests Currently Blocking&quot;,&quot;hid&quot;:&quot;tests-currently-blocking&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;335-724&quot;} -->
+<h3 class="sectionedit3" id="tests-expecting-implementation-updates">Tests Expecting Implementation Updates</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/at-rule-013" class="wikilink1" title="test:css2.1:blocking:at-rule-013" data-wiki-id="test:css2.1:blocking:at-rule-013">at-rule-013</a></del> - Passed by Trident. Expecting implementation from Gecko (patch available, ETA FF 4.1) -Tantek</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/background-intrinsic" class="wikilink1" title="test:css2.1:blocking:background-intrinsic" data-wiki-id="test:css2.1:blocking:background-intrinsic">background-intrinsic-004</a></del> - No Passes. Expecting impls from WebKit - soon and Gecko soon after FF4.</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/background-intrinsic" class="wikilink1" title="test:css2.1:blocking:background-intrinsic" data-wiki-id="test:css2.1:blocking:background-intrinsic">background-intrinsic-005</a></del> - No Passes. Expecting impls from WebKit - soon and Gecko soon after FF4.</div>
+</li>
+<li class="level1"><div class="li"> quotes-035 - Passed by Gecko  (David) - Opera has <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0095.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0095.html" rel="ugc nofollow">two small bugs</a> to implement this</div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/css2.1/blocking/replaced-intrinsic-ratio-001" class="wikilink1" title="test:css2.1:blocking:replaced-intrinsic-ratio-001" data-wiki-id="test:css2.1:blocking:replaced-intrinsic-ratio-001">replaced-intrinsic-ratio-001</a> - No Passes (expecting impl. from Gecko); Opera can fix as well. <a href="https://bugs.webkit.org/show_bug.cgi?id=53099" class="urlextern" title="https://bugs.webkit.org/show_bug.cgi?id=53099" rel="ugc nofollow">Webkit bug</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/test/css2.1/blocking/uri-016" class="wikilink1" title="test:css2.1:blocking:uri-016" data-wiki-id="test:css2.1:blocking:uri-016">uri-016</a> - Keep. Passed by Trident, Expecting implementation from Gecko (“eventually”) -Tantek</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests Expecting Implementation Updates&quot;,&quot;hid&quot;:&quot;tests-expecting-implementation-updates&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;725-1765&quot;} -->
+<h3 class="sectionedit4" id="tests-needing-breakup-or-implementation">Tests Needing Breakup or Implementation</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> bidi-004a - Split off from bidi-004. Needs passes. (FF4? IE9? Opera and Webkit fail.)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests Needing Breakup or Implementation&quot;,&quot;hid&quot;:&quot;tests-needing-breakup-or-implementation&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1766-1907&quot;} -->
+<h2 class="sectionedit5" id="tests-no-longer-blocking">Tests No Longer Blocking</h2>
+<div class="level2">
+
+<p>
+Listed awaiting next snapshot and official reports.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests No Longer Blocking&quot;,&quot;hid&quot;:&quot;tests-no-longer-blocking&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1908-1998&quot;} -->
+<h3 class="sectionedit6" id="implementations-found">Implementations Found</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/allowed-page-breaks" class="wikilink1" title="test:css2.1:blocking:allowed-page-breaks" data-wiki-id="test:css2.1:blocking:allowed-page-breaks">allowed-page-breaks-001a</a></del> - Passed by Prince and WebToPDF pre-release.</div>
+</li>
+<li class="level1"><div class="li"> <del>before-after-table-parts-001</del> - Passed by Gecko and IE9 <a href="https://bugs.webkit.org/show_bug.cgi?id=53114" class="urlextern" title="https://bugs.webkit.org/show_bug.cgi?id=53114" rel="ugc nofollow">Webkit bug</a> At risk</div>
+</li>
+<li class="level1"><div class="li"> <del>first-line-selector-015 - Passed by Trident (David)</del> - We have two passes</div>
+</li>
+<li class="level1"><div class="li"> <del>first-page-selectors-002 - Passed by WebKit</del> - We have two passes</div>
+</li>
+<li class="level1"><div class="li"> <del>forced-page-breaks-000</del> - Passed by Antenna House, Prince and WebToPDF</div>
+</li>
+<li class="level1"><div class="li"> <del>floats-wrap-top-below-bfc-001l - Passed by WebToPDF (David)</del> - We have two passes</div>
+</li>
+<li class="level1"><div class="li"> <del>floats-wrap-top-below-bfc-001r - Passed by WebToPDF (David)</del> - We have two passes</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/font-family-rule-011" class="wikilink1" title="test:css2.1:font-family-rule-011" data-wiki-id="test:css2.1:font-family-rule-011">font-family-rule-011</a> - Passed by Trident (Arron)</del> - We have two passes</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/margin-collapse" class="wikilink1" title="test:css2.1:blocking:margin-collapse" data-wiki-id="test:css2.1:blocking:margin-collapse">margin-collapse-clear-005</a> - Passed by WebToPDF (Aaron, David)</del> - We have two passes</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/margin-collapse" class="wikilink1" title="test:css2.1:blocking:margin-collapse" data-wiki-id="test:css2.1:blocking:margin-collapse">margin-collapse-clear-011</a> - Passed by WebToPDF (Aaron, David)</del> - We have two passes</div>
+</li>
+<li class="level1"><div class="li"> <del>orphans-004a</del> - Passed by Prince and WebToPDF</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/page-break" class="wikilink1" title="test:css2.1:blocking:page-break" data-wiki-id="test:css2.1:blocking:page-break">page-break-after-009</a></del> - Passed by Antenna House, Opera, and WebToPDF</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/page-break" class="wikilink1" title="test:css2.1:blocking:page-break" data-wiki-id="test:css2.1:blocking:page-break">page-break-before-009</a></del> - Passed by Antenna House, Opera, and WebToPDF</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/page-break" class="wikilink1" title="test:css2.1:blocking:page-break" data-wiki-id="test:css2.1:blocking:page-break">page-break-before-010</a></del> - Passed by Gecko, Opera, <abbr title="Internet Explorer">IE</abbr>, and WebToPDF</div>
+</li>
+<li class="level1"><div class="li"> <del>page-container-009</del> - Passed by Prince, IE9, and Firefox</div>
+</li>
+<li class="level1"><div class="li"> <del>page-props-103</del> - Passed by Prince and IE9</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Implementations Found&quot;,&quot;hid&quot;:&quot;implementations-found&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1999-3656&quot;} -->
+<h3 class="sectionedit7" id="invalid-tests-fixed">Invalid Tests Fixed</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/allowed-page-breaks" class="wikilink1" title="test:css2.1:blocking:allowed-page-breaks" data-wiki-id="test:css2.1:blocking:allowed-page-breaks">allowed-page-breaks-001b</a></del> - Passed by Trident. Changed to MAY</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/allowed-page-breaks" class="wikilink1" title="test:css2.1:blocking:allowed-page-breaks" data-wiki-id="test:css2.1:blocking:allowed-page-breaks">allowed-page-breaks-001c</a></del> - No passes. Changed to MAY</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/allowed-page-breaks" class="wikilink1" title="test:css2.1:blocking:allowed-page-breaks" data-wiki-id="test:css2.1:blocking:allowed-page-breaks">allowed-page-breaks-002</a></del> - Opera and Trident pass newly edited file</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Invalid Tests Fixed&quot;,&quot;hid&quot;:&quot;invalid-tests-fixed&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;3657-4049&quot;} -->
+<h3 class="sectionedit8" id="tests-changed-to-may">Tests changed to MAY</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/bidi-004" class="wikilink1" title="test:css2.1:blocking:bidi-004" data-wiki-id="test:css2.1:blocking:bidi-004">bidi-004</a> - No Passes. Leave undefined for 2.1. Split test into &#039;may&#039; and 004a subset.</del></div>
+</li>
+<li class="level1"><div class="li"> <del>first-line-pseudo-016 - Passed by Gecko (David)</del> - Changed to MAY; Remove valign from the list</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests changed to MAY&quot;,&quot;hid&quot;:&quot;tests-changed-to-may&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;4050-4326&quot;} -->
+<h3 class="sectionedit9" id="run-in-tests">Run-in Tests</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/run-in" class="wikilink1" title="test:css2.1:blocking:run-in" data-wiki-id="test:css2.1:blocking:run-in">run-in-abspos-between-002</a> - Passed by Trident (Arron)</del> - Push it to CSS3 Box Module</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/run-in-breaking-002" class="wikilink1" title="test:css2.1:blocking:run-in-breaking-002" data-wiki-id="test:css2.1:blocking:run-in-breaking-002">run-in-breaking-002</a> - No Passes  (Arron)</del> - Push it to CSS3 Box Module</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/run-in" class="wikilink1" title="test:css2.1:blocking:run-in" data-wiki-id="test:css2.1:blocking:run-in">run-in-contains-inline-003</a> - Passed by Trident (Arron)</del> - Push it to CSS3 Box Module</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/run-in" class="wikilink1" title="test:css2.1:blocking:run-in" data-wiki-id="test:css2.1:blocking:run-in">run-in-contains-table-caption-001</a> - No Passes (Arron)</del> - Push it to CSS3 Box Module</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/run-in" class="wikilink1" title="test:css2.1:blocking:run-in" data-wiki-id="test:css2.1:blocking:run-in">run-in-contains-table-cell-001</a> - Passed by Trident (Arron)</del> - Push it to CSS3 Box Module</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/run-in" class="wikilink1" title="test:css2.1:blocking:run-in" data-wiki-id="test:css2.1:blocking:run-in">run-in-contains-table-row-001</a> - Passed by Trident (Arron)</del> - Push it to CSS3 Box Module</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="/test/css2.1/blocking/run-in" class="wikilink1" title="test:css2.1:blocking:run-in" data-wiki-id="test:css2.1:blocking:run-in">run-in-contains-table-row-group-001</a> - Passed by Trident (Arron)</del> - Push it to CSS3 Box Module</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Run-in Tests&quot;,&quot;hid&quot;:&quot;run-in-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;4327-&quot;} --></div>
+</body>
+</html>

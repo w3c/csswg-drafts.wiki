@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>tools:scribing-conventions</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="tools,scribing-conventions"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/tools/scribing-conventions?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=tools"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/tools/scribing-conventions"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/tools/scribing-conventions"/>
+<link rel="canonical" href="https://wiki.csswg.org/tools/scribing-conventions"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='tools';var JSINFO = {"id":"tools:scribing-conventions","namespace":"tools","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="general-irc-conventions">General IRC conventions</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> say <code>present+</code> (or <code>present+ ircNickHere</code>) at the start of the meeting to record your attendance.</div>
+</li>
+<li class="level1"><div class="li"> <code>/me goes to look it up</code> comments are omitted from the record. Use it when you&#039;re saying something off-topic; <strong>don&#039;t</strong> use it when you&#039;re saying something that should be in the minutes.</div>
+</li>
+<li class="level1"><div class="li"> <code>q+</code> puts you on the speaking queue. <code>qq+</code> puts you at the *front* of the queue. Saying <code>q+ to say XXX</code> will leave a reminder message of what you wanted to talk about, which&#039;ll be displayed when you&#039;re acknowledged in the queue. Saying <code>q+ anythingelse</code> will add someone named “anythingelse” to the queue.</div>
+</li>
+<li class="level1"><div class="li"> <code>ack ircNickHere</code> drops the named person from the queue, showing their reminder message if set.</div>
+</li>
+<li class="level1"><div class="li"> <code>q?</code> shows the current queue.</div>
+</li>
+<li class="level1"><div class="li"> all of the <code>q+</code>, <code>q?</code>, and <code>ack</code> commands can be used with <code>/me</code> (for example <code>/me q+</code>) so that they&#039;re omitted from the minutes and the logs that github-bot posts to github issues</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General IRC conventions&quot;,&quot;hid&quot;:&quot;general-irc-conventions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-991&quot;} -->
+<h1 class="sectionedit2" id="scribing-conventions">Scribing Conventions</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> Make sure Zakim, RRSAgent, and github-bot are all in the channel. Ping the chairs if they aren&#039;t.  Zakim and RRSAgent can be invited to the channel with the <code>/invite</code> command; github-bot should be in the channel automatically.</div>
+</li>
+<li class="level1"><div class="li"> If your meeting will cross midnight UTC, say <code>rrsagent, this meeting spans midnight</code></div>
+</li>
+<li class="level1"><div class="li"> If you want Zakim to stay for a long time (say, the entire day of a face-to-face), ask Zakim to remind you of something in X hours (e.g., <code>Zakim, remind us in 9 hours to go home</code>)</div>
+</li>
+<li class="level1 node"><div class="li"> If you&#039;re scribing, use <code>ScribeNick: yourircnick</code> to tell the bot your messages should be read as scribing rather than comments.</div>
+<ul>
+<li class="level2"><div class="li"> If there&#039;s more than one scribe at the same time, you can use <code>Scribe+ nickname</code>.  But note that this lasts for the entire meeting, whereas a later <code>ScribeNick</code> overrides an earlier one.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Write all scribing comments as <code>speakersIRCnick: blah blah blah</code>. You should be able to rely on tab completion for names.</div>
+</li>
+<li class="level1 node"><div class="li"> <code>github-bot, topic <a href="https://github.com/.../issues/1234" class="urlextern" title="https://github.com/.../issues/1234" rel="ugc nofollow">https://github.com/.../issues/1234</a></code> (or, preferably, <code>/me github-bot, topic <a href="https://github.com/.../issues/1234" class="urlextern" title="https://github.com/.../issues/1234" rel="ugc nofollow">https://github.com/.../issues/1234</a></code>) starts a new topic, and instructs the bot to fetch the issue title and use it as the topic. When another topic starts, it will post all the minutes as a comment to that issue. <code>github-bot, subtopic [url]</code> similarly works if you want a thematic break in the minutes.</div>
+<ul>
+<li class="level2"><div class="li"> <code>Topic: Deciding on lunch</code> just starts a new topic, closing the old one.</div>
+</li>
+<li class="level2"><div class="li"> <code>github: <a href="https://github.com/" class="urlextern" title="https://github.com/" rel="ugc nofollow">https://github.com/</a>…</code> just changes the issue the current topic is associated with.</div>
+</li>
+<li class="level2"><div class="li"> <code>github-bot, end topic</code> (or, preferably, <code>/me github-bot, end topic</code>) just closes the current topic without opening a new one.</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> There are a few log-editing commands that are supported by <a href="https://github.com/w3c/scribe2" class="urlextern" title="https://github.com/w3c/scribe2" rel="ugc nofollow">scribe.perl</a>, which the CSSWG generally doesn&#039;t use, but many other working groups use (via the <a href="https://www.w3.org/2002/03/RRSAgent" class="urlextern" title="https://www.w3.org/2002/03/RRSAgent" rel="ugc nofollow">RRSAgent</a> bot, which invokes it when generating minutes.  They may eventually be supported by github-bot as well, but currently aren&#039;t (but members reading the minutes can still self-apply them, so it&#039;s useful to record):</div>
+<ul>
+<li class="level2"><div class="li"> <code>s/foo/foo, but bar/</code> Perl syntax (or <code>s$$$</code> if you&#039;d rather escape dollar signs than slashes) can be used to correct lines in the minutes. By default it makes the substitution in the most recent matching line; you can apply it globally with <code>s/typo&#039;d name/correct name/g</code>.</div>
+</li>
+<li class="level2"><div class="li"> <code>i/search/addition/</code> can be used to add lines to the minutes.  For example, if you missed a <code>ScribeNick</code> command, you can write <code>i/what about the text-combine-horizontal property/ScribeNick: heycam/</code> to add a <code>ScribeNick: heycam</code> line before the most recent line that contains <code>what about the text-combine-horizontal property</code>.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> <code>RESOLVED: Apply X to Y</code> records a resolution for the current topic. (The all-caps is important.) These will get collected and displayed at the top of the topics by the minutes displayers.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Scribing Conventions&quot;,&quot;hid&quot;:&quot;scribing-conventions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;992-&quot;} --></div>
+</body>
+</html>

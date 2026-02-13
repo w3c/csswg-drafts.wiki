@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-writing-modes:author-css</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-writing-modes,author-css"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-writing-modes/author-css?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-writing-modes"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-writing-modes/author-css"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-writing-modes/author-css"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-writing-modes/author-css"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-writing-modes';var JSINFO = {"id":"spec:css3-writing-modes:author-css","namespace":"spec:css3-writing-modes","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#vertical-scripts">Vertical Scripts</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#chinese">Chinese</a></div></li>
+<li class="level2"><div class="li"><a href="#japanese">Japanese</a></div></li>
+<li class="level2"><div class="li"><a href="#korean">Korean</a></div></li>
+<li class="level2"><div class="li"><a href="#mongolian">Mongolian</a></div></li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#horizontal-only-scripts">Horizontal Only Scripts</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#clockwise">Clockwise</a></div></li>
+<li class="level2"><div class="li"><a href="#counter-clockwise">Counter-clockwise</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<p>
+The <a href="http://dev.w3.org/csswg/css-writing-modes-3/#block-flow" class="urlextern" title="http://dev.w3.org/csswg/css-writing-modes-3/#block-flow" rel="ugc nofollow">writing-mode</a> property makes the block flow direction to vertical. However, how other typographic properties are adjusted in vertical flow varies by scripts and cultural conventions, and they will not set automatically. This is an unofficial guide for how authors want to adjust such properties, to help authors, and for us to understand which properties are used how.
+</p>
+
+<p>
+Any corrections, additional information, opinions, questions, please let <a href="mailto:&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#107;&#111;&#106;&#105;&#105;&#115;&#104;&#105;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" class="mail" title="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#107;&#111;&#106;&#105;&#105;&#115;&#104;&#105;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">me</a> know.
+</p>
+
+<h1 class="sectionedit1" id="vertical-scripts">Vertical Scripts</h1>
+<div class="level1">
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> defines <a href="http://dev.w3.org/csswg/css-writing-modes-3/#script-orientations" class="urlextern" title="http://dev.w3.org/csswg/css-writing-modes-3/#script-orientations" rel="ugc nofollow">Vertical Scripts</a>. These scripts use vertical flow for the main body text, and have established conventions for vertical flow layout.
+</p>
+
+<p>
+Primary use of <abbr title="Cascading Style Sheets">CSS</abbr> Writing Modes in these scripts are not on the web but in the digital books today, where the whole <abbr title="HyperText Markup Language">HTML</abbr> file is layout in vertical flow, and the size is larger than on the web, such as a few hundreds KB or sometimes up to a few <abbr title="Megabyte">MB</abbr>. The performance of layout is important, and adopting to cultural conventions of the the vertical flow of the script is important.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Vertical Scripts&quot;,&quot;hid&quot;:&quot;vertical-scripts&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;547-1174&quot;} -->
+<h2 class="sectionedit2" id="chinese">Chinese</h2>
+<div class="level2">
+<pre class="code">writing-mode: tb-rl;
+writing-mode: vertical-rl;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Chinese&quot;,&quot;hid&quot;:&quot;chinese&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1175-1259&quot;} -->
+<h2 class="sectionedit3" id="japanese">Japanese</h2>
+<div class="level2">
+<pre class="code">writing-mode: tb-rl;
+writing-mode: vertical-rl;
+text-underline-position: right;
+@supports not(text-underline-position: right) {
+  a, .underline {
+    text-decoration: none;
+    border-right: thin solid black;
+  }
+}</pre>
+<ol>
+<li class="level1"><div class="li"> Underlines are drawn on right in Japanese vertical flow. However, no browsers support the <a href="http://dev.w3.org/csswg/css-text-decor-3/#text-underline-position-property" class="urlextern" title="http://dev.w3.org/csswg/css-text-decor-3/#text-underline-position-property" rel="ugc nofollow">text-underline-position</a> property yet. This example uses border-right as a workaround.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Japanese&quot;,&quot;hid&quot;:&quot;japanese&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:3,&quot;range&quot;:&quot;1260-1772&quot;} -->
+<h2 class="sectionedit4" id="korean">Korean</h2>
+<div class="level2">
+<pre class="code">writing-mode: tb-rl;
+writing-mode: vertical-rl;</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Korean&quot;,&quot;hid&quot;:&quot;korean&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:4,&quot;range&quot;:&quot;1773-1856&quot;} -->
+<h2 class="sectionedit5" id="mongolian">Mongolian</h2>
+<div class="level2">
+<pre class="code">writing-mode: tb-lr;
+writing-mode: vertical-lr;
+text-orientation: sideways-right;</pre>
+<ol>
+<li class="level1"><div class="li"> Mongolian is a vertical script, but technically it has very similar characteristics to horizontal scripts in vertical flow, so the use of the text-orientation property is strongly recommended. See <a href="/spec/css3-writing-modes/author-css#horizontal-only-scripts" class="wikilink1" title="spec:css3-writing-modes:author-css" data-wiki-id="spec:css3-writing-modes:author-css">Horizontal Only Scripts</a> below for more details of this property.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Mongolian&quot;,&quot;hid&quot;:&quot;mongolian&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:5,&quot;range&quot;:&quot;1857-2283&quot;} -->
+<h1 class="sectionedit6" id="horizontal-only-scripts">Horizontal Only Scripts</h1>
+<div class="level1">
+
+<p>
+Horizontal Only Scripts, as defined in <a href="http://dev.w3.org/csswg/css-writing-modes-3/#script-orientations" class="urlextern" title="http://dev.w3.org/csswg/css-writing-modes-3/#script-orientations" rel="ugc nofollow">Vertical Scripts</a> in <abbr title="Cascading Style Sheets">CSS</abbr>, do use vertical flow in heading, table cells, etc. Vertical flow for such scripts usually rotate the baseline and keep decorations along with the baseline.
+</p>
+
+<p>
+Unlike vertical scripts, it is very unlikely to layout the whole <abbr title="HyperText Markup Language">HTML</abbr> file in vertical flow. Line breakers are less likely to kick in, but keeping the same characteristics such as shaping as in horizontal flow is important.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Horizontal Only Scripts&quot;,&quot;hid&quot;:&quot;horizontal-only-scripts&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:6,&quot;range&quot;:&quot;2284-2837&quot;} -->
+<h2 class="sectionedit7" id="clockwise">Clockwise</h2>
+<div class="level2">
+<pre class="code">writing-mode: tb-rl;
+writing-mode: vertical-rl;
+text-orientation: sideways-right;</pre>
+<ol>
+<li class="level1 node"><div class="li"> <a href="http://dev.w3.org/csswg/css-writing-modes-3/#valdef-text-orientation-sideways-right" class="urlextern" title="http://dev.w3.org/csswg/css-writing-modes-3/#valdef-text-orientation-sideways-right" rel="ugc nofollow">text-orientation: sideways-right</a> is needed for two reasons:</div>
+<ul>
+<li class="level2"><div class="li"> Some letters and punctuation characters may show up in upright if they are unified with vertical scripts in Unicode. See <a href="http://www.unicode.org/reports/tr50/" class="urlextern" title="http://www.unicode.org/reports/tr50/" rel="ugc nofollow">UTR#50</a> which characters show up in upright if you don&#039;t specify this property.</div>
+</li>
+<li class="level2"><div class="li"> Baseline needs to be handled differently for vertical scripts and for horizontal scripts in vertical flow, and this property <a href="http://dev.w3.org/csswg/css-writing-modes-3/#text-baselines" class="urlextern" title="http://dev.w3.org/csswg/css-writing-modes-3/#text-baselines" rel="ugc nofollow">changes it to be suitable for horizontal scripts</a>. Note that you may feel this property is not needed because it doesn&#039;t make any differences, but it&#039;s simply because some browsers do not follow the <abbr title="specification">spec</abbr> correctly yet. Your content may be broken when they fix, or when displayed in conformant browsers.</div>
+</li>
+</ul>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Clockwise&quot;,&quot;hid&quot;:&quot;clockwise&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:7,&quot;range&quot;:&quot;2838-3855&quot;} -->
+<h2 class="sectionedit8" id="counter-clockwise">Counter-clockwise</h2>
+<div class="level2">
+<pre class="code">writing-mode: bt-lr;
+@supports not(writing-mode: bt-lr) {
+  writing-mode: vertical-rl;
+  text-orientation: sideways-right;
+  transform: rotate(180deg);
+}</pre>
+<ol>
+<li class="level1"><div class="li"> See above for the text-orientation property.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Counter-clockwise&quot;,&quot;hid&quot;:&quot;counter-clockwise&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:8,&quot;range&quot;:&quot;3856-&quot;} --></div>
+</body>
+</html>

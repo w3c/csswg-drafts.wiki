@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:markup</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,markup"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/markup?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/markup"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/markup"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/markup"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:markup","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#csswg-spec-markup">CSSWG Spec Markup</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#stage-1margins-spacing-and-lists">Stage 1: Margins, Spacing, and Lists</a></div></li>
+<li class="level2"><div class="li"><a href="#stage-2inline-styling">Stage 2: Inline Styling</a></div></li>
+<li class="level2"><div class="li"><a href="#stage-3tables">Stage 3: Tables</a></div></li>
+<li class="level2"><div class="li"><a href="#stage-4notes-issues-examples-and-other-boxen">Stage 4: Notes, Issues, Examples, and other Boxen</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="csswg-spec-markup">CSSWG Spec Markup</h1>
+<div class="level1">
+
+<p>
+This page will eventually document the CSSWG&#039;s <abbr title="specification">spec</abbr> markup and serve as a manual. Currently it is serving as a scratchspace.
+</p>
+
+<p>
+The style sheet that implements most of our special markup has a <a href="http://dev.w3.org/csswg/default.css" class="urlextern" title="http://dev.w3.org/csswg/default.css" rel="ugc nofollow">master</a> on dev.w3.org.
+</p>
+<div class="plugin_note noteclassic">Note that the CSSWG also uses a post-processor that generates section numbers, cross-references, indices, etc. Such macros are not documented here, but may be documented in a <a href="/spec/macros" class="wikilink2" title="spec:macros" rel="nofollow" data-wiki-id="spec:macros">separate document</a>.
+
+</div>
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSSWG Spec Markup&quot;,&quot;hid&quot;:&quot;csswg-spec-markup&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-513&quot;} -->
+<h2 class="sectionedit2" id="stage-1margins-spacing-and-lists">Stage 1: Margins, Spacing, and Lists</h2>
+<div class="level2">
+
+<p>
+The <abbr title="Cascading Style Sheets">CSS</abbr> specs use lists in a variety of ways:
+</p>
+<ul>
+<li class="level1"><div class="li"> as logically belonging to a paragraph (sometimes as a continuation of the last sentence in the previous paragraph, which may or may not continue in the next paragraph). (<a href="http://dev.w3.org/csswg/css3-text/#character-alignment" class="urlextern" title="http://dev.w3.org/csswg/css3-text/#character-alignment" rel="ugc nofollow">example</a>)</div>
+</li>
+<li class="level1"><div class="li"> as a paragraph-level structure (<a href="http://www.w3.org/TR/css3-background/#the-box-shadow" class="urlextern" title="http://www.w3.org/TR/css3-background/#the-box-shadow" rel="ugc nofollow">example</a>). This is the most common.</div>
+</li>
+<li class="level1"><div class="li"> as a higher-level structure that contains paragraphs. (<a href="http://www.w3.org/TR/css3-background/#border-image-process" class="urlextern" title="http://www.w3.org/TR/css3-background/#border-image-process" rel="ugc nofollow">example</a>, <a href="http://dev.w3.org/csswg/css3-text/#line-break" class="urlextern" title="http://dev.w3.org/csswg/css3-text/#line-break" rel="ugc nofollow">example</a>)</div>
+</li>
+</ul>
+
+<p>
+Definition lists in particular have several uses
+</p>
+<ul>
+<li class="level1"><div class="li"> They are used to define <abbr title="Cascading Style Sheets">CSS</abbr> values. (<a href="http://www.w3.org/TR/css3-background/#the-background-repeat" class="urlextern" title="http://www.w3.org/TR/css3-background/#the-background-repeat" rel="ugc nofollow">example</a>) These should be marked up with &lt;dt&gt;, &lt;dfn&gt;, and &lt;code&gt;, but are often missing one or the other.</div>
+</li>
+<li class="level1"><div class="li"> They are used for defining other terms, e.g. in a glossary. (<a href="http://www.w3.org/TR/2011/WD-css3-writing-modes-20110428/#appendix-b-intrinsic-sizing" class="urlextern" title="http://www.w3.org/TR/2011/WD-css3-writing-modes-20110428/#appendix-b-intrinsic-sizing" rel="ugc nofollow">example</a>, <a href="http://dev.w3.org/csswg/css3-writing-modes/#intro-text-layout" class="urlextern" title="http://dev.w3.org/csswg/css3-writing-modes/#intro-text-layout" rel="ugc nofollow">example</a>) These should use &lt;dfn&gt; also.</div>
+</li>
+<li class="level1"><div class="li"> They may be used in some other random applications for which the structure is appropriate (<img src="/lib/images/smileys/fixme.svg" class="icon smiley" alt="FIXME" /> need to track down examples).</div>
+</li>
+</ul>
+
+<p>
+Paragraph, heading, and list margins and spacing should be designed in a way that appropriately handles these structures.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Stage 1: Margins, Spacing, and Lists&quot;,&quot;hid&quot;:&quot;stage-1margins-spacing-and-lists&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;514-1955&quot;} -->
+<h2 class="sectionedit3" id="stage-2inline-styling">Stage 2: Inline Styling</h2>
+<div class="level2">
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> specs use a variety of inline markup:
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> &lt;code class=property&gt;</span></dt>
+<dd> for <abbr title="Cascading Style Sheets">CSS</abbr> property names</dd>
+<dt><span class="term"> &lt;code class=css&gt;</span></dt>
+<dd> for abitrary <abbr title="Cascading Style Sheets">CSS</abbr> snippets and <abbr title="Cascading Style Sheets">CSS</abbr> values</dd>
+<dt><span class="term"> &lt;dfn&gt;</span></dt>
+<dd> for the defining instance of a term, whether in a &lt;dl&gt; or in a paragraph. Must be easily scannable</dd>
+<dt><span class="term"> &lt;i&gt;</span></dt>
+<dd> for instance-of-term; this auto-links to the defining instance, if there is one in the <abbr title="specification">spec</abbr>. These are used very very frequently in some cases (<a href="http://w3c-test.org/csswg/css3-images/#default-sizing" class="urlextern" title="http://w3c-test.org/csswg/css3-images/#default-sizing" rel="ugc nofollow">example</a>, <a href="http://www.w3.org/TR/css3-writing-modes/#intrinsic-sizing" class="urlextern" title="http://www.w3.org/TR/css3-writing-modes/#intrinsic-sizing" rel="ugc nofollow">example</a>) so their styling should not be distracting.</dd>
+<dt><span class="term"> &lt;a&gt;</span></dt>
+<dd>for other kinds of cross-linking</dd>
+<dt><span class="term"> &lt;em&gt; and &lt;strong&gt;</span></dt>
+<dd>used per HTML5 (but are fairly uncommon); default styling should be fine</dd>
+<dt><span class="term"> &lt;var&gt;</span></dt>
+<dd>for variables in mathematical or syntactical formulas</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Stage 2: Inline Styling&quot;,&quot;hid&quot;:&quot;stage-2inline-styling&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1956-2812&quot;} -->
+<h2 class="sectionedit4" id="stage-3tables">Stage 3: Tables</h2>
+<div class="level2">
+
+<p>
+Specs use tables for data. In some cases, we have some very complex table structures, which should be styled appropriately. Writing modes and Text have some good examples: (<a href="http://www.w3.org/TR/css3-writing-modes/#svg-writing-mode" class="urlextern" title="http://www.w3.org/TR/css3-writing-modes/#svg-writing-mode" rel="ugc nofollow">simple table</a>, <a href="http://www.w3.org/TR/css3-writing-modes/#logical-to-physical" class="urlextern" title="http://www.w3.org/TR/css3-writing-modes/#logical-to-physical" rel="ugc nofollow">super-complex table</a>, <a href="http://www.w3.org/TR/css3-text/#white-space" class="urlextern" title="http://www.w3.org/TR/css3-text/#white-space" rel="ugc nofollow">common-complexity table</a>, <a href="http://www.w3.org/TR/css3-text/#white-space" class="urlextern" title="http://www.w3.org/TR/css3-text/#white-space" rel="ugc nofollow">another example</a>)
+</p>
+
+<p>
+We also use tables for indices, like the <a href="http://www.w3.org/TR/css3-text/#appendix-h-full-property-index" class="urlextern" title="http://www.w3.org/TR/css3-text/#appendix-h-full-property-index" rel="ugc nofollow">full property index</a> and the <a href="http://www.w3.org/TR/css3-selectors/#selectors" class="urlextern" title="http://www.w3.org/TR/css3-selectors/#selectors" rel="ugc nofollow">selectors overview</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Stage 3: Tables&quot;,&quot;hid&quot;:&quot;stage-3tables&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2813-3522&quot;} -->
+<h2 class="sectionedit5" id="stage-4notes-issues-examples-and-other-boxen">Stage 4: Notes, Issues, Examples, and other Boxen</h2>
+<div class="level2">
+
+<p>
+The CSSWG uses some colored boxes to delineate special types of information.
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> &lt;div class=“example”&gt;</span></dt>
+<dd> Examples are non-normative and relatively self-contained. They often, but not always, illustrate a normative definition immediately before the example. They might contain only text; text and code; text and a figure; text, some code, and a figure; or several repetitions of these. They need to be clearly delineated so that readers can tell that the text is non-normative. They are also things authors like to scan for.</dd>
+<dt><span class="term"> &lt;div class=“figure”&gt;</span></dt>
+<dd> Like examples, figures are also used to illustrate the normative text (and in some cases are used in informative sections like examples and notes, too!) They usually come with a caption and must have alternative text for non-sighted readers. (<a href="http://dev.w3.org/csswg/css3-background/#the-background-position" class="urlextern" title="http://dev.w3.org/csswg/css3-background/#the-background-position" rel="ugc nofollow">examples inside examples</a>, <a href="http://dev.w3.org/csswg/css3-writing-modes/" class="urlextern" title="http://dev.w3.org/csswg/css3-writing-modes/" rel="ugc nofollow">Writing Modes is full of examples</a>)</dd>
+<dt><span class="term"> &lt;table class=“propdef”&gt;</span></dt>
+<dd> Propdef tables contain the critical information for a property definition. They must be easily scannable. (<a href="http://w3c-test.org/csswg/css3-background/#the-background-clip" class="urlextern" title="http://w3c-test.org/csswg/css3-background/#the-background-clip" rel="ugc nofollow">example</a>, <a href="http://w3c-test.org/csswg/css3-break/#break-properties" class="urlextern" title="http://w3c-test.org/csswg/css3-break/#break-properties" rel="ugc nofollow">consecutive-boxes example</a>)</dd>
+<dt><span class="term"> &lt;span class=“note”&gt;, &lt;p class=“note”&gt;, &lt;div class=“note”&gt;</span></dt>
+<dd> Notes are non-normative sentences (inline) or paragraphs (or multi-paragraphs) that help explain the implications of some normative text. It needs to be clear that they are not normative, but they also should not jump out of the text, as they are not something to scan for but a continuation of the normative discussion. <a href="http://w3c-test.org/csswg/css3-background/#the-background-clip" class="urlextern" title="http://w3c-test.org/csswg/css3-background/#the-background-clip" rel="ugc nofollow">example</a></dd>
+<dt><span class="term"> &lt;pre class=“prod”&gt;</span></dt>
+<dd> These &lt;pre&gt; boxes are typically normative; they unambiguously define the syntax of a feature in code. They often contain a &lt;dfn&gt; defining a grammar production that is reused later. (<a href="http://dev.w3.org/csswg/css3-images/#linear-gradients" class="urlextern" title="http://dev.w3.org/csswg/css3-images/#linear-gradients" rel="ugc nofollow">example</a>, <a href="http://w3c-test.org/csswg/css3-background/#the-background-position" class="urlextern" title="http://w3c-test.org/csswg/css3-background/#the-background-position" rel="ugc nofollow">example</a>)</dd>
+<dt><span class="term"> &lt;span class=“issue”&gt;, &lt;p class=“issue”&gt;, &lt;div class=“issue”&gt;</span></dt>
+<dd> Issues are notes from the editor to reviewers. They document areas that need more feedback, and explain problems that are as-yet unresolved in the specs. They are used in Working Drafts: CRs and beyond are not supposed to have issues.
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Stage 4: Notes, Issues, Examples, and other Boxen&quot;,&quot;hid&quot;:&quot;stage-4notes-issues-examples-and-other-boxen&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;3523-&quot;} --></div>
+</body>
+</html>

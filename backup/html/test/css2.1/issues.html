@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:css2.1:issues</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,css2.1,issues"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/css2.1/issues?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test:css2.1"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/css2.1/issues"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/css2.1/issues"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/css2.1/issues"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test:css2.1';var JSINFO = {"id":"test:css2.1:issues","namespace":"test:css2.1","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#record-of-known-bugs">Record of Known Bugs</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#tests-that-are-wrong-or-have-parse-errors">Tests that are Wrong or have Parse Errors</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#incorrect-rc6-testcases">38 Incorrect RC6 testcases</a></div></li>
+<li class="level3"><div class="li"><a href="#tests-relying-on-non-normative-behavior">Tests relying on non-normative behavior</a></div></li>
+<li class="level3"><div class="li"><a href="#miscellaneous-incorrect-tests">Miscellaneous incorrect tests</a></div></li>
+<li class="level3"><div class="li"><a href="#rc4-testcase-with-incorrect-pass-conditiondependence-on-font-metrics">0 RC4 testcase with incorrect pass condition / dependence on font metrics</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcases-not-actually-testing-what-they-are-supposed-to-test-or-that-are-too-easy-to-pass">92 RC6 testcases not actually testing what they are supposed to test or that are too easy to pass</a></div></li>
+<li class="level3"><div class="li"><a href="#invalid-rc6-testcases-because-they-rely-on-rounding-issues">11 invalid RC6 testcases because they rely on rounding issues</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#tests-that-need-usability-improvements">Tests that need Usability improvements</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#confusinghard-to-judge">Confusing/hard to judge</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcases-with-too-technical-pass-conditions">9 RC6 testcases with too technical pass conditions</a></div></li>
+<li class="level3"><div class="li"><a href="#rc3-font-related-testcases-which-need-pixel-reference-lines-or-need-to-be-reworked-or-redesigned">10 RC3 Font related testcases which need pixel reference lines or need to be reworked or redesigned</a></div></li>
+<li class="level3"><div class="li"><a href="#should-be-ref-tests">Should be ref tests</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcases-creating-unneedlessly-and-unexpectedly-an-horizontal-scrollbar">3 RC6 testcases creating unneedlessly and unexpectedly an horizontal scrollbar</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-without-pass-conditions">0 RC6 testcase without pass conditions</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcases-with-some-linkagelink-issue">8 RC6 testcases with some linkage/link issue</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-that-rely-on-unnecessary-assumptions">0 RC6 testcase that rely on unnecessary assumptions</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#tests-that-have-html-or-css-validation-errors">Tests that have HTML or CSS Validation errors</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#testcases-that-have-html-validation-errors">9 testcases that have HTML Validation errors</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcases-that-have-css-validation-errors">6 RC6 testcases that have CSS Validation errors</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#tests-that-need-metadata-improvements">Tests that need Metadata improvements</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#testcases-with-wrong-incorrect-meta-assert-text">3 testcases with wrong, incorrect meta assert text</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-possibly-missing-http-flag">0 RC6 testcase possibly missing http flag</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-missing-the-paged-flag">1 RC6 testcase missing the paged flag</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcases-missing-the-ahem-flag">7 RC6 testcases missing the ahem flag</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcases-missing-the-invalid-flag">73 RC6 testcases missing the invalid flag</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-missing-the-interact-flag">1 RC6 testcase missing the interact flag</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-missing-the-dom-flag">0 RC6 testcase missing the dom flag</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-with-some-coding-issues">0 RC6 testcase with some coding issues</a></div></li>
+<li class="level3"><div class="li"><a href="#rc4-testcases-using-relying-on-css3-grammar-or-css3-properties">3 RC4 testcases using, relying on CSS3 grammar or CSS3 properties</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-testcase-with-wrong-meta-flag">0 RC6 testcase with wrong meta flag</a></div></li>
+<li class="level3"><div class="li"><a href="#rc6-test-with-missing-title">0 RC6 test with missing title</a></div></li>
+<li class="level3"><div class="li"><a href="#rc4-testcases-which-could-render-a-missing-image-icon-as-acceptable-handling-of-url-missing-imagepng">2 RC4 testcases which could render a missing image icon as acceptable handling of url(missing-image.png)</a></div></li>
+<li class="level3"><div class="li"><a href="#rc5-test-cases-with-font-rounding-issues">RC5 test cases with font rounding issues</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#general-issues">General Issues</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="record-of-known-bugs">Record of Known Bugs</h1>
+<div class="level1">
+
+<p>
+This page records known problems in the <a href="/test/css2.1" class="wikilink1" title="test:css2.1" data-wiki-id="test:css2.1">CSS 2.1 Conformance Test Suite</a>. For problems with the harness, see <a href="/test/css2.1/harness" class="wikilink1" title="test:css2.1:harness" data-wiki-id="test:css2.1:harness">Test Suite Build System</a>.
+</p>
+
+<p>
+Please do not add new issues to this page, to record a bug, use <a href="http://test.csswg.org/shepherd/" class="urlextern" title="http://test.csswg.org/shepherd/" rel="ugc nofollow">the Test Suite Management System</a>. Search for the test case, enter your comment and set the status to “Needs Work”.
+</p>
+
+<p>
+The issues listed on this page will be migrated to the new management system shortly.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Record of Known Bugs&quot;,&quot;hid&quot;:&quot;record-of-known-bugs&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-478&quot;} -->
+<h2 class="sectionedit2" id="tests-that-are-wrong-or-have-parse-errors">Tests that are Wrong or have Parse Errors</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests that are Wrong or have Parse Errors&quot;,&quot;hid&quot;:&quot;tests-that-are-wrong-or-have-parse-errors&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;479-534&quot;} -->
+<h3 class="sectionedit3" id="incorrect-rc6-testcases">38 Incorrect RC6 testcases</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-002.htm" rel="ugc nofollow">[RC6] font-family-rule-002</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0116.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0116.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0116.html</a> It is <strong>not</strong> ok to have one letter “X”; there should be 2 small filled black squares vertically lined up. line-height should be specified in the testcase, preferably set to a value of 1.25 in the testcase.</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-003.htm" rel="ugc nofollow">[RC6] font-family-rule-003</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0117.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0117.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0117.html</a> <code>font-family: Ahem!;</code> is <strong>not</strong> a valid declaration: <strong><a href="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Ffont-family-rule-003.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" class="urlextern" title="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Ffont-family-rule-003.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" rel="ugc nofollow">CSS validation report</a></strong>. Therefore, an “X” must be rendered; an “X” being rendered is not optional or a &#039;may&#039;. Pass conditions should be updated accordingly. Additionally, the testcase misses the invalid flag.</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/height-applies-to-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/height-applies-to-001.htm" rel="ugc nofollow">[RC6] height-applies-to-001</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/tables.html#height-layout" class="urlextern" title="http://www.w3.org/TR/CSS21/tables.html#height-layout" rel="ugc nofollow">&quot;CSS 2.1 does not define the meaning of &#039;height&#039; on row groups.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/height-applies-to-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/height-applies-to-002.htm" rel="ugc nofollow">[RC6] height-applies-to-002</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/tables.html#height-layout" class="urlextern" title="http://www.w3.org/TR/CSS21/tables.html#height-layout" rel="ugc nofollow">&quot;CSS 2.1 does not define the meaning of &#039;height&#039; on row groups.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/height-applies-to-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/height-applies-to-003.htm" rel="ugc nofollow">[RC6] height-applies-to-003</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/tables.html#height-layout" class="urlextern" title="http://www.w3.org/TR/CSS21/tables.html#height-layout" rel="ugc nofollow">&quot;CSS 2.1 does not define the meaning of &#039;height&#039; on row groups.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-001.htm" rel="ugc nofollow">[RC6] max-height-applies-to-001</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-002.htm" rel="ugc nofollow">[RC6] max-height-applies-to-002</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-003.htm" rel="ugc nofollow">[RC6] max-height-applies-to-003</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-004.htm" rel="ugc nofollow">[RC6] max-height-applies-to-004</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-007.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-007.htm" rel="ugc nofollow">[RC6] max-height-applies-to-007</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-013.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-013.htm" rel="ugc nofollow">[RC6] max-height-applies-to-013</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-014.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-applies-to-014.htm" rel="ugc nofollow">[RC6] max-height-applies-to-014</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-001.htm" rel="ugc nofollow">[RC6] min-height-applies-to-001</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-002.htm" rel="ugc nofollow">[RC6] min-height-applies-to-002</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-003.htm" rel="ugc nofollow">[RC6] min-height-applies-to-003</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-004.htm" rel="ugc nofollow">[RC6] min-height-applies-to-004</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-007.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-007.htm" rel="ugc nofollow">[RC6] min-height-applies-to-007</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-013.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-013.htm" rel="ugc nofollow">[RC6] min-height-applies-to-013</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-014.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-applies-to-014.htm" rel="ugc nofollow">[RC6] min-height-applies-to-014</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-heights" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-height&#039; and &#039;max-height&#039; on tables, inline tables, table cells, table rows, and row groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-005.htm" rel="ugc nofollow">[RC6] max-width-applies-to-005</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-006.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-006.htm" rel="ugc nofollow">[RC6] max-width-applies-to-006</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-007.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-007.htm" rel="ugc nofollow">[RC6] max-width-applies-to-007</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-013.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-013.htm" rel="ugc nofollow">[RC6] max-width-applies-to-013</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-014.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-applies-to-014.htm" rel="ugc nofollow">[RC6] max-width-applies-to-014</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-005.htm" rel="ugc nofollow">[RC6] min-width-applies-to-005</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-006.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-006.htm" rel="ugc nofollow">[RC6] min-width-applies-to-006</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-007.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-007.htm" rel="ugc nofollow">[RC6] min-width-applies-to-007</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-013.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-013.htm" rel="ugc nofollow">[RC6] min-width-applies-to-013</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-014.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-applies-to-014.htm" rel="ugc nofollow">[RC6] min-width-applies-to-014</a> <strong>Reasons why</strong>: <a href="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" class="urlextern" title="http://www.w3.org/TR/CSS21/visudet.html#min-max-widths" rel="ugc nofollow">&quot;In CSS 2.1, the effect of &#039;min-width&#039; and &#039;max-width&#039; on tables, inline tables, table cells, table columns, and column groups is undefined.&quot;</a></div>
+</li>
+<li class="level1"><div class="li">  [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/table-footer-group-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/table-footer-group-003.htm" rel="ugc nofollow">[RC6] table-footer-group-003</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0006.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0006.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0006.html</a></div>
+</li>
+<li class="level1"><div class="li">  [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/table-header-group-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/table-header-group-003.htm" rel="ugc nofollow">[RC6] table-header-group-003</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0006.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0006.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0006.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/z-index-abspos-009.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/z-index-abspos-009.htm" rel="ugc nofollow">[RC6] z-index-abspos-009</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Dec/0198.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Dec/0198.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Dec/0198.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/text-decoration-089.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/text-decoration-089.htm" rel="ugc nofollow">[RC6] text-decoration-089</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0014.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0014.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0014.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/line-box-height-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/line-box-height-001.htm" rel="ugc nofollow">[RC6] line-box-height-001</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0029.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0029.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0029.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/text-decoration-applies-to-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/text-decoration-applies-to-005.htm" rel="ugc nofollow">[RC6] text-decoration-applies-to-005</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0011.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0011.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0011.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/border-conflict-element-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/border-conflict-element-001.htm" rel="ugc nofollow">[RC6] border-conflict-element-001</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0007.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0007.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0007.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/border-conflict-element-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/border-conflict-element-002.htm" rel="ugc nofollow">[RC6] border-conflict-element-002</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0007.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0007.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0007.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/background-position-applies-to-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/background-position-applies-to-004.htm" rel="ugc nofollow">[RC6] background-position-applies-to-004</a> This background-position-applies-to-004 testcase is supposed to test background-position applied to a table-row. Now, if the tested table-row has only 1 single cell, then how can such testcase be different from testing background-position being applied to a table-cell? <strong>More reasons</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Sep/0040.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Sep/0040.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Sep/0040.html</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;38 Incorrect RC6 testcases&quot;,&quot;hid&quot;:&quot;incorrect-rc6-testcases&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;535-13652&quot;} -->
+<h3 class="sectionedit4" id="tests-relying-on-non-normative-behavior">Tests relying on non-normative behavior</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <del><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" rel="ugc nofollow">font-matching-rule-008</a></del> - fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> <del>Various [min-|max-|]height-applies-to- tests <strong><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0060.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0060.html" rel="ugc nofollow">listed here</a></strong> : height, max-height, min-height supposed to be undefined for table row groups; max-height and min-height should not apply to table-row elements and table-cell elements</del> - Some fixed in RC4 remaining fixes in RC5</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0382.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0382.html" rel="ugc nofollow">content-counter-010</a></del> - Fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0382.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0382.html" rel="ugc nofollow">content-counters-010</a></del> - Fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-005.htm" rel="ugc nofollow">[RC6] font-005</a> , [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-019.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-019.htm" rel="ugc nofollow">[RC6] font-019</a> and [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-021.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-021.htm" rel="ugc nofollow">[RC6] font-021</a>: all 3 testcases assume that synthetic small-caps “x” must be taller/larger than normal lowercase “x” when the <abbr title="specification">spec</abbr> makes no statement of this sort. Also, using x/X is not best; better is e/E because glyphs have different shapes. <strong><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Mar/0039.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Mar/0039.html" rel="ugc nofollow">More info</a></strong></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://test.csswg.org/suites/css2.1/nightly-unstable/html4/c21-pseud-link-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/nightly-unstable/html4/c21-pseud-link-002.htm" rel="ugc nofollow">[nightly-unstable] c21-pseud-link-002</a> The tested link has <code>&lt;a href=“c21-pseud-link-002.xht”&gt;</code></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/first-letter-selector-015.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/first-letter-selector-015.htm" rel="ugc nofollow">[RC6] first-letter-selector-015</a> Konqueror 4.6.4 fails this test only because a missing image icon is shown and <strong>the text “Missing” is shown</strong> (due to default image placeholder dimensions insufficient, too narrow, for the alt text) but <strong>not “Missing image”</strong>. Just because of that, I think the testcase should be reviewed.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests relying on non-normative behavior&quot;,&quot;hid&quot;:&quot;tests-relying-on-non-normative-behavior&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;13653-15675&quot;} -->
+<h3 class="sectionedit5" id="miscellaneous-incorrect-tests">Miscellaneous incorrect tests</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c414-flt-ln-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c414-flt-ln-000.htm" rel="ugc nofollow">[RC6] c414-flt-ln-000</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c414-flt-ln-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c414-flt-ln-001.htm" rel="ugc nofollow">[RC6] c414-flt-ln-001</a> and [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c414-flt-ln-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c414-flt-ln-003.htm" rel="ugc nofollow">[RC6] c414-flt-ln-003</a> should have their borders removed. <strong>Reason why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0020.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0020.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0020.html</a></div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0119.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0119.html" rel="ugc nofollow">background-intrinsic-004</a></del> - Fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0120.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0120.html" rel="ugc nofollow">background-intrinsic-005</a></del> - Fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c71-fwd-parsing-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c71-fwd-parsing-004.htm" rel="ugc nofollow">[RC6] c71-fwd-parsing-004</a> “This line should be bright green” when it is its background color</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/nightly-unstable/html4/blocks-027.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/nightly-unstable/html4/blocks-027.htm" rel="ugc nofollow">[nightly-unstable] blocks-027</a> The testcase 1- relies on CSS3 box-sizing 2- uses vendor prefix -moz 3- code could be more compact. <strong>More info</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0043.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0043.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0043.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/nightly-unstable/html4/blocks-028.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/nightly-unstable/html4/blocks-028.htm" rel="ugc nofollow">[nightly-unstable] blocks-028</a> The testcase 1- relies on CSS3 box-sizing 2- uses vendor prefix -moz 3- code could be more compact. <strong>More info</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0043.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0043.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0043.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/outline-width-061.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/outline-width-061.htm" rel="ugc nofollow">[RC6] outline-width-061</a> The title says “outline the box with a <strong>5in</strong> solid outline” but a <strong>2in</strong> solid outline is tested. More info: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/outline-width-062.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/outline-width-062.htm" rel="ugc nofollow">[RC6] outline-width-062</a> The title says “outline the box with a <strong>5in</strong> solid outline” but a <strong>2in</strong> solid outline is tested. More info: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/outline-width-083.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/outline-width-083.htm" rel="ugc nofollow">[RC6] outline-width-083</a> The title says “outline the box with a <strong>5ex</strong> solid outline” but a <strong>5px</strong> solid outline is tested. More info: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0048.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/overflow-ancestors-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/overflow-ancestors-001.htm" rel="ugc nofollow">[RC6] overflow-ancestors-001</a> The meta assert says “Overflow clipping does not affect elements which are ancestors to the element being clipped.” but that is not what the test is testing. <strong>Proposed correction</strong>: “Overflow clipping does not affect elements which are <strong>descendants of</strong> the element being clipped.” More info: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0049.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0049.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011May/0049.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/block-formatting-contexts-010.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/block-formatting-contexts-010.htm" rel="ugc nofollow">[RC6] block-formatting-contexts-010</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0024.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0024.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Oct/0024.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/block-formatting-contexts-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/block-formatting-contexts-012.htm" rel="ugc nofollow">[RC6] block-formatting-contexts-012</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/columns-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/columns-001.htm" rel="ugc nofollow">[RC6] columns-001</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0026.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0026.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0026.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/table-visual-layout-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/table-visual-layout-002.htm" rel="ugc nofollow">[RC6] table-visual-layout-002</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0000.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0000.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0000.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/table-anonymous-block-011.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/table-anonymous-block-011.htm" rel="ugc nofollow">[RC6] table-anonymous-block-011</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0029.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0029.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Nov/0029.html</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Miscellaneous incorrect tests&quot;,&quot;hid&quot;:&quot;miscellaneous-incorrect-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;15676-20492&quot;} -->
+<h3 class="sectionedit6" id="rc4-testcase-with-incorrect-pass-conditiondependence-on-font-metrics">0 RC4 testcase with incorrect pass condition / dependence on font metrics</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC4 testcase with incorrect pass condition \/ dependence on font metrics&quot;,&quot;hid&quot;:&quot;rc4-testcase-with-incorrect-pass-conditiondependence-on-font-metrics&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;20493-20579&quot;} -->
+<h3 class="sectionedit7" id="rc6-testcases-not-actually-testing-what-they-are-supposed-to-test-or-that-are-too-easy-to-pass">92 RC6 testcases not actually testing what they are supposed to test or that are too easy to pass</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/containing-block-017.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/containing-block-017.htm" rel="ugc nofollow">[RC6] containing-block-017</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0063.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0063.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0063.html</a> What do do? title and text assert should be adjusted to pinpoint section 10.1, bullet 4, sub-bullet 1 and not sub-bullet 2 (since ancestor is an inline box, not a block).</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-systemfont-rule-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-systemfont-rule-003.htm" rel="ugc nofollow">[RC6] font-systemfont-rule-003</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Mar/0038.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Mar/0038.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Mar/0038.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0007.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0007.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0007.html</a>: <strong>over 60 [RC6] [max|min]-[height|width] testcases can not fail</strong>.</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0007.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0007.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0007.html</a>: about 30 [RC6] [max|min]-[height|width] testcases have an <strong>one-single-pixel-between-pass-and-fail-condition</strong> which is not suitable for a test suite and human testers.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;92 RC6 testcases not actually testing what they are supposed to test or that are too easy to pass&quot;,&quot;hid&quot;:&quot;rc6-testcases-not-actually-testing-what-they-are-supposed-to-test-or-that-are-too-easy-to-pass&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;20580-21939&quot;} -->
+<h3 class="sectionedit8" id="invalid-rc6-testcases-because-they-rely-on-rounding-issues">11 invalid RC6 testcases because they rely on rounding issues</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c526-font-sz-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c526-font-sz-002.htm" rel="ugc nofollow">[RC6] c526-font-sz-002</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0034.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0034.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0034.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c541-word-sp-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c541-word-sp-000.htm" rel="ugc nofollow">[RC6] c541-word-sp-000</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0035.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0035.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0035.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c542-letter-sp-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c542-letter-sp-000.htm" rel="ugc nofollow">[RC6] c542-letter-sp-000</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0036.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0036.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0036.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c43-center-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c43-center-000.htm" rel="ugc nofollow">[RC6] c43-center-000</a> and <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c5525-fltwidth-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c5525-fltwidth-002.htm" rel="ugc nofollow">[RC6] c5525-fltwidth-002</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0037.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0037.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0037.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c547-indent-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c547-indent-000.htm" rel="ugc nofollow">[RC6] c547-indent-000</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0038.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0038.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0038.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c548-ln-ht-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c548-ln-ht-002.htm" rel="ugc nofollow">[RC6] c548-ln-ht-002</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0039.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0039.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0039.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/units-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/units-001.htm" rel="ugc nofollow">[RC6] units-001</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/units-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/units-004.htm" rel="ugc nofollow">[RC6] units-004</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/units-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/units-005.htm" rel="ugc nofollow">[RC6] units-005</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jun/0005.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/word-spacing-043.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/word-spacing-043.htm" rel="ugc nofollow">[RC6] word-spacing-043</a> <strong>More info</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0003.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0003.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0003.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/word-spacing-044.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/word-spacing-044.htm" rel="ugc nofollow">[RC6] word-spacing-044</a> <strong>More info</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0003.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0003.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jul/0003.html</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;11 invalid RC6 testcases because they rely on rounding issues&quot;,&quot;hid&quot;:&quot;invalid-rc6-testcases-because-they-rely-on-rounding-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;21940-25167&quot;} -->
+<h2 class="sectionedit9" id="tests-that-need-usability-improvements">Tests that need Usability improvements</h2>
+<div class="level2">
+
+<p>
+Ugly, not self-documenting:
+</p>
+<pre class="code">background-alpha-001
+background-alpha-002
+background-alpha-003
+background-alpha-004
+background-alpha-005</pre>
+
+<p>
+[MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/content-158.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/content-158.htm" rel="ugc nofollow">[RC6] content-158</a> <strong>What to do?</strong> set display: inline-block to containing block and then a padding of 1em should be added to make viewing easier, faster.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests that need Usability improvements&quot;,&quot;hid&quot;:&quot;tests-that-need-usability-improvements&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;25168-25595&quot;} -->
+<h3 class="sectionedit10" id="confusinghard-to-judge">Confusing/hard to judge</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> background-attachment-004 (also has external references to image files)</div>
+</li>
+<li class="level1"><div class="li"> <del>inlines-004-inlines-006: unclear what “aligned” means.</del> Fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> <del>text-transform-bicameral-009, text-transform-bicameral-010: should attempt to pick a font that has the glyphs</del> - Uses the browser&#039;s default, which should be falling back to whatever it can find.</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" rel="ugc nofollow">[RC6] background-130</a> - still not fixed in RC6: “on top of” should be replaced with “above”; “stripe” seems preferable to “short box”</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" rel="ugc nofollow">outline-003</a></del> - fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Sep/0020.html" rel="ugc nofollow">text-align-applies-to-001</a></del> - fixed for RC4</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0060.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0060.html" rel="ugc nofollow">list-style-position-017</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/floats-110.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/floats-110.htm" rel="ugc nofollow">[RC6] floats-110</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0029.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0029.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0029.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inline-block-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inline-block-002.htm" rel="ugc nofollow">[RC6] inline-block-002</a> since “Try resizing the window so that inline-blocks wrap in one or two columns.” can never be accomplished. It should be saying instead/rather something like “Try resizing the window so that inline-blocks <strong>wrap internally into 2 lines of text</strong>.”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inline-block-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inline-block-004.htm" rel="ugc nofollow">[RC6] inline-block-004</a> since “Try resizing the window so that inline-blocks wrap in one or two columns.” can never be accomplished. It should be saying instead/rather something like “Try resizing the window so that inline-blocks <strong>wrap internally into 2 lines of text</strong>.”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inline-block-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inline-block-005.htm" rel="ugc nofollow">[RC6] inline-block-005</a> since “Try resizing the window so that inline-blocks wrap in one or two columns.” can never be accomplished. It should be saying instead/rather something like “Try resizing the window so that inline-blocks <strong>wrap internally into 2 lines of text</strong>.”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/first-line-pseudo-017.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/first-line-pseudo-017.htm" rel="ugc nofollow">[RC6] first-line-pseudo-017</a> says “This line should be green.” but it is its background color. <strong>Proposed correction</strong>: “This line should have a green background.”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/first-line-pseudo-018.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/first-line-pseudo-018.htm" rel="ugc nofollow">[RC6] first-line-pseudo-018</a> says “This line should be green.” but it is its text. <strong>Proposed correction</strong>: “This text should be green.”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/hover-selector-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/hover-selector-002.htm" rel="ugc nofollow">[RC6] hover-selector-002</a> says “When you hover over this text (…)” : the <strong>this</strong> word normally is self-pointing, self-referencing… but not in this test. Such formulation is confusing.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Confusing\/hard to judge&quot;,&quot;hid&quot;:&quot;confusinghard-to-judge&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;25596-28703&quot;} -->
+<h3 class="sectionedit11" id="rc6-testcases-with-too-technical-pass-conditions">9 RC6 testcases with too technical pass conditions</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/table-percent-width-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/table-percent-width-001.htm" rel="ugc nofollow">[RC6] table-percent-width-001</a> My neighbour would ask “What&#039;s a 100px by 100px green square?”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/background-alpha-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/background-alpha-001.htm" rel="ugc nofollow">[RC6] background-alpha-001</a> My neighbour would ask “What&#039;s a &#039;multi-bit alpha channel&#039;?” Pass conditions are not so clear and text is too technical.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/background-alpha-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/background-alpha-002.htm" rel="ugc nofollow">[RC6] background-alpha-002</a> My neighbour would ask “What&#039;s a &#039;multi-bit alpha channel&#039;?” Pass conditions are not so clear and text is too technical.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/background-alpha-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/background-alpha-003.htm" rel="ugc nofollow">[RC6] background-alpha-003</a> My neighbour would ask “What&#039;s a square div? How tall/big is/should be the &#039;size of two tiles&#039;?” Pass conditions are not clear or easy for normal people and text is too technical.</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/cursor-applies-to-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/cursor-applies-to-005.htm" rel="ugc nofollow">[RC6] cursor-applies-to-005</a> My neighbour would ask “What&#039;s a default cursor? How does it look like?” I propose to add to the expected results: “The default cursor often looks like an arrow.”</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/cursor-applies-to-006.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/cursor-applies-to-006.htm" rel="ugc nofollow">[RC6] cursor-applies-to-006</a> My neighbour would ask “What&#039;s a default cursor? How does it look like?” I propose to add to the expected results: “The default cursor often looks like an arrow.”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/first-line-pseudo-011.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/first-line-pseudo-011.htm" rel="ugc nofollow">[RC6] first-line-pseudo-011</a> The pass conditions text should be only: “The next three boxes should look identical.” The sentence “(If the second and third look different, then margin collapsing through empty elements is broken. Go to these tests for more details.)” should be removed.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inline-replaced-width-014.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inline-replaced-width-014.htm" rel="ugc nofollow">[RC6] inline-replaced-width-014</a> The pass conditions text should be only: “There should be 2 identical filled green rectangles and <strong>no red</strong>.”</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inline-replaced-width-015.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inline-replaced-width-015.htm" rel="ugc nofollow">[RC6] inline-replaced-width-015</a> The pass conditions text should be only: “There should be 2 identical filled bright green rectangles and <strong>no red</strong>.”</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;9 RC6 testcases with too technical pass conditions&quot;,&quot;hid&quot;:&quot;rc6-testcases-with-too-technical-pass-conditions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;28704-31162&quot;} -->
+<h3 class="sectionedit12" id="rc3-font-related-testcases-which-need-pixel-reference-lines-or-need-to-be-reworked-or-redesigned">10 RC3 Font related testcases which need pixel reference lines or need to be reworked or redesigned</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-000.htm" rel="ugc nofollow">c527-font-000</a> : “There should be a small gap between each line.” <strong>Reason</strong>: how small is “a small gap”? How can a normal tester (your mother, your bus driver, your neighbour) realistically establish that this gap here is small while that gap over there is not small? How exactly can this test fail?</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-002.htm" rel="ugc nofollow">c527-font-002</a> : “9px gap between lines” <strong>Reason</strong>: how can a normal tester (your mother, your bus driver, your neighbour) realistically establish that this gap here is 9px while that gap over there is not 9px? The testcase does not provide a ruler, some kind of green overlapping red mechanism, etc. Where is the start line and the end line?</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-003.htm" rel="ugc nofollow">c527-font-003</a> : “small and cursive, with double line spacing” <strong>Reason</strong>: it is not clear how such test can be evaluated as pass or fail, even by a machine.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-004.htm" rel="ugc nofollow">c527-font-004</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-005.htm" rel="ugc nofollow">c527-font-005</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-006.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-006.htm" rel="ugc nofollow">c527-font-006</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-007.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-007.htm" rel="ugc nofollow">c527-font-007</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-008.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-008.htm" rel="ugc nofollow">c527-font-008</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-009.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-009.htm" rel="ugc nofollow">c527-font-009</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-10.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101027/html4/c527-font-10.htm" rel="ugc nofollow">c527-font-10</a> : <strong>Reasons</strong>: All these testcases rely on the tester being able to measure a distance of a few pixels between lines, or the font-size, without a comparing ruler, without a reliable working measurement system or some kind of overlapping color mechanism.</div>
+</li>
+</ol>
+
+<p>
+ More explanations on why these c527-font-* testcases need to be reworked or redesigned to be easier for normal tester-persons to evaluate: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Jan/0043.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Jan/0043.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Jan/0043.html</a> , <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Aug/0000.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Aug/0000.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Aug/0000.html</a> , <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0061.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0061.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0061.html</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;10 RC3 Font related testcases which need pixel reference lines or need to be reworked or redesigned&quot;,&quot;hid&quot;:&quot;rc3-font-related-testcases-which-need-pixel-reference-lines-or-need-to-be-reworked-or-redesigned&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;31163-33882&quot;} -->
+<h3 class="sectionedit13" id="should-be-ref-tests">Should be ref tests</h3>
+<div class="level3">
+<pre class="code">c5526c-display-000</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Should be ref tests&quot;,&quot;hid&quot;:&quot;should-be-ref-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;33883-33934&quot;} -->
+<h3 class="sectionedit14" id="rc6-testcases-creating-unneedlessly-and-unexpectedly-an-horizontal-scrollbar">3 RC6 testcases creating unneedlessly and unexpectedly an horizontal scrollbar</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/vertical-align-121.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/vertical-align-121.htm" rel="ugc nofollow">[RC6] vertical-align-121</a> Removing <code>&lt;p class=“ahemprereq”&gt;</code> whole paragraph is likely going to remove the unneeded and unexpected horizontal scrollbar at the same time.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/white-space-collapsing-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/white-space-collapsing-001.htm" rel="ugc nofollow">[RC6] white-space-collapsing-001</a> Removing <code>&lt;div class=“prereq”&gt;</code> whole paragraph is likely going to remove the unneeded and unexpected horizontal scrollbar at the same time.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/white-space-collapsing-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/white-space-collapsing-002.htm" rel="ugc nofollow">[RC6] white-space-collapsing-002</a> Removing <code>&lt;div class=“prereq”&gt;</code> whole paragraph is likely going to remove the unneeded and unexpected horizontal scrollbar at the same time.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;3 RC6 testcases creating unneedlessly and unexpectedly an horizontal scrollbar&quot;,&quot;hid&quot;:&quot;rc6-testcases-creating-unneedlessly-and-unexpectedly-an-horizontal-scrollbar&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;33935-34833&quot;} -->
+<h3 class="sectionedit15" id="rc6-testcase-without-pass-conditions">0 RC6 testcase without pass conditions</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC6 testcase without pass conditions&quot;,&quot;hid&quot;:&quot;rc6-testcase-without-pass-conditions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;34834-34883&quot;} -->
+<h3 class="sectionedit16" id="rc6-testcases-with-some-linkagelink-issue">8 RC6 testcases with some linkage/link issue</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> The following testcases: [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-101.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-101.htm" rel="ugc nofollow">[RC6] margin-collapse-101</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-107.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-107.htm" rel="ugc nofollow">[RC6] margin-collapse-107</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-108.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-108.htm" rel="ugc nofollow">[RC6] margin-collapse-108</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-109.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-109.htm" rel="ugc nofollow">[RC6] margin-collapse-109</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-110.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-110.htm" rel="ugc nofollow">[RC6] margin-collapse-110</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-111.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-111.htm" rel="ugc nofollow">[RC6] margin-collapse-111</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-112.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-112.htm" rel="ugc nofollow">[RC6] margin-collapse-112</a> , [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-113.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-113.htm" rel="ugc nofollow">[RC6] margin-collapse-113</a> , etc.. all have a sentence pointing to <strong>testcase <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-106.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-106.htm" rel="ugc nofollow">[RC6] margin-collapse-106</a></strong> but the link is broken.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;8 RC6 testcases with some linkage\/link issue&quot;,&quot;hid&quot;:&quot;rc6-testcases-with-some-linkagelink-issue&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:16,&quot;range&quot;:&quot;34884-36068&quot;} -->
+<h3 class="sectionedit17" id="rc6-testcase-that-rely-on-unnecessary-assumptions">0 RC6 testcase that rely on unnecessary assumptions</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC6 testcase that rely on unnecessary assumptions&quot;,&quot;hid&quot;:&quot;rc6-testcase-that-rely-on-unnecessary-assumptions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:17,&quot;range&quot;:&quot;36069-36131&quot;} -->
+<h2 class="sectionedit18" id="tests-that-have-html-or-css-validation-errors">Tests that have HTML or CSS Validation errors</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests that have HTML or CSS Validation errors&quot;,&quot;hid&quot;:&quot;tests-that-have-html-or-css-validation-errors&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:18,&quot;range&quot;:&quot;36132-36190&quot;} -->
+<h3 class="sectionedit19" id="testcases-that-have-html-validation-errors">9 testcases that have HTML Validation errors</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-dynamic-attr-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-dynamic-attr-001.htm" rel="ugc nofollow">before-after-dynamic-attr-001</a> The html element can not have a class: class=“reftest-wait”; body element can not be empty.</div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-dynamic-restyle-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-dynamic-restyle-001.htm" rel="ugc nofollow">before-after-dynamic-restyle-001</a> The html element can not have a class: class=“reftest-wait”; body element can not be empty.</div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/block-in-inline-insert-010.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/block-in-inline-insert-010.htm" rel="ugc nofollow">block-in-inline-insert-010</a></div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/block-in-inline-insert-013.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/block-in-inline-insert-013.htm" rel="ugc nofollow">block-in-inline-insert-013</a></div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-table-parts-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-table-parts-001.htm" rel="ugc nofollow">before-after-table-parts-001</a> It has <abbr title="Cascading Style Sheets">CSS</abbr> validation issues too; explanations: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0011.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0011.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0011.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/fonts-009.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/fonts-009.htm" rel="ugc nofollow">[RC6] fonts-009</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inlines-014.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inlines-014.htm" rel="ugc nofollow">[RC6] inlines-014</a> line8: &lt;met&gt; should be &lt;meta&gt;</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/viewport-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/viewport-004.htm" rel="ugc nofollow">[RC6] viewport-004</a> The frame element must not have a closing, end tag: its content model is empty. <a href="http://validator.w3.org/check?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fviewport-004.htm&amp;charset=%28detect+automatically%29&amp;doctype=Inline&amp;group=0" class="urlextern" title="http://validator.w3.org/check?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fviewport-004.htm&amp;charset=%28detect+automatically%29&amp;doctype=Inline&amp;group=0" rel="ugc nofollow">Validation report of viewport-004.htm</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/tables-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/tables-002.htm" rel="ugc nofollow">[RC6] tables-002</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;9 testcases that have HTML Validation errors&quot;,&quot;hid&quot;:&quot;testcases-that-have-html-validation-errors&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:19,&quot;range&quot;:&quot;36191-37997&quot;} -->
+<h3 class="sectionedit20" id="rc6-testcases-that-have-css-validation-errors">6 RC6 testcases that have CSS Validation errors</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/z-index-020.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/z-index-020.htm" rel="ugc nofollow">[RC6] z-index-020</a> ; <a href="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fz-index-020.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;lang=en" class="urlextern" title="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fz-index-020.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;lang=en" rel="ugc nofollow">CSS Validation report</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-systemfont-rule-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-systemfont-rule-003.htm" rel="ugc nofollow">[RC6] font-systemfont-rule-003</a> ; <a href="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Ffont-systemfont-rule-003.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;lang=en" class="urlextern" title="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Ffont-systemfont-rule-003.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;lang=en" rel="ugc nofollow">CSS Validation report</a> : font shorthand requires font-size and font-family. <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Mar/0038.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Mar/0038.html" rel="ugc nofollow">More info</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c43-rpl-bbx-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c43-rpl-bbx-002.htm" rel="ugc nofollow">[RC6] c43-rpl-bbx-002</a> ; see <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0033.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0033.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0033.html</a> ; <a href="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fc43-rpl-bbx-002.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" class="urlextern" title="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fc43-rpl-bbx-002.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" rel="ugc nofollow">CSS Validation report</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c43-rpl-ibx-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c43-rpl-ibx-000.htm" rel="ugc nofollow">[RC6] c43-rpl-ibx-000</a> ; see <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0033.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0033.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Feb/0033.html</a> ; <a href="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fc43-rpl-ibx-000.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" class="urlextern" title="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fc43-rpl-ibx-000.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" rel="ugc nofollow">CSS Validation report</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://test.csswg.org/suites/css2.1/20110323/html4/allowed-page-breaks-004.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/allowed-page-breaks-004.htm" rel="ugc nofollow">[RC6] allowed-page-breaks-004</a> ; line 22 has <code>font-size: </code></div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/before-after-table-parts-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/before-after-table-parts-001.htm" rel="ugc nofollow">[RC6] before-after-table-parts-001</a> ; <a href="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fbefore-after-table-parts-001.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" class="urlextern" title="http://jigsaw.w3.org/css-validator/validator?uri=http%3A%2F%2Ftest.csswg.org%2Fsuites%2Fcss2.1%2F20110323%2Fhtml4%2Fbefore-after-table-parts-001.htm&amp;profile=css21&amp;usermedium=all&amp;warning=2&amp;vextwarning=&amp;lang=en" rel="ugc nofollow">CSS Validation report</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;6 RC6 testcases that have CSS Validation errors&quot;,&quot;hid&quot;:&quot;rc6-testcases-that-have-css-validation-errors&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:20,&quot;range&quot;:&quot;37998-40354&quot;} -->
+<h2 class="sectionedit21" id="tests-that-need-metadata-improvements">Tests that need Metadata improvements</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Tests that need Metadata improvements&quot;,&quot;hid&quot;:&quot;tests-that-need-metadata-improvements&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:21,&quot;range&quot;:&quot;40355-40405&quot;} -->
+<h3 class="sectionedit22" id="testcases-with-wrong-incorrect-meta-assert-text">3 testcases with wrong, incorrect meta assert text</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inline-formatting-context-016.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inline-formatting-context-016.htm" rel="ugc nofollow">[RC6] inline-formatting-context-016</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0004.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0004.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0004.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/inline-formatting-context-020.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/inline-formatting-context-020.htm" rel="ugc nofollow">[RC6] inline-formatting-context-020</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0005.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0005.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2011Apr/0005.html</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/position-relative-nested-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/position-relative-nested-001.htm" rel="ugc nofollow">position-relative-nested-001</a> <strong>Reasons why</strong>: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0020.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0020.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0020.html</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;3 testcases with wrong, incorrect meta assert text&quot;,&quot;hid&quot;:&quot;testcases-with-wrong-incorrect-meta-assert-text&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:22,&quot;range&quot;:&quot;40406-41386&quot;} -->
+<h3 class="sectionedit23" id="rc6-testcase-possibly-missing-http-flag">0 RC6 testcase possibly missing http flag</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC6 testcase possibly missing http flag&quot;,&quot;hid&quot;:&quot;rc6-testcase-possibly-missing-http-flag&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:23,&quot;range&quot;:&quot;41387-41440&quot;} -->
+<h3 class="sectionedit24" id="rc6-testcase-missing-the-paged-flag">1 RC6 testcase missing the paged flag</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> <a href="http://test.csswg.org/suites/css2.1/20110323/html4/page-break-inside-006.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/page-break-inside-006.htm" rel="ugc nofollow">[RC6] page-break-inside-006</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;1 RC6 testcase missing the paged flag&quot;,&quot;hid&quot;:&quot;rc6-testcase-missing-the-paged-flag&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:24,&quot;range&quot;:&quot;41441-41604&quot;} -->
+<h3 class="sectionedit25" id="rc6-testcases-missing-the-ahem-flag">7 RC6 testcases missing the ahem flag</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/vertical-align-121.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/vertical-align-121.htm" rel="ugc nofollow">[RC6] vertical-align-121</a> The <code>&lt;p class=“ahemprereq”&gt;</code> should also be removed.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/line-breaking-bidi-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/line-breaking-bidi-001.htm" rel="ugc nofollow">[RC6] line-breaking-bidi-001</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/line-breaking-bidi-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/line-breaking-bidi-002.htm" rel="ugc nofollow">[RC6] line-breaking-bidi-002</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/line-breaking-bidi-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/line-breaking-bidi-003.htm" rel="ugc nofollow">[RC6] line-breaking-bidi-003</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-130.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-130.htm" rel="ugc nofollow">[RC6] margin-collapse-130</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-137.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-137.htm" rel="ugc nofollow">[RC6] margin-collapse-137</a></div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-138.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/margin-collapse-138.htm" rel="ugc nofollow">[RC6] margin-collapse-138</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;7 RC6 testcases missing the ahem flag&quot;,&quot;hid&quot;:&quot;rc6-testcases-missing-the-ahem-flag&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:25,&quot;range&quot;:&quot;41605-42544&quot;} -->
+<h3 class="sectionedit26" id="rc6-testcases-missing-the-invalid-flag">73 RC6 testcases missing the invalid flag</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c526-font-sz-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c526-font-sz-003.htm" rel="ugc nofollow">[RC6] c526-font-sz-003</a> font-size: -0.5in; will be parsed and reported as an illegal value.</div>
+</li>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/c548-ln-ht-002.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/c548-ln-ht-002.htm" rel="ugc nofollow">[RC6] c548-ln-ht-002</a> line-height: -1em; will be parsed and reported as an illegal value.</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-size-rule-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-size-rule-001.htm" rel="ugc nofollow">[RC6] font-size-rule-001</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-003.htm" rel="ugc nofollow">[RC6] font-family-rule-003</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-007.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/font-family-rule-007.htm" rel="ugc nofollow">[RC6] font-family-rule-007</a></div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/ident-020.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/ident-020.htm" rel="ugc nofollow">[RC6] ident-020</a></div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/import-000.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/import-000.htm" rel="ugc nofollow">[RC6] import-000</a></div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/import-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/import-001.htm" rel="ugc nofollow">[RC6] import-001</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-001.htm" rel="ugc nofollow">[RC6] max-height-001</a>: because “Negative values for &#039;min-height&#039; and &#039;max-height&#039; are illegal.”</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-012.htm" rel="ugc nofollow">[RC6] max-height-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-023.htm" rel="ugc nofollow">[RC6] max-height-023</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-034.htm" rel="ugc nofollow">[RC6] max-height-034</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-045.htm" rel="ugc nofollow">[RC6] max-height-045</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-056.htm" rel="ugc nofollow">[RC6] max-height-056</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-067.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-067.htm" rel="ugc nofollow">[RC6] max-height-067</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-078.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-height-078.htm" rel="ugc nofollow">[RC6] max-height-078</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-001.htm" rel="ugc nofollow">[RC6] max-width-001</a>: because “Negative values for &#039;min-width&#039; and &#039;max-width&#039; are illegal.”</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-012.htm" rel="ugc nofollow">[RC6] max-width-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-023.htm" rel="ugc nofollow">[RC6] max-width-023</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-034.htm" rel="ugc nofollow">[RC6] max-width-034</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-045.htm" rel="ugc nofollow">[RC6] max-width-045</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-056.htm" rel="ugc nofollow">[RC6] max-width-056</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-067.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-067.htm" rel="ugc nofollow">[RC6] max-width-067</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-078.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/max-width-078.htm" rel="ugc nofollow">[RC6] max-width-078</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-001.htm" rel="ugc nofollow">[RC6] min-height-001</a>: because “Negative values for &#039;min-height&#039; and &#039;max-height&#039; are illegal.”</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-012.htm" rel="ugc nofollow">[RC6] min-height-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-023.htm" rel="ugc nofollow">[RC6] min-height-023</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-034.htm" rel="ugc nofollow">[RC6] min-height-034</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-045.htm" rel="ugc nofollow">[RC6] min-height-045</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-056.htm" rel="ugc nofollow">[RC6] min-height-056</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-067.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-067.htm" rel="ugc nofollow">[RC6] min-height-067</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-078.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-height-078.htm" rel="ugc nofollow">[RC6] min-height-078</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-001.htm" rel="ugc nofollow">[RC6] min-width-001</a>: because “Negative values for &#039;min-width&#039; and &#039;max-width&#039; are illegal.”</div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-012.htm" rel="ugc nofollow">[RC6] min-width-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-023.htm" rel="ugc nofollow">[RC6] min-width-023</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-034.htm" rel="ugc nofollow">[RC6] min-width-034</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-045.htm" rel="ugc nofollow">[RC6] min-width-045</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-056.htm" rel="ugc nofollow">[RC6] min-width-056</a> </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-067.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-067.htm" rel="ugc nofollow">[RC6] min-width-067</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-078.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/min-width-078.htm" rel="ugc nofollow">[RC6] min-width-078</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/outline-style-hidden-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/outline-style-hidden-001.htm" rel="ugc nofollow">[RC6] outline-style-hidden-001</a> since <strong><a href="http://www.w3.org/TR/CSS21/ui.html#dynamic-outlines" class="urlextern" title="http://www.w3.org/TR/CSS21/ui.html#dynamic-outlines" rel="ugc nofollow">&quot;&#039;hidden&#039; is not a legal outline style&quot;</a></strong></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-001.htm" rel="ugc nofollow">[RC6] padding-bottom-001</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-045.htm" rel="ugc nofollow">[RC6] padding-bottom-045</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-056.htm" rel="ugc nofollow">[RC6] padding-bottom-056</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-089.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-bottom-089.htm" rel="ugc nofollow">[RC6] padding-bottom-089</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-001.htm" rel="ugc nofollow">[RC6] padding-left-001</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-012.htm" rel="ugc nofollow">[RC6] padding-left-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-023.htm" rel="ugc nofollow">[RC6] padding-left-023</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-034.htm" rel="ugc nofollow">[RC6] padding-left-034</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-045.htm" rel="ugc nofollow">[RC6] padding-left-045</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-056.htm" rel="ugc nofollow">[RC6] padding-left-056</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-089.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-left-089.htm" rel="ugc nofollow">[RC6] padding-left-089</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-001.htm" rel="ugc nofollow">[RC6] padding-right-001</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-012.htm" rel="ugc nofollow">[RC6] padding-right-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-023.htm" rel="ugc nofollow">[RC6] padding-right-023</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-034.htm" rel="ugc nofollow">[RC6] padding-right-034</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-045.htm" rel="ugc nofollow">[RC6] padding-right-045</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-056.htm" rel="ugc nofollow">[RC6] padding-right-056</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-089.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-right-089.htm" rel="ugc nofollow">[RC6] padding-right-089</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-001.htm" rel="ugc nofollow">[RC6] padding-top-001</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-012.htm" rel="ugc nofollow">[RC6] padding-top-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-023.htm" rel="ugc nofollow">[RC6] padding-top-023</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-034.htm" rel="ugc nofollow">[RC6] padding-top-034</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-045.htm" rel="ugc nofollow">[RC6] padding-top-045</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-056.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-056.htm" rel="ugc nofollow">[RC6] padding-top-056</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-089.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/padding-top-089.htm" rel="ugc nofollow">[RC6] padding-top-089</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/width-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/width-001.htm" rel="ugc nofollow">[RC6] width-001</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/width-012.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/width-012.htm" rel="ugc nofollow">[RC6] width-012</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/width-023.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/width-023.htm" rel="ugc nofollow">[RC6] width-023</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/width-034.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/width-034.htm" rel="ugc nofollow">[RC6] width-034</a>  </div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/width-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/width-045.htm" rel="ugc nofollow">[RC6] width-045</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/width-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/width-045.htm" rel="ugc nofollow">[RC6] width-056</a></div>
+</li>
+<li class="level1"><div class="li"> [MSFT] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/width-045.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/width-045.htm" rel="ugc nofollow">[RC6] width-089</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;73 RC6 testcases missing the invalid flag&quot;,&quot;hid&quot;:&quot;rc6-testcases-missing-the-invalid-flag&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:26,&quot;range&quot;:&quot;42545-50924&quot;} -->
+<h3 class="sectionedit27" id="rc6-testcase-missing-the-interact-flag">1 RC6 testcase missing the interact flag</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> [Hixie] <a href="http://test.csswg.org/suites/css2.1/20110323/html4/floats-110.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110323/html4/floats-110.htm" rel="ugc nofollow">[RC6] floats-110</a> since resizing the viewport is part of the test pass/fail condition</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;1 RC6 testcase missing the interact flag&quot;,&quot;hid&quot;:&quot;rc6-testcase-missing-the-interact-flag&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:27,&quot;range&quot;:&quot;50925-51144&quot;} -->
+<h3 class="sectionedit28" id="rc6-testcase-missing-the-dom-flag">0 RC6 testcase missing the dom flag</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC6 testcase missing the dom flag&quot;,&quot;hid&quot;:&quot;rc6-testcase-missing-the-dom-flag&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:28,&quot;range&quot;:&quot;51145-51192&quot;} -->
+<h3 class="sectionedit29" id="rc6-testcase-with-some-coding-issues">0 RC6 testcase with some coding issues</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC6 testcase with some coding issues&quot;,&quot;hid&quot;:&quot;rc6-testcase-with-some-coding-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:29,&quot;range&quot;:&quot;51193-51243&quot;} -->
+<h3 class="sectionedit30" id="rc4-testcases-using-relying-on-css3-grammar-or-css3-properties">3 RC4 testcases using, relying on CSS3 grammar or CSS3 properties</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> <del><a href="http://test.csswg.org/suites/css2.1/20101210/html4/page-break-after-010.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/page-break-after-010.htm" rel="ugc nofollow">page-break-after-010</a> relies on CSS3 at-keywords for paged media</del> - CSS3 bits not part of tests, so ok</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://test.csswg.org/suites/css2.1/20101210/html4/page-break-before-003.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/page-break-before-003.htm" rel="ugc nofollow">page-break-before-003</a> relies on CSS3 at-keywords for paged media</del> - CSS3 bits not part of tests, so ok</div>
+</li>
+<li class="level1"><div class="li"> <del><a href="http://test.csswg.org/suites/css2.1/20101210/html4/page-break-before-005.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/page-break-before-005.htm" rel="ugc nofollow">page-break-before-005</a> relies on CSS3 at-keywords for paged media</del> - CSS3 bits not part of tests, so ok</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;3 RC4 testcases using, relying on CSS3 grammar or CSS3 properties&quot;,&quot;hid&quot;:&quot;rc4-testcases-using-relying-on-css3-grammar-or-css3-properties&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:30,&quot;range&quot;:&quot;51244-51913&quot;} -->
+<h3 class="sectionedit31" id="rc6-testcase-with-wrong-meta-flag">0 RC6 testcase with wrong meta flag</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC6 testcase with wrong meta flag&quot;,&quot;hid&quot;:&quot;rc6-testcase-with-wrong-meta-flag&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:31,&quot;range&quot;:&quot;51914-51961&quot;} -->
+<h3 class="sectionedit32" id="rc6-test-with-missing-title">0 RC6 test with missing title</h3>
+<div class="level3">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;0 RC6 test with missing title&quot;,&quot;hid&quot;:&quot;rc6-test-with-missing-title&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:32,&quot;range&quot;:&quot;51962-52002&quot;} -->
+<h3 class="sectionedit33" id="rc4-testcases-which-could-render-a-missing-image-icon-as-acceptable-handling-of-url-missing-imagepng">2 RC4 testcases which could render a missing image icon as acceptable handling of url(missing-image.png)</h3>
+<div class="level3">
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> 2.1 <abbr title="specification">spec</abbr> says:
+“User agents may vary in how they handle invalid URIs or URIs that
+designate unavailable or inapplicable resources.”
+</p>
+
+<p>
+coming from <a href="http://www.w3.org/TR/CSS21/syndata.html#value-def-uri" class="urlextern" title="http://www.w3.org/TR/CSS21/syndata.html#value-def-uri" rel="ugc nofollow">CSS 2.1, section 4.3.4 URLs and URIs
+</a>
+</p>
+
+<p>
+and
+</p>
+
+<p>
+“The value is a <abbr title="Uniform Resource Identifier">URI</abbr> that designates an external resource (such as an
+image). If the user agent cannot display the resource it must either
+leave it out as if it were not specified or display some indication that
+the resource cannot be displayed.”
+</p>
+
+<p>
+coming from <a href="http://www.w3.org/TR/CSS21/generate.html#content" class="urlextern" title="http://www.w3.org/TR/CSS21/generate.html#content" rel="ugc nofollow">CSS 2.1, section 12.2 The &#039;content&#039; property</a>
+</p>
+
+<p>
+So, <strong>a missing image icon is an acceptable, reasonable indication that the resource cannot be displayed</strong>.
+</p>
+<ol>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-table-whitespace-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-table-whitespace-001.htm" rel="ugc nofollow">before-after-table-whitespace-001</a> ; More info: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0041.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0041.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Nov/0041.html</a></div>
+</li>
+<li class="level1"><div class="li"> [Moz] <a href="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-images-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20101210/html4/before-after-images-001.htm" rel="ugc nofollow">before-after-images-001</a> ; “before-after-images-001 is invalid, as it assumes a particular</div>
+</li>
+</ol>
+
+<p>
+treatment of broken images in &#039;content&#039;.” coming from <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Dec/0175.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Dec/0175.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Dec/0175.html</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;2 RC4 testcases which could render a missing image icon as acceptable handling of url(missing-image.png)&quot;,&quot;hid&quot;:&quot;rc4-testcases-which-could-render-a-missing-image-icon-as-acceptable-handling-of-url-missing-imagepng&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:33,&quot;range&quot;:&quot;52003-53532&quot;} -->
+<h3 class="sectionedit34" id="rc5-test-cases-with-font-rounding-issues">RC5 test cases with font rounding issues</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> <a href="http://test.csswg.org/suites/css2.1/20110111/html4/orphans-001.htm" class="urlextern" title="http://test.csswg.org/suites/css2.1/20110111/html4/orphans-001.htm" rel="ugc nofollow">orphans-001</a></div>
+</li>
+<li class="level1"><div class="li"> orphans-00*</div>
+</li>
+<li class="level1"><div class="li"> widows-00*</div>
+</li>
+<li class="level1"><div class="li"> Also any “paged” test cases</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;RC5 test cases with font rounding issues&quot;,&quot;hid&quot;:&quot;rc5-test-cases-with-font-rounding-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:34,&quot;range&quot;:&quot;53533-53735&quot;} -->
+<h2 class="sectionedit35" id="general-issues">General Issues</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2007Jul/0011.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2007Jul/0011.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2007Jul/0011.html</a></div>
+</li>
+<li class="level1"><div class="li"> Some tests are assuming the system has access to glyphs for non-Latin fonts. If this isn&#039;t the case, the test could pass without actually testing anything.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General Issues&quot;,&quot;hid&quot;:&quot;general-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:35,&quot;range&quot;:&quot;53736-&quot;} --></div>
+</body>
+</html>

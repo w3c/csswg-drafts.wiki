@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:review-system</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,review-system"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/review-system?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/review-system"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/review-system"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/review-system"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test';var JSINFO = {"id":"test:review-system","namespace":"test","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#design-notes-for-a-test-review-system">Design Notes for a Test Review System</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#expected-workflow">Expected Workflow</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#workflow-for-test-author">Workflow for Test Author</a></div></li>
+<li class="level3"><div class="li"><a href="#workflow-for-reviewer">Workflow for Reviewer</a></div></li>
+<li class="level3"><div class="li"><a href="#workflow-for-approver">Workflow for Approver</a></div></li>
+<li class="level3"><div class="li"><a href="#workflow-for-cvs-monkey">Workflow for CVS Monkey</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#feature-requirements">Feature Requirements</a></div></li>
+<li class="level2"><div class="li"><a href="#backend-design-notes">Backend Design Notes</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#database-tables">Database Tables</a></div></li>
+<li class="level3"><div class="li"><a href="#ui-pages">UI Pages</a></div></li>
+<li class="level3"><div class="li"><a href="#url-scheme">URL Scheme</a></div></li>
+<li class="level3"><div class="li"><a href="#for-later">For Later</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="design-notes-for-a-test-review-system">Design Notes for a Test Review System</h1>
+<div class="level1">
+
+<p>
+See also <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2008Apr/0025.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2008Apr/0025.html" rel="ugc nofollow">outline of a CSS test suite review system</a> and <a href="http://wiki.csswg.org/test/css2.1/review" class="urlextern" title="http://wiki.csswg.org/test/css2.1/review" rel="ugc nofollow">Review Process Documentation</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Design Notes for a Test Review System&quot;,&quot;hid&quot;:&quot;design-notes-for-a-test-review-system&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-263&quot;} -->
+<h2 class="sectionedit2" id="expected-workflow">Expected Workflow</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Expected Workflow&quot;,&quot;hid&quot;:&quot;expected-workflow&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;264-294&quot;} -->
+<h3 class="sectionedit3" id="workflow-for-test-author">Workflow for Test Author</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> Author identifies an assertion to test</div>
+</li>
+<li class="level1"><div class="li"> Author designs and creates tests and, when possible, checks that the test behaves as expected in at least one implementation.</div>
+</li>
+<li class="level1"><div class="li"> Author submits tests</div>
+</li>
+<li class="level1"><div class="li"> Author gets back automated report of what&#039;s wrong</div>
+</li>
+<li class="level1"><div class="li"> Author fixes tests to match format</div>
+</li>
+<li class="level1"><div class="li"> Author resubmits tests, they pass</div>
+</li>
+<li class="level1"><div class="li"> Author waits for review</div>
+</li>
+<li class="level1"><div class="li"> Author receives review comments on 6/9 tests</div>
+</li>
+<li class="level1"><div class="li"> Author fixes tests</div>
+</li>
+<li class="level1"><div class="li"> Author resubmits tests</div>
+</li>
+<li class="level1"><div class="li"> Author receives acknowledgement that tests have been accepted and checked in</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Workflow for Test Author&quot;,&quot;hid&quot;:&quot;workflow-for-test-author&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;295-868&quot;} -->
+<h3 class="sectionedit4" id="workflow-for-reviewer">Workflow for Reviewer</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> If the Reviewer has &#039;Owner&#039; or &#039;Peer&#039; status (see <a href="/test/css2.1/review" class="wikilink2" title="test:css2.1:review" rel="nofollow" data-wiki-id="test:css2.1:review">review</a>), the Reviewer searches the submittal data base for tests in the &#039;Accepted&#039; state; if not, or if no &#039;Accepted&#039; tests were found, Reviewer searches the submittal data base for tests in the &#039;Resubmitted&#039; or &#039;Submitted&#039; state and selects a test to review.  (He or she cannot review his or her own tests.) </div>
+</li>
+<li class="level1"><div class="li"> Reviewer looks for duplicate tests in the set of &#039;Approved&#039;, &#039;Accepted&#039;, and checked-in tests; if found, reject the lesser-quality test as &#039;Duplicate&#039;, or suggest merging the two tests.</div>
+</li>
+<li class="level1 node"><div class="li"> Reviewer checks that the test assertion (whether explicit or implied) is justified by the specification.</div>
+<ul>
+<li class="level3"><div class="li"> If the assertion regards functionality specified outside the css module indicated by the &#039;help&#039; metadata links, reject as &#039;OutOfScope&#039;. </div>
+</li>
+<li class="level3"><div class="li"> If it addresses an ambiguity or open issue within the <abbr title="specification">spec</abbr>, set status to &#039;SpecIssue&#039; and ensure that issue has been posted to www-style@w3.org or public-css-testsuite@w3.org and is being tracked appropriately.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Reviewer checks the test for correctness.  (See the <a href="/test/css2.1/review-checklist" class="wikilink1" title="test:css2.1:review-checklist" data-wiki-id="test:css2.1:review-checklist">CSS Test Review Checklist</a> for details.)  If no problems are found, set the status to &#039;Accepted&#039;.</div>
+</li>
+<li class="level1"><div class="li"> Otherwise, Reviewer enters comments explaining what changes need to be made and sets the status to &#039;NeedsWork&#039;. (If the Reviewer has the Author&#039;s permission to make changes directly, the Reviewer may also change the test as necessary.  In this case, the status is set to &#039;Resubmitted&#039; and someone else, possibly the Author, must review.) </div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Workflow for Reviewer&quot;,&quot;hid&quot;:&quot;workflow-for-reviewer&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;869-2450&quot;} -->
+<h3 class="sectionedit5" id="workflow-for-approver">Workflow for Approver</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> Approver searches the submission database for tests in the &#039;Accepted&#039; state.</div>
+</li>
+<li class="level1"><div class="li"> Approver either accepts Reviewer&#039;s judgement and marks test as &#039;Approved&#039;–or follows workflow as for Reviewer, above, except passing review results in &#039;Approved&#039;.</div>
+</li>
+<li class="level1"><div class="li"> Approver may suggest a new filename for checkin.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Workflow for Approver&quot;,&quot;hid&quot;:&quot;workflow-for-approver&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2451-2786&quot;} -->
+<h3 class="sectionedit6" id="workflow-for-cvs-monkey">Workflow for CVS Monkey</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> If the test is now in the &#039;Approved&#039; state, anyone with write access may now check it into the <abbr title="World Wide Web Consortium">W3C</abbr> <abbr title="Cascading Style Sheets">CSS</abbr> Test database, renaming the file as appropriate, and setting the status to &#039;CheckedIn&#039;.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Workflow for CVS Monkey&quot;,&quot;hid&quot;:&quot;workflow-for-cvs-monkey&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;2787-3017&quot;} -->
+<h2 class="sectionedit7" id="feature-requirements">Feature Requirements</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Check off X tests and give them all the same comment</div>
+</li>
+<li class="level1"><div class="li"> Find test by ID, <abbr title="Uniform Resource Locator">URL</abbr>, title, etc.</div>
+</li>
+<li class="level1"><div class="li"> Handle renaming of test</div>
+</li>
+<li class="level1"><div class="li"> Track changes in same stream as comments (every subversion checkin adds a comment pointing to diff and new version)</div>
+</li>
+<li class="level1"><div class="li"> Track status of test (needs review, needs work, etc)</div>
+</li>
+<li class="level1"><div class="li"> Accept comments</div>
+</li>
+<li class="level1"><div class="li"> Be test suite aware (which test belongs to which test suite); note that a test may belong to multiple test suites</div>
+</li>
+<li class="level1"><div class="li"> Opt-in to hear comments on tests you reviewed (and accepted but second-level review found problems with?)</div>
+</li>
+<li class="level1"><div class="li"> Easy to set up an account</div>
+</li>
+<li class="level1"><div class="li"> Bulk submit preserving folder structure</div>
+</li>
+<li class="level1"><div class="li"> Should work on all browsers</div>
+</li>
+<li class="level1"><div class="li"> Unified login with wiki and Subversion</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Feature Requirements&quot;,&quot;hid&quot;:&quot;feature-requirements&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;3018-3749&quot;} -->
+<h2 class="sectionedit8" id="backend-design-notes">Backend Design Notes</h2>
+<div class="level2">
+
+<p>
+A major design principle is to integrate with Subversion so that changes in SVN get automatically reported to the review system. Another is to take advantage of the tests&#039; metadata so that as much information as possible will be automatically pulled from the test source.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Backend Design Notes&quot;,&quot;hid&quot;:&quot;backend-design-notes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;3750-4056&quot;} -->
+<h3 class="sectionedit9" id="database-tables">Database Tables</h3>
+<div class="level3">
+<pre class="code">test suite
+  suite short name
+  suite full name
+  url prefix
+
+tests
+  id	#
+  testID	(filename without extension) - should be unique (error if not)
+  path in svn 
+  metadata	(from test file)
+    author(s)        name + url
+    help link(s)     url to spec
+    title            string (unique)
+    assertion        string (unique)
+    flags            tokens
+  status           - add &quot;invalid (wrong)&quot;
+  checked-in       binary flag
+  current revision?
+  owner	(username) initial value is from initial checkin
+
+comments
+  id	(of test)
+  date
+  comment
+  commenter	(username)
+  validation script result	(enum)
+  revision at time of comment
+  status change
+  commenter name (if anon user)
+
+svn status		(tracking what happened in svn)
+  id	
+  committer	svn username
+  rev
+  date
+  comment
+  commit type	(update, copy, delete)
+
+  - need to track svn renames
+
+
+user	(drupal)
+  username
+  email
+  realname
+  role	(svn access)</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Database Tables&quot;,&quot;hid&quot;:&quot;database-tables&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;4057-5096&quot;} -->
+<h3 class="sectionedit10" id="ui-pages">UI Pages</h3>
+<div class="level3">
+
+<p>
+Eira&#039;s mockups: <a href="http://epistel.no/test/css-review/" class="urlextern" title="http://epistel.no/test/css-review/" rel="ugc nofollow">http://epistel.no/test/css-review/</a>
+</p>
+
+</div>
+
+<h4 id="full-report-for-one-test">full report for one test</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> meta data presented at top</div>
+</li>
+<li class="level1"><div class="li"> merged list of comments / changes (link to diff) sorted by date</div>
+</li>
+<li class="level1"><div class="li"> logged in user may change status and comment</div>
+</li>
+<li class="level1"><div class="li"> anonymous user may make a comment, filling out either a name field or filling out username+pass to log in (like on LiveJournal)</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="generic-query-interface">generic query interface</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> list by status</div>
+</li>
+<li class="level1"><div class="li"> search on assertion, title, testid, author, help link, who commented</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="query-resultsreview-ui">query results/review UI</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> batch review, list tests, link to test, checkbox, review</div>
+</li>
+<li class="level1"><div class="li"> list title, assertion, link to test, link to full report</div>
+</li>
+<li class="level1"><div class="li"> only peers can approve</div>
+</li>
+<li class="level1"><div class="li"> flag tests with revisions since last comment</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="interface-to-renamemove-test-files">interface to rename/move test files</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> Should allow substring matching to rename/move multiple files</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UI Pages&quot;,&quot;hid&quot;:&quot;ui-pages&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;5097-5953&quot;} -->
+<h3 class="sectionedit11" id="url-scheme">URL Scheme</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> review/test/id</div>
+</li>
+<li class="level1"><div class="li"> review/contributor/{username}/{named-query}</div>
+</li>
+<li class="level1"><div class="li"> review/query[/{named-query}]</div>
+</li>
+<li class="level1"><div class="li"> review/author/{name-substring}/{named-query}</div>
+</li>
+<li class="level1"><div class="li"> (query based on test suite)</div>
+</li>
+<li class="level1"><div class="li"> review/suite/{shortname}/{named-query}</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;URL Scheme&quot;,&quot;hid&quot;:&quot;url-scheme&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;5954-6200&quot;} -->
+<h3 class="sectionedit12" id="for-later">For Later</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> generate email on comment or commit, submitter, reviewer (all commenters since last status change)</div>
+</li>
+<li class="level1"><div class="li"> profile page to edit user data &amp; email prefs</div>
+</li>
+<li class="level1 node"><div class="li"> handling of tests in checked-in state: In this system,</div>
+<ul>
+<li class="level3"><div class="li"> Approved state requires checked-in.</div>
+</li>
+<li class="level3"><div class="li"> Switching status to Approved automatically moves test to approved dir and marks as checked in</div>
+</li>
+<li class="level3"><div class="li"> And so if you search Approved status, it searches approved directory</div>
+</li>
+<li class="level3"><div class="li"> You can mark an Approved test as NeedsWork or Wrong: this svn copies it into the submitted directory and tracks it there. It keeps its checked-in status so we know this is high priority as it&#039;s live. Once re-approved, it gets svn copied back into the approved directory, overwriting the old.</div>
+</li>
+<li class="level3"><div class="li"> Tests never lose their checked-in status unless they&#039;re deleted from the test suite</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;For Later&quot;,&quot;hid&quot;:&quot;for-later&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;6201-&quot;} --></div>
+</body>
+</html>

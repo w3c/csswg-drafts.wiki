@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:limited-ranges</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,limited-ranges"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/limited-ranges?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/limited-ranges"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/limited-ranges"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/limited-ranges"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:limited-ranges","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="always-use-closed-ranges">Always Use Closed Ranges</h1>
+<div class="level1">
+
+<p>
+When designing a property with a limited range, <strong>always</strong> use a closed range; that is, a range with definite endpoints (or infinity).  For example, “0 or greater” is a good closed range, but “greater than 0” is an open range, and unacceptable.
+</p>
+
+<p>
+This is because open ranges make it impossible to predict whether a given value close to the boundary will end up inside or outside the range, as it depends on UA-specific precision and rounding behavior.  Without this, authors are unable to predict how their stylesheets will be interpreted.
+</p>
+
+<p>
+Some values are most naturally expressed as an open range - for example, when expressing a length which will be repeated to fill another length, the first length obviously must be greater than zero to avoid a division error.  When this occurs, the natural range should be extended into a closed range, using one of the following techniques:
+</p>
+<ol>
+<li class="level1"><div class="li"> Define that there is a minimum value (possibly UA-specific), and values below that length (but still inside the closed boundary) are clamped to that value.  For example, this is how column-width works.</div>
+</li>
+<li class="level1"><div class="li"> If the behavior is convergent as the value approaches the boundary, define the behavior at the boundary to be the limit behavior.  For example, the repeating-*-gradient() functions define that gradients with a repeat length less than a UA-specific minimum are rendered as a solid “average” color, as if the stops were repeated so finely that they blended together to human vision.</div>
+</li>
+<li class="level1"><div class="li"> As a final option which should be avoided if possible, define a different behavior entirely for the boundary.  For example, background-size defines that if an image has zero size in a repeated dimension, it shouldn&#039;t render at all.  This should be avoided as it still exposes UA-specific rounding behavior, but to a lesser degree than making it simply invalid.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Always Use Closed Ranges&quot;,&quot;hid&quot;:&quot;always-use-closed-ranges&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-1879&quot;} -->
+<h1 class="sectionedit2" id="make-it-invalid-outside-the-range">Make it Invalid Outside the Range</h1>
+<div class="level1">
+
+<p>
+The Values &amp; Units <abbr title="specification">spec</abbr> already defines that, when a property restricts a value to a particular range, setting a value outside of that range is a syntax error and must cause the property to be ignored. (<a href="http://www.w3.org/TR/css3-values/#numeric-types" class="urlextern" title="http://www.w3.org/TR/css3-values/#numeric-types" rel="ugc nofollow">Here</a>, and in the other type categories.)
+</p>
+
+<p>
+When specifying other types of constructs which have a limited range for some value, follow the same principle: exceeding the range makes the construct invalid.  
+</p>
+
+<p>
+For example, the “@keyframes” rule specifies that keyframe blocks must only specify keyframe locations between 0% and 100% (inclusive).  If a keyframe is below 0% or above 100%, it&#039;s thrown away.
+</p>
+
+<p>
+However, if it can&#039;t be determined whether the author is exceeding a range at parse-time, but only at some later time, it should *not* make the construct invalid.  Instead, try to honor the author&#039;s intent as much as possible.
+</p>
+
+<p>
+For example, implementations place impl-defined limits on the maximum ranges of various properties.  These maximums vary across properties, across browsers, and across time.  Authors can&#039;t predict what the maximum value should be, so when they do exceed the range, the value should instead be clamped to the maximum.
+</p>
+
+<p>
+Some cases skirt the line - for example, the &#039;cursor&#039; property allows authors to specify a “hotspot”, the actual location in the image where a “click” should originate from.  This hotspot should be restricted to the bounds of the image.  We can tell that a negative position is invalid at parse time, but the validity of a positive position can&#039;t be known until we download and parse the image.  Theoretically, the author knows the bounds of their image, and so this should fall into the first category and become invalid, but we can&#039;t use the same type of invalidity (falling back to a previous declaration), because this happens long after the cascade has finished.  Our choices are to either ignore the author&#039;s declaration (resetting the hotspot to its default position) or clamp it to the image&#039;s bounds.  The latter respects the author&#039;s intent better, and is easy to do, so it should be chosen. 
+</p>
+
+<p>
+In other cases, it&#039;s hard (or impossible!) or expensive to respect the author&#039;s intent, and so ignoring is better.  For example, when a reference cycle in Custom Properties is detected, we have no way of knowing what the author intended.  We could make an arbitrary decision, but it&#039;s cleaner and easier to just ignore the entire cycle.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Make it Invalid Outside the Range&quot;,&quot;hid&quot;:&quot;make-it-invalid-outside-the-range&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1880-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-ui</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-ui"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-ui?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-ui"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-ui"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-ui"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css3-ui","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css3-ui">css3-ui</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#work-mode">Work Mode</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#steps-to-pr">Steps to PR</a></div></li>
+<li class="level3"><div class="li"><a href="#general-steps">General Steps</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#current-issues">Current Issues</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-new101">Issue new: 101</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#rejected-issues">Rejected Issues</a></div></li>
+<li class="level2"><div class="li"><a href="#issues-pending-edits">Issues Pending edits</a></div></li>
+<li class="level2"><div class="li"><a href="#issues-pending-dependent-edits">Issues Pending dependent edits</a></div></li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#faq">FAQ</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#text-overflow-for-non-latin-scripts">text-overflow for non-latin scripts</a></div></li>
+<li class="level2"><div class="li"><a href="#text-overflow-atomic-inlines-that-would-overlap-the-ellipsis">text-overflow atomic inlines that would overlap the ellipsis</a></div></li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#css3-ui-additional-spec-improvements">css3-ui additional spec improvements</a></div></li>
+<li class="level1"><div class="li"><a href="#resolved-issues">Resolved Issues</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-1">Issue 1</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-2">Issue 2</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-3">Issue 3</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-13">Issue 13</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-18">Issue 18</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-19">Issue 19</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-20">Issue 20</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-21">Issue 21</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-22">Issue 22</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-23">Issue 23</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-24">Issue 24</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-25">Issue 25</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-26">Issue 26</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-28">Issue 28</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-29">Issue 29</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-30">Issue 30</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-31">Issue 31</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-32">Issue 32</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-33">Issue 33</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-34">Issue 34</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-35">Issue 35</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-37">Issue 37</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-38">Issue 38</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-39">Issue 39</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-40">Issue 40</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-41">Issue 41</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-42">Issue 42</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-43">Issue 43</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-44">Issue 44</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-46">Issue 46</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-47">Issue 47</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-48">Issue 48</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-49">Issue 49</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-50">Issue 50</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-51">Issue 51</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-52">Issue 52</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-53">Issue 53</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-54">Issue 54</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-56">Issue 56</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-57">Issue 57</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-58">Issue 58</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-59">Issue 59</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-60">Issue 60</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-61">Issue 61</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-62">Issue 62</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-63">Issue 63</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-64">Issue 64</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-65">Issue 65</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-66">Issue 66</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-67">Issue 67</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-68">Issue 68</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-69">Issue 69</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-70">Issue 70</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-71">Issue 71</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-72">Issue 72</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-73">Issue 73</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-74">Issue 74</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-75">Issue 75</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-76">Issue 76</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-77">Issue 77</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-78">Issue 78</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-79">Issue 79</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-81">Issue 81</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-82">Issue 82</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-83">Issue 83</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-84">Issue 84</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-85">Issue 85</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-86">Issue 86</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-87">Issue 87</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-88">Issue 88</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-89">Issue 89</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-90">Issue 90</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-91">Issue 91</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-92">Issue 92</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-93">Issue 93</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-94">Issue 94</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-95">Issue 95</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-96">Issue 96</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-97">Issue 97</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-98">Issue 98</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-99">Issue 99</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-100">Issue 100</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css3-ui">css3-ui</h1>
+<div class="level1">
+
+<p>
+Latest edits/resolutions, see the editors draft:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css3-ui/" class="urlextern" title="http://dev.w3.org/csswg/css3-ui/" rel="ugc nofollow">http://dev.w3.org/csswg/css3-ui/</a></div>
+</li>
+</ul>
+
+<p>
+Closed issues, see:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="https://www.w3.org/wiki/CSS3-UI" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI</a></div>
+</li>
+</ul>
+
+<p>
+Postponed issues:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://wiki.csswg.org/spec/css4-ui" class="urlextern" title="http://wiki.csswg.org/spec/css4-ui" rel="ugc nofollow">http://wiki.csswg.org/spec/css4-ui</a> (for new and postponed <abbr title="Cascading Style Sheets">CSS</abbr> UI features)</div>
+</li>
+</ul>
+
+<p>
+See also:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/wiki/CSSWG#css3-ui" class="urlextern" title="http://www.w3.org/wiki/CSSWG#css3-ui" rel="ugc nofollow">http://www.w3.org/wiki/CSSWG#css3-ui</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/css3-ui/" class="urlextern" title="http://www.w3.org/TR/css3-ui/" rel="ugc nofollow">http://www.w3.org/TR/css3-ui/</a> - latest public TR version</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;css3-ui&quot;,&quot;hid&quot;:&quot;css3-ui&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-377&quot;} -->
+<h2 class="sectionedit2" id="work-mode">Work Mode</h2>
+<div class="level2">
+
+<p>
+This issues page is key to the work mode of CSS3-UI. 
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Work Mode&quot;,&quot;hid&quot;:&quot;work-mode&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;378-454&quot;} -->
+<h3 class="sectionedit3" id="steps-to-pr">Steps to PR</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> √ Publish draft as <a href="http://lists.w3.org/Archives/Public/www-style/2015Jan/0406.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2015Jan/0406.html" rel="ugc nofollow">resolved in 2005-01-21 telcon</a></div>
+</li>
+<li class="level1"><div class="li"> Continue resolving/editing per General Steps</div>
+</li>
+<li class="level1"><div class="li"> √ Resolve all issues 2014 or before and make edits</div>
+</li>
+<li class="level1"><div class="li"> Put out call for test cases - noting substantial feature stability</div>
+</li>
+<li class="level1"><div class="li"> Publish draft with all 2014 or before issues resolved</div>
+</li>
+<li class="level1"><div class="li"> Resolve/reject new 2015 issues as appropriate for an LCCR</div>
+</li>
+<li class="level1"><div class="li"> Publish LCCR</div>
+</li>
+<li class="level1"><div class="li"> Get feature coverage in test cases (or consider dropping at-risk features)</div>
+</li>
+<li class="level1"><div class="li"> Collect/process issues raised from test / implementation interactions</div>
+</li>
+<li class="level1"><div class="li"> Publish a PR with subset of features that interoperate, dropping at-risk features as necessary</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Steps to PR&quot;,&quot;hid&quot;:&quot;steps-to-pr&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;455-1166&quot;} -->
+<h3 class="sectionedit4" id="general-steps">General Steps</h3>
+<div class="level3">
+
+<p>
+General steps in rough order:
+</p>
+<ul>
+<li class="level1 node"><div class="li"> Move closed issues (resolved issues which have edits completed in the draft) to</div>
+<ul>
+<li class="level2"><div class="li"> <a href="https://www.w3.org/wiki/CSS3-UI" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI</a></div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> Make <abbr title="specification">spec</abbr> edits for resolved issues, then move them to <a href="https://www.w3.org/wiki/CSS3-UI" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI</a></div>
+<ul>
+<li class="level2"><div class="li"> edit /dvcs.w3.org/csswg/css-ui/Overview.bs</div>
+</li>
+<li class="level2"><div class="li"> use <a href="https://api.csswg.org/bikeshed/" class="urlextern" title="https://api.csswg.org/bikeshed/" rel="ugc nofollow">https://api.csswg.org/bikeshed/</a> per <a href="https://wiki.csswg.org/tools/bikeshed#using-the-web-form" class="urlextern" title="https://wiki.csswg.org/tools/bikeshed#using-the-web-form" rel="ugc nofollow">instructions</a> to generate <abbr title="specification">spec</abbr> view <abbr title="HyperText Markup Language">HTML</abbr></div>
+</li>
+<li class="level2"><div class="li"> “Save Page as…” “Web page, <abbr title="HyperText Markup Language">HTML</abbr> only” Overview.html</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> For Tantek: process/do all of <a href="https://wiki.mozilla.org/Tantek-Mozilla-Projects#CSS3_UI" class="urlextern" title="https://wiki.mozilla.org/Tantek-Mozilla-Projects#CSS3_UI" rel="ugc nofollow">https://wiki.mozilla.org/Tantek-Mozilla-Projects#CSS3_UI</a> tasks (including moving them here as issues if possible)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General Steps&quot;,&quot;hid&quot;:&quot;general-steps&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1167-1847&quot;} -->
+<h2 class="sectionedit5" id="current-issues">Current Issues</h2>
+<div class="level2">
+
+<p>
+The following are open issues in/with the <a href="http://www.w3.org/TR/2012/WD-css3-ui-20120117/" class="urlextern" title="http://www.w3.org/TR/2012/WD-css3-ui-20120117/" rel="ugc nofollow">17 Jan 2012 CSS3-UI Working Draft</a>, and/or the latest <a href="http://dev.w3.org/csswg/css3-ui/" class="urlextern" title="http://dev.w3.org/csswg/css3-ui/" rel="ugc nofollow">CSS3-UI Editor&#039;s Draft</a>.
+</p>
+
+<p>
+There are currently no known issues with this specification.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Current Issues&quot;,&quot;hid&quot;:&quot;current-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1848-2145&quot;} -->
+<h3 class="sectionedit6" id="issue-new101">Issue new: 101</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd></dd>
+<dt><span class="term"> Raised by</span></dt>
+<dd>Tantek Çelik</dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd></dd>
+<dt><span class="term"> Proposed Resolution :</span></dt>
+<dt><span class="term"> Status :</span></dt>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue new: 101&quot;,&quot;hid&quot;:&quot;issue-new101&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;2146-2266&quot;} -->
+<h2 class="sectionedit7" id="rejected-issues">Rejected Issues</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> See <a href="https://www.w3.org/wiki/CSS3-UI#Rejected_Issues" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Rejected_Issues" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Rejected_Issues</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Rejected Issues&quot;,&quot;hid&quot;:&quot;rejected-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;2267-2351&quot;} -->
+<h2 class="sectionedit8" id="issues-pending-edits">Issues Pending edits</h2>
+<div class="level2">
+
+<p>
+The following issues need an edit to be applied to the <abbr title="specification">spec</abbr>. Most of them have a WG resolution, and those that don&#039;t are editorial/non-controversial and don&#039;t need a resolution.
+</p>
+<ul>
+<li class="level1"><div class="li"> none currently</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issues Pending edits&quot;,&quot;hid&quot;:&quot;issues-pending-edits&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;2352-2582&quot;} -->
+<h2 class="sectionedit9" id="issues-pending-dependent-edits">Issues Pending dependent edits</h2>
+<div class="level2">
+
+<p>
+Issues that are resolved, and require no specific edits, but are depending on edits for another issue to be completed.
+</p>
+<ul>
+<li class="level1"><div class="li"> none currently</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issues Pending dependent edits&quot;,&quot;hid&quot;:&quot;issues-pending-dependent-edits&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;2583-2764&quot;} -->
+<h1 class="sectionedit10" id="faq">FAQ</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> Consider moving to <a href="https://www.w3.org/wiki/CSS3-UI/FAQ" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI/FAQ" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI/FAQ</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;FAQ&quot;,&quot;hid&quot;:&quot;faq&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;2765-2842&quot;} -->
+<h2 class="sectionedit11" id="text-overflow-for-non-latin-scripts">text-overflow for non-latin scripts</h2>
+<div class="level2">
+
+<p>
+Q: Many non latin scripts use something else than 3 dots for the same effect as an ellipsis. How does this work?
+</p>
+
+<p>
+A: The current editor&#039;s draft allows implementations to use something other than 3 dots:
+</p>
+
+<p>
+“Implementations may substitute a more language/script-appropriate ellipsis character.”
+</p>
+
+<p>
+from <a href="http://dev.w3.org/csswg/css3-ui/#text-overflow" class="urlextern" title="http://dev.w3.org/csswg/css3-ui/#text-overflow" rel="ugc nofollow">http://dev.w3.org/csswg/css3-ui/#text-overflow</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;text-overflow for non-latin scripts&quot;,&quot;hid&quot;:&quot;text-overflow-for-non-latin-scripts&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;2843-3236&quot;} -->
+<h2 class="sectionedit12" id="text-overflow-atomic-inlines-that-would-overlap-the-ellipsis">text-overflow atomic inlines that would overlap the ellipsis</h2>
+<div class="level2">
+
+<p>
+Q: What should an implementation do when an atomic inline element would overlap the ellipsis marker?
+</p>
+
+<p>
+A: Remove it (the atomic inline element(s)) to make room for the ellipsis marker per the CSS3-UI <abbr title="specification">spec</abbr> (and Opera and IE9 appear to do this already).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;text-overflow atomic inlines that would overlap the ellipsis&quot;,&quot;hid&quot;:&quot;text-overflow-atomic-inlines-that-would-overlap-the-ellipsis&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;3237-3561&quot;} -->
+<h1 class="sectionedit13" id="css3-ui-additional-spec-improvements">css3-ui additional spec improvements</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> Consider adding clarifying examples in <abbr title="specification">spec</abbr>, adding tests. (per Issue 22)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;css3-ui additional spec improvements&quot;,&quot;hid&quot;:&quot;css3-ui-additional-spec-improvements&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;3562-3691&quot;} -->
+<h1 class="sectionedit14" id="resolved-issues">Resolved Issues</h1>
+<div class="level1">
+
+<p>
+Leaving resolved subheadings here with forward links to <abbr title="World Wide Web Consortium">W3C</abbr> wiki to preserve external links to fragments.
+</p>
+
+<p>
+Includes closed and rejected issues as well which have been moved
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Resolved Issues&quot;,&quot;hid&quot;:&quot;resolved-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;3692-3895&quot;} -->
+<h3 class="sectionedit15" id="issue-1">Issue 1</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_1" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_1" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_1</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 1&quot;,&quot;hid&quot;:&quot;issue-1&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;3896-3957&quot;} -->
+<h3 class="sectionedit16" id="issue-2">Issue 2</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_2" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_2" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_2</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 2&quot;,&quot;hid&quot;:&quot;issue-2&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:16,&quot;range&quot;:&quot;3958-4019&quot;} -->
+<h3 class="sectionedit17" id="issue-3">Issue 3</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_3" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_3" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_3</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 3&quot;,&quot;hid&quot;:&quot;issue-3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:17,&quot;range&quot;:&quot;4020-4082&quot;} -->
+<h3 class="sectionedit18" id="issue-13">Issue 13</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_13" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_13" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_13</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 13&quot;,&quot;hid&quot;:&quot;issue-13&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:18,&quot;range&quot;:&quot;4083-4146&quot;} -->
+<h3 class="sectionedit19" id="issue-18">Issue 18</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_18" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_18" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_18</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 18&quot;,&quot;hid&quot;:&quot;issue-18&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:19,&quot;range&quot;:&quot;4147-4210&quot;} -->
+<h3 class="sectionedit20" id="issue-19">Issue 19</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_19" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_19" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_19</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 19&quot;,&quot;hid&quot;:&quot;issue-19&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:20,&quot;range&quot;:&quot;4211-4275&quot;} -->
+<h3 class="sectionedit21" id="issue-20">Issue 20</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_20" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_20" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_20</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 20&quot;,&quot;hid&quot;:&quot;issue-20&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:21,&quot;range&quot;:&quot;4276-4339&quot;} -->
+<h3 class="sectionedit22" id="issue-21">Issue 21</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_21" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_21" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_21</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 21&quot;,&quot;hid&quot;:&quot;issue-21&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:22,&quot;range&quot;:&quot;4340-4403&quot;} -->
+<h3 class="sectionedit23" id="issue-22">Issue 22</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_22" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_22" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_22</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 22&quot;,&quot;hid&quot;:&quot;issue-22&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:23,&quot;range&quot;:&quot;4404-4467&quot;} -->
+<h3 class="sectionedit24" id="issue-23">Issue 23</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_23" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_23" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_23</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 23&quot;,&quot;hid&quot;:&quot;issue-23&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:24,&quot;range&quot;:&quot;4468-4531&quot;} -->
+<h3 class="sectionedit25" id="issue-24">Issue 24</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_24" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_24" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_24</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 24&quot;,&quot;hid&quot;:&quot;issue-24&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:25,&quot;range&quot;:&quot;4532-4595&quot;} -->
+<h3 class="sectionedit26" id="issue-25">Issue 25</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_25" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_25" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_25</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 25&quot;,&quot;hid&quot;:&quot;issue-25&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:26,&quot;range&quot;:&quot;4596-4659&quot;} -->
+<h3 class="sectionedit27" id="issue-26">Issue 26</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_26" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_26" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_26</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 26&quot;,&quot;hid&quot;:&quot;issue-26&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:27,&quot;range&quot;:&quot;4660-4723&quot;} -->
+<h3 class="sectionedit28" id="issue-28">Issue 28</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_28" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_28" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_28</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 28&quot;,&quot;hid&quot;:&quot;issue-28&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:28,&quot;range&quot;:&quot;4724-4787&quot;} -->
+<h3 class="sectionedit29" id="issue-29">Issue 29</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_29" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_29" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_29</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 29&quot;,&quot;hid&quot;:&quot;issue-29&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:29,&quot;range&quot;:&quot;4788-4852&quot;} -->
+<h3 class="sectionedit30" id="issue-30">Issue 30</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_30" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_30" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_30</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 30&quot;,&quot;hid&quot;:&quot;issue-30&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:30,&quot;range&quot;:&quot;4853-4916&quot;} -->
+<h3 class="sectionedit31" id="issue-31">Issue 31</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_31" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_31" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_31</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 31&quot;,&quot;hid&quot;:&quot;issue-31&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:31,&quot;range&quot;:&quot;4917-4980&quot;} -->
+<h3 class="sectionedit32" id="issue-32">Issue 32</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_32" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_32" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_32</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 32&quot;,&quot;hid&quot;:&quot;issue-32&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:32,&quot;range&quot;:&quot;4981-5044&quot;} -->
+<h3 class="sectionedit33" id="issue-33">Issue 33</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_33" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_33" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_33</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 33&quot;,&quot;hid&quot;:&quot;issue-33&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:33,&quot;range&quot;:&quot;5045-5108&quot;} -->
+<h3 class="sectionedit34" id="issue-34">Issue 34</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_34" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_34" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_34</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 34&quot;,&quot;hid&quot;:&quot;issue-34&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:34,&quot;range&quot;:&quot;5109-5172&quot;} -->
+<h3 class="sectionedit35" id="issue-35">Issue 35</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_35" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_35" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_35</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 35&quot;,&quot;hid&quot;:&quot;issue-35&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:35,&quot;range&quot;:&quot;5173-5236&quot;} -->
+<h3 class="sectionedit36" id="issue-37">Issue 37</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_37" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_37" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_37</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 37&quot;,&quot;hid&quot;:&quot;issue-37&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:36,&quot;range&quot;:&quot;5237-5299&quot;} -->
+<h3 class="sectionedit37" id="issue-38">Issue 38</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_38" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_38" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_38</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 38&quot;,&quot;hid&quot;:&quot;issue-38&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:37,&quot;range&quot;:&quot;5300-5362&quot;} -->
+<h3 class="sectionedit38" id="issue-39">Issue 39</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_39" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_39" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_39</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 39&quot;,&quot;hid&quot;:&quot;issue-39&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:38,&quot;range&quot;:&quot;5363-5426&quot;} -->
+<h3 class="sectionedit39" id="issue-40">Issue 40</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_40" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_40" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_40</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 40&quot;,&quot;hid&quot;:&quot;issue-40&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:39,&quot;range&quot;:&quot;5427-5489&quot;} -->
+<h3 class="sectionedit40" id="issue-41">Issue 41</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_41" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_41" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_41</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 41&quot;,&quot;hid&quot;:&quot;issue-41&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:40,&quot;range&quot;:&quot;5490-5552&quot;} -->
+<h3 class="sectionedit41" id="issue-42">Issue 42</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_42" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_42" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_42</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 42&quot;,&quot;hid&quot;:&quot;issue-42&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:41,&quot;range&quot;:&quot;5553-5615&quot;} -->
+<h3 class="sectionedit42" id="issue-43">Issue 43</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_43" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_43" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_43</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 43&quot;,&quot;hid&quot;:&quot;issue-43&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:42,&quot;range&quot;:&quot;5616-5678&quot;} -->
+<h3 class="sectionedit43" id="issue-44">Issue 44</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_44" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_44" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_44</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 44&quot;,&quot;hid&quot;:&quot;issue-44&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:43,&quot;range&quot;:&quot;5679-5741&quot;} -->
+<h3 class="sectionedit44" id="issue-46">Issue 46</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_46" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_46" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_46</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 46&quot;,&quot;hid&quot;:&quot;issue-46&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:44,&quot;range&quot;:&quot;5742-5804&quot;} -->
+<h3 class="sectionedit45" id="issue-47">Issue 47</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_47" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_47" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_47</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 47&quot;,&quot;hid&quot;:&quot;issue-47&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:45,&quot;range&quot;:&quot;5805-5867&quot;} -->
+<h3 class="sectionedit46" id="issue-48">Issue 48</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_48" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_48" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_48</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 48&quot;,&quot;hid&quot;:&quot;issue-48&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:46,&quot;range&quot;:&quot;5868-5930&quot;} -->
+<h3 class="sectionedit47" id="issue-49">Issue 49</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_49" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_49" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_49</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 49&quot;,&quot;hid&quot;:&quot;issue-49&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:47,&quot;range&quot;:&quot;5931-5994&quot;} -->
+<h3 class="sectionedit48" id="issue-50">Issue 50</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_50" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_50" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_50</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 50&quot;,&quot;hid&quot;:&quot;issue-50&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:48,&quot;range&quot;:&quot;5995-6057&quot;} -->
+<h3 class="sectionedit49" id="issue-51">Issue 51</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_51" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_51" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_51</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 51&quot;,&quot;hid&quot;:&quot;issue-51&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:49,&quot;range&quot;:&quot;6058-6120&quot;} -->
+<h3 class="sectionedit50" id="issue-52">Issue 52</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_52" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_52" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_52</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 52&quot;,&quot;hid&quot;:&quot;issue-52&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:50,&quot;range&quot;:&quot;6121-6183&quot;} -->
+<h3 class="sectionedit51" id="issue-53">Issue 53</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_53" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_53" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_53</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 53&quot;,&quot;hid&quot;:&quot;issue-53&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:51,&quot;range&quot;:&quot;6184-6246&quot;} -->
+<h3 class="sectionedit52" id="issue-54">Issue 54</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_54" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_54" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_54</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 54&quot;,&quot;hid&quot;:&quot;issue-54&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:52,&quot;range&quot;:&quot;6247-6309&quot;} -->
+<h3 class="sectionedit53" id="issue-56">Issue 56</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_56" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_56" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_56</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 56&quot;,&quot;hid&quot;:&quot;issue-56&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:53,&quot;range&quot;:&quot;6310-6372&quot;} -->
+<h3 class="sectionedit54" id="issue-57">Issue 57</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_57" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_57" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_57</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 57&quot;,&quot;hid&quot;:&quot;issue-57&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:54,&quot;range&quot;:&quot;6373-6435&quot;} -->
+<h3 class="sectionedit55" id="issue-58">Issue 58</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_58" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_58" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_58</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 58&quot;,&quot;hid&quot;:&quot;issue-58&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:55,&quot;range&quot;:&quot;6436-6498&quot;} -->
+<h3 class="sectionedit56" id="issue-59">Issue 59</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_59" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_59" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_59</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 59&quot;,&quot;hid&quot;:&quot;issue-59&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:56,&quot;range&quot;:&quot;6499-6562&quot;} -->
+<h3 class="sectionedit57" id="issue-60">Issue 60</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_60" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_60" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_60</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 60&quot;,&quot;hid&quot;:&quot;issue-60&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:57,&quot;range&quot;:&quot;6563-6625&quot;} -->
+<h3 class="sectionedit58" id="issue-61">Issue 61</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_61" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_61" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_61</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 61&quot;,&quot;hid&quot;:&quot;issue-61&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:58,&quot;range&quot;:&quot;6626-6688&quot;} -->
+<h3 class="sectionedit59" id="issue-62">Issue 62</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_62" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_62" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_62</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 62&quot;,&quot;hid&quot;:&quot;issue-62&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:59,&quot;range&quot;:&quot;6689-6751&quot;} -->
+<h3 class="sectionedit60" id="issue-63">Issue 63</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_63" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_63" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_63</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 63&quot;,&quot;hid&quot;:&quot;issue-63&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:60,&quot;range&quot;:&quot;6752-6814&quot;} -->
+<h3 class="sectionedit61" id="issue-64">Issue 64</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_64" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_64" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_64</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 64&quot;,&quot;hid&quot;:&quot;issue-64&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:61,&quot;range&quot;:&quot;6815-6877&quot;} -->
+<h3 class="sectionedit62" id="issue-65">Issue 65</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_65" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_65" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_65</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 65&quot;,&quot;hid&quot;:&quot;issue-65&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:62,&quot;range&quot;:&quot;6878-6940&quot;} -->
+<h3 class="sectionedit63" id="issue-66">Issue 66</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_66" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_66" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_66</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 66&quot;,&quot;hid&quot;:&quot;issue-66&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:63,&quot;range&quot;:&quot;6941-7003&quot;} -->
+<h3 class="sectionedit64" id="issue-67">Issue 67</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_67" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_67" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_67</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 67&quot;,&quot;hid&quot;:&quot;issue-67&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:64,&quot;range&quot;:&quot;7004-7066&quot;} -->
+<h3 class="sectionedit65" id="issue-68">Issue 68</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_68" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_68" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_68</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 68&quot;,&quot;hid&quot;:&quot;issue-68&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:65,&quot;range&quot;:&quot;7067-7129&quot;} -->
+<h3 class="sectionedit66" id="issue-69">Issue 69</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_69" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_69" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_69</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 69&quot;,&quot;hid&quot;:&quot;issue-69&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:66,&quot;range&quot;:&quot;7130-7193&quot;} -->
+<h3 class="sectionedit67" id="issue-70">Issue 70</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_70" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_70" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_70</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 70&quot;,&quot;hid&quot;:&quot;issue-70&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:67,&quot;range&quot;:&quot;7194-7256&quot;} -->
+<h3 class="sectionedit68" id="issue-71">Issue 71</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_71" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_71" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_71</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 71&quot;,&quot;hid&quot;:&quot;issue-71&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:68,&quot;range&quot;:&quot;7257-7319&quot;} -->
+<h3 class="sectionedit69" id="issue-72">Issue 72</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_72" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_72" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_72</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 72&quot;,&quot;hid&quot;:&quot;issue-72&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:69,&quot;range&quot;:&quot;7320-7382&quot;} -->
+<h3 class="sectionedit70" id="issue-73">Issue 73</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_73" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_73" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_73</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 73&quot;,&quot;hid&quot;:&quot;issue-73&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:70,&quot;range&quot;:&quot;7383-7445&quot;} -->
+<h3 class="sectionedit71" id="issue-74">Issue 74</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_74" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_74" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_74</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 74&quot;,&quot;hid&quot;:&quot;issue-74&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:71,&quot;range&quot;:&quot;7446-7508&quot;} -->
+<h3 class="sectionedit72" id="issue-75">Issue 75</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_75" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_75" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_75</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 75&quot;,&quot;hid&quot;:&quot;issue-75&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:72,&quot;range&quot;:&quot;7509-7571&quot;} -->
+<h3 class="sectionedit73" id="issue-76">Issue 76</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_76" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_76" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_76</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 76&quot;,&quot;hid&quot;:&quot;issue-76&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:73,&quot;range&quot;:&quot;7572-7634&quot;} -->
+<h3 class="sectionedit74" id="issue-77">Issue 77</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_77" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_77" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_77</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 77&quot;,&quot;hid&quot;:&quot;issue-77&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:74,&quot;range&quot;:&quot;7635-7697&quot;} -->
+<h3 class="sectionedit75" id="issue-78">Issue 78</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_78" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_78" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_78</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 78&quot;,&quot;hid&quot;:&quot;issue-78&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:75,&quot;range&quot;:&quot;7698-7760&quot;} -->
+<h3 class="sectionedit76" id="issue-79">Issue 79</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_79" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_79" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_79</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 79&quot;,&quot;hid&quot;:&quot;issue-79&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:76,&quot;range&quot;:&quot;7761-7824&quot;} -->
+<h3 class="sectionedit77" id="issue-81">Issue 81</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_81" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_81" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_81</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 81&quot;,&quot;hid&quot;:&quot;issue-81&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:77,&quot;range&quot;:&quot;7825-7888&quot;} -->
+<h3 class="sectionedit78" id="issue-82">Issue 82</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_82" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_82" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_82</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 82&quot;,&quot;hid&quot;:&quot;issue-82&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:78,&quot;range&quot;:&quot;7889-7952&quot;} -->
+<h3 class="sectionedit79" id="issue-83">Issue 83</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_83" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_83" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_83</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 83&quot;,&quot;hid&quot;:&quot;issue-83&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:79,&quot;range&quot;:&quot;7953-8017&quot;} -->
+<h3 class="sectionedit80" id="issue-84">Issue 84</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_84" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_84" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_84</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 84&quot;,&quot;hid&quot;:&quot;issue-84&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:80,&quot;range&quot;:&quot;8018-8082&quot;} -->
+<h3 class="sectionedit81" id="issue-85">Issue 85</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_85" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_85" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_85</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 85&quot;,&quot;hid&quot;:&quot;issue-85&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:81,&quot;range&quot;:&quot;8083-8146&quot;} -->
+<h3 class="sectionedit82" id="issue-86">Issue 86</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_86" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_86" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_86</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 86&quot;,&quot;hid&quot;:&quot;issue-86&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:82,&quot;range&quot;:&quot;8147-8210&quot;} -->
+<h3 class="sectionedit83" id="issue-87">Issue 87</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_87" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_87" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_87</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 87&quot;,&quot;hid&quot;:&quot;issue-87&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:83,&quot;range&quot;:&quot;8211-8274&quot;} -->
+<h3 class="sectionedit84" id="issue-88">Issue 88</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_88" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_88" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_88</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 88&quot;,&quot;hid&quot;:&quot;issue-88&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:84,&quot;range&quot;:&quot;8275-8338&quot;} -->
+<h3 class="sectionedit85" id="issue-89">Issue 89</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_89" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_89" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_89</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 89&quot;,&quot;hid&quot;:&quot;issue-89&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:85,&quot;range&quot;:&quot;8339-8402&quot;} -->
+<h3 class="sectionedit86" id="issue-90">Issue 90</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_90" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_90" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_90</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 90&quot;,&quot;hid&quot;:&quot;issue-90&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:86,&quot;range&quot;:&quot;8403-8467&quot;} -->
+<h3 class="sectionedit87" id="issue-91">Issue 91</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_91" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_91" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_91</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 91&quot;,&quot;hid&quot;:&quot;issue-91&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:87,&quot;range&quot;:&quot;8468-8532&quot;} -->
+<h3 class="sectionedit88" id="issue-92">Issue 92</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_92" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_92" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_92</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 92&quot;,&quot;hid&quot;:&quot;issue-92&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:88,&quot;range&quot;:&quot;8533-8597&quot;} -->
+<h3 class="sectionedit89" id="issue-93">Issue 93</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_93" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_93" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_93</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 93&quot;,&quot;hid&quot;:&quot;issue-93&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:89,&quot;range&quot;:&quot;8598-8661&quot;} -->
+<h3 class="sectionedit90" id="issue-94">Issue 94</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_94" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_94" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_94</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 94&quot;,&quot;hid&quot;:&quot;issue-94&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:90,&quot;range&quot;:&quot;8662-8725&quot;} -->
+<h3 class="sectionedit91" id="issue-95">Issue 95</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_95" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_95" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_95</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 95&quot;,&quot;hid&quot;:&quot;issue-95&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:91,&quot;range&quot;:&quot;8726-8790&quot;} -->
+<h3 class="sectionedit92" id="issue-96">Issue 96</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_96" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_96" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_96</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 96&quot;,&quot;hid&quot;:&quot;issue-96&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:92,&quot;range&quot;:&quot;8791-8854&quot;} -->
+<h3 class="sectionedit93" id="issue-97">Issue 97</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_97" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_97" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_97</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 97&quot;,&quot;hid&quot;:&quot;issue-97&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:93,&quot;range&quot;:&quot;8855-8918&quot;} -->
+<h3 class="sectionedit94" id="issue-98">Issue 98</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_98" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_98" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_98</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 98&quot;,&quot;hid&quot;:&quot;issue-98&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:94,&quot;range&quot;:&quot;8919-8984&quot;} -->
+<h3 class="sectionedit95" id="issue-99">Issue 99</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_99" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_99" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_99</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 99&quot;,&quot;hid&quot;:&quot;issue-99&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:95,&quot;range&quot;:&quot;8985-9049&quot;} -->
+<h3 class="sectionedit96" id="issue-100">Issue 100</h3>
+<div class="level3">
+
+<p>
+See <a href="https://www.w3.org/wiki/CSS3-UI#Issue_100" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_100" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_100</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 100&quot;,&quot;hid&quot;:&quot;issue-100&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:96,&quot;range&quot;:&quot;9050-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:paged-media:assertions</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,paged-media,assertions"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/paged-media/assertions?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test:paged-media"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/paged-media/assertions"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/paged-media/assertions"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/paged-media/assertions"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test:paged-media';var JSINFO = {"id":"test:paged-media:assertions","namespace":"test:paged-media","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#page-terminology-and-the-page-model">Page Terminology and the Page Model</a></div></li>
+<li class="level2"><div class="li"><a href="#page-types">Page types</a></div></li>
+<li class="level2"><div class="li"><a href="#page-size">Page size</a></div></li>
+<li class="level2"><div class="li"><a href="#rendering-page-boxes-that-do-not-fit-a-page-sheet">Rendering page boxes that do not fit a page sheet</a></div></li>
+<li class="level2"><div class="li"><a href="#positioning-the-page-box-on-the-sheet">Positioning the page box on the sheet</a></div></li>
+<li class="level2"><div class="li"><a href="#page-selectors-and-the-page-context">Page Selectors and the Page Context</a></div></li>
+<li class="level2"><div class="li"><a href="#page-selector-grammar">Page Selector Grammar</a></div></li>
+<li class="level2"><div class="li"><a href="#cascading-in-the-page-context">Cascading in the page context</a></div></li>
+<li class="level2"><div class="li"><a href="#page-properties">Page Properties</a></div></li>
+<li class="level2"><div class="li"><a href="#left-right-and-first-pages">Left, right, and first pages</a></div></li>
+<li class="level2"><div class="li"><a href="#margin-boxes">Margin Boxes</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#bottom-row">bottom row</a></div></li>
+<li class="level3"><div class="li"><a href="#left-side">left side</a></div></li>
+<li class="level3"><div class="li"><a href="#right-side">right side</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#margin-boxes-and-default-values">Margin boxes and default values</a></div></li>
+<li class="level2"><div class="li"><a href="#populating-margin-boxes">Populating margin boxes</a></div></li>
+<li class="level2"><div class="li"><a href="#page-breaks">Page Breaks</a></div></li>
+<li class="level2"><div class="li"><a href="#using-named-pagespage">Using named pages: &#039;page&#039;</a></div></li>
+<li class="level2"><div class="li"><a href="#breaks-inside-elementsorphans-windows">Breaks inside elements: &#039;orphans&#039;, &#039;windows&#039;</a></div></li>
+<li class="level2"><div class="li"><a href="#allowed-page-breaks">Allowed page breaks</a></div></li>
+<li class="level2"><div class="li"><a href="#forced-page-breaks">Forced Page Breaks</a></div></li>
+<li class="level2"><div class="li"><a href="#orienting-an-image-on-the-pagethe-image-orientation-property">Orienting an image on the Page: the image-orientation property</a></div></li>
+<li class="level2"><div class="li"><a href="#the-image-fit-and-image-position-properties">The &#039;image-fit&#039; and &#039;image-position&#039; Properties</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<p>
+&lt;markdown&gt;
+</p>
+
+<p>
+&lt;h2&gt;CSS3 Paged Media Testable Assertions List&lt;/h2&gt;
+</p>
+
+<p>
+&lt;p&gt;This document contains a table of testable assertions extracted from the &lt;cite&gt;
+&lt;a href=“ <a href="http://www.w3.org/TR/2006/WD-css3-page-20061010" class="urlextern" title="http://www.w3.org/TR/2006/WD-css3-page-20061010" rel="ugc nofollow">http://www.w3.org/TR/2006/WD-css3-page-20061010</a>”&gt;CSS3 Paged Media
+Module, <abbr title="World Wide Web Consortium">W3C</abbr> Last Call Working Draft 10 October 2006&lt;/a&gt; &lt;/cite&gt;
+specification, and, for each assertion, a list of associated tests. &lt;/p&gt;
+</p>
+
+<p>
+&lt;h3&gt;==== Page Boxes: the @page Rule ====&lt;/h3&gt;
+</p>
+
+<p>
+&lt;ol&gt;
+&lt;li class=“assertion”&gt;
+The content of the document is flowed into one or more page areas within their corresponding page boxes.
+&lt;blockquote&gt;&lt;div&gt;The content of the document is flowed into the page area.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;blockquote&gt;&lt;div&gt;The content area of a page box is called the page area.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;The content edges of the page box on the first page establish the rectangle that is the initial containing block of the document.
+</p>
+
+<p>
+&lt;blockquote&gt;&lt;div&gt;The content area of a page box is called the page area.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;blockquote&gt;&lt;div&gt;The edges of the page area on the first page establish the rectangle that is the initial  containing block of the document.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+page-cb-000.xht, page-abs-pos-000.xht&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The properties of a page box are determined by properties declared within the page context.
+: &lt;blockquote&gt;&lt;div&gt;The properties of a page box are determined by properties declared within the page context, which is the declaration block of the @page rule.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+The &#039;width&#039; and &#039;height&#039; properties do not apply to a page box.
+: &lt;blockquote&gt;&lt;div&gt;Page boxes differ from other boxes in that the &#039;width&#039; and &#039;height&#039; properties do not apply to a page box.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+The size of the page box is specified using the &#039;size&#039; property in the page context. SEE [Section]
+: &lt;blockquote&gt;&lt;div&gt;The size of the page box is specified using the &#039;size&#039; property in the page context.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3 class=“section”&gt;
+</p>
+
+<h2 class="sectionedit1" id="page-terminology-and-the-page-model">Page Terminology and the Page Model</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+Any adjustment to keep content within the printable area must fit constraints in the “Rendering page boxes that do not fit a page sheet” and “Content outside the page box” sections.
+: &lt;blockquote&gt;&lt;div&gt;Printing devices MAY adjust the layout of the document so that content falls within the printable area. How this adjustment is accomplished is device dependent within the constraints expressed in the sections Rendering page boxes that do not fit a page sheet and Content outside the page box.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+The top-left-corner margin box&#039;s margin edges are defined by a fixed-size box defined by the intersection of the top and left margins of the page box.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+The top-left margin box&#039;s margin edges are defined by a variable-width box filling the top page margin between the top-left-corner and top-center margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The top-center margin box&#039;s margin edges are defined by a variable-width box centered horizontally between the page&#039;s left and right border edges and filling the top page margin between the top-left and top-right margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The top-right margin box&#039;s margin edges are defined bya a variable-width box filling the top page margin between the top-center and top-right-corner margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The top-right-corner margin box&#039;s margin edges are defined by a a fixed-size box defined by the intersection of the top and right margins of the page box.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The left-top margin box&#039;s margin edges are defined by a a variable-height box filling the left page margin between the top-left-corner and left-middle margin
+boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The left-middle margin box&#039;s margin edges are defined by a a variable-height box centered vertically between the page&#039;s top and bottom border edges and filling the left page margin between the left-top and left-bottom margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The left-bottom margin box&#039;s margin edges are defined by a variable-height box filling the left page margin between the left-middle and bottom-left-corner margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The right-top margin box&#039;s margin edges are defined by a variable-height box filling the right page margin between the top-right-corner and right-middle margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The right-middle margin box&#039;s margin edges are defined by a variable-height box centered vertically between the page&#039;s top and bottom border edges and filling the right page margin between the right-top and right-bottom margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The right-bottom margin box&#039;s margin edges are defined by a variable-height box filling the right page margin between the right-middle and bottom-right-corner margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+The bottom-left-corner margin box&#039;s margin edges are defined by a fixed-size box defined by the intersection of the bottom and left margins of the page box.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The bottom-left margin box&#039;s margin edges are defined by a variable-width box filling the bottom page margin between the bottom-left-corner and bottom-center margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The bottom-center margin box&#039;s margin edges are defined by a variable-width box centered horizontally between the page&#039;s left and right border edges and filling the bottom page margin between the bottom-left and bottom-right margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The bottom-right margin box&#039;s margin edges are defined by a variable-width box filling the bottom page margin between the bottom-center and bottom-right-corner margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The bottom-right-corner margin box&#039;s margin edges are defined by a fixed-size box defined by the intersection of the bottom and right margins of the page box.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Page Terminology and the Page Model&quot;,&quot;hid&quot;:&quot;page-terminology-and-the-page-model&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;2168-7379&quot;} -->
+<h2 class="sectionedit2" id="page-types">Page types</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the UA supports the &#039;direction&#039; and &#039;block-progression&#039; properties from the <abbr title="Cascading Style Sheets">CSS</abbr> 3 Text Layout Module, it MUST determine whether the first page is a &#039;:left&#039; or &#039;:right&#039; page by using the values of those properties on the root element.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+Page layouts for documents using a left-to-right major writing direction have the earlier of the facing pages on the left.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+Page layouts for documents using a right-to-left major writing direction have the ealier of the facing pages on the right.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Page types&quot;,&quot;hid&quot;:&quot;page-types&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;7380-8210&quot;} -->
+<h2 class="sectionedit3" id="page-size">Page size</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The syntax of the &#039;size&#039; property is &amp;lt;length&amp;gt;{1,2} | auto | [ &amp;lt;page-size&amp;gt; || [ portrait | landscape] ].
+: &lt;blockquote&gt;&lt;div&gt;Value: &amp;lt;length&amp;gt;{1,2} | auto | [ &amp;lt;page-size&amp;gt; || [ portrait | landscape] ]&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;size&#039; property is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Initial: auto&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;size&#039; value only applies to the page context.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: page context&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;size&#039; value only applies to paged media.
+: &lt;blockquote&gt;&lt;div&gt;Media: paged&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The computed value of the &#039;size&#039; property is its specified value.
+: &lt;blockquote&gt;&lt;div&gt;Computed value: specified value&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;auto&#039; value of the &#039;size&#039; property sets the page box to the size and orientation of the page sheet chosen by the UA.
+: &lt;blockquote&gt;&lt;div&gt;auto: The page box will be set to the size and orientation of the page sheet chosen by the UA.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;landscape&#039; value of the &#039;size&#039; property specifies that the page&#039;s content be printed in landscape orientation: the longer sides of the page box are horizontal.
+: &lt;blockquote&gt;&lt;div&gt;landscape: Specifies that the page&#039;s content be printed in landscape orientation. The page box is the same size as the page, and the longer sides are horizontal.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;portrait&#039; value of the &#039;size&#039; property specifies that the page&#039;s content be printed in portrait orientation: the shorter sides of the page box are horizontal.
+: &lt;blockquote&gt;&lt;div&gt;Specifies that the page&#039;s content be printed in portrait orientation. The page box is the same size as the page, and the shorter sides are horizontal.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If a preferred output media size is indicated via &amp;lt;length&amp;gt; or &amp;lt;page-size&amp;gt; values for the &#039;size&#039; property, output must be rendered on the media size indicated if available.
+: &lt;blockquote&gt;&lt;div&gt;When possible, output should be rendered on the media size indicated; if not available, the smallest larger size available should be used; if not available, the contents of the page box should be scaled down to fit the smaller page sheet.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If a preferred output media size is indicated via &amp;lt;length&amp;gt; or &amp;lt;page-size&amp;gt; values for the &#039;size&#039; property and the indicated media size is not available, a larger size must be used if available.
+: &lt;blockquote&gt;&lt;div&gt;When possible, output should be rendered on the media size indicated; if not available, a larger size should be used; if not available, the contents of the page box should be scaled down to fit the largest smaller page sheet.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If a preferred output media size is indicated via &amp;lt;length&amp;gt; or &amp;lt;page-size&amp;gt; values for the &#039;size&#039; property and neither the indicated media size nor a larger size are available, the contents of the page SHOULD be scaled down to fit the largest smaller page sheet.
+: &lt;blockquote&gt;&lt;div&gt;When possible, output should be rendered on the media size indicated; if not available, a larger size should be used; if not available, the contents of the page box should be scaled down to fit the smaller page sheet.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A single &amp;lt;length&amp;gt; value for the &#039;size&#039; property specifies that the page box width and height both be set to the given length.
+: &lt;blockquote&gt;&lt;div&gt;&amp;lt;length&amp;gt; The page box will be set to the given absolute length. If only one length value is specified, it sets both the width and height of the page box (i.e., the box is a square).&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If two &amp;lt;length&amp;gt; values are specified for the &#039;size&#039; property, the first value sets the width of the page box and the second value sets the height.
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+In &amp;lt;length&amp;gt; values for the &#039;size&#039; property, the &#039;em&#039; and &#039;ex&#039; units refer to the page context&#039;s font.
+: &lt;blockquote&gt;&lt;div&gt;Therefore, values in units of &#039;em&#039; and &#039;ex&#039; refer to the page context&#039;s font.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;A5&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 148mm and its height 210mm.
+: &lt;blockquote&gt;&lt;div&gt;A5: The page box SHOULD be set to the size of ISO A5 media: 148mm wide and 210 mm high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;A4&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 210m and its height 297mm.
+: &lt;blockquote&gt;&lt;div&gt;A4: The page box SHOULD be set to the size of ISO A4 media: 210mm wide and 297mm high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;A3&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 297mm and its height 420mm.
+: &lt;blockquote&gt;&lt;div&gt;A3: The page box SHOULD be set to the size of ISO A3 media: 297mm wide and 420mm high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;B5&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 176mm and its height 250mm.
+: &lt;blockquote&gt;&lt;div&gt;B5: The page box SHOULD be set to the size of ISO B3 media: 176mm wide and 250mm high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;B4&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 250mm and its height 353mm.
+: &lt;blockquote&gt;&lt;div&gt;B4: The page box SHOULD be set to the size of ISO B4 media: 250mm wide and 353mm high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;letter&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 8.5in and its height 11in.
+: &lt;blockquote&gt;&lt;div&gt;letter: The page box SHOULD be set to the size of North American letter media: 8.5in wide and 11in high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;legal&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 8.5in and its height 14in.
+: &lt;blockquote&gt;&lt;div&gt;legal: The page box SHOULD be set to the size of North American media: 8.5in wide and 14in high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;ledger&#039; value of the &#039;size&#039; property specifies that the page box&#039;s width be 11in and its height 17in.
+: &lt;blockquote&gt;&lt;div&gt;ledger: The page box SHOULD be set to the size of North American media: 11in wide and 17in high.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+SSS User agents SHOULD also support Media Size Self-Describing Names as defined in Section 5 of [PWGMSN].
+: &lt;blockquote&gt;&lt;div&gt;SSS User agents SHOULD also support Media Size Self-Describing Names as defined in Section 5 of [PWGMSN].&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Page size&quot;,&quot;hid&quot;:&quot;page-size&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;8211-15753&quot;} -->
+<h2 class="sectionedit4" id="rendering-page-boxes-that-do-not-fit-a-page-sheet">Rendering page boxes that do not fit a page sheet</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+XXX If a page box does not match the target page sheet dimensions, the user agent must either render the page box at the indicated size on a larger page sheet; or rotate the page box 90° if this will make the page box fit the page sheet; or scale the page box to fit the page sheet; or reformat the page contents, including &#039;spilling&#039; onto other page sheets; or clip overflowed content.
+: &lt;blockquote&gt;&lt;div&gt;If a page box does not match the target page sheet dimensions, the user agent  MAY  choose (in order of preference) to:
+</p>
+<pre class="code"> 1. Render the page box at the indicated size on a larger page sheet.
+ 2. Rotate the page box 90° if this will make the page box fit the page sheet.
+ 3. Scale the page box to fit the page sheet. (There is no requirement to maintain the aspect ratio of the page or of any elements on the page when scaling; however, preservation of the aspect ratio is preferred.)
+ 4. Reformat the page contents, including &#039;spilling&#039; onto other page sheets.
+ 5. Clip overflowed content (least preferred).&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Rendering page boxes that do not fit a page sheet&quot;,&quot;hid&quot;:&quot;rendering-page-boxes-that-do-not-fit-a-page-sheet&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;15754-16937&quot;} -->
+<h2 class="sectionedit5" id="positioning-the-page-box-on-the-sheet">Positioning the page box on the sheet</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+SSS If the page box is smaller than the page size the user agent SHOULD either center the page box on the sheet or position the page box in the upper left corner of the page sheet.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Positioning the page box on the sheet&quot;,&quot;hid&quot;:&quot;positioning-the-page-box-on-the-sheet&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;16938-17284&quot;} -->
+<h2 class="sectionedit6" id="page-selectors-and-the-page-context">Page Selectors and the Page Context</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+An @page rule consists of the keyword &#039;@page&#039;, an  OPTIONAL page name followed with no intervening space by an OPTIONAL page pseudo-class and a block of declarations and margin rules (said to be in the page context).
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;
+Tests:
+page-margin-000.xht, page-margin-001.xht, page-margin-002.xht, 
+page-margin-003.xht&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+XXX Properties declared within the page context (and not within a margin box context) apply to the page box.
+: &lt;blockquote&gt;&lt;div&gt;Properties for the page box are specified within the page context.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Page Selectors and the Page Context&quot;,&quot;hid&quot;:&quot;page-selectors-and-the-page-context&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;17285-18027&quot;} -->
+<h2 class="sectionedit7" id="page-selector-grammar">Page Selector Grammar</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion missing”&gt;
+Assertions about the page grammar go here.
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The value &#039;auto&#039; used as a page name must be treated as a syntax error.
+: &lt;blockquote&gt;&lt;div&gt;The value &#039;auto&#039; may not be used as a page name and MUST be treated as a syntax error.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Page Selector Grammar&quot;,&quot;hid&quot;:&quot;page-selector-grammar&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;18028-18453&quot;} -->
+<h2 class="sectionedit8" id="cascading-in-the-page-context">Cascading in the page context</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The specificity of an @page rule is computed by concatenating the numbers f-g-h where f=1 if an @page rule has a named page; g=1 if an @page rule has a &#039;:first&#039; pseudo-class; and h=1 if an @page rule has a &#039;:left&#039; or &#039;:right&#039; pseudo-class.
+: &lt;blockquote&gt;&lt;div&gt;
+</p>
+<pre class="code">  The specificity of @page rules is computed in an analogous manner to the computations defined in the  Selectors module:
+  &lt;ul&gt;
+  &lt;li&gt;if an @page rule has a named page, f=1&lt;/li&gt;
+  &lt;li&gt;if an @page rule has a &#039;:first&#039; pseudo-class, g=1&lt;/li&gt;
+  &lt;li&gt;if an @page rule has a &#039;:left&#039; or &#039;:right&#039; pseudo-class, h=1&lt;/li&gt;
+  &lt;/ul&gt;
+  Concatenating the three numbers f-g-h gives the specificity.
+&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Page contexts cascade
+: &lt;blockquote&gt;&lt;div&gt;Page contexts cascade&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Cascading in the page context&quot;,&quot;hid&quot;:&quot;cascading-in-the-page-context&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;18454-19401&quot;} -->
+<h2 class="sectionedit9" id="page-properties">Page Properties</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The &#039;size&#039; property applies to the page box.
+: &lt;blockquote&gt;&lt;div&gt;The following properties can be used in the page context to style the appearance of the page box: … &#039;size&#039;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Background properties defined in CSS2.1 apply to the page box.
+: &lt;blockquote&gt;&lt;div&gt;The following properties can be used in the page context to style the appearance of the page box: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/colors.html#background-properties" class="urlextern" title="http://www.w3.org/TR/CSS21/colors.html#background-properties" rel="ugc nofollow">http://www.w3.org/TR/CSS21/colors.html#background-properties</a>”&gt;background properties&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Border properties defined in CSS2.1 apply to the page box.
+: &lt;blockquote&gt;&lt;div&gt;The following properties can be used in the page context to style the appearance of the page box: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/box.html#border-properties" class="urlextern" title="http://www.w3.org/TR/CSS21/box.html#border-properties" rel="ugc nofollow">http://www.w3.org/TR/CSS21/box.html#border-properties</a>”&gt;border properties&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Margin properties defined in CSS2.1 apply to the page box.
+: &lt;blockquote&gt;&lt;div&gt;The following properties can be used in the page context to style the appearance of the page box: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/box.html#margin-properties" class="urlextern" title="http://www.w3.org/TR/CSS21/box.html#margin-properties" rel="ugc nofollow">http://www.w3.org/TR/CSS21/box.html#margin-properties</a>”&gt;margin properties&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Padding properties defined in CSS2.1 apply to the page box.
+: &lt;blockquote&gt;&lt;div&gt;The following properties can be used in the page context to style the appearance of the page box: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/box.html#padding-properties" class="urlextern" title="http://www.w3.org/TR/CSS21/box.html#padding-properties" rel="ugc nofollow">http://www.w3.org/TR/CSS21/box.html#padding-properties</a>”&gt;padding properties&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;counter-reset&#039; property applies to the page box.
+: &lt;blockquote&gt;&lt;div&gt;These properties can be used in the page context to set counters: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/generate.html#counters" class="urlextern" title="http://www.w3.org/TR/CSS21/generate.html#counters" rel="ugc nofollow">http://www.w3.org/TR/CSS21/generate.html#counters</a>”&gt;counter-reset, counter-increment&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+page-count-001.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;counter-increment&#039; property applies to the page box.
+: &lt;blockquote&gt;&lt;div&gt;These properties can be used in the page context to set counters: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/generate.html#counters" class="urlextern" title="http://www.w3.org/TR/CSS21/generate.html#counters" rel="ugc nofollow">http://www.w3.org/TR/CSS21/generate.html#counters</a>”&gt;counter-reset, counter-increment&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+page-count-000.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;color&#039; property specified on the page box inherits to the margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;These properties can be used in the page context to style the content of margin boxes: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/colors.html#propdef-color" class="urlextern" title="http://www.w3.org/TR/CSS21/colors.html#propdef-color" rel="ugc nofollow">http://www.w3.org/TR/CSS21/colors.html#propdef-color</a>”&gt;color&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Font properties defined in CSS2.1 when specified on the page box inherit to the margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;These properties can be used in the page context to style the content of margin boxes: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/fonts.html" class="urlextern" title="http://www.w3.org/TR/CSS21/fonts.html" rel="ugc nofollow">http://www.w3.org/TR/CSS21/fonts.html</a>”&gt;font properties&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Text properties defined in CSS2.1 when specified on the page box inherit to the margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;These properties can be used in the page context to style the content of margin boxes: … &lt;a href=“<a href="http://www.w3.org/TR/CSS21/text.html" class="urlextern" title="http://www.w3.org/TR/CSS21/text.html" rel="ugc nofollow">http://www.w3.org/TR/CSS21/text.html</a>”&gt;text properties&lt;/a&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Margin boxes inherit inheritable properties from the page context.
+: &lt;blockquote&gt;&lt;div&gt;That is, when set in the page context, the values become the initial values for the margin boxes.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Properties other than those listed above are invalid within the page context.
+: &lt;blockquote&gt;&lt;div&gt;Properties other than those listed above are invalid within the page context.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Background properties defined in CSS2.1 apply to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Border properties defined in CSS2.1 apply to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Margin properties defined in CSS2.1 apply to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Padding properties defined in CSS2.1 apply to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;color&#039; property applies to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Font properties defined in CSS2.1 apply to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Text properties defined in CSS2.1 apply to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;content&#039; property applies to margin boxes.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+</p>
+
+<p>
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Other properties are invalid within the margin context.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The normal rules for box properties apply with the following exceptions:
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+XXX When applied to the page box, values in units of &#039;em&#039; and &#039;ex&#039; refer to the page context&#039;s font.
+: &lt;blockquote&gt;&lt;div&gt;Values in units of &#039;em&#039; and &#039;ex&#039; refer to the page context&#039;s font.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+XXX When applied to a margin box, values in units of &#039;em&#039; and &#039;ex&#039; refer to the margin box&#039;s font.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+When applied to the page box, percentage values on the margin and padding properties are relative to the dimensions of the page box (defined by the &#039;size&#039; property).
+: &lt;blockquote&gt;&lt;div&gt;Percentage values on the margin, padding and border properties are relative to the dimensions of the containing box (defined by the &#039;size&#039;  property in the page context).&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+page-margin-002.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+XXX When applied to a margin boxes, percentage values ????
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;width&#039; and &#039;height&#039; properties do not apply to the page box.
+: &lt;blockquote&gt;&lt;div&gt;The &#039;width&#039; and  &#039;height&#039; properties do not apply to the page box&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The page background covers the entire page box, including the page margins.
+: &lt;blockquote&gt;&lt;div&gt;The page background applies to the entire page box, including the page margins.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A margin-box background is painted over (on top of) the page background.
+: &lt;blockquote&gt;&lt;div&gt;A margin-box background is painted over (on top of) the page background.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The root element then paints the canvas within the page&#039;s padding box.
+: &lt;blockquote&gt;&lt;div&gt;The root element then paints the canvas within the page&amp;#39;s 
+</p>
+<pre class="code">padding box.&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+page-root-000.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+XXX The page context&#039;s background image is positioned and anchored within the page&#039;s padding box.
+: &lt;blockquote&gt;&lt;div&gt;The origin of the page background is the upper-left corner of the page area.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When a page break splits a box, the box&#039;s margins, borders, and padding have no visual effect where the split occurs.
+: &lt;blockquote&gt;&lt;div&gt;When a page break splits a box, the box&#039;s margins, borders, and padding have no visual effect where the split occurs.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Page Properties&quot;,&quot;hid&quot;:&quot;page-properties&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;19402-27762&quot;} -->
+<h2 class="sectionedit10" id="left-right-and-first-pages">Left, right, and first pages</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+User agents automatically classify all pages into either the &#039;:left&#039; or &#039;:right&#039;
+pseudo-class.
+: &lt;blockquote&gt;&lt;div&gt;When printing double-sided documents, the page boxes on left and right pages MAY be different.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+page-pseudo-000.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+XXX The user agent must honor declarations for &#039;:left&#039; and &#039;:right&#039; even if the user agent does not transfer page boxes to left and right sheets (e.g. a printer that only prints single-sided). HOW?
+: &lt;blockquote&gt;&lt;div&gt;If different declarations have been given for left and right pages, the user agent must honor these declarations even if the user agent does not transfer page boxes to left and right sheets (e.g. a printer that only prints single-sided).&lt;/div&gt;
+&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests: page-pseudo-000.xht
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+For documents with an inline progression of right to left and a block progression of top to bottom, the first page of a document is a :right page.
+&lt;blockquote&gt;&lt;div style=“color: red”&gt;Add statement to <abbr title="specification">spec</abbr>.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;Tests: page-pseudo-000.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Declarations inside a page context defined with the &#039;:first&#039; pseudo-class apply only to the first page of a document.
+: &lt;blockquote&gt;&lt;div&gt;Authors MAY  also specify style for the first page of a document with the &#039;:first&#039; pseudo-class:&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests:
+page-first-000.xht, page-first-001.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Left, right, and first pages&quot;,&quot;hid&quot;:&quot;left-right-and-first-pages&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;27763-29355&quot;} -->
+<h2 class="sectionedit11" id="margin-boxes">Margin Boxes</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+Margin boxes are oriented with respect to the content and are independent of page orientation.
+: &lt;blockquote&gt;&lt;div&gt;Please note that the margin boxes are oriented with respect to the content and are independent of page orientation&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;div class=“tests”&gt;
+Tests: margin-boxes-000.xht, margin-boxes-001.xht, margin-boxes-002.xht
+&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;===== At-rules for margin boxes =====&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A margin at-rule consists of an ATKEYWORD that identifies the margin box (e.g. &#039;@top-left&#039;) and a block of declarations (said to be in the margin context).
+&lt;div class=“tests”&gt;Tests: page-mbox-000.xht, page-mbox-001.xht&lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;===== Dimension of margin boxes =====&lt;/h3&gt;
+</p>
+
+<p>
+&lt;h3&gt;==== top row ====&lt;/h3&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The used values of the top-left, top-center, and top-right margin boxes&#039; widths and left and right margins are chosen such that the sum of the squares of their left and right margins is minimized under the constraints below.
+: &lt;blockquote&gt;&lt;div&gt;
+</p>
+<pre class="code">  &lt;p&gt;The following rules apply to &#039;top-left&#039;, &#039;top-center&#039; and &#039;top-right&#039; margin boxes, which are referred to as [1], [2], and [3], respectively, in the expression below.&lt;/p&gt;
+  &lt;p&gt;The UA chooses used values for each box&#039;s width, left and right margin, left and right border thickness, and left and right padding. It chooses them in such a way that the value of: left-margin[1]² + left-margin[2]² + left-margin[3]² + right-margin[1]² + 	right-margin[2]² + right-margin[3]² is as small as possible under the constraints below. (&quot;foo[n]&quot; stands for the used value of property foo of the n&#039;th box and &quot;x²&quot; for the square of x.)&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The sum of the outer widths of the top-left, top-center, and top-right boxes is equal to the distance between the left page border edge and the right page border edge.
+: &lt;blockquote&gt;&lt;div&gt;The sum of the outer widths of the three boxes is equal to max box width.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+<pre class="code">&lt;blockquote&gt;&lt;div&gt;max box width, which is the sum of the width of the page&#039;s left padding area, the width of the page area, and the width of the page&#039;s right padding area. In other words, it is the distance between the left page border and the right page border.&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;div class=“tests”&gt;Tests: page-mbox-004.xht&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the top-center box is not empty or its computed width is not &#039;auto&#039; then the outer widths of the top-left and top-right boxes are equal.
+: &lt;blockquote&gt;&lt;div&gt;If the center box is not empty or if its computed width is not &#039;auto&#039;, then the outer widths of the other two boxes are equal to each other (i.e., the center box is centered in that case).&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the top-left box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border width are all 0.
+: &lt;blockquote&gt;&lt;div&gt;3. If a box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border are all 0.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the top-center box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border width are all 0.
+: &lt;blockquote&gt;&lt;div&gt;3. If a box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border are all 0.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the top-right box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border width are all 0.
+: &lt;blockquote&gt;&lt;div&gt;3. If a box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border are all 0.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the top-left box&#039;s left margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values of the left box&#039;s left margin, the center box&#039;s left and right margin and the right box&#039;s right margin are their respective computed values, unless that computed value is &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the top-center box&#039;s left margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values of the left box&#039;s left margin, the center box&#039;s left and right margin and the right box&#039;s right margin are their respective computed values, unless that computed value is &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the top-center box&#039;s right margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values of the left box&#039;s left margin, the center box&#039;s left and right margin and the right box&#039;s right margin are their respective computed values, unless that computed value is &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the top-right box&#039;s right margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values of the left box&#039;s left margin, the center box&#039;s left and right margin and the right box&#039;s right margin are their respective computed values, unless that computed value is &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the top-left box&#039;s right margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the top-right box&#039;s computed left margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;
+</p>
+<pre class="code">  &lt;p&gt;7. The used values of the left box&#039;s right margin and the right box&#039;s left margin are their respective computed values, unless that computed value is &#039;auto&#039;.&lt;/p&gt;
+  &lt;p&gt;If the above constraints are contradictory (&quot;over-constrained&quot;), then constraint 7 is replaced by 7a:&lt;/p&gt;
+  &lt;p&gt;7a. If the computed values of the left box&#039;s left and right margins are &#039;auto and not &#039;auto&#039;, respectively, then the used value of the right margin is its computed value. If the computed values of the right box&#039;s left and right margins are not &#039;auto&#039; and &#039;auto&#039;, respectively, then the used value of the left margin is its computed value. This effectively means that the specified right margin of the left box is ignored if necessary, and ditto for the left margin of the right box.&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the top-right box&#039;s left margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the top-left box&#039;s computed right margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;
+</p>
+<pre class="code">  &lt;p&gt;7. The used values of the left box&#039;s right margin and the right box&#039;s left margin are their respective computed values, unless that computed value is &#039;auto&#039;.&lt;/p&gt;
+  &lt;p&gt;If the above constraints are contradictory (&quot;over-constrained&quot;), then constraint 7 is replaced by 7a:&lt;/p&gt;
+  &lt;p&gt;7a. If the computed values of the left box&#039;s left and right margins are &#039;auto and not &#039;auto&#039;, respectively, then the used value of the right margin is its computed value. If the computed values of the right box&#039;s left and right margins are not &#039;auto&#039; and &#039;auto&#039;, respectively, then the used value of the left margin is its computed value. This effectively means that the specified right margin of the left box is ignored if necessary, and ditto for the left margin of the right box.&lt;/p&gt;
+&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the above constraints are contradictory (“over-constrained”) then the right margin of the top-left box and the left margin of the top-right box are treated as if their computed values were &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Margin Boxes&quot;,&quot;hid&quot;:&quot;margin-boxes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;29356-37083&quot;} -->
+<h3 class="sectionedit12" id="bottom-row">bottom row</h3>
+<div class="level3">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used values of the bottom-left, bottom-center, and bottom-right margin boxes&#039; widths and left and right margins are chosen such that the sum of the squares of their left and right margins is minimized under the constraints below.
+:
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The sum of the outer widths of the bottom-left, bottom-center, and bottom-right boxes is equal to the distance between the right page border edge and the right page border edge.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the bottom-center box is not empty or its computed width is not &#039;auto&#039; then the outer widths of the bottom-left and bottom-right boxes are equal.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the bottom-left box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border width are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the bottom-center box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border width are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the bottom-right box is empty and its computed width is &#039;auto&#039;, then the used values of its left and right padding and left and right border width are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the bottom-left box&#039;s left margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the bottom-center box&#039;s left margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the bottom-center box&#039;s right margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the bottom-right box&#039;s right margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the bottom-left box&#039;s right margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the bottom-right box&#039;s computed left margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the bottom-right box&#039;s left margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the bottom-left box&#039;s computed right margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the above constraints are contradictory (“over-constrained”) then the right margin of the bottom-left box and the left margin of the bottom-right box are treated as if their computed values were &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for bottom-left, bottom-center and bottom-right are established by the same rules.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;bottom row&quot;,&quot;hid&quot;:&quot;bottom-row&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;37084-41257&quot;} -->
+<h3 class="sectionedit13" id="left-side">left side</h3>
+<div class="level3">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used values of the left-top, left-middle, and left-bottom margin boxes&#039; heights and top and bottom margins are chosen such that the sum of the squares of their top and bottom margins is minimized under the constraints below.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The sum of the outer heights of the left-top, left-middle, and left-bottom boxes is equal to the distance between the bottom page border edge and the bottom page border edge.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the left-middle box is not empty or its computed height is not &#039;auto&#039; then the outer heights of the left-top and left-bottom boxes are equal.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the left-top box is empty and its computed height is &#039;auto&#039;, then the used values of its top and bottom padding and top and bottom border height are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the left-middle box is empty and its computed height is &#039;auto&#039;, then the used values of its top and bottom padding and top and bottom border height are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the left-bottom box is empty and its computed height is &#039;auto&#039;, then the used values of its top and bottom padding and top and bottom border height are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the left-top box&#039;s top margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the left-middle box&#039;s top margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the left-middle box&#039;s bottom margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the left-bottom box&#039;s bottom margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the left-top box&#039;s bottom margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the left-bottom box&#039;s computed top margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the left-bottom box&#039;s top margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the left-top box&#039;s computed bottom margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the above constraints are contradictory (“over-constrained”) then the bottom margin of the left-top box and the top margin of the left-bottom box are treated as if their computed values were &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for left-top, left-middle and left-bottom boxes are established by the same rules, with “width” replaced by “height”, “left” by “top”, “right” by “bottom” and “center” by “middle”.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;left side&quot;,&quot;hid&quot;:&quot;left-side&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;41258-46806&quot;} -->
+<h3 class="sectionedit14" id="right-side">right side</h3>
+<div class="level3">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used values of the right-top, right-middle, and right-bottom margin boxes&#039; heights and top and bottom margins are chosen such that the sum of the squares of their top and bottom margins is minimized under the constraints below.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The sum of the outer heights of the right-top, right-middle, and right-bottom boxes is equal to the distance between the bottom page border edge and the bottom page border edge.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the right-middle box is not empty or its computed height is not &#039;auto&#039; then the outer heights of the right-top and right-bottom boxes are equal.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the right-top box is empty and its computed height is &#039;auto&#039;, then the used values of its top and bottom padding and top and bottom border height are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the right-middle box is empty and its computed height is &#039;auto&#039;, then the used values of its top and bottom padding and top and bottom border height are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+If the right-bottom box is empty and its computed height is &#039;auto&#039;, then the used values of its top and bottom padding and top and bottom border height are all 0.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the right-top box&#039;s top margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the right-middle box&#039;s top margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the right-middle box&#039;s bottom margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the right-bottom box&#039;s bottom margin is its computed value unless that value is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the right-top box&#039;s bottom margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the right-bottom box&#039;s computed top margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The used value of the right-bottom box&#039;s top margin is its computed value unless that value is &#039;auto&#039; or unless honoring both this margin and the right-top box&#039;s computed bottom margin contradicts another constraint.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the above constraints are contradictory (“over-constrained”) then the bottom margin of the right-top box and the top margin of the right-bottom box are treated as if their computed values were &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;The used values for right-top, right-middle and right-bottom boxes are established by the same rules as for left-top, left-middle and left-bottom.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;right side&quot;,&quot;hid&quot;:&quot;right-side&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;46807-51729&quot;} -->
+<h2 class="sectionedit15" id="margin-boxes-and-default-values">Margin boxes and default values</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+XXX When &#039;vertical-align&#039; is set on margin boxes, it affects the placement of content within the box as for table cells.
+: &lt;blockquote&gt;&lt;div&gt;&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Margin boxes and default values&quot;,&quot;hid&quot;:&quot;margin-boxes-and-default-values&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;51730-51976&quot;} -->
+<h2 class="sectionedit16" id="populating-margin-boxes">Populating margin boxes</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+XXX A margin box is instantiated if the computed value of its &#039;content&#039; property is not &#039;normal&#039;.
+: &lt;blockquote&gt;&lt;div&gt;A margin box is instantiated if a margin context is established and one of the following conditions holds:
+</p>
+<pre class="code">&lt;ul&gt;
+  &lt;li&gt;The computed value of &#039;content&#039; is not &#039;none&#039;.&lt;/li&gt;
+  &lt;li&gt;The properties &#039;width&#039; and &#039;height&#039; are set in the margin context.&lt;/li&gt;
+&lt;/ul&gt;</pre>
+
+<p>
+&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The value of the counter at the beginning of page processing must be used by default. (?)
+: &lt;blockquote&gt;&lt;div&gt;The value of the counter at the beginning of page processing  MUST be used by default.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;Tests: &lt;/div&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Populating margin boxes&quot;,&quot;hid&quot;:&quot;populating-margin-boxes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:16,&quot;range&quot;:&quot;51977-52732&quot;} -->
+<h2 class="sectionedit17" id="page-breaks">Page Breaks</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;page-break-before&#039; property is auto | always | avoid | left | right.
+: &lt;blockquote&gt;&lt;div&gt;Value: auto | always | avoid | left | right&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;Tests: page-breaki-000.xht&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;page-break-before&#039; property is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Initial: auto&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-before&#039; property applies to block-level elements only.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: block-level elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-before&#039; property is not inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: no&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-before&#039; property applies to paged media only.
+: &lt;blockquote&gt;&lt;div&gt;Media: paged&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;auto&#039; value of the &#039;page-break-before&#039; property neither forces nor forbids a page break before the box.
+: &lt;blockquote&gt;&lt;div&gt;auto: Neither force nor forbid a page break before (after, inside) the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;always&#039; value of the &#039;page-break-before&#039; property forces a paage break before the box.
+: &lt;blockquote&gt;&lt;div&gt;always: Always force a page break before (after) the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;left&#039; value of the &#039;page-break-before&#039; property forces one or two page breaks before the box so that the page after the break is formatted as a left page.
+: &lt;blockquote&gt;&lt;div&gt;left: Force one or two page breaks before (after) the generated box so that the next page is formatted as a left page.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The &#039;right&#039; value of the &#039;page-break-before&#039; property forces one or two page breaks before the box so that the page after the break is formatted as a right page.
+: &lt;blockquote&gt;&lt;div&gt;right: Force one or two page breaks before (after) the generated box so that the next page is formatted as a right page.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;avoid&#039; value of the &#039;page-break-before&#039; property prevents a page break before the element when possible.
+: &lt;blockquote&gt;&lt;div&gt;avoid: Avoid a page break before / after / inside the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;page-break-after&#039; property is auto | always | avoid | left | right.
+: &lt;blockquote&gt;&lt;div&gt;Value: auto | always | avoid | left | right&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;page-break-after&#039; property is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Initial: auto&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-after&#039; property applies to block-level elements only.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: block-level elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-after&#039; property is not inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: no&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-after&#039; property applies to paged media only.
+: &lt;blockquote&gt;&lt;div&gt;Media: paged&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;auto&#039; value of the &#039;page-break-after&#039; property neither forces nor forbids a page break before the box.
+: &lt;blockquote&gt;&lt;div&gt;auto: Neither force nor forbid a page break before (after, inside) the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;always&#039; value of the &#039;page-break-after&#039; property forces a paage break before the box.
+: &lt;blockquote&gt;&lt;div&gt;always: Always force a page break before (after) the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The &#039;left&#039; value of the &#039;page-break-after&#039; property forces one or two page breaks before the box so that the page after the break is formatted as a left page.
+: &lt;blockquote&gt;&lt;div&gt;left: Force one or two page breaks before (after) the generated box so that the next page is formatted as a left page.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The &#039;right&#039; value of the &#039;page-break-after&#039; property forces one or two page breaks before the box so that the page after the break is formatted as a right page.
+: &lt;blockquote&gt;&lt;div&gt;right: Force one or two page breaks before (after) the generated box so that the next page is formatted as a right page.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;avoid&#039; value of the &#039;page-break-after&#039; property inhibits a page break after the element when possible.
+: &lt;blockquote&gt;&lt;div&gt;Avoid a page break before / after / inside the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;page-break-inside&#039; property is auto | avoid.
+: &lt;blockquote&gt;&lt;div&gt;Value: auto | avoid&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;page-break-inside&#039; property is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Initial: auto&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-inside&#039; property applies to block-level elements only.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: block-level elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-inside&#039; property is not inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: yes&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page-break-inside&#039; property applies to paged media only.
+: &lt;blockquote&gt;&lt;div&gt;Media: paged&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;auto&#039; value of the &#039;page-break-inside&#039; property neither forces nor forbids a page break inside the box.
+: &lt;blockquote&gt;&lt;div&gt;auto: Neither force nor forbid a page break before (after, inside) the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;avoid&#039; value of the &#039;page-break-inside&#039; property inhibits a page break inside the block when possible.
+: &lt;blockquote&gt;&lt;div&gt;avoid: Avoid a page break before / after / inside the generated box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Page Breaks&quot;,&quot;hid&quot;:&quot;page-breaks&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:17,&quot;range&quot;:&quot;52733-58517&quot;} -->
+<h2 class="sectionedit18" id="using-named-pagespage">Using named pages: &#039;page&#039;</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;page&#039; property is auto | &amp;lt;identifier&gt;.
+: &lt;blockquote&gt;&lt;div&gt;Value: auto | &amp;lt;identifier&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;page&#039; property is &#039;auto&#039;
+: &lt;blockquote&gt;&lt;div&gt;Initial: auto&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page&#039; property only applies to block-level elements
+: &lt;blockquote&gt;&lt;div&gt;Applies to: block-level elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;page&#039; property is inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: yes&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If a block box with inline content has a &#039;page&#039; property that is different from the preceding block box with inline content, then a page break is inserted between them and the boxes after the break are rendered on a page box of the named type.
+: &lt;blockquote&gt;&lt;div&gt;If a block box with inline content has a &#039;page&#039; property that is different from the preceding block box with inline content, then one or two page breaks are inserted between them, and the boxes after the break are rendered on a page box of the named type.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Using named pages: &#039;page&#039;&quot;,&quot;hid&quot;:&quot;using-named-pagespage&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:18,&quot;range&quot;:&quot;58518-59702&quot;} -->
+<h2 class="sectionedit19" id="breaks-inside-elementsorphans-windows">Breaks inside elements: &#039;orphans&#039;, &#039;windows&#039;</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;orphans&#039; property is &amp;lt;integer&amp;gt;.
+: &lt;blockquote&gt;&lt;div&gt;Value: &amp;lt;integer&amp;gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;orphans&#039; property is 2.
+: &lt;blockquote&gt;&lt;div&gt;Initial: 2&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;orphans&#039; property applies to block-level elements only.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: block-level elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;orphans&#039; property is inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: yes&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;orphans&#039; property applies to visual media.
+: &lt;blockquote&gt;&lt;div&gt;Media: visual&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+The &#039;orphans&#039; property specifies the minimum number of line boxes in a block element that must be left at the bottom of a page when a page break occurs inside the block.
+: &lt;blockquote&gt;&lt;div&gt;The &#039;orphans&#039; property specifies the minimum number of line boxes in a block element that must be left at the bottom of a page.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;windows&#039; property is &amp;lt;integer&amp;gt;.
+: &lt;blockquote&gt;&lt;div&gt;Value: &amp;lt;integer&gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;windows&#039; property is 2.
+: &lt;blockquote&gt;&lt;div&gt;Initial: 2&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;windows&#039; property applies to block-level elements only.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: block-level elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;windows&#039; property is inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: yes&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;widows&#039; property applies to visual media.
+: &lt;blockquote&gt;&lt;div&gt;Media: visual&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;widows&#039; property specifies the minimum number of line boxes of a block that must be left at the top of a page when a page break occurs  inside the block.
+: &lt;blockquote&gt;&lt;div&gt;The &#039;windows&#039; property specifies the minimum number of line boxes of a block that must be left at the top of a page.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Breaks inside elements: &#039;orphans&#039;, &#039;windows&#039;&quot;,&quot;hid&quot;:&quot;breaks-inside-elementsorphans-windows&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:19,&quot;range&quot;:&quot;59703-61855&quot;} -->
+<h2 class="sectionedit20" id="allowed-page-breaks">Allowed page breaks</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Page breaks may occur in the vertical margin between sibling block boxes (or rows in a table) subject to the following rules.
+: &lt;blockquote&gt;&lt;div&gt;In the normal flow, page breaks  may occur at the following places: 1. In the vertical margin between block boxes (or rows in a table). … These breaks are subject to the following rules:&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When a page break occurs in the vertical margin between sibling block boxes (or rows in a table), the used values of the adjoining ‘margin-bottom’ and ‘margin-top’ properties are set to ‘0’
+: &lt;blockquote&gt;&lt;div&gt;In the vertical margin between block boxes (or rows in a table). When a page break occurs here, the computed values of the relevant  &#039;margin-top&#039; and &#039;margin-bottom&#039;  properties are set to  &#039;0&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Page breaks may occur between line boxes inside a block box subject to the following rules.
+: &lt;blockquote&gt;&lt;div&gt;In the normal flow, page breaks  may occur at the following places: … 2. Between line boxes inside a block box.  These breaks are subject to the following rules:&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Breaking in the vertical margin between block boxes (or rows in a table) is allowed only if the &#039;page-break-after&#039; and &#039;page-break-before&#039; properties of all the elements generating boxes that meet at this margin allow it, which is when at least one of them has the value  &#039;always&#039;, &#039;left&#039;, or &#039;right&#039;, or when all of them are &#039;auto&#039; and the nearest common ancestor of all the elements does not have a &#039;page-break-inside value of &#039;avoid&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Rule A: Breaking at (1) is allowed only if the &#039;page-break-after&#039; and  &#039;page-break-before&#039; properties of all the elements generating boxes that meet at this margin allow it, which is when at least one of them has the value  &#039;always&#039;, &#039;left&#039;, or &#039;right&#039;, or when all of them are &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+<pre class="code">&lt;blockquote&gt;&lt;div&gt;Rule B: However, if all of them are  &#039;auto&#039; and the nearest common ancestor of all the elements has a  &#039;page-break-inside&#039; value of &#039;avoid&#039;, then breaking here is not allowed.&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+Breaking between line boxes is allowed only if the number of line boxes between the break and the start of the enclosing block box is the value of &#039;orphans&#039; or more, and the number of line boxes between the break and the end of the box is the value of &#039;widows&#039; or more and the value of the &#039;page-break-inside&#039; property is &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Rule C: Breaking at (2) is allowed only if the number of line boxes between the break and the start of the enclosing block box is the value of &#039;orphans&#039; or more, and the number of line boxes between the break and the end of the box is the value of &#039;widows&#039; or more.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+<pre class="code">&lt;blockquote&gt;&lt;div&gt;Rule D: breaking at (2) is allowed only if the  &#039;page-break-inside&#039; property is &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If the above doesn&#039;t provide enough break points to keep content from overflowing the page boxes, then the restrictions imposed by &#039;avoid&#039; on the &#039;page-break-*&#039; properties are dropped.
+: &lt;blockquote&gt;&lt;div&gt;If the above doesn&#039;t provide enough break points to keep content from overflowing the page boxes, then rules A, B and D are dropped in order to find additional breakpoints.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+If even after dropping the restrictions due to &#039;avoid&#039; values on &#039;page-break-*&#039; there aren&#039;t enough break points to keep content from overflowing the page boxes, then the restrictions due to &#039;windows&#039; and &#039;orphans&#039; are dropped as well.
+: &lt;blockquote&gt;&lt;div&gt;If that still does not lead to sufficient break points, rule C is dropped as well, to find still more break points.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Allowed page breaks&quot;,&quot;hid&quot;:&quot;allowed-page-breaks&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:20,&quot;range&quot;:&quot;61856-65716&quot;} -->
+<h2 class="sectionedit21" id="forced-page-breaks">Forced Page Breaks</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A page break MUST occur in the vertical margin between block boxes (or rows in a table) if, among the &#039;page-break-after&#039; and &#039;page-break-before&#039; properties of all the elements generating boxes that meet at this margin, there is at least one with the value &#039;always&#039;, &#039;left&#039;, or  &#039;right&#039;.
+: &lt;blockquote&gt;&lt;div&gt;A page break MUST occur at (1) if, among the &#039;page-break-after&#039; and &#039;page-break-before&#039; properties of all the elements generating boxes that meet at this margin, there is at least one with the value &#039;always&#039;, &#039;left&#039;, or  &#039;right&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When multiple &#039;page-break-before&#039; and/or &#039;page-break-after&#039;  properties with values of “always”, “left” or “right” apply at a margin, only one of them generates page breaks.
+: &lt;blockquote&gt;&lt;div&gt;When multiple &#039;page-break-before&#039; and/or &#039;page-break-after&#039;  properties with values of “always”, “left” or “right” apply at a margin, only one of them should generate page breaks. That is, no Content-empty pages are generated by page-break properties, except for at most one Content-empty page as may be required by :right and :left values to position ensuing content on a right- or left-facing page.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A page break MUST occur in the vertical margin between block boxes (or rows in a table) if the last line box above this margin and the first one below it do not have the same value for &#039;page&#039;.
+: &lt;blockquote&gt;&lt;div&gt;A page break MUST also occur at (1) if the last line box above this margin and the first one below it do not have the same value for &#039;page&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Forced Page Breaks&quot;,&quot;hid&quot;:&quot;forced-page-breaks&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:21,&quot;range&quot;:&quot;65717-67389&quot;} -->
+<h2 class="sectionedit22" id="orienting-an-image-on-the-pagethe-image-orientation-property">Orienting an image on the Page: the image-orientation property</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the image-orientation property is intrinsic | &amp;lt;angle&gt;.
+: &lt;blockquote&gt;&lt;div&gt;Value: auto | intrinsic | &amp;lt;angle&amp;gt;&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;Tests: page-img-orient-000.xht, page-img-orient-001.xht&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the image-orientation property is &#039;0deg&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Initial: auto&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The image-orientation property is not inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited:N/A&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The image-orientation property applies to all visual media.
+: &lt;blockquote&gt;&lt;div&gt;Media: visual&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The computed value of the image-orientation property is &#039;intrinsic&#039; as specified or the angle modulo the full circle angle.
+: &lt;blockquote&gt;&lt;div&gt;Computed value: specified value modulo full circle value&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+<abbr title="Cascading Style Sheets">CSS</abbr> layout processing applies to the image after rotation.
+: &lt;blockquote&gt;&lt;div&gt;
+</p>
+<pre class="code">  &lt;p&gt;CSS layout processing applies to the image after rotation. This implies, for example:&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;The intrinsic height and width are derived from the rotated rather than the original image dimensions&lt;/li&gt;
+    &lt;li&gt;The height (width) property applies to the vertical (horizontal) dimension of the image, after rotation.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=&quot;tests&quot;&gt;Tests: page-img-orient-000.xht, page-img-orient-001.xht&lt;/div&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;0deg&#039; value of &#039;image-orientation&#039; sets the image to the orientation of the page.
+: &lt;blockquote&gt;&lt;div&gt;auto: The image will be set to the orientation of the page&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;intrinsic&#039; value of &#039;image-orientation&#039; orients the image according to orientation metadata contained within the image source data, if any.
+: &lt;blockquote&gt;&lt;div&gt;intrinsic: The image will be oriented according to orientation metadata contained within the image source data.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;intrinsic&#039; value of &#039;image-orientation&#039; orients the image as for &#039;0deg&#039; if no orientation metadata is found within the image source data.
+: &lt;blockquote&gt;&lt;div&gt;If no such metadata is found, the image is oriented as for &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A value of &#039;0deg&#039; for &#039;image-orientation&#039; orients the image as for &#039;auto&#039;.
+: &lt;blockquote&gt;&lt;div&gt;A value of &#039;0deg&#039; orients the image as for &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A positive value for &#039;image-orientation&#039; rotates the image to the right (in a clockwise direction) by the given number of degrees.
+: &lt;blockquote&gt;&lt;div&gt;A positive value rotates the image to the right (in a clockwise direction) by the given number of degrees.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;div class=“tests”&gt;Tests: page-img-orient-000.xht, page-img-orient-001.xht&lt;/div&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+A negative value for &#039;image-orientation&#039; rotates the image to the left (in a counter-clockwise direction) by the given number of degrees.
+: &lt;blockquote&gt;&lt;div&gt;Negative values rotate to the left or in a counter-clockwise direction.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;h3&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Orienting an image on the Page: the image-orientation property&quot;,&quot;hid&quot;:&quot;orienting-an-image-on-the-pagethe-image-orientation-property&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:22,&quot;range&quot;:&quot;67390-70647&quot;} -->
+<h2 class="sectionedit23" id="the-image-fit-and-image-position-properties">The &#039;image-fit&#039; and &#039;image-position&#039; Properties</h2>
+<div class="level2">
+
+<p>
+&lt;/h3&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;image-fit&#039; property is fill | contain | cover.
+: &lt;blockquote&gt;&lt;div&gt;Value: fill | contain | cover&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;image-fit&#039; property is &#039;fill&#039;.
+: &lt;blockquote&gt;&lt;div&gt;Initial: fill&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;image-fit&#039; property applies to replaced elements only.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: replaced elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;image-fit&#039; property is inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: yes&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;image-fit&#039; property applies to visual media.
+: &lt;blockquote&gt;&lt;div&gt;Media: visual&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;fill&#039; value of the &#039;image-fit&#039; property does not affect the usual calculation of the used &#039;height&#039; and &#039;width.
+: &lt;blockquote&gt;&lt;div&gt;fill: Determine the used &#039;height&#039; and &#039;width&#039; as usual.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;fill&#039; value of the &#039;image-fit&#039; property scales the content height and width independently so that the edges of the content just meet the edges of the box established by the used &#039;height&#039; and &#039;width&#039;.
+: &lt;blockquote&gt;&lt;div&gt;fill: Scale the content height and width independently so that the edges of the content just meet the edges of the box established by the used &#039;height&#039; and &#039;width&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;contain&#039; value of the &#039;image-fit&#039; property does not affect the usual calculation of the used &#039;height&#039; and &#039;width&#039; except if both &#039;height&#039; and &#039;width&#039; are &#039;auto&#039;, and the used value of at least one of &#039;max-width&#039; and &#039;max-height&#039; is not &#039;none&#039;, in which case the element&#039;s used width and used height are calculated as though the intrinsic dimensions of the contents were infinitely large numbers whose ratio is the actual intrinsic ratio of the contents.
+: &lt;blockquote&gt;&lt;div&gt;contain:  Determine the used &#039;height&#039; and &#039;width&#039; as usual, except if both &#039;height&#039; and &#039;width&#039; are &#039;auto&#039;, and the used value of at least one of &#039;max-width&#039; and &#039;max-height&#039; is not &#039;none&#039;, then compute the element&#039;s used width and used height as though the intrinsic dimensions of the contents were infinitely large numbers whose ratio is the actual intrinsic ratio of the contents.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;contain&#039; value of the &#039;image-fit&#039; property scales the contents of the element, preserving their aspect ratio, to the largest size such that the width of the contents is less than or equal to the used width of the box and the height of the contents is less than or equal to the used height of the box.
+: &lt;blockquote&gt;&lt;div&gt;contain: Scale the contents of the element, preserving their aspect ratio, to the largest size such that the width of the contents is less than or equal to the used width of the box and the height of the contents is less than or equal to the used height of the box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;cover&#039; value of the &#039;image-fit&#039; property does not affect the usual calculation of the used height and width except if both &#039;height&#039; and &#039;width&#039; are &#039;auto&#039;, and the used value of at least one of &#039;min-width&#039; and &#039;min-height&#039; is not &#039;0&#039;, in which case the used width and used height of the element are calculated as though the intrinsic dimensions of the contents were infinitesimally small numbers whose ratio is the actual intrinsic ratio of the contents.
+: &lt;blockquote&gt;&lt;div&gt;Determine the used &#039;height&#039; and &#039;width&#039; as usual, except if both &#039;height&#039; and &#039;width&#039; are &#039;auto&#039;, and the used value of at least one of &#039;min-width&#039; and &#039;min-height&#039; is not &#039;0&#039;, then compute the used width and used height of the element as though the intrinsic dimensions of the contents were infinitesimally small numbers whose ratio is the actual intrinsic ratio of the contents.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;cover&#039; value of the &#039;image-fit&#039; property scales the contents of the element, preserving their aspect ratio, to the smallest size such that the width of the contents is greater than or equal to the used width of the box and the height of the contents is greater than or equal to the height of the box.
+: &lt;blockquote&gt;&lt;div&gt;Scale the contents of the element, preserving their aspect ratio, to the smallest size such that the width of the contents is greater than or equal to the used width of the box and the height of the contents is greater than or equal to the height of the box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;overflow&#039; property determines how to render parts of the replaced element&#039;s content that extend beyond the edges of its box.
+: &lt;blockquote&gt;&lt;div&gt;The &#039;overflow&#039; property determines how to render parts of the replaced element&#039;s content that extend beyond the edges of its box.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The syntax of the &#039;image-position&#039; property is [ [  &amp;lt;percentage&amp;gt; |  &amp;lt;length&amp;gt; | left | center | right ] [  &amp;lt;percentage&amp;gt; |  &amp;lt;length&amp;gt; | top | center | bottom ]? ] | [ [ left | center | right ] || [ top | center | bottom ] ] | auto.
+: &lt;blockquote&gt;&lt;div&gt;Value: [ [  &amp;lt;percentage&amp;gt; |  &amp;lt;length&amp;gt; | left | center | right ] [  &amp;lt;percentage&amp;gt; |  &amp;lt;length&amp;gt; | top | center | bottom ]? ] | [ [ left | center | right ] || [ top | center | bottom ] ] | auto&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The initial value of the &#039;image-position&#039; property is 50% 50%.
+: &lt;blockquote&gt;&lt;div&gt;Initial: 50% 50%&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;image-position&#039; property applies to replaced elements.
+: &lt;blockquote&gt;&lt;div&gt;Applies to: replaced elements&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;image-position&#039; property is inherited.
+: &lt;blockquote&gt;&lt;div&gt;Inherited: yes&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;image-position&#039; property applies to visual media.
+: &lt;blockquote&gt;&lt;div&gt;Media: visual&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When two values are given for &#039;image-position&#039; and at least one of them is not a keyword, the first value represents alignment in the horizontal dimension and the second represents alignment in the vertical.
+: &lt;blockquote&gt;&lt;div&gt;See background-position  for a detailed description of values other than &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+<pre class="code">&lt;blockquote&gt;&lt;div&gt;If two values are given, the horizontal position comes first. (CSS2.1:14.2.1)&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When a single value is given for &#039;image-position&#039; and that value is not a keyword, that value represents alignment in the horizontal dimension and alignment in the vertical dimension is treated as 50%.
+: &lt;blockquote&gt;&lt;div&gt;See background-position  for a detailed description of values other than &#039;auto&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+</p>
+<pre class="code">&lt;blockquote&gt;&lt;div&gt;If only one percentage or length value is given, it sets the horizontal position only, and the vertical position will be 50%. (CSS2.1:14.2.1)&lt;/div&gt;&lt;/blockquote&gt;</pre>
+
+<p>
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When the first value of &#039;image-position&#039; is a percentage X, the point X% across the image from its left edge must be aligned with the point X% across the padding box of the element.
+: &lt;blockquote&gt;&lt;div&gt;With a value pair of &#039;0% 0%&#039;, the upper left corner of the image is aligned with the upper left corner of the box&#039;s padding edge. A value pair of &#039;100% 100%&#039; places the lower right corner of the image in the lower right corner of padding area. With a value pair of &#039;14% 84%&#039;, the point 14% across and 84% down the image is to be placed at the point 14% across and 84% down the padding area.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When the second value of &#039;image-position&#039; is a percentage Y, the point Y% down the image from its top edge must be aligned with the point Y% down the padding box of the element.
+: &lt;blockquote&gt;&lt;div&gt;With a value pair of &#039;0% 0%&#039;, the upper left corner of the image is aligned with the upper left corner of the box&#039;s padding edge. A value pair of &#039;100% 100%&#039; places the lower right corner of the image in the lower right corner of padding area. With a value pair of &#039;14% 84%&#039;, the point 14% across and 84% down the image is to be placed at the point 14% across and 84% down the padding area.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When the first value of &#039;image-position&#039; is a length L, the left edge of the image is placed L to the right of the left edge of the padding box of the element.
+: &lt;blockquote&gt;&lt;div&gt;With a value pair of &#039;2cm 2cm&#039;, the upper left corner of the image is placed 2cm to the right and 2cm below the upper left corner of the padding area.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+When the second value of &#039;image-position&#039; is a length L, the top edge of the image is placed L below the top edge of the padding box of the element.
+: &lt;blockquote&gt;&lt;div&gt;With a value pair of &#039;2cm 2cm&#039;, the upper left corner of the image is placed 2cm to the right and 2cm below the upper left corner of the padding area.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;top&#039; value of &#039;image-position&#039; is the same as 0% for the vertical alignment value.
+: &lt;blockquote&gt;&lt;div&gt;&#039;top left&#039;, &#039;left top&#039;: Same as &#039;0% 0%&#039;. &#039;top&#039;, &#039;top center&#039;, &#039;center top&#039;: Same as &#039;50% 0%&#039;. &#039;right top&#039;, &#039;top right&#039;:  Same as &#039;100% 0%&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;left&#039; value of &#039;image-position&#039; is the same as 0% for the horizontal alignment value.
+: &lt;blockquote&gt;&lt;div&gt;&#039;top left&#039;, &#039;left top&#039;: Same as &#039;0% 0%&#039;. &#039;left&#039;, &#039;left center&#039;, &#039;center left&#039;: Same as &#039;0% 50%&#039;. &#039;bottom left&#039;, &#039;left bottom&#039;: Same as &#039;0% 100%&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+&lt;li class=“assertion”&gt;
+</p>
+
+<p>
+The &#039;center&#039; value of &#039;image-position&#039; is the same as 50% for either the horizontal alignment value (if it is not otherwise given) or the vertical alignment value (if it is not otherwise given).
+: &lt;blockquote&gt;&lt;div&gt;&#039;top&#039;, &#039;top center&#039;, &#039;center top&#039;: Same as &#039;50% 0%&#039;. &#039;left&#039;, &#039;left center&#039;, &#039;center left&#039;: Same as &#039;0% 50%&#039;. &#039;center&#039;, &#039;center center&#039;: Same as &#039;50% 50%&#039;. &#039;center&#039;, &#039;center center&#039;: Same as &#039;50% 50%&#039;. &#039;bottom&#039;, &#039;bottom center&#039;, &#039;center bottom&#039;: Same as &#039;50% 100%&#039;.&lt;/div&gt;&lt;/blockquote&gt;
+&lt;/li&gt;
+</p>
+
+<p>
+&lt;/ol&gt;
+</p>
+
+<p>
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;/markdown&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;The &#039;image-fit&#039; and &#039;image-position&#039; Properties&quot;,&quot;hid&quot;:&quot;the-image-fit-and-image-position-properties&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:23,&quot;range&quot;:&quot;70648-&quot;} --></div>
+</body>
+</html>

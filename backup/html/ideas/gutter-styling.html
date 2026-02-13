@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:gutter-styling</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,gutter-styling"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/gutter-styling?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/gutter-styling"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/gutter-styling"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/gutter-styling"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:gutter-styling","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="row-and-column-rule-styling">Row and Column Rule Styling</h1>
+<div class="level1">
+
+<p>
+See discussion in: <a href="https://github.com/w3c/csswg-drafts/issues/2748" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/2748" rel="ugc nofollow">https://github.com/w3c/csswg-drafts/issues/2748</a> and <a href="https://github.com/w3c/csswg-drafts/issues/5080" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/5080" rel="ugc nofollow">https://github.com/w3c/csswg-drafts/issues/5080</a>
+</p>
+
+<p>
+Existing properties:
+</p>
+<pre class="code">column-rule: &lt;color&gt; || &lt;line-style&gt; || &lt;line-width&gt;
+  column-rule-color: &lt;color&gt;
+  column-rule-style: &lt;line-style&gt;
+  column-rule-width: &lt;line-width&gt;</pre>
+
+<p>
+Proposed properties (plus also row- and unprefixed versions of all these):
+</p>
+<pre class="code">column-rule-extent: span-skip | no-skip | span-break | corner-break
+column-rule-inset: nearest | center | farthest | &lt;length&gt;
+column-rule-image: &lt;border image syntax but with only one axis&gt;
+  rule-image-source: none | &lt;image&gt;
+  rule-image-slice: [ &lt;number [0,∞]&gt; | &lt;percentage [0,∞]&gt; ]{1,2}
+  rule-image-width: [ &lt;length-percentage [0,∞]&gt; | &lt;number [0,∞]&gt; | auto ]
+  rule-image-outset: [ &lt;length [0,∞]&gt; | &lt;number [0,∞]&gt; ]{1,2}
+  rule-image-repeat: [ stretch | repeat | round | space ]
+  </pre>
+
+</div>
+
+<h4 id="column-rule-image">column-rule-image</h4>
+<div class="level4">
+
+<p>
+Following the <code>border-image</code> model, rules can have a three-part image that is sliced and applied. See <a href="https://github.com/w3c/csswg-drafts/issues/5080" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/5080" rel="ugc nofollow">Issue 5080</a> The image is applied per rule segment, see <code>column-rule-extent</code>.
+</p>
+
+</div>
+
+<h4 id="column-rule-extent">column-rule-extent</h4>
+<div class="level4">
+
+<p>
+<code>column-rule-extent</code> specifies how column rules are segmented. Each segment is drawn separately, and has its own inset and image application, if any. See <a href="https://github.com/w3c/csswg-drafts/issues/5080#issuecomment-636545237" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/5080#issuecomment-636545237" rel="ugc nofollow">Sebastian Zartner&#039;s illustrations</a>.
+</p>
+<ul>
+<li class="level1"><div class="li"> <code>no-skip</code> - extends across the grid, going behind grid items</div>
+</li>
+<li class="level1"><div class="li"> <code>span-skip</code> - extends across the grid, not drawn behind grid items</div>
+</li>
+<li class="level1"><div class="li"> <code>span-break</code> - spanning items split rule into individual segments</div>
+</li>
+<li class="level1"><div class="li"> <code>corner-break</code> - split at every intersection</div>
+</li>
+</ul>
+
+<p>
+Note: In Flexbox, the cross-axis rules are always segmented between flex lines.
+</p>
+
+</div>
+
+<h5 id="stacking-order-of-rules">Stacking Order of Rules</h5>
+<div class="level5">
+
+<p>
+Rules are drawn in writing-mode order from start to end. Between rows and columns, three reasonable options are:
+</p>
+<ul>
+<li class="level1"><div class="li"> always columns first (like table backgrounds)</div>
+</li>
+<li class="level2"><div class="li"> “warp then weft” based on <code>grid-auto-flow</code> or <code>flex-flow</code></div>
+</li>
+<li class="level2"><div class="li"> add a switch for which axis paints on top</div>
+</li>
+</ul>
+
+<p>
+Thought: Since flexbox probably wants to switch depending on which axis is main (and draw the main axis second), probably grid should do the same and respond to grid-auto-flow.
+</p>
+
+<p>
+Note that rules are already defined to paint over the container&#039;s backgrounds and borders, but below all its content.
+</p>
+
+<p>
+ISSUE: Do we want to give them a z-index of 0 so they can be underpainted using z-index: -1?
+</p>
+
+</div>
+
+<h4 id="column-rule-inset">column-rule-inset</h4>
+<div class="level4">
+
+<p>
+<code>column-rule-inset</code> specifies how far a column rule extends into (or recedes from) an intersecting gap (or the edge of the container).
+</p>
+<ul>
+<li class="level1"><div class="li"> <code>nearest</code> - Segment not extend into the gap. Computes to zero.</div>
+</li>
+<li class="level1"><div class="li"> <code>center</code> - Segment extends to the center of the gap.</div>
+</li>
+<li class="level1"><div class="li"> <code>farthest</code> - Segment crosses the entire gap.</div>
+</li>
+<li class="level1"><div class="li"> <code>&lt;length&gt;</code> - Segment intrudes by given length.</div>
+</li>
+</ul>
+
+<p>
+At the edge of a container, where there is no gap, a gap is assumed to exist for the purpose of calculating the rule&#039;s length. This ensures symmetry.
+</p>
+
+<p>
+Note: <code>center</code> and <code>farthest</code> cannot compute to a length, because gaps can depend on layout, e.g. due to <code>place-content: space-around</code>.
+</p>
+
+<p>
+Alternative syntax (positive numbers outward):
+</p>
+<pre class="code">column-rule-outset: &lt;length&gt; | gap-center | gap-width</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Row and Column Rule Styling&quot;,&quot;hid&quot;:&quot;row-and-column-rule-styling&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;2-3344&quot;} -->
+<h3 class="sectionedit2" id="styling-individual-gaps">Styling Individual Gaps</h3>
+<div class="level3">
+
+<p>
+Styling individual gaps could be done with a pseudo-element that accepts all the above properties (and no other properties). Something like this might work:
+</p>
+<pre class="code">container::[column-|row-]?gap( &lt;An+B&gt; | &lt;line-name&gt; )</pre>
+
+<p>
+Styling individual segments would be much more complicated, as identifying the segments in a robust manner is not straightforward.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Styling Individual Gaps&quot;,&quot;hid&quot;:&quot;styling-individual-gaps&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;3345-&quot;} --></div>
+</body>
+</html>

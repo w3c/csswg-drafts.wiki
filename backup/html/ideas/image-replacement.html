@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:image-replacement</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,image-replacement"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/image-replacement?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/image-replacement"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/image-replacement"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/image-replacement"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:image-replacement","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#image-replacement-in-css3">Image Replacement in CSS3</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#interaction-with-fonts">Interaction with Fonts</a></div></li>
+<li class="level2"><div class="li"><a href="#unresolved-details">Unresolved Details</a></div></li>
+<li class="level2"><div class="li"><a href="#examples">Examples</a></div></li>
+<li class="level2"><div class="li"><a href="#expected-spec">Expected Spec</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="image-replacement-in-css3">Image Replacement in CSS3</h1>
+<div class="level1">
+
+<p>
+Image replacement techniques are used on many websites today to replace text, such as a header, with an image of the text rendered in a fancy font. Methods range from image tags to background images with massing negative indentation, each with their own disadvantage.
+</p>
+
+<p>
+The CSSWG has resolved to allow the <code>content</code> property on all elements in CSS3. This property can take a &lt;uri&gt;, creating a replaced element. In CSS3, <code>content</code> takes a comma-separated list, so that fallbacks can be specified. Here&#039;s an example:
+</p>
+<pre class="code css">  <span class="coMULTI">/* Use image, failing that use element's content. */</span>
+  H1 <span class="br0">&#123;</span> <span class="kw1">content</span><span class="sy0">:</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">sparkly_heading_text.png</span><span class="br0">&#41;</span><span class="sy0">,</span> contents <span class="br0">&#125;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Image Replacement in CSS3&quot;,&quot;hid&quot;:&quot;image-replacement-in-css3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-696&quot;} -->
+<h2 class="sectionedit2" id="interaction-with-fonts">Interaction with Fonts</h2>
+<div class="level2">
+
+<p>
+We recognize, however, that the likely set of preferences for such headings would be:
+</p>
+<ol>
+<li class="level1"><div class="li"> Use the preferred font if it is installed on the system.</div>
+</li>
+<li class="level1"><div class="li"> Otherwise download the font and use it, if possible.</div>
+</li>
+<li class="level1"><div class="li"> Otherwise display the image in place of the contents, if possible.</div>
+</li>
+<li class="level1"><div class="li"> Otherwise display the contents in an available font.</div>
+</li>
+</ol>
+
+<p>
+The font parts (preferred font, downloaded font, available font) can be done in CSS2 with <code>font-family</code> and <code>@font-face</code>, but incorporating image replacement into the list requires something more.
+</p>
+
+<p>
+At the May 2006 face-to-face meeting, the CSSWG <a href="http://lists.w3.org/Archives/Member/w3c-css-wg/2006AprJun/0111.html" class="urlextern" title="http://lists.w3.org/Archives/Member/w3c-css-wg/2006AprJun/0111.html" rel="ugc nofollow">accepted a proposal</a> from Ian to add a <code>require-font</code> function to the <code>content</code> property. The function would not create any content, but would trigger the next fallback if the fonts in its argument list (whether pre-installed or downloaded via <code>@font-face</code>) were not available for use. Multiple <code>require-font</code> functions would be allowed.
+</p>
+
+<p>
+The consensus on syntax was:
+</p>
+<pre class="code"> Syntax:
+    require-font
+    require-font(&lt;string&gt;)
+    require-font(&lt;family-name&gt;)
+ Edge cases to cover:
+    require-font()
+    require-font(generic-name) (e.g. require-font(serif))</pre>
+
+<p>
+The <code>require-font</code> keyword would automatically take the first font in font-family as its implied argument. This is not merely syntactic sugar for the author, but also causes a user&#039;s font override, if any, to become the required font: in typical usage, this would disable the image replacement fallback and display the contents in the user&#039;s selected font.
+</p>
+
+<p>
+The <code>require-font</code> keyword or function listed by itself without any other associated content value would imply <code>contents</code> (i.e. the usual content of the element).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Interaction with Fonts&quot;,&quot;hid&quot;:&quot;interaction-with-fonts&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:2,&quot;range&quot;:&quot;697-2492&quot;} -->
+<h2 class="sectionedit3" id="unresolved-details">Unresolved Details</h2>
+<div class="level2">
+
+<p>
+One proposal for <code>require-font()</code> was to make it the same as <code>require-font</code>. The other, which avoids creating an alias (which would be a pain for DOM-based editors), would interpret it as requiring the font named “” [the empty string], effectively always triggering the fallback. The third possibility would be to make it invalid, causing it to invalidate the entire property declaration.
+</p>
+
+<p>
+It was assumed that <code>require-font(generic-name)</code> would always be true. However this needs to be specified: figuring out <code>require-font(serif)</code> on a system with only sans-serif fonts is not obvious.
+</p>
+
+<p>
+The <abbr title="specification">spec</abbr> should perhaps specify that <code>require-font()</code> is always successful in non-visual media.
+</p>
+
+<p>
+Would require-font(Arial, Verdana) require both, require at least one, or be syntactically invalid? (Since require-font(Arial) require-font(Verdana) does the &amp;&amp; operation, having the comma mean || would be the most useful.)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Unresolved Details&quot;,&quot;hid&quot;:&quot;unresolved-details&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:3,&quot;range&quot;:&quot;2493-3444&quot;} -->
+<h2 class="sectionedit4" id="examples">Examples</h2>
+<div class="level2">
+
+<p>
+A basic example from Ian, demonstrating a range of fallback possibilities.
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span>Hello World<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span></pre>
+
+<p>
+…with one of:
+</p>
+<pre class="code css">h1 <span class="br0">&#123;</span> <span class="kw1">content</span><span class="sy0">:</span> <span class="st0">&quot;Hello&quot;</span><span class="sy0">;</span> <span class="br0">&#125;</span>
+h1 <span class="br0">&#123;</span> <span class="kw1">content</span><span class="sy0">:</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">images/hello.png</span><span class="br0">&#41;</span><span class="sy0">,</span> <span class="st0">&quot;Hello&quot;</span><span class="sy0">;</span> <span class="br0">&#125;</span>
+h1 <span class="br0">&#123;</span> <span class="kw1">content</span><span class="sy0">:</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">images/hello.png</span><span class="br0">&#41;</span><span class="sy0">;</span> <span class="br0">&#125;</span>
+h1 <span class="br0">&#123;</span> <span class="kw1">font-family</span><span class="sy0">:</span> Zapfino<span class="sy0">,</span> <span class="kw2">cursive</span><span class="sy0">;</span>
+     <span class="kw1">content</span><span class="sy0">:</span> require-font<span class="br0">&#40;</span><span class="st0">&quot;Zapfino&quot;</span><span class="br0">&#41;</span> <span class="st0">&quot;Hello&quot;</span><span class="sy0">;</span> <span class="br0">&#125;</span>
+h1 <span class="br0">&#123;</span> <span class="kw1">font-family</span><span class="sy0">:</span> Zapfino<span class="sy0">,</span> <span class="kw2">cursive</span><span class="sy0">;</span>
+     <span class="kw1">content</span><span class="sy0">:</span> require-font<span class="br0">&#40;</span><span class="st0">&quot;Zapfino&quot;</span><span class="br0">&#41;</span> contents<span class="sy0">;</span> <span class="br0">&#125;</span>
+h1 <span class="br0">&#123;</span> <span class="kw1">font-family</span><span class="sy0">:</span> Zapfino<span class="sy0">,</span> <span class="kw2">cursive</span><span class="sy0">;</span>
+     <span class="kw1">content</span><span class="sy0">:</span> require-font<span class="br0">&#40;</span><span class="st0">&quot;Zapfino&quot;</span><span class="br0">&#41;</span> <span class="br0">&#125;</span>
+h1 <span class="br0">&#123;</span> <span class="kw1">font-family</span><span class="sy0">:</span> Zapfino<span class="sy0">,</span> <span class="kw2">cursive</span><span class="sy0">;</span>
+     <span class="kw1">content</span><span class="sy0">:</span> require-font<span class="br0">&#40;</span><span class="st0">&quot;Zapfino&quot;</span><span class="br0">&#41;</span> contents<span class="sy0">,</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">images/hello.png</span><span class="br0">&#41;</span><span class="sy0">;</span> <span class="br0">&#125;</span>
+h1 <span class="br0">&#123;</span> <span class="kw1">font-family</span><span class="sy0">:</span> Zapfino<span class="sy0">,</span> Wingdings<span class="sy0">,</span> Arial<span class="sy0">;</span>
+     <span class="kw1">content</span><span class="sy0">:</span> require-font<span class="br0">&#40;</span><span class="st0">&quot;Zapfino&quot;</span><span class="br0">&#41;</span> require-font<span class="br0">&#40;</span><span class="st0">&quot;Wingdings&quot;</span><span class="br0">&#41;</span> contents<span class="sy0">,</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">images/hello.png</span><span class="br0">&#41;</span><span class="sy0">;</span> <span class="br0">&#125;</span></pre>
+
+<p>
+Another example from Bert, demonstrating the advantage of separating the method of specifying a font (<code>font-family</code>) from requiring it (<code>require-font</code> on <code>content</code>):
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span>This is <span class="sc2">&lt;<a href="http://december.com/html/4/element/span.html"><span class="kw2">span</span></a>&gt;</span>huge!<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/span.html"><span class="kw2">span</span></a>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span></pre>
+<pre class="code css">h1 span <span class="br0">&#123;</span> <span class="kw1">font-family</span><span class="sy0">:</span> biggy <span class="br0">&#125;</span>
+h1      <span class="br0">&#123;</span> <span class="kw1">font-family</span><span class="sy0">:</span> Times New Roman <span class="br0">&#125;</span>
+h1      <span class="br0">&#123;</span> <span class="kw1">content</span><span class="sy0">:</span> require-font<span class="br0">&#40;</span>biggy<span class="br0">&#41;</span> contents<span class="sy0">,</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">replacement.png</span><span class="br0">&#41;</span> <span class="br0">&#125;</span></pre>
+
+<p>
+The <code>contents</code> keyword is implied and the last line can therefore be written:
+</p>
+<pre class="code css">h1      <span class="br0">&#123;</span> <span class="kw1">content</span><span class="sy0">:</span> require-font<span class="br0">&#40;</span>biggy<span class="br0">&#41;</span><span class="sy0">,</span> <span class="kw3">url</span><span class="br0">&#40;</span><span class="co2">replacement.png</span><span class="br0">&#41;</span> <span class="br0">&#125;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Examples&quot;,&quot;hid&quot;:&quot;examples&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:4,&quot;range&quot;:&quot;3445-4791&quot;} -->
+<h2 class="sectionedit5" id="expected-spec">Expected Spec</h2>
+<div class="level2">
+
+<p>
+Since the Generated Content module is not expected to advance at all for quite some time, this syntax is likely to be incorporated into the Fonts module.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Expected Spec&quot;,&quot;hid&quot;:&quot;expected-spec&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:5,&quot;range&quot;:&quot;4792-&quot;} --></div>
+</body>
+</html>

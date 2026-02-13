@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:complex-layout-example</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,complex-layout-example"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/complex-layout-example?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/complex-layout-example"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/complex-layout-example"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/complex-layout-example"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:complex-layout-example","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<p>
+This large example served as the motivational example in the introduction of the <abbr title="specification">spec</abbr> for a few years. It shows a complex layout using a lot of features, in some cases in a forced way just to include a feature. The example will be replaced in the <abbr title="specification">spec</abbr> with smaller, more focused examples.
+</p>
+
+<h4 id="intro">Intro</h4>
+<div class="level4">
+
+<p>
+Displaying the complex layouts of a typical magazine, newspaper, or textbook on the web requires capabilities beyond those available in existing <abbr title="Cascading Style Sheets">CSS</abbr> modules. Dynamic magazine layout in particular requires flexibility in placement of boxes for content flows. This is one purpose of the <abbr title="Cascading Style Sheets">CSS</abbr> regions module. 
+</p>
+
+<p>
+Consider the layout illustrated in this figure. 
+</p>
+
+<p>
+<img src="/_media/spec/css3-regions/intro-example-layout.png?w=300&amp;tok=fabee6" class="media" loading="lazy" alt="" width="300" />
+</p>
+
+<p>
+The designer’s intent is to position an image in box A and to flow an article’s content from box 1 through boxes 2, 3 and 4. Note that the second box should have two columns, and the image is not contained in the article. Box 4 should auto-size to render the remainder of the article content that did not fit in the earlier boxes.
+</p>
+
+<p>
+The next figure shows an example of the intended visual rendering of the content. 
+</p>
+
+<p>
+<img src="/_media/spec/css3-regions/regions-intro-rendering.png?w=300&amp;tok=3b70c8" class="media" loading="lazy" alt="" width="300" />
+</p>
+
+<p>
+There is no existing mechanism in <abbr title="Cascading Style Sheets">CSS</abbr> to associate the content with these boxes arranged in this manner so that content flows as intended. The <abbr title="Cascading Style Sheets">CSS</abbr> regions module properties provide that mechanism.
+</p>
+
+<p>
+The following example illustrates how an &lt;article&gt; element is placed in a named flow and how boxes marked with “region1”, “region2”, “region3” and “region4” IDs become <abbr title="Cascading Style Sheets">CSS</abbr> Regions that consume the “article-flow” content. 
+</p>
+<pre class="code css">&lt;style<span class="sy0">&gt;</span>
+  article <span class="br0">&#123;</span>
+    flow-into<span class="sy0">:</span> article-flow<span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+&nbsp;
+  <span class="re0">#region1</span><span class="sy0">,</span> <span class="re0">#region2</span><span class="sy0">,</span> <span class="re0">#region3</span><span class="sy0">,</span> <span class="re0">#region4</span> <span class="br0">&#123;</span>
+    flow-from<span class="sy0">:</span> article-flow<span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+&lt;/style<span class="sy0">&gt;</span></pre>
+
+<p>
+The “article-flow” value on the flow-into property directs the article element to the “article-flow” named flow. Setting the flow-from property on block containers to “article-flow” makes them <abbr title="Cascading Style Sheets">CSS</abbr> Regions and associates the resulting region chain with the named flow: the flow is “poured” into the region chain. 
+</p>
+
+</div>
+
+<h4 id="code">Code</h4>
+<div class="level4">
+
+<p>
+This was originally included in Appendix A with this note:
+</p>
+
+<p>
+A multi-column element is used for #region2, which is a bit gratuitous here (because grid cells could be used). The reason to use a multi-column element is to illustrate that regions can be multi-column.
+</p>
+
+<p>
+Similarly, the last region breaks out of the grid in this example merely to show that regions in a region chain do not need to share a single parent. 
+</p>
+<pre class="code css">&lt;style<span class="sy0">&gt;</span>
+  <span class="re0">#grid</span> <span class="br0">&#123;</span>
+    <span class="kw1">width</span><span class="sy0">:</span> <span class="re3">80vw</span><span class="sy0">;</span>
+    <span class="kw1">height</span><span class="sy0">:</span> <span class="re3">110vh</span><span class="sy0">;</span>
+    <span class="kw1">grid-template</span><span class="sy0">:</span> <span class="st0">&quot;aaa.d&quot;</span>
+                   <span class="st0">&quot;....d&quot;</span>
+                   <span class="st0">&quot;bbb.d&quot;</span>
+                   <span class="st0">&quot;....d&quot;</span>
+                   <span class="st0">&quot;ccc.d&quot;</span><span class="sy0">;</span>
+    <span class="kw1">grid-template-rows</span><span class="sy0">:</span> <span class="re3">52%</span> <span class="re3">4%</span> <span class="re3">20%</span> <span class="re3">4%</span> <span class="re3">20%</span><span class="sy0">;</span>
+    <span class="kw1">grid-template-columns</span><span class="sy0">:</span> <span class="re3">30%</span> <span class="re3">5%</span> <span class="re3">30%</span> <span class="re3">5%</span> <span class="re3">30%</span><span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+  <span class="re0">#region1</span> <span class="br0">&#123;</span> grid-cell<span class="sy0">:</span> a<span class="sy0">;</span> <span class="br0">&#125;</span>
+  <span class="re0">#region2</span> <span class="br0">&#123;</span> grid-cell<span class="sy0">:</span> b<span class="sy0">;</span> <span class="br0">&#125;</span>
+  <span class="re0">#boxA</span>    <span class="br0">&#123;</span> grid-cell<span class="sy0">:</span> c<span class="sy0">;</span> <span class="br0">&#125;</span>
+  <span class="re0">#region3</span> <span class="br0">&#123;</span> grid-cell<span class="sy0">:</span> d<span class="sy0">;</span> <span class="br0">&#125;</span>
+&nbsp;
+  <span class="re0">#region4</span> <span class="br0">&#123;</span>
+    <span class="kw1">width</span><span class="sy0">:</span> <span class="re3">80vw</span><span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+&nbsp;
+  <span class="re0">#region2</span> <span class="br0">&#123;</span>
+    <span class="kw1">column-count</span><span class="sy0">:</span> <span class="nu0">2</span><span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+&nbsp;
+  <span class="coMULTI">/*
+   * Creates the named flow 
+   */</span>
+  article <span class="br0">&#123;</span>
+    flow-into<span class="sy0">:</span> article-flow<span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+&nbsp;
+  <span class="coMULTI">/*
+   * Associate it with the intended CSS Regions. 
+   * This creates a region chain for the named flow.
+   */</span>
+  <span class="re0">#region1</span><span class="sy0">,</span> <span class="re0">#region2</span><span class="sy0">,</span> <span class="re0">#region3</span><span class="sy0">,</span> <span class="re0">#region4</span> <span class="br0">&#123;</span>
+    flow-from<span class="sy0">:</span> article-flow<span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+&lt;/style<span class="sy0">&gt;</span></pre>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+  <span class="sc-1">&lt;!-- </span>
+<span class="sc-1">  The following article element is the content  </span>
+<span class="sc-1">  to flow through the region chain. </span>
+<span class="sc-1">  --&gt;</span>
+  <span class="sc2">&lt;article&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span>Introduction<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h1.html"><span class="kw2">h1</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>This is an example ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+&nbsp;
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span>More Details<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/h2.html"><span class="kw2">h2</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>This illustrates ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Then, the example ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>Finally, this ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+  <span class="sc2">&lt;<span class="sy0">/</span>article&gt;</span>
+&nbsp;
+  !-- 
+  The rest of the markup defines the layout. 
+  Grid is used in this example, but any method 
+  for creating boxes could be substituted.
+  --&gt;
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;grid&quot;</span>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region1&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region2&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;boxA&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+    <span class="sc2">&lt;content&gt;&lt;<span class="sy0">/</span>content&gt;</span>
+    <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region3&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+  <span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+  <span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;region4&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span></pre>
+
+</div>
+</div>
+</body>
+</html>

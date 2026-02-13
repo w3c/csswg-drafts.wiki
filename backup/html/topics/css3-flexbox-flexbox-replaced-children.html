@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:css3-flexbox-flexbox-replaced-children</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,css3-flexbox-flexbox-replaced-children"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/css3-flexbox-flexbox-replaced-children?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/css3-flexbox-flexbox-replaced-children"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/css3-flexbox-flexbox-replaced-children"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/css3-flexbox-flexbox-replaced-children"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:css3-flexbox-flexbox-replaced-children","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="make-replaced-elements-always-be-flexbox-items">Make Replaced Elements Always Be Flexbox Items</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-flexbox" title="Show pages matching 'css3-flexbox'" class="wikilink1">css3-flexbox</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dtabatkins" title="Show pages matching 'tabatkins'" class="wikilink1">tabatkins</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DClosed" title="Show pages matching 'Closed'" class="wikilink1">Closed</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-05-16</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Pick proposal A, B, C or D</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='http://lists.w3.org/Archives/Public/www-style/2012May/0558.html' class='urlextern' rel="nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0558.html</a></dd><dt class="proposal">Proposal<span class="sep">: </span></dt><dd class="proposal"><a href='http://lists.w3.org/Archives/Public/www-style/2012May/0558.html' class='urlextern' rel="nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0558.html</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;63-396&quot;} -->
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+Flexbox promotes flex container child elements of all display types except &#039;inline&#039; into being flex items. However, one common point of confusion for users of flexbox was why e.g. buttons do not get turned into flex items by default. So the Flexbox <abbr title="specification">spec</abbr> currently has some magic to make inline replaced elements into flex items. People seem happy with this. The question here is what kind of magic should be used to do this.
+</p>
+
+<p>
+A complication is that replaced elements such as &lt;img&gt; and &lt;object&gt; are display:inline, and if the resource does not load, are treated in some UAs as regular inline elements containing the alt text. (E.g. Firefox does this, as the HTML5 <abbr title="specification">spec</abbr> seems to require.) So a given element could be either an inline replaced element or an inline non-replaced element depending on resource availability.
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+How should images and buttons be promoted to flex items?
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+
+<p>
+All proposals except C ensure that flex-itemness (and thus the box tree structure) is deterministic regardless of resource loading.
+</p>
+
+</div>
+
+<h5 id="proposal-a">Proposal A</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Make the following elements always become flexbox items, regardless of &#039;display&#039;: &lt;img&gt;, &lt;canvas&gt;, &lt;svg&gt;, &lt;math&gt;, &lt;audio&gt;, &lt;video&gt;, &lt;iframe&gt;, &lt;object&gt;, &lt;embed&gt;, &lt;input&gt;, &lt;button&gt;, &lt;select&gt;, or &lt;textarea&gt;</div>
+</li>
+<li class="level1"><div class="li"> This can be extended later into Proposal B by reimplementing it in terms of ua.css rules.</div>
+</li>
+</ul>
+
+</div>
+
+<h5 id="proposal-b">Proposal B</h5>
+<div class="level5">
+<ol>
+<li class="level1 node"><div class="li"> Introduce &#039;display: flex-item&#039;, which computes to &#039;inline&#039; except on the child of a &#039;display: flex&#039; element.</div>
+<ul>
+<li class="level2"><div class="li"> Corollary: Make flex items with &#039;display-inside: block&#039; return &#039;flex-item&#039; as their computed &#039;display&#039;.</div>
+</li>
+<li class="level2"><div class="li"> Alternative: If we want the behavior of &#039;flex-item&#039; outside a flex container to be something else (e.g. compute to &#039;block&#039; or &#039;inline-block&#039; or create an anonymous flex container parent), we could use the keyword &#039;inline-flex-item&#039; instead.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Assign it to the elements listed above in ua.css.</div>
+</li>
+</ol>
+
+<p>
+This is the most disruptive proposal, <abbr title="specification">spec</abbr>-wise. But if it winds up introducing &#039;display: flex-item&#039;, it also prevents us from getting stuck on returning &#039;display: block&#039; for flex items.
+</p>
+
+</div>
+
+<h5 id="proposal-c">Proposal C</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Replaced inlines are flex items, non-replaced inlines are not.</div>
+</li>
+</ul>
+
+<p>
+This means whether two elements are separate flex items or merged into an anonymous flex item depends on whether resources load. Consistent with replaced-element magic elsewhere (such as applicability of &#039;width&#039; and &#039;height&#039;), but with a more dramatic effect.
+</p>
+
+</div>
+
+<h5 id="proposal-d">Proposal D</h5>
+<div class="level5">
+<ul>
+<li class="level1"><div class="li"> Make all child elements of a flex container turn into flex items.</div>
+</li>
+</ul>
+
+<p>
+This can be nonsensical for some kinds of content, e.g. a flex container filled with marked-up prose. However, this is not a use case for flexbox.
+</p>
+
+</div>
+
+<h4 id="resolution">Resolution</h4>
+<div class="level4">
+
+<p>
+Resolved on D.
+</p>
+
+</div>
+</div>
+</body>
+</html>

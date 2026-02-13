@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-text:line-break-around-replaced-elements</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-text,line-break-around-replaced-elements"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-text/line-break-around-replaced-elements?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-text"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-text/line-break-around-replaced-elements"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-text/line-break-around-replaced-elements"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-text/line-break-around-replaced-elements"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-text';var JSINFO = {"id":"spec:css3-text:line-break-around-replaced-elements","namespace":"spec:css3-text","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#line-break-opportunities-around-replaced-elements">Line Break Opportunities around Replaced Elements</a></div></li>
+<li class="level1"><div class="li"><a href="#background">Background</a></div></li>
+<li class="level1"><div class="li"><a href="#proposals">Proposals</a></div></li>
+<li class="level1"><div class="li"><a href="#notes">Notes</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="line-break-opportunities-around-replaced-elements">Line Break Opportunities around Replaced Elements</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Line Break Opportunities around Replaced Elements&quot;,&quot;hid&quot;:&quot;line-break-opportunities-around-replaced-elements&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-65&quot;} -->
+<h1 class="sectionedit2" id="background">Background</h1>
+<div class="level1">
+<ol>
+<li class="level1"><div class="li"> The <a href="http://www.w3.org/TR/2013/WD-css-text-3-20131010/" class="urlextern" title="http://www.w3.org/TR/2013/WD-css-text-3-20131010/" rel="ugc nofollow">2013 LC</a> defines replaced elements are U+FFFC.</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css-text-3/issues-lc-2013#issue-4" class="urlextern" title="http://dev.w3.org/csswg/css-text-3/issues-lc-2013#issue-4" rel="ugc nofollow">LC issue #4</a> points out that it&#039;s not web-compatible.</div>
+</li>
+<li class="level1"><div class="li"> The <a href="http://dev.w3.org/csswg/css-text-3/#line-break-details" class="urlextern" title="http://dev.w3.org/csswg/css-text-3/#line-break-details" rel="ugc nofollow">current ED</a> <em>fixed</em> by forcing a soft wrap opportunity both before and after replaced elements.</div>
+</li>
+<li class="level1"><div class="li"> This fix broke Emoji, Gaiji, and all other <em>inline graphics within text</em> scenario where the LC supported nicely.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Background&quot;,&quot;hid&quot;:&quot;background&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;66-602&quot;} -->
+<h1 class="sectionedit3" id="proposals">Proposals</h1>
+<div class="level1">
+<ol>
+<li class="level1"><div class="li"> Keep the current fix. Web-compat, but <em>inline graphics within text</em> breaks poorly.</div>
+</li>
+<li class="level1"><div class="li"> Revert the fix. Breaks the web, but better design and is better compliant with UAX#14.</div>
+</li>
+<li class="level1"><div class="li"> Keep the current fix for web-compat, add a property to opt-in to the new behavior (e.g., <a href="https://lists.w3.org/Archives/Public/www-style/2015Jan/0504.html" class="urlextern" title="https://lists.w3.org/Archives/Public/www-style/2015Jan/0504.html" rel="ugc nofollow">line-break-as: ideographic</a>).</div>
+</li>
+<li class="level1"><div class="li"> Keep the current fix for web-compat, add a property to opt-in to the new behavior in Level 4.</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Proposals&quot;,&quot;hid&quot;:&quot;proposals&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;603-1097&quot;} -->
+<h1 class="sectionedit4" id="notes">Notes</h1>
+<div class="level1">
+<ol>
+<li class="level1"><div class="li"> <a href="https://lists.w3.org/Archives/Public/www-style/2015Jan/0518.html" class="urlextern" title="https://lists.w3.org/Archives/Public/www-style/2015Jan/0518.html" rel="ugc nofollow">www-style thread</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://lists.w3.org/Archives/Member/w3c-css-wg/2015JanMar/0080.html" class="urlextern" title="https://lists.w3.org/Archives/Member/w3c-css-wg/2015JanMar/0080.html" rel="ugc nofollow">Summary by fantasai (member ML)</a></div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Notes&quot;,&quot;hid&quot;:&quot;notes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1098-&quot;} --></div>
+</body>
+</html>

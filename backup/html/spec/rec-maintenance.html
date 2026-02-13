@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:rec-maintenance</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,rec-maintenance"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/rec-maintenance?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/rec-maintenance"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/rec-maintenance"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/rec-maintenance"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:rec-maintenance","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#rec-maintenance">REC maintenance</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#goals">Goals:</a></div></li>
+<li class="level3"><div class="li"><a href="#options-with-problems">Options with Problems</a></div></li>
+<li class="level3"><div class="li"><a href="#proposal">Proposal</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="rec-maintenance">REC maintenance</h1>
+<div class="level1">
+
+<p>
+The issues and solutions below have come from a discussion of how to make changes to the CSS2 REC, but could be applied to any REC maintenance.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;REC maintenance&quot;,&quot;hid&quot;:&quot;rec-maintenance&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-177&quot;} -->
+<h3 class="sectionedit2" id="goals">Goals:</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> We want a draft with changes in-line for review published on TR</div>
+</li>
+<li class="level1"><div class="li"> We want to minimize the time/effort required to update the REC</div>
+</li>
+<li class="level1"><div class="li"> We want the REC to be in REC status as much as possible, not stuck in a WD-CR loop</div>
+</li>
+</ul>
+
+<p>
+For reference, here&#039;s the process diagram for modifying a REC:
+<a href="https://dvcs.w3.org/hg/AB/raw-file/default/cover.html#rec-modify" class="urlextern" title="https://dvcs.w3.org/hg/AB/raw-file/default/cover.html#rec-modify" rel="ugc nofollow">https://dvcs.w3.org/hg/AB/raw-file/default/cover.html#rec-modify</a>
+</p>
+
+<p>
+The path to consider is the one where there are substantive changes but no new features. According to the diagram, we should be able to skip the WD phase. But skipping the WD phase means we can&#039;t get the changes published on TR until they are ready for inclusion in a CR draft. Review needs to happen before a change is ready for CR.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Goals:&quot;,&quot;hid&quot;:&quot;goals&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;178-882&quot;} -->
+<h3 class="sectionedit3" id="options-with-problems">Options with Problems</h3>
+<div class="level3">
+
+<p>
+One option is to always take the REC back to WD, even for changes that should allow us to skip that step. This gets the changes published on TR and gives us the WD stage to review and vet the changes with tests. This full process cycle should not be necessary, and it&#039;s a little strange to have a REC stuck in WD just to get substantive errata done.
+</p>
+
+<p>
+Another option is to keep the changes in an ED until they&#039;re ready for CR. This fails the goal of having changes reviewed on TR. 
+</p>
+
+<p>
+Both of the options above also have some churn when we have some changes but not all ready to graduate to CR - we have to prepare a draft with only those changes ready for CR, move them through the process, then reintroduce the rest of the changes to a new ED/WD
+</p>
+
+<p>
+Another option, and I think more usual, is to issue a Proposed Edited Rec (this is the same as publishing directly as a CR, skipping all earlier stages) - <a href="https://www.w3.org/2015/Process-20150901/#revised-rec" class="urlextern" title="https://www.w3.org/2015/Process-20150901/#revised-rec" rel="ugc nofollow">https://www.w3.org/2015/Process-20150901/#revised-rec</a> - the CR can be republished if and as needed without going back to WD. This does not affect the Recommendation status of the original until the new version is published as a final REC - Liam - (Alan&#039;s response: this is the method we want to use in the proposal below for those changes we know are ready for a quick CR. When we&#039;re not sure which changes will survive review and/or be adopted and testable, the problem is that the REC gets stuck in a republished CR cycle. I don&#039;t think it&#039;s good to take a REC back to CR for changes that haven&#039;t yet been vetted)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Options with Problems&quot;,&quot;hid&quot;:&quot;options-with-problems&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;883-2433&quot;} -->
+<h3 class="sectionedit4" id="proposal">Proposal</h3>
+<div class="level3">
+
+<p>
+So the WG has proposed a new mechanism for making reviewable changes available on TR. We will produce a copy of the REC (CSS2 in this case) as a NOTE (CSS2-testing). This NOTE will be kept up-to-date with all proposed substantive changes to the REC, and people will be directed to review these changes in the NOTE. Periodically we will check the state of the changes in the NOTE, and those changes that have passed review and have passing tests will be folded in to the REC. This allows us to produce a CR of the Edited Recommendation that is ready to pass through the PR and REC stages as quickly as possible.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Proposal&quot;,&quot;hid&quot;:&quot;proposal&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2434-&quot;} --></div>
+</body>
+</html>

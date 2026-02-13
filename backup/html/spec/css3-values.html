@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-values</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-values"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-values?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-values"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-values"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-values"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css3-values","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-values-and-units-level-3">CSS Values and Units Level 3</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#wg-resolution-whiteboard">WG Resolution Whiteboard</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css21-dependency">CSS2.1 Dependency</a></div></li>
+<li class="level3"><div class="li"><a href="#calc">calc()</a></div></li>
+<li class="level3"><div class="li"><a href="#cycle">cycle()</a></div></li>
+<li class="level3"><div class="li"><a href="#urls">URLs</a></div></li>
+<li class="level3"><div class="li"><a href="#attr">attr()</a></div></li>
+<li class="level3"><div class="li"><a href="#numeric-limits-revisited">Numeric Limits Revisited</a></div></li>
+<li class="level3"><div class="li"><a href="#value-syntax-notation">Value Syntax Notation</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css-values-and-units-level-3">CSS Values and Units Level 3</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css3-values/" class="urlextern" title="http://dev.w3.org/csswg/css3-values/" rel="ugc nofollow">Editor&#039;s Draft</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012" rel="ugc nofollow">Disposition of Comments</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Values and Units Level 3&quot;,&quot;hid&quot;:&quot;css-values-and-units-level-3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-188&quot;} -->
+<h2 class="sectionedit2" id="wg-resolution-whiteboard">WG Resolution Whiteboard</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;WG Resolution Whiteboard&quot;,&quot;hid&quot;:&quot;wg-resolution-whiteboard&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;189-226&quot;} -->
+<h3 class="sectionedit3" id="css21-dependency">CSS2.1 Dependency</h3>
+<div class="level3">
+<div class="table sectionedit4"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Summary</th><th class="col1">Values and Units depends on CSS2.1 NUMBER token which is wrong</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-20" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-20" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-20</a></td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">Action</th><td class="col1">Resolve on 2.1 issue and either update CSS2.1 errata or update Values and Units</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:4,&quot;range&quot;:&quot;256-483&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS2.1 Dependency&quot;,&quot;hid&quot;:&quot;css21-dependency&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;227-484&quot;} -->
+<h3 class="sectionedit5" id="calc">calc()</h3>
+<div class="level3">
+
+<p>
+See <a href="http://lists.w3.org/Archives/Public/www-style/2012Apr/0531.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Apr/0531.html" rel="ugc nofollow">Tab&#039;s summary email</a>
+</p>
+<div class="table sectionedit6"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Summary</th><th class="col1">calc() should be able to return an &lt;integer&gt;</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-10" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-10" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-10</a></td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">Action</th><td class="col1">WG needs to decide whether this is ok. We propose yes.</td>
+	</tr>
+	<tr class="row3">
+		<th class="col0">Summary</th><th class="col1">calc() should accept &lt;length&gt;/&lt;number&gt; instead of DIMENSION/NUMBER</th>
+	</tr>
+	<tr class="row4">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-11" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-11" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-11</a></td>
+	</tr>
+	<tr class="row5">
+		<th class="col0">Note</th><td class="col1">Divisors still need to be restricted to DIMENSION/NUMBER to prevent divide-by-zero.</td>
+	</tr>
+	<tr class="row6">
+		<th class="col0">Note</th><td class="col1">At this point in time, the only effective change is allowing attr() inside calc().</td>
+	</tr>
+	<tr class="row7">
+		<th class="col0">Note</th><td class="col1">This change can also be deferred to a later level; rejecting now doesn&#039;t mean we can&#039;t fix later.</td>
+	</tr>
+	<tr class="row8">
+		<th class="col0">Action</th><td class="col1">WG needs to decide whether to accept or reject.</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table1&quot;,&quot;secid&quot;:6,&quot;range&quot;:&quot;596-1266&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;calc()&quot;,&quot;hid&quot;:&quot;calc&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;485-1267&quot;} -->
+<h3 class="sectionedit7" id="cycle">cycle()</h3>
+<div class="level3">
+<div class="table sectionedit8"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Summary</th><th class="col1">Multiple design-level issues with cycle()</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-12" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-12" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-12</a> issues 12 through 16</td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">Note</th><td class="col1">A number of design-level problems were found in cycle(), some of which prevent cycle() from solving some of its main use-cases.</td>
+	</tr>
+	<tr class="row3">
+		<th class="col0">Action</th><td class="col1">WG needs to decide whether to defer, accept the limitations, or work on issues. We propose to defer.</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table2&quot;,&quot;secid&quot;:8,&quot;range&quot;:&quot;1287-1670&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;cycle()&quot;,&quot;hid&quot;:&quot;cycle&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;1268-1671&quot;} -->
+<h3 class="sectionedit9" id="urls">URLs</h3>
+<div class="level3">
+<div class="table sectionedit10"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Summary</th><th class="col1">What <abbr title="specification">spec</abbr> should we refer to to define <abbr title="Uniform Resource Locator">URL</abbr> validity/parsing?</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-17" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-17" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-17</a></td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">Action</th><td class="col1">WG needs to advise on whether to reference abarth&#039;s <abbr title="specification">spec</abbr>, what&#039;s currently referenced, or something else.</td>
+	</tr>
+	<tr class="row3">
+		<th class="col0">Summary</th><th class="col1">Define an always-invalid url for the attr(foo url) default, like “about:invalid” or something</th>
+	</tr>
+	<tr class="row4">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-18" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-18" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-18</a></td>
+	</tr>
+	<tr class="row5">
+		<th class="col0">Action</th><td class="col1">WG needs to decide whether to define this, and if so, what it is.</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table3&quot;,&quot;secid&quot;:10,&quot;range&quot;:&quot;1688-2184&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;URLs&quot;,&quot;hid&quot;:&quot;urls&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;1672-2185&quot;} -->
+<h3 class="sectionedit11" id="attr">attr()</h3>
+<div class="level3">
+<div class="table sectionedit12"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Summary</th><th class="col1"> Combinatorial validity checks when attr() used as component value with fallback of a different type.</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-21" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-21" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-21</a></td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">Note</th><td class="col1">Restricted attr() so that declared type and fallback type must match when it&#039;s used as a component value. See <a href="http://dev.w3.org/csswg/css3-values/#attr-notation" class="urlextern" title="http://dev.w3.org/csswg/css3-values/#attr-notation" rel="ugc nofollow">edits</a> (“The attr() expression is only valid if”) </td>
+	</tr>
+	<tr class="row3">
+		<th class="col0">Action</th><td class="col1">WG needs to approve this, or decide on something else</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table4&quot;,&quot;secid&quot;:12,&quot;range&quot;:&quot;2204-2666&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;attr()&quot;,&quot;hid&quot;:&quot;attr&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;2186-2667&quot;} -->
+<h3 class="sectionedit13" id="numeric-limits-revisited">Numeric Limits Revisited</h3>
+<div class="level3">
+<div class="table sectionedit14"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Summary</th><th class="col1"> Change component multiplier minimum from 30 to 20</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-22" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-22" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-22</a></td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">Action</th><td class="col1">Needs WG resolution to accept.</td>
+	</tr>
+	<tr class="row3">
+		<th class="col0">Summary</th><th class="col1"> Define minimum precision as 3 decimal points</th>
+	</tr>
+	<tr class="row4">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-25" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-25" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-25</a></td>
+	</tr>
+	<tr class="row5">
+		<th class="col0">Action</th><td class="col1">Needs WG resolution to accept.</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table5&quot;,&quot;secid&quot;:14,&quot;range&quot;:&quot;2704-3032&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Numeric Limits Revisited&quot;,&quot;hid&quot;:&quot;numeric-limits-revisited&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;2668-3033&quot;} -->
+<h3 class="sectionedit15" id="value-syntax-notation">Value Syntax Notation</h3>
+<div class="level3">
+<div class="table sectionedit16"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Summary</th><th class="col1"> Add order-sensitive component combinator</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">DoC</th><td class="col1"><a href="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-27" class="urlextern" title="http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-27" rel="ugc nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012#issue-27</a></td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">Action</th><td class="col1">Decide whether to accept, reject, or defer. This is editorial.</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table6&quot;,&quot;secid&quot;:16,&quot;range&quot;:&quot;3067-3256&quot;} -->
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Value Syntax Notation&quot;,&quot;hid&quot;:&quot;value-syntax-notation&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;3034-&quot;} --></div>
+</body>
+</html>

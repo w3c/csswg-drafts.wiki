@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:font-load-events</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,font-load-events"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/font-load-events?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/font-load-events"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/font-load-events"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/font-load-events"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:font-load-events","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#font-face-load-events">@font-face Load Events</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#idl">IDL</a></div></li>
+<li class="level2"><div class="li"><a href="#attributes">Attributes</a></div></li>
+<li class="level2"><div class="li"><a href="#behavior">Behavior</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="font-face-load-events">@font-face Load Events</h1>
+<div class="level1">
+
+<p>
+There appear to be several good use-cases for wanting to know when a particular @font-face has been loaded, such as delaying any text operations in &lt;canvas&gt; that want to use the font until after.  Here&#039;s a proposal for such.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;@font-face Load Events&quot;,&quot;hid&quot;:&quot;font-face-load-events&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-264&quot;} -->
+<h2 class="sectionedit2" id="idl">IDL</h2>
+<div class="level2">
+<pre class="code">[Constructor(DOMString type, optional FontFaceEventInit eventInitDict)]
+interface FontFaceEvent : Event {
+  readonly attribute DOMString? family;
+  readonly attribute DOMString? src;
+  readonly attribute DOMString? usedSrc;
+  readonly attribute DOMString? style;
+  readonly attribute DOMString? weight;
+  readonly attribute DOMString? stretch;
+  readonly attribute DOMString? unicodeRange;
+  readonly attribute DOMString? variant;
+  readonly attribute DOMString? featureSettings;
+};
+
+dictionary FontFaceEventInit : EventInit {
+  DOMString family;
+  DOMString src;
+  DOMString usedSrc;
+  DOMString style;
+  DOMString weight;
+  DOMString stretch;
+  DOMString unicodeRange;
+  DOMString variant;
+  DOMString featureSettings;
+}</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;IDL&quot;,&quot;hid&quot;:&quot;idl&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;265-1053&quot;} -->
+<h2 class="sectionedit3" id="attributes">Attributes</h2>
+<div class="level2">
+
+<p>
+For the attributes “family”, “src”, “style”, “weight”, “stretch”, “unicodeRange”, “variant”, and “featureSettings”, 
+if the corresponding descriptor is present in the associated @font-face rule, 
+the attribute&#039;s value is the cssText of that descriptor.  
+Otherwise, the attribute&#039;s value is the value null.
+</p>
+
+<p>
+For the attribute “usedSrc”, if one of the sources was successfully loaded and decoded as a valid font,
+the attribute&#039;s value is the <abbr title="Cascading Style Sheets">CSS</abbr> serialization of that source.
+Otherwise, the attribute&#039;s value is the value null.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Attributes&quot;,&quot;hid&quot;:&quot;attributes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1054-1606&quot;} -->
+<h2 class="sectionedit4" id="behavior">Behavior</h2>
+<div class="level2">
+
+<p>
+When a @font-face rule successfully finishes loading its src and is ready to be used, 
+or has exhausted all of its sources without finding a valid font file,
+fire a FontFaceEvent of type “load” at the document object.
+Bubbles: No.
+Cancelable: No.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Behavior&quot;,&quot;hid&quot;:&quot;behavior&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1607-&quot;} --></div>
+</body>
+</html>

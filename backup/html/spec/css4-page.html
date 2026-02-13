@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css4-page</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css4-page"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css4-page?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css4-page"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css4-page"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css4-page"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css4-page","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="paged-media-level-4">Paged Media Level 4</h1>
+<div class="level1">
+
+<p>
+<em>Consider separating page model (headers/footers) and pagination/fragmentation rools. Possibly <a href="/spec/css-pagination" class="wikilink2" title="spec:css-pagination" rel="nofollow" data-wiki-id="spec:css-pagination">CSS Pagination</a> or <a href="/spec/css-fragmentation" class="wikilink2" title="spec:css-fragmentation" rel="nofollow" data-wiki-id="spec:css-fragmentation">CSS Fragmentation</a>. CSSWG has discussed options and appears to prefer a separate pagination <abbr title="specification">spec</abbr>, to avoid having CSS3 specs (e.g. Regions) depend on a CSS4 <abbr title="specification">spec</abbr>. Also, a spearate pagination <abbr title="specification">spec</abbr> can have its own progress on standards track, and it doesn&#039;t have to depend on CSS3 Paged Media.</em>
+</p>
+
+<p>
+Some ideas for features for a future Paged Media Level 4 <abbr title="specification">spec</abbr>:
+</p>
+<ul>
+<li class="level1"><div class="li"> &#039;allow&#039; value for page-break properties (preferred vs acceptable breaks)</div>
+</li>
+<li class="level1"><div class="li"> :blank page selector</div>
+</li>
+<li class="level1"><div class="li"> some of what&#039;s currently in GCPM</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2009Mar/0065.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2009Mar/0065.html" rel="ugc nofollow">top-of-page margin collapsing control</a></div>
+</li>
+<li class="level1"><div class="li"> ability to control total pages counter</div>
+</li>
+<li class="level1"><div class="li"> ability to repeat table captions, change text slightly (add &#039;(cont.)&#039;, etc)</div>
+</li>
+<li class="level1"><div class="li"> ability to <a href="http://lists.w3.org/Archives/Public/www-style/2008Nov/0280.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2008Nov/0280.html" rel="ugc nofollow">wrap rows</a></div>
+</li>
+<li class="level1"><div class="li"> ability to apply widows/orphans pagination controls to table rows in a table (vs lines in a paragraph)</div>
+</li>
+<li class="level1"><div class="li"> add percentage to page-break-before(after) as conditional page break.  (See <a href="http://lists.w3.org/Archives/Public/www-style/2009Apr/0039.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2009Apr/0039.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2009Apr/0039.html</a>)</div>
+</li>
+<li class="level1"><div class="li"> :front and :back page selectors (like :left and :right, but determined by writing order)</div>
+</li>
+<li class="level1"><div class="li"> @margin-box selector to set values common to all margin boxes</div>
+</li>
+<li class="level1"><div class="li"> pagination creates multiple boxes per element - that has to be accounted for in <abbr title="specification">spec</abbr> definitions and in DOM (<a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0039.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0039.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jun/0039.html</a>)</div>
+</li>
+<li class="level1"><div class="li"> containing block definition in pagination, in particular when broken across pages of different size (<a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0039.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0039.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jun/0039.html</a>)</div>
+</li>
+<li class="level1"><div class="li"> How multi-box or multi-line floats split across a boundary, and if there are heuristics for avoiding such a split if the entire floated element could display intact in the element past the boundary.</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="proposed-rules-for-pagination-into-varying-width-pages">proposed &quot;Rules for Pagination into Varying-Width Pages&quot;</h4>
+<div class="level4">
+
+<p>
+<em> see <a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/0301.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/0301.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/0301.html</a> and discussion <a href="http://lists.w3.org/Archives/Public/www-style/2011Sep/thread.html#msg301" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Sep/thread.html#msg301" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Sep/thread.html#msg301</a> </em>
+</p>
+
+<p>
+Rules:
+</p>
+<ol>
+<li class="level1"><div class="li">  Layout is performed per-page, with each page continuing progress from the breakpoint on the previous page, but recalculating sizes assuming an initial containing block of the current page size.</div>
+</li>
+<li class="level1"><div class="li"> Intrinsic sizes are calculated and maintained across the entire element. Where an ICB size is needed, assume an initial containing block of the starting page&#039;s size.</div>
+</li>
+<li class="level1"><div class="li"> Continuations of boxes on a previous page must start at the top of the page. If this results in multiple shrinkwrapped floats side-by-side that would otherwise be staggered (if they were not continuations), the floats&#039; widths are reduced in proportion to their original widths until they fit. However they are not reduced past their min-content width; this may result in overlap between left and right floats or side-by-side left floats overflowing the containing block.</div>
+</li>
+</ol>
+
+<p>
+Implications:
+</p>
+<ul>
+<li class="level1"><div class="li"> Boxes (including tables) fullfilling layout constraints at their fill-available size will change widths across pages.</div>
+</li>
+<li class="level1"><div class="li"> Boxes (including tables) fulfilling layout constraints at their min-content, max-content, or fixed-width size will maintain their width across pages.</div>
+</li>
+<li class="level1"><div class="li"> Floats might overlap if, e.g. a left float and a right float both begin on a wide page, but their min-content or fixed-width measures taken together are too wide to fit on the second, narrower page. (They will not overlap if only their max-widths are too wide, since the shrinkwrap adjustment will give them narrower widths.)</div>
+</li>
+</ul>
+
+</div>
+</div>
+</body>
+</html>

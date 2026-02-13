@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css4-ui</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css4-ui"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css4-ui?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css4-ui"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css4-ui"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css4-ui"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css4-ui","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css4-ui-features-list">css4-ui features list</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#extensions-to-css3-ui-features">extensions to css3-ui features</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#implementation-extensions">implementation extensions</a></div></li>
+<li class="level3"><div class="li"><a href="#real-world-author-extension-needs">real world author extension needs</a></div></li>
+<li class="level3"><div class="li"><a href="#theoretical-extension-requests">theoretical extension requests</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#new-css4-ui-features">new css4-ui features</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#caret-property">caret property</a></div></li>
+<li class="level3"><div class="li"><a href="#focusable-property">focusable property</a></div></li>
+<li class="level3"><div class="li"><a href="#more-selectors">more selectors</a></div></li>
+<li class="level3"><div class="li"><a href="#pointer-events">pointer-events</a></div></li>
+<li class="level3"><div class="li"><a href="#text-overflow-fade">text-overflow fade</a></div></li>
+<li class="level3"><div class="li"><a href="#text-overflow-middle">text-overflow middle</a></div></li>
+<li class="level3"><div class="li"><a href="#touch-action">touch-action</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#dropped-css3-features">dropped css3 features</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#appearance">appearance</a></div></li>
+<li class="level3"><div class="li"><a href="#nav-properties">nav properties</a></div></li>
+<li class="level3"><div class="li"><a href="#text-overflow-string-plus">text-overflow string plus</a></div></li>
+<li class="level3"><div class="li"><a href="#text-overflow-block-hint">text-overflow block hint</a></div></li>
+<li class="level3"><div class="li"><a href="#text-overflow-start-end-values">text-overflow start end values</a></div></li>
+<li class="level3"><div class="li"><a href="#user-select">user-select</a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#css4-ui-issues-list">css4-ui issues list</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#current-issues">Current Issues</a></div></li>
+</ul>
+</li>
+<li class="level1"><div class="li"><a href="#issues-moved-from-css3-ui">Issues moved from css3-ui</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#issue-4">Issue 4</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-5">Issue 5</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-6">Issue 6</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-7">Issue 7</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-8">Issue 8</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-9">Issue 9</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-10">Issue 10</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-11">Issue 11</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-12">Issue 12</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-14">Issue 14</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-15">Issue 15</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-16">Issue 16</a></div></li>
+<li class="level3"><div class="li"><a href="#issue-17">Issue 17</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css4-ui-features-list">css4-ui features list</h1>
+<div class="level1">
+
+<p>
+The <a href="http://dev.w3.org/csswg/css3-ui/" class="urlextern" title="http://dev.w3.org/csswg/css3-ui/" rel="ugc nofollow">CSS Basic User Interface Module Level 3</a> (CSS3-UI, latest Editor&#039;s draft) defines user interface related selectors, properties and values.
+</p>
+
+<p>
+CSS3-UI is deliberately scoped to what&#039;s been interoperably implemented, so it&#039;s a firm stake in the ground that implementers and authors can depend on.
+</p>
+
+<p>
+CSS4-UI is for new features above and beyond CSS3-UI.
+</p>
+
+<p>
+In somewhat order of priority:
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;css4-ui features list&quot;,&quot;hid&quot;:&quot;css4-ui-features-list&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-458&quot;} -->
+<h2 class="sectionedit2" id="extensions-to-css3-ui-features">extensions to css3-ui features</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;extensions to css3-ui features&quot;,&quot;hid&quot;:&quot;extensions-to-css3-ui-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;459-502&quot;} -->
+<h3 class="sectionedit3" id="implementation-extensions">implementation extensions</h3>
+<div class="level3">
+
+<p>
+Implementations may have found it useful to extend existing CSS3-UI features, but perhaps they are only experimental extensions or single implementations.
+</p>
+
+<p>
+As these are most likely to be practical and minimal (and supported by a second implementation), these are the first features we&#039;ll consider.
+</p>
+
+</div>
+
+<h4 id="new-cursor-values">new cursor values</h4>
+<div class="level4">
+<ul>
+<li class="level1 node"><div class="li"> new &#039;cursor&#039; values:</div>
+<ul>
+<li class="level2"><div class="li"> &#039;auto-hide&#039; - being added to WebKit as <a href="https://bugs.webkit.org/show_bug.cgi?id=107601" class="urlextern" title="https://bugs.webkit.org/show_bug.cgi?id=107601" rel="ugc nofollow">-webkit-auto-hide</a>, see <a href="http://lists.w3.org/Archives/Public/www-style/2013Feb/0194.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2013Feb/0194.html" rel="ugc nofollow">this www-style thread</a></div>
+</li>
+<li class="level2"><div class="li"> see <a href="https://developer.mozilla.org/en/CSS/cursor#Mozilla_extensions" class="urlextern" title="https://developer.mozilla.org/en/CSS/cursor#Mozilla_extensions" rel="ugc nofollow">CSS cursor Mozilla extensions</a> for more</div>
+</li>
+<li class="level2"><div class="li"> consider more from: <a href="http://www.gtalbot.org/DHTMLSection/Cursors.html#Proprietary" class="urlextern" title="http://www.gtalbot.org/DHTMLSection/Cursors.html#Proprietary" rel="ugc nofollow">http://www.gtalbot.org/DHTMLSection/Cursors.html#Proprietary</a></div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;implementation extensions&quot;,&quot;hid&quot;:&quot;implementation-extensions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;503-1300&quot;} -->
+<h3 class="sectionedit4" id="real-world-author-extension-needs">real world author extension needs</h3>
+<div class="level3">
+
+<p>
+Second, users and authors may have found that they wanted a CSS3-UI feature to work a certain way in their sites, and these real world needs are a second consideration.
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Apr/0337.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Apr/0337.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Apr/0337.html</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;real world author extension needs&quot;,&quot;hid&quot;:&quot;real-world-author-extension-needs&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;1301-1583&quot;} -->
+<h3 class="sectionedit5" id="theoretical-extension-requests">theoretical extension requests</h3>
+<div class="level3">
+
+<p>
+Third, there are hypothetical requests for extensions to CSS3-UI features. As these are not real world proven (only theoretical) demands, they are purely tertiary. We may consider them optimistically and include them in working drafts to solicit feedback and additional interest.
+</p>
+<ul>
+<li class="level1"><div class="li"> …</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;theoretical extension requests&quot;,&quot;hid&quot;:&quot;theoretical-extension-requests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1584-1914&quot;} -->
+<h2 class="sectionedit6" id="new-css4-ui-features">new css4-ui features</h2>
+<div class="level2">
+
+<p>
+Brand new features fo CSS4-UI. We&#039;ll follow the same prioritization as above.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;new css4-ui features&quot;,&quot;hid&quot;:&quot;new-css4-ui-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1915-2025&quot;} -->
+<h3 class="sectionedit7" id="caret-property">caret property</h3>
+<div class="level3">
+
+<p>
+Consider adding a new &#039;caret&#039; property.
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0772.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0772.html" rel="ugc nofollow">Proposed by Lea Verou</a></div>
+</li>
+</ul>
+<pre class="code">Name: caret
+Value: auto | &lt;color&gt; | invert
+Initial: auto
+Applies to: Any element that accepts textual input
+Inherited: Yes
+Percentages: N/A
+Media: Interactive
+Computed value: The computed value for &#039;invert&#039; is &#039;invert&#039;. For &lt;color&gt; 
+values, the computed value is as defined for the [CSS3COLOR] &#039;color&#039; 
+property.</pre>
+
+<p>
+UAs set the color of the caret cursor to the value of the &#039;caret&#039; property.
+</p>
+
+<p>
+The &#039;invert&#039; value is expected to perform a color inversion on the pixels on the screen under the caret cursor. UAs may ignore the &#039;invert&#039; value on platforms that do not support color inversion of the pixels on the screen.
+</p>
+
+<p>
+Note: The caret cursor (also known as the text insertion cursor) is distinct from the pointing cursor (typically called just “cursor” in <abbr title="Cascading Style Sheets">CSS</abbr> and controlled with the &#039;cursor&#039; property). The caret cursor is usually displayed (often rendered as a blinking line segment perpendicular to the inline-progression direction) by the user agent in active text inputs without any selected text, where user entered text will be inserted.
+</p>
+
+<p>
+Note: The &#039;caret&#039; property could be extended to other aspects (e.g. caret width or style) and become a shorthand for a caret-color, if there is sufficient demand and use cases. Or alternately we could name it &#039;caret-color&#039; to begin with.
+</p>
+
+<p>
+Implementer feedback:
+</p>
+<ul>
+<li class="level1"><div class="li"> “<a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0775.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0775.html" rel="ugc nofollow">would be easy in Gecko</a>”</div>
+</li>
+<li class="level1"><div class="li"> …</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;caret property&quot;,&quot;hid&quot;:&quot;caret-property&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;2026-3609&quot;} -->
+<h3 class="sectionedit8" id="focusable-property">focusable property</h3>
+<div class="level3">
+
+<p>
+Consider incorporating a &#039;focusable&#039; property (like in SVG)
+</p>
+
+<p>
+<a href="http://www.w3.org/TR/SVGTiny12/interact.html#focusable-attr" class="urlextern" title="http://www.w3.org/TR/SVGTiny12/interact.html#focusable-attr" rel="ugc nofollow">http://www.w3.org/TR/SVGTiny12/interact.html#focusable-attr</a>
+</p>
+
+<p>
+Alternate syntax suggestion (because boolean properties are the devil):
+</p>
+<pre class="code">nav-focus: _normal_ | ignore | focus</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;focusable property&quot;,&quot;hid&quot;:&quot;focusable-property&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:8,&quot;range&quot;:&quot;3610-3886&quot;} -->
+<h3 class="sectionedit9" id="more-selectors">more selectors</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> ::selection - moved from CSS3-UI - more details/issues/links collected [<a href="https://www.w3.org/wiki/CSS3-UI#Issue_30" class="urlextern" title="https://www.w3.org/wiki/CSS3-UI#Issue_30" rel="ugc nofollow">https://www.w3.org/wiki/CSS3-UI#Issue_30</a> <abbr title="World Wide Web Consortium">W3C</abbr> wiki for now].</div>
+</li>
+<li class="level1 node"><div class="li"> ::placeholder pseudo-element for the placeholder content inside an input element with a placeholder attribute.</div>
+<ul>
+<li class="level2"><div class="li"> There&#039;s an empty documentation page for <a href="https://developer.mozilla.org/en-US/docs/CSS/::-moz-placeholder" class="urlextern" title="https://developer.mozilla.org/en-US/docs/CSS/::-moz-placeholder" rel="ugc nofollow">::-moz-placeholder</a> which is implemented as of Firefox 19.</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> :placeholder-shown pseudo-class for when an input element is in the state of showing its placeholder text</div>
+<ul>
+<li class="level2"><div class="li"> See <a href="/ideas/placeholder-styling" class="wikilink1" title="ideas:placeholder-styling" data-wiki-id="ideas:placeholder-styling">placeholder styling</a> for more detailed exploration of :placeholder vs. ::placeholder (or potentially both). </div>
+</li>
+<li class="level2"><div class="li"> <a href="https://developer.mozilla.org/en/CSS/%3a-moz-placeholder" class="urlextern" title="https://developer.mozilla.org/en/CSS/%3a-moz-placeholder" rel="ugc nofollow">:-moz-placeholder</a> documentation (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/::-moz-placeholder" class="urlextern" title="https://developer.mozilla.org/en-US/docs/Web/CSS/::-moz-placeholder" rel="ugc nofollow">deprecated in FF19</a>)</div>
+</li>
+<li class="level2"><div class="li"> <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=457801" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=457801" rel="ugc nofollow">Mozilla bug 457801</a>:  Implement -moz-placeholder pseudo-class - big long discussion of pseudo-class vs. pseudo-element etc.</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> <a href="https://wiki.mozilla.org/CSS/:autofill" class="urlextern" title="https://wiki.mozilla.org/CSS/:autofill" rel="ugc nofollow">:autofill</a> pseudo-class for when an input element is in the state of showing an autofilled value. Related implementer bugs (not yet implemented) :</div>
+<ul>
+<li class="level2"><div class="li"> <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=740979" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=740979" rel="ugc nofollow">:-moz-autofill</a> implementation bug</div>
+</li>
+<li class="level2"><div class="li"> <a href="https://bugs.webkit.org/show_bug.cgi?id=66032" class="urlextern" title="https://bugs.webkit.org/show_bug.cgi?id=66032" rel="ugc nofollow">:-webkit-autofill</a> implementation bug</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> <a href="https://developer.mozilla.org/en-US/docs/CSS/:-moz-broken" class="urlextern" title="https://developer.mozilla.org/en-US/docs/CSS/:-moz-broken" rel="ugc nofollow">:broken</a> for elements representing broken image links. See also Mozilla bug <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=11011" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=11011" rel="ugc nofollow">11011</a>.</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://developer.mozilla.org/en-US/docs/CSS/:-moz-user-disabled" class="urlextern" title="https://developer.mozilla.org/en-US/docs/CSS/:-moz-user-disabled" rel="ugc nofollow">:user-disabled</a> matches elements representing images that were not loaded because images have been entirely disabled by the user&#039;s preferences</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://developer.mozilla.org/en-US/docs/CSS/:-moz-suppressed" class="urlextern" title="https://developer.mozilla.org/en-US/docs/CSS/:-moz-suppressed" rel="ugc nofollow">:suppressed</a> for elements representing images that were not loaded because loading images from that site has been blocked.</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://developer.mozilla.org/en-US/docs/CSS/:-moz-loading" class="urlextern" title="https://developer.mozilla.org/en-US/docs/CSS/:-moz-loading" rel="ugc nofollow">:loading</a> for elements none of which can be displayed because they have not started loading, such as images that haven&#039;t started to arrive yet.  Note that images that are in the process of loading are not matched by this pseudo-class.</div>
+</li>
+<li class="level1"><div class="li"> <a href="https://developer.mozilla.org/en/CSS/%3a%3a-moz-progress-bar" class="urlextern" title="https://developer.mozilla.org/en/CSS/%3a%3a-moz-progress-bar" rel="ugc nofollow">::progress-bar</a> pseudo-element for selecting and styling the area of an <abbr title="HyperText Markup Language">HTML</abbr> progress element that represents the amount of progress that has happened so far. This lets you, for example, change the color of progress bars.</div>
+</li>
+<li class="level1 node"><div class="li">  :valid-drop-zone, :invalid-drop-zone - a drop-zone (as Mozilla implements <a href="https://developer.mozilla.org/en/CSS/:-moz-drag-over" class="urlextern" title="https://developer.mozilla.org/en/CSS/:-moz-drag-over" rel="ugc nofollow">:-moz-drag-over</a>) that is valid/invalid.</div>
+<ul>
+<li class="level2"><div class="li"> :valid-drop-zone - a drop zone that accepts the type of data being dragged</div>
+</li>
+<li class="level2"><div class="li"> :invalid-drop-zone - a drop zone that doesn&#039;t accept the type of data being dragged</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> see <a href="http://wiki.csswg.org/spec/selectors4#ideas-to-consider" class="urlextern" title="http://wiki.csswg.org/spec/selectors4#ideas-to-consider" rel="ugc nofollow">http://wiki.csswg.org/spec/selectors4#ideas-to-consider</a> for more.</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0705.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0705.html" rel="ugc nofollow">::backdrop-of(selector)</a> - a pseudo-element that matches the backdrop of a fullscreened element, a modal dialog, or other platform features with similar needs. </div>
+</li>
+<li class="level1"><div class="li"> ::value - postponed from CSS3-UI, however there is a [<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=648643" class="urlextern" title="https://bugzilla.mozilla.org/show_bug.cgi?id=648643" rel="ugc nofollow">https://bugzilla.mozilla.org/show_bug.cgi?id=648643</a> Mozilla implementation bug 648643] for it.</div>
+</li>
+<li class="level1"><div class="li"> :has-focus pseudo-class - see [<a href="http://lists.w3.org/Archives/Public/www-style/2014Nov/0271.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2014Nov/0271.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2014Nov/0271.html</a> proposal] and [<a href="http://lists.w3.org/Archives/Public/www-style/2014Nov/thread.html#msg271" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2014Nov/thread.html#msg271" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2014Nov/thread.html#msg271</a> subsequent thread]</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;more selectors&quot;,&quot;hid&quot;:&quot;more-selectors&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:9,&quot;range&quot;:&quot;3887-7564&quot;} -->
+<h3 class="sectionedit10" id="pointer-events">pointer-events</h3>
+<div class="level3">
+
+<p>
+Moved from CSS3-UI editor&#039;s draft because it was the top source of issues for the 2nd CSS3-UI LCWD, and because it requires documenting previously undocumented web platform hit-testing model.
+</p>
+
+<p>
+Incorporate <abbr title="specification">spec</abbr> text from:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/wiki/User:Tantekelik/pointer-events" class="urlextern" title="http://www.w3.org/wiki/User:Tantekelik/pointer-events" rel="ugc nofollow">pointer-events spec text</a></div>
+</li>
+</ul>
+
+<p>
+Consider just specifying pointer-events:none, and reserving the other keywords as undefined in <abbr title="Cascading Style Sheets">CSS</abbr> (at this level of <abbr title="specification">spec</abbr>.
+</p>
+<ul>
+<li class="level1"><div class="li"> input from zewt, wilto asking for pointer-events:none in particular (#whatwg 2012-227)</div>
+</li>
+</ul>
+
+<p>
+Consider use-cases, in particular for pointer-events:none;
+</p>
+<ul>
+<li class="level1"><div class="li"> make sure things that use <abbr title="Cascading Style Sheets">CSS</abbr> opacity:0 transitions aren&#039;t clickable when they&#039;re hidden. (zewt on #whatwg 2012-227)</div>
+</li>
+<li class="level1"><div class="li"> disable clicks on elements that are transitioning on/off screens (zewt on #whatwg 2012-227)</div>
+</li>
+<li class="level1"><div class="li"> prevent transparent elements that overlap clickable ones from getting in the way (zewt on #whatwg 2012-227)</div>
+</li>
+</ul>
+
+<p>
+Consider adding a &#039;paint-order&#039; value, as per <a href="http://lists.w3.org/Archives/Public/www-style/2013Jun/0245.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2013Jun/0245.html" rel="ugc nofollow">Tokyo 2013 discussion</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> this would replace the normal DOM-order user-event bubbling with bubbling through the result of elementsFromPoint()</div>
+</li>
+<li class="level1"><div class="li"> could be used with positioned elements displayed outside their DOM parent</div>
+</li>
+<li class="level1"><div class="li"> could be used in fragmented content to include the fragment container</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;pointer-events&quot;,&quot;hid&quot;:&quot;pointer-events&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:10,&quot;range&quot;:&quot;7565-8910&quot;} -->
+<h3 class="sectionedit11" id="text-overflow-fade">text-overflow fade</h3>
+<div class="level3">
+
+<p>
+Instead of an ellipsis character, apply a fixed width (e.g. 2em) linear gradient mask on the right-hand-end (modulo inline-progression direction) of the text conditional on the text overflowing.
+</p>
+
+<p>
+Needs to work over non-solid color backgrounds.
+</p>
+
+<p>
+Perhaps extend &#039;text-overflow&#039; to take a value:
+</p>
+<ul>
+<li class="level1"><div class="li"> |fade &lt;length&gt;| or |fade(&lt;length&gt;)|</div>
+</li>
+</ul>
+
+<p>
+From this email thread:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="https://groups.google.com/forum/?fromgroups#!topic/mozilla.dev.platform/-23mG3x2vdk" class="urlextern" title="https://groups.google.com/forum/?fromgroups#!topic/mozilla.dev.platform/-23mG3x2vdk" rel="ugc nofollow">https://groups.google.com/forum/?fromgroups#!topic/mozilla.dev.platform/-23mG3x2vdk</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;text-overflow fade&quot;,&quot;hid&quot;:&quot;text-overflow-fade&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:11,&quot;range&quot;:&quot;8911-9386&quot;} -->
+<h3 class="sectionedit12" id="text-overflow-middle">text-overflow middle</h3>
+<div class="level3">
+
+<p>
+Some mechanism to control ellipsing of text by allowing it to be ellipsed “in the middle” (somehow). See also other related text-overflow features dropped from CSS3.
+</p>
+
+<p>
+See emails and GitHub issue:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/mid/CANTc86Wi3K1JHo0XJuWMVC0vCOBM+1D2+=ad=7=S0ofaD_jdAg@mail.gmail.com" class="urlextern" title="http://www.w3.org/mid/CANTc86Wi3K1JHo0XJuWMVC0vCOBM+1D2+=ad=7=S0ofaD_jdAg@mail.gmail.com" rel="ugc nofollow">http://www.w3.org/mid/CANTc86Wi3K1JHo0XJuWMVC0vCOBM+1D2+=ad=7=S0ofaD_jdAg@mail.gmail.com</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/mid/CAERejNaV+5ZCu9b9yX7dKWPjq0rfVGH4DgxST6NZ-xVD3PD=QQ@mail.gmail.com" class="urlextern" title="http://www.w3.org/mid/CAERejNaV+5ZCu9b9yX7dKWPjq0rfVGH4DgxST6NZ-xVD3PD=QQ@mail.gmail.com" rel="ugc nofollow">http://www.w3.org/mid/CAERejNaV+5ZCu9b9yX7dKWPjq0rfVGH4DgxST6NZ-xVD3PD=QQ@mail.gmail.com</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://github.com/w3c/csswg-drafts/issues/3937" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/3937" rel="ugc nofollow">https://github.com/w3c/csswg-drafts/issues/3937</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;text-overflow middle&quot;,&quot;hid&quot;:&quot;text-overflow-middle&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:12,&quot;range&quot;:&quot;9387-9851&quot;} -->
+<h3 class="sectionedit13" id="touch-action">touch-action</h3>
+<div class="level3">
+
+<p>
+The Pointer Events WD introduced a “touch-action” property.
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/2013/WD-pointerevents-20130115/#the-touch-action-css-property" class="urlextern" title="http://www.w3.org/TR/2013/WD-pointerevents-20130115/#the-touch-action-css-property" rel="ugc nofollow">http://www.w3.org/TR/2013/WD-pointerevents-20130115/#the-touch-action-css-property</a></div>
+</li>
+</ul>
+
+<p>
+Microsoft has shipped support for “touch-action” in prefixed form in IE10:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://msdn.microsoft.com/en-us/library/windows/apps/hh767313.aspx" class="urlextern" title="http://msdn.microsoft.com/en-us/library/windows/apps/hh767313.aspx" rel="ugc nofollow">-ms-touch-action property (Windows)</a></div>
+</li>
+</ul>
+
+<p>
+The CSSWG discussed “touch-action” in the 2013-01-16 telcon:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2013Jan/0220.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2013Jan/0220.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2013Jan/0220.html</a></div>
+</li>
+</ul>
+
+<p>
+Issues from the telcon:
+</p>
+<ul>
+<li class="level1"><div class="li"> The touch-action property might be overly-specific to touch interfaces</div>
+</li>
+<li class="level1"><div class="li"> Discussed whether touch-action property is necessary.</div>
+</li>
+<li class="level1"><div class="li"> Spec should show examples of how &#039;touch-action&#039; is used in an all-declarative use case. (If it is only useful when JS is invoked, maybe its behavior should likewise be handled by JS, not by introducing a declarative property that&#039;s only useful when mixed with JS.)</div>
+</li>
+</ul>
+
+<p>
+There&#039;s a subsequent discussion thread on the “public-pointer-events” list about “touch-action”:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/public-pointer-events/2013JanMar/thread.html#msg18" class="urlextern" title="http://lists.w3.org/Archives/Public/public-pointer-events/2013JanMar/thread.html#msg18" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-pointer-events/2013JanMar/thread.html#msg18</a></div>
+</li>
+</ul>
+
+<p>
+Issues from the mailing list discussion:
+</p>
+<ul>
+<li class="level1"><div class="li"> … </div>
+</li>
+</ul>
+
+<p>
+Once the issues from the mailing list discussions are documented, and those plus the issues raised in the telcon are resolved, we should draft a definition of “touch-action” (or equivalent functionality) in CSS4-UI.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;touch-action&quot;,&quot;hid&quot;:&quot;touch-action&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:13,&quot;range&quot;:&quot;9852-11222&quot;} -->
+<h2 class="sectionedit14" id="dropped-css3-features">dropped css3 features</h2>
+<div class="level2">
+
+<p>
+Features that were dropped from CSS3-UI (e.g. the 2004 CR) are eligible to be considered for CSS4-UI, but they will need a strong justification as having been ignored by implementations for 6+ years means there was likely something wrong with them and they need major revising. In addition, features dropped from other CSS3 specs or trimmed when bringing over to CSS3-UI are also considered here.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;dropped css3 features&quot;,&quot;hid&quot;:&quot;dropped-css3-features&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:14,&quot;range&quot;:&quot;11223-11654&quot;} -->
+<h3 class="sectionedit15" id="appearance">appearance</h3>
+<div class="level3">
+
+<p>
+The System Appearance feature, including the appearance property, was in the 2004 CSS3-UI CR but never implemented as designed. It likely needs a complete rethink and redesign, perhaps even a reframing/reexploration of the problems it was designed to solve.
+</p>
+
+<p>
+In practice, “appearance:none” is occasionally required in some UAs (like Gecko, WebKit) to turn off the native rendering of some controls and allow full <abbr title="Cascading Style Sheets">CSS</abbr> styling.
+</p>
+
+<p>
+Some form of “appearance:none” may be worth exploring as a CSS4-UI feature.
+</p>
+
+<p>
+At the time of the introduction and development of the &#039;appearance&#039; property, it appeared that the limited set of specific UI elements in <abbr title="HyperText Markup Language">HTML</abbr> were not going to be extended, and thus we tried going so (in a limited capacity) with <abbr title="Cascading Style Sheets">CSS</abbr>.
+</p>
+
+<p>
+Since new input elements etc. have been added to HTML5, and there is clearly opportunity to add more as deemed practically necessary, it makes more sense now to pursue new specific UI elements in HTML5 first, and then design any new related <abbr title="Cascading Style Sheets">CSS</abbr> features subsequently.
+</p>
+
+<p>
+I&#039;ve archived the 2004 System Appearance feature <abbr title="specification">spec</abbr> source on the <abbr title="World Wide Web Consortium">W3C</abbr> wiki (it seems to support better escaping of embedded markup).
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/wiki/User:Tantekelik/CR-css3-ui-20040511-appearance" class="urlextern" title="http://www.w3.org/wiki/User:Tantekelik/CR-css3-ui-20040511-appearance" rel="ugc nofollow">http://www.w3.org/wiki/User:Tantekelik/CR-css3-ui-20040511-appearance</a></div>
+</li>
+</ul>
+
+<p>
+Suggestion that more values than just none and auto are useful:
+<a href="http://www.w3.org/mid/5127EB91.7000002@inkedblade.net" class="urlextern" title="http://www.w3.org/mid/5127EB91.7000002@inkedblade.net" rel="ugc nofollow">http://www.w3.org/mid/5127EB91.7000002@inkedblade.net</a>
+</p>
+
+<p>
+This has now been drafted here: <a href="http://dev.w3.org/csswg/css-ui-4/#appearance-switching" class="urlextern" title="http://dev.w3.org/csswg/css-ui-4/#appearance-switching" rel="ugc nofollow">http://dev.w3.org/csswg/css-ui-4/#appearance-switching</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;appearance&quot;,&quot;hid&quot;:&quot;appearance&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:15,&quot;range&quot;:&quot;11655-13101&quot;} -->
+<h3 class="sectionedit16" id="nav-properties">nav properties</h3>
+<div class="level3">
+
+<p>
+nav-index:
+</p>
+<ul>
+<li class="level1"><div class="li"> See issues <a href="/ideas/nav-index" class="wikilink1" title="ideas:nav-index" data-wiki-id="ideas:nav-index">Improving Tab Navigation</a></div>
+</li>
+<li class="level1 node"><div class="li"> Suggested solutions to problems:</div>
+<ul>
+<li class="level2"><div class="li"> <a href="http://www.w3.org/mid/D04B020C-3D38-4385-BE94-7D54841EDFB2@apple.com" class="urlextern" title="http://www.w3.org/mid/D04B020C-3D38-4385-BE94-7D54841EDFB2@apple.com" rel="ugc nofollow">http://www.w3.org/mid/D04B020C-3D38-4385-BE94-7D54841EDFB2@apple.com</a></div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;nav properties&quot;,&quot;hid&quot;:&quot;nav-properties&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:16,&quot;range&quot;:&quot;13102-13286&quot;} -->
+<h3 class="sectionedit17" id="text-overflow-string-plus">text-overflow string plus</h3>
+<div class="level3">
+
+<p>
+The string value for text-overflow should have the same syntax as the content rule.
+</p>
+
+<p>
+Real-world use-cases:
+</p>
+<ul>
+<li class="level1"><div class="li"> none.</div>
+</li>
+</ul>
+
+<p>
+Theoretical use-cases:
+</p>
+<ul>
+<li class="level1"><div class="li"> author might want to use an image</div>
+</li>
+<li class="level1"><div class="li"> author might want to use css counters</div>
+</li>
+<li class="level1"><div class="li"> author might want to use an attribute contents for the ellipsis</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;text-overflow string plus&quot;,&quot;hid&quot;:&quot;text-overflow-string-plus&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:17,&quot;range&quot;:&quot;13287-13612&quot;} -->
+<h3 class="sectionedit18" id="text-overflow-block-hint">text-overflow block hint</h3>
+<div class="level3">
+
+<p>
+text-overflow: second &lt;string&gt; as an overflow visual hint after the element box. The visual hint after the element box only appears if there is content which is clipped because of the block-progression dimension of the block, not because the last line cannot fit. If the visual hint after the element box is enabled and would appear at the same location as the visual hint at the end of the element box, only the visual hint after the element box is rendered. 
+</p>
+
+<p>
+Originally text-overflow: second &lt;string&gt; was <a href="http://www.w3.org/TR/2003/CR-css3-text-20030514/#text-overflow-ellipsis" class="urlextern" title="http://www.w3.org/TR/2003/CR-css3-text-20030514/#text-overflow-ellipsis" rel="ugc nofollow">defined in CSS3 Text CR 2003-05-14</a> for after the element box in addition to the end of the text being overflowed - but no one implemented it. Thus any request for including this MUST include some justification as to why/how implementations would consider it differently than they did (and reject) for CSS3 Text CR 2003.
+</p>
+
+<p>
+The current CSS3-UI text-overflow already uses two values for the start and end of the text, so another property (or another way of specifying the value) would be needed for this before/after the element box functionality.
+</p>
+
+<p>
+In addition
+</p>
+
+<p>
+Real world use-cases:
+</p>
+<ul>
+<li class="level1"><div class="li"> what iTunes App Store does for its app descriptions (more details needed).</div>
+</li>
+<li class="level1"><div class="li"> …</div>
+</li>
+</ul>
+
+<p>
+This should likely be done as a new property, e.g. &#039;block-overflow&#039;, as described by Tab Atkins here:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Jul/0688.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jul/0688.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Jul/0688.html</a></div>
+</li>
+</ul>
+
+<p>
+Also see:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2013Oct/thread.html#msg624" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2013Oct/thread.html#msg624" rel="ugc nofollow">discussion in October 2013</a></div>
+</li>
+<li class="level1"><div class="li"> minutes of face-to-face 2014-09-10, 9:15am-9:45am (very start of day)</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;text-overflow block hint&quot;,&quot;hid&quot;:&quot;text-overflow-block-hint&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:18,&quot;range&quot;:&quot;13613-15262&quot;} -->
+<h3 class="sectionedit19" id="text-overflow-start-end-values">text-overflow start end values</h3>
+<div class="level3">
+
+<p>
+Originally text-overflow permitted an optional second value <a href="http://www.w3.org/TR/2003/CR-css3-text-20030514/#text-overflow-ellipsis" class="urlextern" title="http://www.w3.org/TR/2003/CR-css3-text-20030514/#text-overflow-ellipsis" rel="ugc nofollow">defined in CSS3 Text CR 2003-05-14</a> “	&lt;ellipsis&gt;{1,2} ”
+</p>
+
+<p>
+Status:
+</p>
+<ul>
+<li class="level1"><div class="li"> in CSS3-UI editor&#039;s draft “at risk”</div>
+</li>
+</ul>
+
+<p>
+Real-world use-cases:
+</p>
+<ul>
+<li class="level1"><div class="li"> none.</div>
+</li>
+</ul>
+
+<p>
+Theoretical use-cases:
+</p>
+<ul>
+<li class="level1"><div class="li"> none.</div>
+</li>
+</ul>
+
+<p>
+Hypothetical reasoning:
+</p>
+<ul>
+<li class="level1 node"><div class="li"> Since the <abbr title="specification">spec</abbr> calls for overflow markers on both sides, it seems reasonable to give the author control over each side separately.</div>
+<ul>
+<li class="level2"><div class="li"> Given that the clipping is visual rather than logical, it makes sense that the two-value form should also be visual left/right rather than logical start/end. - Mats</div>
+</li>
+<li class="level2"><div class="li"> Note that the previous CSS3-Text CR defined two values as: “If two &lt;ellipsis&gt; values area provided, they determine the overflow visual hint at the end and the overflow visual hint after the element box respectively.”</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;text-overflow start end values&quot;,&quot;hid&quot;:&quot;text-overflow-start-end-values&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:19,&quot;range&quot;:&quot;15263-16166&quot;} -->
+<h3 class="sectionedit20" id="user-select">user-select</h3>
+<div class="level3">
+
+<p>
+Last seen in the <a href="http://www.w3.org/TR/2000/WD-css3-userint-20000216#user-select" class="urlextern" title="http://www.w3.org/TR/2000/WD-css3-userint-20000216#user-select" rel="ugc nofollow">2000 era draft of User Interface for CSS3</a>, the &#039;user-select&#039; property controls the selection model and granularity of an element.
+</p>
+
+<p>
+Implementation Status:
+</p>
+<ul>
+<li class="level1"><div class="li"> some interoperability across 3 implementations (Gecko as &#039;<a href="https://developer.mozilla.org/en-US/docs/CSS/user-select" class="urlextern" title="https://developer.mozilla.org/en-US/docs/CSS/user-select" rel="ugc nofollow">-moz-user-select</a>&#039;, Trident, WebKit, Opera)</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Jul/0541.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jul/0541.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Jul/0541.html</a></div>
+</li>
+</ul>
+
+<p>
+Spec Status:
+</p>
+<ul>
+<li class="level1"><div class="li"> draft here: <a href="http://dev.w3.org/csswg/css-ui-4/#content-selection" class="urlextern" title="http://dev.w3.org/csswg/css-ui-4/#content-selection" rel="ugc nofollow">http://dev.w3.org/csswg/css-ui-4/#content-selection</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;user-select&quot;,&quot;hid&quot;:&quot;user-select&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:20,&quot;range&quot;:&quot;16167-16743&quot;} -->
+<h1 class="sectionedit21" id="css4-ui-issues-list">css4-ui issues list</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;css4-ui issues list&quot;,&quot;hid&quot;:&quot;css4-ui-issues-list&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:21,&quot;range&quot;:&quot;16744-16778&quot;} -->
+<h2 class="sectionedit22" id="current-issues">Current Issues</h2>
+<div class="level2">
+
+<p>
+The editor&#039;s draft is here:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css-ui-4/" class="urlextern" title="http://dev.w3.org/csswg/css-ui-4/" rel="ugc nofollow">http://dev.w3.org/csswg/css-ui-4/</a></div>
+</li>
+</ul>
+
+<p>
+For now, issues are primarily tracked inline, although this wiki contains relevant information that predates the creation of the draft.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Current Issues&quot;,&quot;hid&quot;:&quot;current-issues&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:22,&quot;range&quot;:&quot;16779-17010&quot;} -->
+<h1 class="sectionedit23" id="issues-moved-from-css3-ui">Issues moved from css3-ui</h1>
+<div class="level1">
+
+<p>
+The following issues were removed form css3-ui&#039;s issue list, as they pertain to features that were removed from that document. They are collected here, as these features may be reintroduced in css4-ui, and the issues would then still be relevant.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issues moved from css3-ui&quot;,&quot;hid&quot;:&quot;issues-moved-from-css3-ui&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:23,&quot;range&quot;:&quot;17011-17299&quot;} -->
+<h3 class="sectionedit24" id="issue-4">Issue 4</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>computed value of &#039;pointer-events&#039; vs initial value vs SVG vs CSS3-UI conflict. A quick test shows that IE9 and Opera return &#039;visiblePainted&#039;, while WebKit and Firefox return &#039;auto&#039;.</dd>
+<dt><span class="term"> Raised by: Erik Dahlstrom</span></dt>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="https://wiki.mozilla.org/Tantek-Mozilla-projects#pointer-events" class="urlextern" title="https://wiki.mozilla.org/Tantek-Mozilla-projects#pointer-events" rel="ugc nofollow">https://wiki.mozilla.org/Tantek-Mozilla-projects#pointer-events</a></dd>
+<dt><span class="term"> Proposed Resolution</span></dt>
+<dd>informative UA style sheet addition to explicitly set an SVG-specific value.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd>editors draft updated with style sheet additions, awaiting input from Jonathan Watt, implementer of pointer-events in Firefox.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 4&quot;,&quot;hid&quot;:&quot;issue-4&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:24,&quot;range&quot;:&quot;17300-17936&quot;} -->
+<h3 class="sectionedit25" id="issue-5">Issue 5</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>In SVG 1.1 the &#039;pointer-events&#039; property only applies to &#039;graphics elements&#039;, but in css3-ui it applies to all elements. Why? (Details raised by Kevin Ar18: “svg tag should not trigger pointer events like the SVG <abbr title="specification">spec</abbr> states and as noted here: <a href="http://www.w3.org/2010/09/27-fx-minutes.html#item03" class="urlextern" title="http://www.w3.org/2010/09/27-fx-minutes.html#item03" rel="ugc nofollow">http://www.w3.org/2010/09/27-fx-minutes.html#item03</a> Originally, the plan was to include this explanation in an SVG <abbr title="specification">spec</abbr>, but it was concluded that it should be in the <abbr title="Cascading Style Sheets">CSS</abbr> specs instead.” )</dd>
+<dt><span class="term"> Raised by: Erik Dahlstrom, Kevin Ar18</span></dt>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Nov/0268.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Nov/0268.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Nov/0268.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Nov/0304.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Nov/0304.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Nov/0304.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://www.w3.org/2010/09/27-fx-minutes.html#item03" class="urlextern" title="http://www.w3.org/2010/09/27-fx-minutes.html#item03" rel="ugc nofollow">http://www.w3.org/2010/09/27-fx-minutes.html#item03</a></dd>
+<dt><span class="term"> Proposed Resolution</span></dt>
+<dd>1: Add whatever default style sheet rules are necessary to implement SVG&#039;s “applies only” special cases and then 2: add a new <abbr title="Frequently Asked Questions">FAQ</abbr>: Any element can be given dimensions with <abbr title="Cascading Style Sheets">CSS</abbr> and thus can potentially receive events. In general property dependence on specific elements or classes of elements (e.g. “graphics elements”) is bad design (for specification of properties). Much better to simply say “applies to all” (especially for inherited properties) and then use default style sheet rules and/or a computed abstraction like “has dimension” or “has a geometry”.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd>resolved in editor&#039;s draft, awaiting public draft. proposed - add a default style sheet rule for the &#039;svg&#039; pointer-events:none for SVG <abbr title="specification">spec</abbr> compat, and then move the “pointer-events: visiblePainted” declaration to a new rule for &#039;svg&gt;*&#039; elements. add more rules as necessary to mimic SVG&#039;s notion of “applies to &#039;graphics elements&#039;”.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 5&quot;,&quot;hid&quot;:&quot;issue-5&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:25,&quot;range&quot;:&quot;17937-19663&quot;} -->
+<h3 class="sectionedit26" id="issue-6">Issue 6</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>Normatively reference SVG 1.1 for &#039;fill&#039; and &#039;stroke&#039; property definitions.</dd>
+<dt><span class="term"> Raised by: Erik Dahlstrom</span></dt>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html</a></dd>
+<dt><span class="term"> Proposed Resolution</span></dt>
+<dd>inline links to SVG 1.1 property definitions</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>Open.</strong> Proposed resolution incomplete - awaiting URLs</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 6&quot;,&quot;hid&quot;:&quot;issue-6&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:26,&quot;range&quot;:&quot;19664-20018&quot;} -->
+<h3 class="sectionedit27" id="issue-7">Issue 7</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd> The note about how &#039;fill&#039; and &#039;stroke&#039; don&#039;t affect the result for &#039;all&#039; is missing (compare with the SVG 1.1 pointer-events definition. <a href="http://www.w3.org/TR/SVG11/interact.html#PointerEventsProperty" class="urlextern" title="http://www.w3.org/TR/SVG11/interact.html#PointerEventsProperty" rel="ugc nofollow">http://www.w3.org/TR/SVG11/interact.html#PointerEventsProperty</a></dd>
+<dt><span class="term"> Raised by: Erik Dahlstrom</span></dt>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html</a></dd>
+<dt><span class="term"> Proposed Resolution</span></dt>
+<dd>state how &#039;all&#039; is applied in svg separately from how it&#039;s applied otherwise. The same also applies to all the other pointer-event values, where svg is mentioned in parenthesis.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>Open.</strong> Proposed resolution incomplete.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 7&quot;,&quot;hid&quot;:&quot;issue-7&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:27,&quot;range&quot;:&quot;20019-20615&quot;} -->
+<h3 class="sectionedit28" id="issue-8">Issue 8</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>pointer-events definition lacks many of the details from the SVG 1.1 specification <a href="http://www.w3.org/TR/SVG11/interact.html#PointerEventsProperty" class="urlextern" title="http://www.w3.org/TR/SVG11/interact.html#PointerEventsProperty" rel="ugc nofollow">http://www.w3.org/TR/SVG11/interact.html#PointerEventsProperty</a>, e.g how &#039;clip-path&#039; and &#039;mask&#039; affects pointer-events, how text elements are handled etc.</dd>
+<dt><span class="term"> Raised by: Erik Dahlstrom</span></dt>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>incorporate such details as necessary, as part of the goal here is not to not normatively depend on SVG 1.1 for the property definition itself.  This is similar to how CSS3 color incorporates and defines the full set of color keywords instead of normatively depending on SVG.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>Open.</strong> Proposed resolution incomplete.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 8&quot;,&quot;hid&quot;:&quot;issue-8&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:28,&quot;range&quot;:&quot;20616-21348&quot;} -->
+<h3 class="sectionedit29" id="issue-9">Issue 9</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>How opacity (and other forms of alpha, e.g rgba, fill-opacity, stroke-opacity etc) affects &#039;pointer-events&#039; is undefined.  </dd>
+<dt><span class="term"> Raised by: Erik Dahlstrom</span></dt>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>incorporate such details as necessary</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>Open.</strong> Proposed resolution incomplete.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 9&quot;,&quot;hid&quot;:&quot;issue-9&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:29,&quot;range&quot;:&quot;21349-21730&quot;} -->
+<h3 class="sectionedit30" id="issue-10">Issue 10</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>How &#039;clip-path&#039;, &#039;mask&#039; and &#039;filter&#039; affect &#039;pointer-events&#039; is undefined.  </dd>
+<dt><span class="term"> Raised by: Erik Dahlstrom</span></dt>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Sep/0818.html</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>incorporate such details as necessary.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>Open.</strong> Proposed resolution incomplete.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 10&quot;,&quot;hid&quot;:&quot;issue-10&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:30,&quot;range&quot;:&quot;21731-22065&quot;} -->
+<h3 class="sectionedit31" id="issue-11">Issue 11</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>multiple issues from Kevin Ar18 2010-11-17</dd>
+<dt><span class="term"> Raised by</span></dt>
+<dd>Kevin Ar18</dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Nov/0257.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Nov/0257.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Nov/0257.html</a></dd>
+<dt><span class="term"> Proposed Resolution</span></dt>
+<dd>itemize and split into multiple sub-issues here. some may be merely details on Issue 5.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>Open.</strong> Collected.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 11&quot;,&quot;hid&quot;:&quot;issue-11&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:31,&quot;range&quot;:&quot;22066-22393&quot;} -->
+<h3 class="sectionedit32" id="issue-12">Issue 12</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>what are effects of &#039;pointer-events&#039; with regards to keyboard navigation?</dd>
+<dt><span class="term"> Raised by</span></dt>
+<dd>Doug Schepers</dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/public-fx/2010OctDec/0106.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-fx/2010OctDec/0106.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-fx/2010OctDec/0106.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://dev.w3.org/csswg/css3-ui/#pointer-events" class="urlextern" title="http://dev.w3.org/csswg/css3-ui/#pointer-events" rel="ugc nofollow">http://dev.w3.org/csswg/css3-ui/#pointer-events</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>informative note in the definition of the &#039;pointer-events&#039; property would help steer authors to think about how they are using this (such as a suggestion that if pointer-events are turned off, authors should also consider making the element not 
+focusable, as well).</dd>
+<dt><span class="term"> Status</span></dt>
+<dd>Resolved, informative note added to editor&#039;s draft. awaiting public draft.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 12&quot;,&quot;hid&quot;:&quot;issue-12&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:32,&quot;range&quot;:&quot;22394-23050&quot;} -->
+<h3 class="sectionedit33" id="issue-14">Issue 14</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>example for &#039;appearance&#039; values &#039;pop-up-menu&#039; and &#039;radio-group&#039; and &#039;list-menu&#039; should use same content to illustrate different visualizations for same semantics.</dd>
+<dt><span class="term"> Raised by</span></dt>
+<dd>Charles Belov</dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>rewrite example accordingly.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>OPEN.</strong> Collected.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 14&quot;,&quot;hid&quot;:&quot;issue-14&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:33,&quot;range&quot;:&quot;23051-23515&quot;} -->
+<h3 class="sectionedit34" id="issue-15">Issue 15</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>add second &#039;list-menu&#039; example that shows multiselect behavior and use same content as &#039;checkbox-group&#039;</dd>
+<dt><span class="term"> Raised by</span></dt>
+<dd>Charles Belov</dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>write new example accordingly.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>OPEN.</strong> Collected.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 15&quot;,&quot;hid&quot;:&quot;issue-15&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:34,&quot;range&quot;:&quot;23516-23922&quot;} -->
+<h3 class="sectionedit35" id="issue-16">Issue 16</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>What happens if a semantic single-select element is styled as appearance &#039;checkbox-group&#039;?</dd>
+<dt><span class="term"> Raised by</span></dt>
+<dd>Charles Belov</dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>add note discouraging authors from doing this.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>OPEN.</strong> Collected.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 16&quot;,&quot;hid&quot;:&quot;issue-16&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:35,&quot;range&quot;:&quot;23923-24334&quot;} -->
+<h3 class="sectionedit36" id="issue-17">Issue 17</h3>
+<div class="level3">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Summary</span></dt>
+<dd>What happens if a semantic multi-select element is styled as appearance &#039;radio-group&#039; or &#039;pop-up-menu&#039;?</dd>
+<dt><span class="term"> Raised by</span></dt>
+<dd>Charles Belov</dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Nov/0189.html</a></dd>
+<dt><span class="term"> <abbr title="Uniform Resource Locator">URL</abbr></span></dt>
+<dd><a href="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2011Jan/0224.html</a></dd>
+<dt><span class="term"> Proposed resolution</span></dt>
+<dd>add note discouraging authors from doing this.</dd>
+<dt><span class="term"> Status</span></dt>
+<dd><strong>OPEN.</strong> Collected.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 17&quot;,&quot;hid&quot;:&quot;issue-17&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:36,&quot;range&quot;:&quot;24335-&quot;} --></div>
+</body>
+</html>

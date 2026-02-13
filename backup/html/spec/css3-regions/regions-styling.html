@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:regions-styling</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,regions-styling"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/regions-styling?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/regions-styling"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/regions-styling"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/regions-styling"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:regions-styling","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h3 class="sectionedit1" id="region-stylingproposed-alternate-syntax">Region Styling: Proposed alternate syntax</h3>
+<div class="level3">
+
+<p>
+PAGE OBSOLETE: in light of the discussion on www-style (see <a href="http://lists.w3.org/Archives/Public/www-style/2012Mar/0490.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Mar/0490.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Mar/0490.html</a>), there seem to be a 
+preference for sticking to the @region syntax. The getComputedStyle <abbr title="Application Programming Interface">API</abbr> can be provided differently, for example as a method on the
+Region interface (e.g., Region.getComputedStyle(elem)).
+</p>
+
+</div>
+
+<h5 id="problem-description">Problem Description</h5>
+<div class="level5">
+
+<p>
+With regions, element (or pseudo-element) boxes are often broken into multiple pieces that are laid out in different regions. 
+For example, it is possible to move an element and its generated box with width:100% to a named flow and 
+lay out the named flow between two regions, one of width 500px and one of width 200px. In that situation,
+the specified width for the element is 100% and its used value for the portion laid out in the first 
+region is 500px and the used value for the portion laid out in the second region is 200px.
+</p>
+
+<p>
+So there is a notion of per-fragment used style.
+</p>
+
+<p>
+In addition, regions have a notion of style that applies only to the fragments of an element that
+fall into a particular region. A way to think about this is to consider that the selectors in the 
+@region style rules apply only to the pseudo-elements representing the fragment of the element that falls in
+a particular region.
+</p>
+
+<p>
+For example:
+</p>
+<pre class="code">@region #myDiv {
+    h2 {
+        color: red;
+    }
+}</pre>
+
+<p>
+can be interpreted as specifying an additional property for the:
+</p>
+<pre class="code">h2::in-region(regionA)</pre>
+
+<p>
+ pseudo-element, where the &#039;::in-region(&lt;region-name&gt;)&#039; 
+pseudo-element selects the fragment of &#039;h2&#039; that fits into &#039;&lt;region-name&gt;&#039;.
+</p>
+
+<p>
+This assumes that we are able to identify regions uniquely and uniformly (i.e., no matter whether 
+they are elements or not). Note the pseudo-element syntax uses an identifier and the @region rule uses an id selector).
+</p>
+
+<p>
+For the sake of the discussion, let&#039;s assume we are using a &#039;region-name&#039; property to set a region identity. For example:
+</p>
+<pre class="code">#myDiv {
+    region-name: regionA;
+}</pre>
+
+<p>
+If we follow that model, the used style for the content falling into a particular region could be retrieved as:
+</p>
+<pre class="code">var myDiv = document.getElementById(&#039;myDiv&#039;);
+window.getComputedStyle(myDiv,&#039;::in-region(regionA)&#039;);</pre>
+
+<p>
+The issues with the current @region rule are:
+</p>
+<ol>
+<li class="level1"><div class="li"> requires <a href="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15116" class="urlextern" title="https://www.w3.org/Bugs/Public/show_bug.cgi?id=15116" rel="ugc nofollow">additional DOM interfaces</a> DOM interfaces to access the @rule</div>
+</li>
+<li class="level1"><div class="li"> is not consistent with ::first-line and other existing pseudo-elements which select a fragment of an element</div>
+</li>
+<li class="level1"><div class="li"> inconsistency between the <abbr title="Cascading Style Sheets">CSS</abbr> syntax (@region) and the getComputedStyle calls (use &#039;::in-region&#039; or equivalent)</div>
+</li>
+</ol>
+
+</div>
+
+<h4 id="proposal">Proposal</h4>
+<div class="level4">
+
+<p>
+Modify the region styling syntax to be consistent with existing &#039;fragment&#039; selectors:
+</p>
+<ol>
+<li class="level1"><div class="li"> Add a &#039;region-name&#039; property to assign a name to a region</div>
+</li>
+<li class="level1"><div class="li"> Introduce the &#039;::in-region(&lt;region-name&gt;)&#039; pseudo-element</div>
+</li>
+<li class="level1"><div class="li"> use the pseudo-element instead of the @region rule and use that pseudo-element to access the used style with getComputedStyle.</div>
+</li>
+</ol>
+<pre class="code">#myDiv {
+   region-name: regionA;
+}
+
+h2::in-region(regionA) {
+   color: red;
+}</pre>
+
+</div>
+
+<h4 id="open-questions">Open questions</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> Limitation: styling pseudo elements</div>
+</li>
+</ul>
+
+<p>
+According to the <a href="http://dev.w3.org/csswg/selectors3/#w3cselgrammar" class="urlextern" title="http://dev.w3.org/csswg/selectors3/#w3cselgrammar" rel="ugc nofollow">Selectors Level 3</a> specification: 
+</p>
+<pre class="file">... pseudo-elements are restricted to one per selector and occur only in the last simple_selector_sequence.</pre>
+
+<p>
+which prevents the combination of a &#039;::before&#039; pseudo-element selector with another &#039;::in-region()&#039; pseudo selector.
+In a situation like:
+</p>
+<pre class="code">#myElement {
+    flow-into: article;
+}
+
+#myElement::before {
+    content: &quot;The quick brown fox&quot;;
+}
+</pre>
+
+<p>
+There is no way to select the fragment of #myElement::before that falls into, say, regionA. That selector would be:
+</p>
+<pre class="code">#myElement::before::in-region(regionA);</pre>
+
+<p>
+but that would require combining pseudo-elements, which is not possible currently with Selector 3.
+</p>
+
+<p>
+Proposal: accept the limitation of Selector 3. If that gets lifted in Selector 4, authors will get more flexibility.
+</p>
+<ul>
+<li class="level1"><div class="li"> Limitation: nested regions.</div>
+</li>
+</ul>
+
+<p>
+Consider the following use case:
+</p>
+<pre class="code">&lt;div id=&quot;postit-A&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;postit-B&quot;&gt;&lt;/div&gt;
+
+&lt;div id=&quot;regionA&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;regionB&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;regionC&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;regionD&quot;&gt;&lt;/div&gt;
+
+#postit-A, #postit-B {
+	flow-from: block-flow;
+}
+
+#regionA, #regionB, #regionC, #regionD {
+	flow-into: block-flow;
+	flow-from: article;
+}</pre>
+
+<p>
+What if we want to have special styling for a &#039;.title&#039; that falls into regionB if regionB is in postit-A but not in postit-B?
+</p>
+
+<p>
+.title::in-region(regionB) selects the fragment of .title that falls into regionB. There is no way to say “… that falls 
+into the fragment of regionB that falls into postit-A. 
+</p>
+
+<p>
+Proposed resolution: accept this limitation.
+</p>
+
+</div>
+</div>
+</body>
+</html>

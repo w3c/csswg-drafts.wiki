@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>test:css2.1:invalid</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="test,css2.1,invalid"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/test/css2.1/invalid?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=test:css2.1"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/test/css2.1/invalid"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/test/css2.1/invalid"/>
+<link rel="canonical" href="https://wiki.csswg.org/test/css2.1/invalid"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='test:css2.1';var JSINFO = {"id":"test:css2.1:invalid","namespace":"test:css2.1","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css21-test-suite-invalid-tests">CSS2.1 Test Suite Invalid Tests</a></div>
+<ul class="toc">
+<li class="clear">
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#updated-but-need-review">Updated but need review</a></div></li>
+<li class="level3"><div class="li"><a href="#deferred-to-css3">Deferred to CSS3</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="css21-test-suite-invalid-tests">CSS2.1 Test Suite Invalid Tests</h1>
+<div class="level1">
+
+<p>
+The CSS2.1 Test Suite results are tracked by the submission of formal implementation reports and from the data in the test suite harness. [add links]
+</p>
+
+<p>
+This page tracks tests that have been reported as invalid. The tests have all been fixed, and need verification.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS2.1 Test Suite Invalid Tests&quot;,&quot;hid&quot;:&quot;css21-test-suite-invalid-tests&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-312&quot;} -->
+<h3 class="sectionedit2" id="updated-but-need-review">Updated but need review</h3>
+<div class="level3">
+
+<p>
+Once the cases are reviewed please remove the cases from the list below
+</p>
+
+<p>
+This test was a) corrected and b) split. Webkit and FF need to fix their implementations. Opera has an additional bug they will need to address as well.
+</p>
+<ul>
+<li class="level1"><div class="li"> text-decoration-087 - Test corrected and split into 087 and 089. </div>
+</li>
+</ul>
+
+<p>
+These tests received various fixes:
+</p>
+<ul>
+<li class="level1"><div class="li"> font-family-rule-002 - email thread: <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0263.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0263.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/public-css-testsuite/2010Oct/0263.html</a> - updated for RC5</div>
+</li>
+<li class="level1"><div class="li"> page-grammar-001 - Updated to be less confusing.</div>
+</li>
+<li class="level1"><div class="li"> page-grammar-002 - Updated to be less confusing.</div>
+</li>
+<li class="level1"><div class="li"> rtl-linebreak - add a negative reference without a border (because the invalidity is that the reference doesn&#039;t detect the WebKit failure) - <a href="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0101.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-css-testsuite/2011Jan/0101.html" rel="ugc nofollow">done by dbaron</a></div>
+</li>
+<li class="level1"><div class="li"> z-index-020 - outlines can validly be drawn on 2 (maybe 3?) different layers, and this test requires them to be drawn onto one particular layer. Updated.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Updated but need review&quot;,&quot;hid&quot;:&quot;updated-but-need-review&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;313-1317&quot;} -->
+<h3 class="sectionedit3" id="deferred-to-css3">Deferred to CSS3</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> floats-wrap-bfc-006b - Move test to CSS3</div>
+</li>
+<li class="level1"><div class="li"> floats-wrap-bfc-006c - move test to CSS3</div>
+</li>
+</ul>
+
+<p>
+These tests had no change or just metadata updates:
+</p>
+<ul>
+<li class="level1"><div class="li"> forced-page-breaks-000 - CSS3 semantics, but do not impact the test result. OK to leave.</div>
+</li>
+<li class="level1"><div class="li"> forced-page-breaks-001 - CSS3 semantics, but do not impact the test result. OK to leave.</div>
+</li>
+<li class="level1"><div class="li"> page-break-after-010 - CSS3 semantics, but do not impact the test result. OK to leave.</div>
+</li>
+<li class="level1"><div class="li"> page-break-before-003 - CSS3 semantics, but do not impact the test result. OK to leave.</div>
+</li>
+<li class="level1"><div class="li"> page-break-before-005 - CSS3 semantics, but do not impact the test result. OK to leave.</div>
+</li>
+<li class="level1"><div class="li"> page-break-before-020 - Test is OK</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Deferred to CSS3&quot;,&quot;hid&quot;:&quot;deferred-to-css3&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1318-&quot;} --></div>
+</body>
+</html>

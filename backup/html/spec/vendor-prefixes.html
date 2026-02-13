@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:vendor-prefixes</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,vendor-prefixes"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/vendor-prefixes?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/vendor-prefixes"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/vendor-prefixes"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/vendor-prefixes"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:vendor-prefixes","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#css-vendor-prefixes">CSS Vendor Prefixes</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#sources">Sources</a></div></li>
+<li class="level2"><div class="li"><a href="#simple-guidance">Simple guidance</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#working-draft-features">Working Draft features</a></div></li>
+<li class="level3"><div class="li"><a href="#candidate-recommendation-features">Candidate Recommendation features</a></div></li>
+<li class="level3"><div class="li"><a href="#w3c-but-non-css-features">W3C, but non-CSS features</a></div></li>
+<li class="level3"><div class="li"><a href="#third-party-features">Third-party features</a></div></li>
+<li class="level3"><div class="li"><a href="#internal-features">Internal features</a></div></li>
+<li class="level3"><div class="li"><a href="#transitions">Transitions</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#open-questions">open questions</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#when-to-implement-un-prefixed-features">When to implement un-prefixed features</a></div></li>
+<li class="level3"><div class="li"><a href="#when-to-drop-vendor-prefixed-features">When to drop vendor-prefixed features</a></div></li>
+<li class="level3"><div class="li"><a href="#is-it-okay-to-implement-unprefixed-features-in-a-post-cr-lcwd">Is it okay to implement unprefixed features in a post-CR LCWD</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#specific-cases">specific cases</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#cursor-zoom-in-zoom-out">cursor zoom-in zoom-out</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#known-prefixes">Known prefixes</a></div></li>
+<li class="level2"><div class="li"><a href="#reserved-prefixes">Reserved prefixes</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<h1 class="sectionedit1" id="css-vendor-prefixes">CSS Vendor Prefixes</h1>
+<div class="level1">
+
+<p>
+In <abbr title="Cascading Style Sheets">CSS</abbr> we use <a href="http://www.w3.org/wiki/Evolution/Identifiers" class="urlextern" title="http://www.w3.org/wiki/Evolution/Identifiers" rel="ugc nofollow">vendor prefixes</a> for properties, values, @-rules that are:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/CSS21/syndata.html#vendor-keywords" class="urlextern" title="http://www.w3.org/TR/CSS21/syndata.html#vendor-keywords" rel="ugc nofollow">vendor specific extensions (per CSS 2.1)</a>, or</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/css-2010/#experimental" class="urlextern" title="http://www.w3.org/TR/css-2010/#experimental" rel="ugc nofollow">experimental implementations (per CSS Snapshot 2010)</a> (e.g. in Working Drafts)</div>
+</li>
+</ul>
+
+<p>
+This is a collection of the latest thoughts towards policy/guidance for when to use vendor prefixes in an implementation and when it is safe/right/required to drop vendor prefixes from implementations.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Vendor Prefixes&quot;,&quot;hid&quot;:&quot;css-vendor-prefixes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;372-969&quot;} -->
+<h2 class="sectionedit2" id="sources">Sources</h2>
+<div class="level2">
+
+<p>
+There has been much discussion of vendor prefixes in both www-style and <abbr title="Cascading Style Sheets">CSS</abbr> working group face-to-face meetings, but nothing conclusive has been written up. 
+</p>
+<div class="plugin_note noteclassic">Please feel free to research those www-style archives and <abbr title="Cascading Style Sheets">CSS</abbr> WG minutes (telcon, f2f) and add (with citation!) any conclusions here.
+</div>
+<p>
+Past discussions (incomplete)
+</p>
+<ul>
+<li class="level1 node"><div class="li"> 2012 May: </div>
+<ul>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012May/0125.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/0125.html" rel="ugc nofollow">Policy change</a> (after <a href="http://dev.opera.com/articles/view/opera-mobile-emulator-experimental-webkit-prefix-support/" class="urlextern" title="http://dev.opera.com/articles/view/opera-mobile-emulator-experimental-webkit-prefix-support/" rel="ugc nofollow">Opera’s start of defection</a>)</div>
+</li>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Apr/0797.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Apr/0797.html" rel="ugc nofollow">replacement by &#039;&#039;!tag&#039;&#039;</a></div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> 2012 February: okay to implement competitor’s prefix?</div>
+<ul>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Feb/1169.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Feb/1169.html" rel="ugc nofollow">common &#039;&#039;-css-&#039;&#039; prefix</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Feb/0998.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Feb/0998.html" rel="ugc nofollow">proprietary vs. experimental implementations</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Feb/0678.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Feb/0678.html" rel="ugc nofollow">diverge from standard process to avoid more harm</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Feb/0472.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Feb/0472.html" rel="ugc nofollow">opt-out vs. opt-in</a> after <a href="http://remysharp.com/2012/02/09/vendor-prefixes-about-to-go-south/" class="urlextern" title="http://remysharp.com/2012/02/09/vendor-prefixes-about-to-go-south/" rel="ugc nofollow">Remy Sharp</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="https://wiki.mozilla.org/Platform/Layout/CSS_Compatibility#questions_and_methodology" class="urlextern" title="https://wiki.mozilla.org/Platform/Layout/CSS_Compatibility#questions_and_methodology" rel="ugc nofollow">Tantek Çelik</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="http://www.glazman.org/weblog/dotclear/?post/2012/02/09/CALL-FOR-ACTION:-THE-OPEN-WEB-NEEDS-YOU-NOW" class="urlextern" title="http://www.glazman.org/weblog/dotclear/?post/2012/02/09/CALL-FOR-ACTION:-THE-OPEN-WEB-NEEDS-YOU-NOW" rel="ugc nofollow">Daniel Glazman</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Feb/0463.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Feb/0463.html" rel="ugc nofollow">unlock with @-switches</a> after <a href="http://felipe.wordpress.com/2012/02/02/a-proposal-to-drop-browser-vendor-prefixes/" class="urlextern" title="http://felipe.wordpress.com/2012/02/02/a-proposal-to-drop-browser-vendor-prefixes/" rel="ugc nofollow">Felipe</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012Feb/0313.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Feb/0313.html" rel="ugc nofollow">F2F minutes</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> 2012 January: <a href="http://lists.w3.org/Archives/Public/www-style/2012Jan/1316.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jan/1316.html" rel="ugc nofollow">prefix features from other W3C WGs?</a></div>
+</li>
+<li class="level1"><div class="li"> 2011 December: <a href="http://lists.w3.org/Archives/Public/www-style/2011Dec/0155.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Dec/0155.html" rel="ugc nofollow">versioned common prefixes</a></div>
+</li>
+<li class="level1 node"><div class="li"> 2011 November:</div>
+<ul>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0346.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0346.html" rel="ugc nofollow">Cocascade</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Nov/0271.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Nov/0271.html" rel="ugc nofollow">Pragmatic unprefixing</a></div>
+</li>
+<li class="level2"><div class="li">  <a href="http://hsivonen.iki.fi/vendor-prefixes/" class="urlextern" title="http://hsivonen.iki.fi/vendor-prefixes/" rel="ugc nofollow">Henri Sivonen</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> …</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Sources&quot;,&quot;hid&quot;:&quot;sources&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;970-3266&quot;} -->
+<h2 class="sectionedit3" id="simple-guidance">Simple guidance</h2>
+<div class="level2">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+Simple straw proposal guidance. Terms per RFC2119 etc.
+</p>
+
+<p>
+In what follows the term “feature” refers to any of <em>property, value, at-rule, descriptor</em> and <em>unit</em>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Simple guidance&quot;,&quot;hid&quot;:&quot;simple-guidance&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;3267-3833&quot;} -->
+<h3 class="sectionedit4" id="working-draft-features">Working Draft features</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+If you are implementing a feature which is only defined in a Working Draft (WD, including Last Call LCWD and Editor’s Draft ED), your implementation:
+</p>
+<ul>
+<li class="level1 node"><div class="li"> SHOULD (<a href="http://www.w3.org/TR/css-2010/#experimental" class="urlextern" title="http://www.w3.org/TR/css-2010/#experimental" rel="ugc nofollow">per CSS-snapshot-2010</a>) use a vendor-specific prefix for the implementation of the feature</div>
+<ul>
+<li class="level2"><div class="li"> suggest this be changed to a MUST. - Tantek</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> MUST NOT support an unprefixed version of the feature</div>
+</li>
+<li class="level1"><div class="li"> MUST NOT support a prefix specific to a third party for the feature</div>
+</li>
+<li class="level1 node"><div class="li"> MAY use a prefix specific to the <abbr title="Cascading Style Sheets">CSS</abbr> WG for the feature, <em>if</em> one is ever introduced, e.g. <code>-css-</code> or <code>-csswg-</code></div>
+<ul>
+<li class="level2"><div class="li"> disputed, could include level, e.g. <code>-css4-</code></div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> MAY use a prefix specific to the <abbr title="World Wide Web Consortium">W3C</abbr> for the feature, <em>if</em> one is ever introduced, e.g. <code>-w3-</code> or <code>-w3c-</code></div>
+<ul>
+<li class="level2"><div class="li"> disputed</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> MAY use a generic draft prefix, <em>if</em> one is ever introduced, e.g. <code>-draft-</code>, <code>-wd-</code>, <code>-lc-</code> or <code>-ed-</code></div>
+<ul>
+<li class="level2"><div class="li"> disputed, could be versioned</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Working Draft features&quot;,&quot;hid&quot;:&quot;working-draft-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;3834-5176&quot;} -->
+<h3 class="sectionedit5" id="candidate-recommendation-features">Candidate Recommendation features</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+If you are implementing a feature which is defined in a Candidate Recommendation or later (CR, PR, REC), your implementation:
+</p>
+<ul>
+<li class="level1 node"><div class="li"> SHOULD (<a href="http://www.w3.org/TR/css-2010/#experimental" class="urlextern" title="http://www.w3.org/TR/css-2010/#experimental" rel="ugc nofollow">per CSS-snapshot-2010</a>) support an unprefixed version of the feature</div>
+<ul>
+<li class="level2"><div class="li"> suggest this be changed to a MUST. - Tantek</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> MUST NOT use any vendor-specific prefix for the implementation of the feature</div>
+</li>
+<li class="level1 node"><div class="li"> SHOULD NOT retain older, incompatible implementations with vendor-specific prefix</div>
+<ul>
+<li class="level2"><div class="li"> disputed, see also Transitions section</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Candidate Recommendation features&quot;,&quot;hid&quot;:&quot;candidate-recommendation-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;5177-6108&quot;} -->
+<h3 class="sectionedit6" id="w3c-but-non-css-features">W3C, but non-CSS features</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+If you are implementing a feature which is defined in a mature <abbr title="World Wide Web Consortium">W3C</abbr> specification (CR, PR, REC), but not in <abbr title="Cascading Style Sheets">CSS</abbr>, your implementation:
+</p>
+<ul>
+<li class="level1"><div class="li"> SHOULD support an unprefixed version of the feature</div>
+</li>
+<li class="level1 node"><div class="li"> SHOULD NOT use a vendor-specific prefix for the implementation of the feature</div>
+<ul>
+<li class="level2"><div class="li"> could be ‘must not’</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> MAY use a prefix specific to the issuing WG or to the specification, e.g. <code>-svg-</code></div>
+<ul>
+<li class="level2"><div class="li"> disputed, may be useful in conflict situations</div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+For non-mature specifications (ED, WD) adopt the convention for WDs.
+</p>
+
+<p>
+<abbr title="World Wide Web Consortium">W3C</abbr> WGs try hard not to introduce incompatible features, but this is not guaranteed in all cases. The <abbr title="Cascading Style Sheets">CSS</abbr> version must take precedence in ambiguous cases.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;W3C, but non-CSS features&quot;,&quot;hid&quot;:&quot;w3c-but-non-css-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;6109-7182&quot;} -->
+<h3 class="sectionedit7" id="third-party-features">Third-party features</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+If you are implementing a feature which is defined in a mature non-<abbr title="World Wide Web Consortium">W3C</abbr> specification, but not in <abbr title="Cascading Style Sheets">CSS</abbr>, your implementation:
+</p>
+<ul>
+<li class="level1 node"><div class="li"> SHOULD use a prefix specific to the issuing body for the implementation of the feature, e.g. <code>-epub-</code> or <code>-wap-</code></div>
+<ul>
+<li class="level2"><div class="li"> Third parties SHOULD define a prefix applicable for features in their specifications.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> MAY use a vendor-specific prefix for the implementation of the feature</div>
+</li>
+<li class="level1"><div class="li"> MUST NOT support an unprefixed version of the feature</div>
+</li>
+</ul>
+
+<p>
+For non-mature specifications adopt the convention for WDs.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Third-party features&quot;,&quot;hid&quot;:&quot;third-party-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;7183-8113&quot;} -->
+<h3 class="sectionedit8" id="internal-features">Internal features</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+If you are implementing a feature which is intended for internal use only, your implementation:
+</p>
+<ul>
+<li class="level1 node"><div class="li"> MUST use a vendor-specific prefix for the implementation of the feature</div>
+<ul>
+<li class="level2"><div class="li"> You SHOULD document the feature publicly.</div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> SHOULD limit the feature to local resources and then MAY make global support opt-in for users</div>
+<ul>
+<li class="level2"><div class="li"> You MUST document the feature publicly, if your implementation supports it for non-local resources.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> SHOULD NOT support a feature named the same (ignoring prefixes) as a feature in any <abbr title="World Wide Web Consortium">W3C</abbr> draft in a different sense</div>
+</li>
+<li class="level1"><div class="li"> MUST NOT support an unprefixed version of the feature</div>
+</li>
+</ul>
+
+<p>
+You SHOULD, however, consider proposing the feature to the <abbr title="Cascading Style Sheets">CSS</abbr> WG and then, if it is accepted, follow the convention for WDs.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Internal features&quot;,&quot;hid&quot;:&quot;internal-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;8114-9239&quot;} -->
+<h3 class="sectionedit9" id="transitions">Transitions</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+If you implemented a feature with a vendor-specific prefix when it was only defined in a Working Draft, and the WD transitions to Candidate Recommendation, then your implementation:
+</p>
+<ul>
+<li class="level1"><div class="li"> SHOULD support an un-prefixed version of the feature (this will help exit CR)</div>
+</li>
+<li class="level1 node"><div class="li"> SHOULD consider dropping the vendor-specific prefixed version of the feature.</div>
+<ul>
+<li class="level2"><div class="li"> <a href="http://www.alistapart.com/articles/prefix-or-posthack/" class="urlextern" title="http://www.alistapart.com/articles/prefix-or-posthack/" rel="ugc nofollow">Eric Meyer’s article on the topic at A List Apart</a> raised a <a href="http://lists.w3.org/Archives/Public/www-style/2010Jul/0048.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Jul/0048.html" rel="ugc nofollow">discussion at www-style</a> in 2010</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Transitions&quot;,&quot;hid&quot;:&quot;transitions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;9240-10204&quot;} -->
+<h2 class="sectionedit10" id="open-questions">open questions</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;open questions&quot;,&quot;hid&quot;:&quot;open-questions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;10205-10231&quot;} -->
+<h3 class="sectionedit11" id="when-to-implement-un-prefixed-features">When to implement un-prefixed features</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+When is the best time to implement the unprefixed version of a feature?
+</p>
+
+<p>
+Ideally, when the feature is known to be 100% stable in a CR or better (that nearly never happens in practice).
+</p>
+
+<p>
+In practice, when a <abbr title="specification">spec</abbr> reaches CR.  
+</p>
+
+<p>
+However, there have been some specs in the past that reached their first CR “prematurely” for which it would have been bad had implementations implemented unprefixed features (e.g. CSS3 Text).
+</p>
+
+<p>
+There are also cases where a <abbr title="specification">spec</abbr> oscillates between CR and LCWD (e.g. <abbr title="Cascading Style Sheets">CSS</abbr> 2.1, CSS3 Color, Selectors, CSS3 UI), so it’s not clear when during those oscillations it was “ideal” to implement unprefixed features.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;When to implement un-prefixed features&quot;,&quot;hid&quot;:&quot;when-to-implement-un-prefixed-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;10232-11294&quot;} -->
+<h3 class="sectionedit12" id="when-to-drop-vendor-prefixed-features">When to drop vendor-prefixed features</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+When is the best time to drop support for the vendor-prefixed version of a feature?
+</p>
+
+<p>
+Ideally, when you implement the unprefixed version.
+</p>
+
+<p>
+In practice, some implementations have found it necessary/useful to maintain both vendor-prefixed and unprefixed versions of a feature for some amount of time. Different vendors appear to have different policies on this. For example, WebKit has unmodifiable content which uses prefixed properties in the field, such as iTunes Extras, so is unable to deprecate those properties. (Other examples/documentation/reasoning would be appreciated).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;When to drop vendor-prefixed features&quot;,&quot;hid&quot;:&quot;when-to-drop-vendor-prefixed-features&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;11295-12294&quot;} -->
+<h3 class="sectionedit13" id="is-it-okay-to-implement-unprefixed-features-in-a-post-cr-lcwd">Is it okay to implement unprefixed features in a post-CR LCWD</h3>
+<div class="level3">
+<div class="plugin_note notewarning">This page is preserved out of historical interest, but the guidance and rules it suggests are NOT the policy of the <abbr title="Cascading Style Sheets">CSS</abbr> Working Group. After much discussion (and this page is part of that discussion), the CSSWG adopted a different set of guidelines, as recorded in <a href="http://www.w3.org/TR/CSS/#future-proofing" class="urlextern" title="http://www.w3.org/TR/CSS/#future-proofing" rel="ugc nofollow">section 3.2 of the CSS 2015 Snapshot</a>
+</div>
+<p>
+Is it okay to implement unprefixed features when a CR is taken back to Last Call for non-trivial changes?
+</p>
+
+<p>
+In theory, no, any features implemented from a WD should have a vendor-specific prefix.
+</p>
+
+<p>
+In practice however, LCWD2s are typically far more stable and correct than their preceding CRs (e.g. <abbr title="Cascading Style Sheets">CSS</abbr> 2.1, Selectors, CSS3 Color), thus it stands to reason that if it was ok to implement new features as unprefixed in that CR, then it should be <strong>more</strong> ok in a LCWD2.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Is it okay to implement unprefixed features in a post-CR LCWD&quot;,&quot;hid&quot;:&quot;is-it-okay-to-implement-unprefixed-features-in-a-post-cr-lcwd&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;12295-13206&quot;} -->
+<h2 class="sectionedit14" id="specific-cases">specific cases</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;specific cases&quot;,&quot;hid&quot;:&quot;specific-cases&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;13207-13234&quot;} -->
+<h3 class="sectionedit15" id="cursor-zoom-in-zoom-out">cursor zoom-in zoom-out</h3>
+<div class="level3">
+
+<p>
+The CSS3-UI editor’s draft defines two new (since the previous CSS3-UI CR) cursor values, <code>zoom-in</code> and <code>zoom-out</code>.
+</p>
+
+<p>
+Mozilla has supported these two values, <strong>with</strong> a vendor-specific prefix, for a number of years.
+</p>
+
+<p>
+Opera has recently implemented (in Opera 11.10) vendor-specific versions as well.
+</p>
+
+<p>
+The definition and function of this feature feel fairly stable, very unlikely to functionally change between the editor’s draft and the next CR of CSS3-UI.
+</p>
+
+<p>
+It is desirable to consider allowing unprefixed implementations before people come to rely upon the vendor-prefixed version of the feature.
+</p>
+
+<p>
+Thus we should consider allowing implementations to implement unprefixed versions of <code>zoom-in</code> and <code>zoom-out</code>.
+</p>
+
+<p>
+If so, this is an interesting test case for iterating/changing the abovementioned guidance.
+</p>
+
+<p>
+What is the higher level condition here that merits considering allowing implementations to ship an unprefixed version of a feature?
+</p>
+
+<p>
+Perhaps some combination of:
+</p>
+<ul>
+<li class="level1"><div class="li"> implementation experience <strong>with</strong> a vendor-prefixed version of the feature, combined with</div>
+</li>
+<li class="level1"><div class="li"> expected/anticipated feature stability (on a case-by-case basis – up to the usual consensus consideration of the working group).</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;cursor zoom-in zoom-out&quot;,&quot;hid&quot;:&quot;cursor-zoom-in-zoom-out&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;13235-14477&quot;} -->
+<h2 class="sectionedit16" id="known-prefixes">Known prefixes</h2>
+<div class="level2">
+
+<p>
+This is a <a href="http://www.w3.org/TR/CSS2/syndata.html" class="urlextern" title="http://www.w3.org/TR/CSS2/syndata.html" rel="ugc nofollow">list of known prefixes</a> from vendors and third parties. Implementers MUST NOT use them unless licensed by a condition above. 
+</p>
+
+<p>
+Vendors or organizations who want to introduce a prefix of their own should publicize it by registering the case-insensitive string with the <abbr title="Cascading Style Sheets">CSS</abbr> WG, i.e. sending an informal mail to www-style. The string should be two to six characters long and should be easily associated with (only) the registering party or its product.
+</p>
+
+<p>
+The prefixes are shown with leading and trailing hyphen, although in some cases the initial one is left out.
+</p>
+
+<p>
+-ah-	Antenna House
+-apple-	Webkit
+-atsc-	Advanced Television Standards Committee
+-epub-	ePUB (Electronic Publication format)
+-hp-	Hewlett Packard
+-ibooks-	Apple iBooks
+-khtml-	KDE Konqueror
+-ms-	Microsoft Internet Explorer
+-mso-	Microsoft Office
+-moz-	Mozilla (Gecko)
+-o-	Opera
+-prince-	Yes Logic Prince
+-rim-	Research In Motion
+-ro-	Real Objects
+-tc-	Tall Components
+-wap-	The WAP Forum
+-webkit-	Apple Safari, Google Chrome etc. (WebKit)
+-weasy-	Weasy Print
+-xv-	Opera (<abbr title="Cascading Style Sheets">CSS</abbr> Speech module)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Known prefixes&quot;,&quot;hid&quot;:&quot;known-prefixes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:16,&quot;range&quot;:&quot;14478-15608&quot;} -->
+<h2 class="sectionedit17" id="reserved-prefixes">Reserved prefixes</h2>
+<div class="level2">
+
+<p>
+The following prefixes are reserved for semantics to be defined by the <abbr title="Cascading Style Sheets">CSS</abbr> WG. This 
+may or may not happen. They must not be used with different meaning. 
+All combinations of any of the following prefixed followed by any combination of digits 0–9, the hyphen character ‘-’ and the letter ‘x’ is also reserved, e.g. <code>-css3-</code>, <code>-svg-2-</code>, <code>-wd-2012-</code> and <code>-draftX-</code>.
+</p>
+
+</div>
+
+<h4 id="w3c-bodies-and-specifications">W3C bodies and specifications</h4>
+<div class="level4">
+
+<p>
+-w3-	<abbr title="World Wide Web Consortium">W3C</abbr> – World Wide Web Consortium
+-w3c-	:::
+-css-	<abbr title="Cascading Style Sheets">CSS</abbr> – Cascading Stylesheets
+-csswg-	<abbr title="Cascading Style Sheets">CSS</abbr> Working Group
+-wg-	:::
+-svg-	SVG – Scalable Vector Graphics
+-svgwg-	SVG Working Group
+-xsl-	XSL – Extensible Stylesheet Language (Family)
+-xslfo-	XSL Formatting Objects
+-fo-	:::
+-xppl-	XPPL – XML Print and Page Layout Working Group
+-xml-	:::
+</p>
+
+</div>
+
+<h4 id="generic-statuses">Generic statuses</h4>
+<div class="level4">
+
+<p>
+-alpha-	“alpha”
+-beta-	“beta”
+-expires-	“expires”, “expiration date”
+-exp-	“experimental” or “expires”
+-x-	“experimental”
+-test-	“test”, “in testing”
+</p>
+
+<p>
+-draft-	“draft”
+-pd-	“proposed draft”, “proposal”, “public draft”, “private draft”
+-ed-	Editor’s Draft
+-wd-	Working Draft
+-lc-	Last Call Working Draft
+-lcwd-	:::
+-cr-	Candidate Recommendation
+-pr-	Proposed Recommendation
+-rec-	Recommendation
+-tr-	:::
+</p>
+
+</div>
+
+<h4 id="for-use-in-examples-or-discussion">For use in examples or discussion</h4>
+<div class="level4">
+
+<p>
+-vendor-	Example vendor prefix
+-vnd-	:::
+-ua-	Example user agent prefix
+-browser-	:::
+-org-	Example third party prefix
+-<abbr title="specification">spec</abbr>-	Example third party specification prefix
+-example-	Example prefix
+-xmp-	:::
+-pre-	:::
+-prefix-	:::
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Reserved prefixes&quot;,&quot;hid&quot;:&quot;reserved-prefixes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:17,&quot;range&quot;:&quot;15609-&quot;} --></div>
+</body>
+</html>

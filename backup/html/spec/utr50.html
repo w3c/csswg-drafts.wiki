@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:utr50</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,utr50"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/utr50?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/utr50"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/utr50"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/utr50"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:utr50","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#utr-50-review-memo">UTR #50 Review Memo</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#open-issues">Open Issues</a></div></li>
+<li class="level2"><div class="li"><a href="#analysis-by-codepoint">Analysis by Codepoint</a></div></li>
+<li class="level2"><div class="li"><a href="#comparisons">Comparisons</a></div></li>
+<li class="level2"><div class="li"><a href="#notes-on-interaction-with-font-design">Notes on Interaction with Font Design</a></div></li>
+<li class="level2"><div class="li"><a href="#potential-tailorings">Potential Tailorings</a></div></li>
+<li class="level2"><div class="li"><a href="#historical">Historical</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="utr-50-review-memo">UTR #50 Review Memo</h1>
+<div class="level1">
+
+<p>
+This page is a memo page to make our discussion on <a href="http://www.unicode.org/reports/tr50/" class="urlextern" title="http://www.unicode.org/reports/tr50/" rel="ugc nofollow">UTR #50</a> smooth.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UTR #50 Review Memo&quot;,&quot;hid&quot;:&quot;utr-50-review-memo&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-143&quot;} -->
+<h2 class="sectionedit2" id="open-issues">Open Issues</h2>
+<div class="level2">
+
+<p>
+<a href="/spec/utr50/agenda" class="wikilink1" title="spec:utr50:agenda" data-wiki-id="spec:utr50:agenda">Tracking open issues, or resolved issues not yet published in an update</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Open Issues&quot;,&quot;hid&quot;:&quot;open-issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;144-264&quot;} -->
+<h2 class="sectionedit3" id="analysis-by-codepoint">Analysis by Codepoint</h2>
+<div class="level2">
+
+<p>
+Two modes are presented: Stacked (<code>text-orientation: upright</code>) and Mixed (<code>text-orientation: mixed</code>). Codes used for analysis by codepoint:
+</p>
+<div class="table sectionedit4"><table class="inline">
+	<thead>
+	<tr class="row0">
+		<th class="col0">Code</th><th class="col1">Meaning</th>
+	</tr>
+	</thead>
+	<tr class="row1">
+		<th class="col0">U</th><td class="col1">Upright; translates between horizontal and vertical</td>
+	</tr>
+	<tr class="row2">
+		<th class="col0">R</th><td class="col1">Sideways; rotates between horizontal and vertical</td>
+	</tr>
+	<tr class="row3">
+		<th class="col0">T<sub>U</sub></th><td class="col1">Typeset upright with alternate glyph. Best fallback is just upright.</td>
+	</tr>
+	<tr class="row4">
+		<th class="col0">T<sub>R</sub></th><td class="col1">Typeset upright with alternate glyph. Best fallback is just sideways.</td>
+	</tr>
+	<tr class="row5">
+		<th class="col0">V</th><td class="col1">Upright wrt Unicode code charts, but translates between horizontal and vertical (VO=U/HO=L)</td>
+	</tr>
+</table></div>
+<!-- EDIT{&quot;target&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&quot;,&quot;hid&quot;:&quot;table&quot;,&quot;secid&quot;:4,&quot;range&quot;:&quot;445-836&quot;} -->
+<p>
+Codepoint classifications and notes by general category:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="/spec/utr50/letters" class="wikilink1" title="spec:utr50:letters" data-wiki-id="spec:utr50:letters">Letters (L*) and Numbers (N*)</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/utr50/punctuation" class="wikilink1" title="spec:utr50:punctuation" data-wiki-id="spec:utr50:punctuation">Punctuation (P*) and Spaces (Z*)</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/utr50/symbols" class="wikilink1" title="spec:utr50:symbols" data-wiki-id="spec:utr50:symbols">Symbol, Modifier (Sk)</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/utr50/symbols/currency" class="wikilink1" title="spec:utr50:symbols:currency" data-wiki-id="spec:utr50:symbols:currency">Symbol, Currency (Sc)</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/utr50/symbols/math" class="wikilink1" title="spec:utr50:symbols:math" data-wiki-id="spec:utr50:symbols:math">Symbol, Math (Sm)</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/utr50/symbols/currency" class="wikilink1" title="spec:utr50:symbols:currency" data-wiki-id="spec:utr50:symbols:currency">Symbol, Currency (Sc)</a></div>
+</li>
+<li class="level1 node"><div class="li"> Symbol, Other (So)</div>
+<ul>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/textual" class="wikilink1" title="spec:utr50:symbols:textual" data-wiki-id="spec:utr50:symbols:textual">Textual Symbols (So)</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/pictographs" class="wikilink1" title="spec:utr50:symbols:pictographs" data-wiki-id="spec:utr50:symbols:pictographs">Miscellaneous Pictographic (So)</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/cjk" class="wikilink1" title="spec:utr50:symbols:cjk" data-wiki-id="spec:utr50:symbols:cjk">CJK Symbols and Radicals (So)</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/enclosed" class="wikilink1" title="spec:utr50:symbols:enclosed" data-wiki-id="spec:utr50:symbols:enclosed">Enclosed Symbols Orientation by Codepoint</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/ancient" class="wikilink1" title="spec:utr50:symbols:ancient" data-wiki-id="spec:utr50:symbols:ancient">Ancient Symbols (So)</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/game" class="wikilink1" title="spec:utr50:symbols:game" data-wiki-id="spec:utr50:symbols:game">Game Tiles Blocks (So)</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/technical" class="wikilink1" title="spec:utr50:symbols:technical" data-wiki-id="spec:utr50:symbols:technical">Technical Symbols (So)</a></div>
+</li>
+<li class="level2"><div class="li"> <a href="/spec/utr50/symbols/drawing" class="wikilink1" title="spec:utr50:symbols:drawing" data-wiki-id="spec:utr50:symbols:drawing">Box Drawing and Geometric Symbols (So)</a></div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/utr50/symbols/arrows" class="wikilink1" title="spec:utr50:symbols:arrows" data-wiki-id="spec:utr50:symbols:arrows">Arrows Orientation by Codepoint (Sm &amp; So)</a> (So and Sm)</div>
+</li>
+<li class="level1"><div class="li"> <a href="/spec/utr50/control" class="wikilink1" title="spec:utr50:control" data-wiki-id="spec:utr50:control">Control Codes, Private Use, and Combining Marks</a></div>
+</li>
+</ul>
+
+<p>
+Potential tailoring categories:
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="/spec/utr50/symbols/arrows" class="wikilink1" title="spec:utr50:symbols:arrows" data-wiki-id="spec:utr50:symbols:arrows">Arrows</a></div>
+</li>
+<li class="level1"><div class="li"> Math relational operators (equals, greater-than, etc)</div>
+</li>
+<li class="level1"><div class="li"> SB brackets</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Analysis by Codepoint&quot;,&quot;hid&quot;:&quot;analysis-by-codepoint&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;265-1772&quot;} -->
+<h2 class="sectionedit5" id="comparisons">Comparisons</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <a href="/spec/utr50/diff20120609" class="wikilink1" title="spec:utr50:diff20120609" data-wiki-id="spec:utr50:diff20120609">Differences against the current draft</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://blog.antenna.co.jp/CSSPage/tr50-taro.20120712.html" class="urlextern" title="http://blog.antenna.co.jp/CSSPage/tr50-taro.20120712.html" rel="ugc nofollow">Comparison of UTR50 and Yamamoto-san&#039;s proposal</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Comparisons&quot;,&quot;hid&quot;:&quot;comparisons&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;1773-1981&quot;} -->
+<h2 class="sectionedit6" id="notes-on-interaction-with-font-design">Notes on Interaction with Font Design</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> From what I understand, T allows anything; from changing glyph to changing orientations, so although “representative glyphs” are shown, their orientations are undefined in UTR #50. Some rotate, some do not, and it&#039;s up to font designer. Is this correct understanding?</div>
+</li>
+<li class="level1 node"><div class="li"> If UTR #50 means fonts should not change glyphs/positions for U/S/SB, there are compatibility and font designing problems here.</div>
+<ul>
+<li class="level2"><div class="li"> Some fonts use different glyphs for parenthesis/brackets in vertical  flow; e.g., U+FF62/FF63. <a href="/_media/spec/kodomonoji_20111005-en.png" class="media mediafile mf_png" title="spec:kodomonoji_20111005-en.png (37.6 KB)">kodomonoji_20111005-en.png</a></div>
+</li>
+<li class="level2"><div class="li"> Some fonts use U+301D/301F glyphs for U+201C/201D in vertical flow.</div>
+</li>
+<li class="level2"><div class="li"> Some fonts use GPOS to adjust positions of punctuation in vertical flow.</div>
+</li>
+<li class="level2"><div class="li"> For brush-stroke fonts, start and end edges of strokes (起筆/収筆 in Japanese) vary by flow direction for several glyphs, just like it does for U+30FC, because the direction brush moves is different; e.g., <a href="/_media/spec/suzuedo.png" class="media mediafile mf_png" title="spec:suzuedo.png (317.6 KB)">suzuedo.png</a></div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> Issues with non-square fonts:</div>
+<ul>
+<li class="level2"><div class="li"> U does not work with proportional or non-square fonts. If a font is condensed (tall) in horizontal flow, it needs to be condensed (wide) in vertical flow; e.g., <a href="http://www.axisfont.com/" class="urlextern" title="http://www.axisfont.com/" rel="ugc nofollow">AXIS fonts</a></div>
+</li>
+<li class="level2"><div class="li"> S/SB does not work with slanted fonts; e.g., <a href="/_media/spec/susha.png" class="media mediafile mf_png" title="spec:susha.png (263.7 KB)">susha.png</a></div>
+</li>
+</ul>
+</li>
+<li class="level1 node"><div class="li"> Does the baseline alignment work good by just rotation?</div>
+<ul>
+<li class="level2"><div class="li"> EM DASH, Arrows, etc. aligns at center baseline?</div>
+</li>
+<li class="level2"><div class="li"> Most font designers I contacted believe that it&#039;s ok as long as the font is a square font, but I&#039;m worried as it has never been tested at all.</div>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Notes on Interaction with Font Design&quot;,&quot;hid&quot;:&quot;notes-on-interaction-with-font-design&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;1982-3573&quot;} -->
+<h2 class="sectionedit7" id="potential-tailorings">Potential Tailorings</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> upright-cyrillic</div>
+</li>
+<li class="level1"><div class="li"> upright-greek</div>
+</li>
+<li class="level1"><div class="li"> upright-latin</div>
+</li>
+<li class="level1"><div class="li"> upright-letterlike</div>
+</li>
+<li class="level1"><div class="li"> sideways-symbols</div>
+</li>
+<li class="level1"><div class="li"> upright-math</div>
+</li>
+<li class="level1"><div class="li"> upright-numeric</div>
+</li>
+<li class="level1"><div class="li"> sideways-unified-punctuation-type-stuff?</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Potential Tailorings&quot;,&quot;hid&quot;:&quot;potential-tailorings&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;3574-3791&quot;} -->
+<h2 class="sectionedit8" id="historical">Historical</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-international/2011OctDec/0034.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-international/2011OctDec/0034.html" rel="ugc nofollow">Comments from CSS3 Writing Modes editors to Unicode circa October 2011</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.unicode.org/forum/viewtopic.php?f=35&amp;t=202" class="urlextern" title="http://www.unicode.org/forum/viewtopic.php?f=35&amp;t=202" rel="ugc nofollow">Vertical Directionality property from johnwcowan</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/public-i18n-cjk/2011OctDec/0000.html" class="urlextern" title="http://lists.w3.org/Archives/Public/public-i18n-cjk/2011OctDec/0000.html" rel="ugc nofollow">Hangul characters upright or sideways in vertical flow?</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0128.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0128.html" rel="ugc nofollow">Yi and Hangul</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2011Oct/0374.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Oct/0374.html" rel="ugc nofollow">Egyp</a> also <a href="http://www.omniglot.com/writing/egyptian_hieratic.htm" class="urlextern" title="http://www.omniglot.com/writing/egyptian_hieratic.htm" rel="ugc nofollow">Hieratic</a> does not rotate</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Historical&quot;,&quot;hid&quot;:&quot;historical&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;3792-&quot;} --></div>
+</body>
+</html>

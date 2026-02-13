@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css3-regions:regions-print-use-cases</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css3-regions,regions-print-use-cases"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css3-regions/regions-print-use-cases?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css3-regions"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css3-regions/regions-print-use-cases"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css3-regions/regions-print-use-cases"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css3-regions/regions-print-use-cases"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css3-regions';var JSINFO = {"id":"spec:css3-regions:regions-print-use-cases","namespace":"spec:css3-regions","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h3 class="sectionedit1" id="use-cases-from-print-layouts-for-regions">Use Cases from Print Layouts for Regions</h3>
+<div class="level3">
+
+</div>
+
+<h4 id="changing-gutter-and-column-widths">Changing gutter and column widths</h4>
+<div class="level4">
+
+<p>
+<img src="/_media/spec/css3-regions/column-widths.png" class="mediacenter" loading="lazy" alt="" />
+</p>
+
+<p>
+The layout above uses different column widths to generate visual interest. In this case, the column width differences are mirrored for the two-page spread. While on-screen paginated experiences tend to show one page at a time, this technique could be used in continuous media. If each pair of columns is shorter than the viewport height, the wider column could shift from side to side as the reader scrolls down.
+</p>
+
+<p>
+<img src="/_media/spec/css3-regions/2reg_1excl.png" class="mediacenter" loading="lazy" alt="" />
+</p>
+
+<p>
+Here the layout uses the two-page spread to hold large graphics. Consider how something like this could look on a wide screen, with the placement of the text columns depending on the size and shape of the graphic elements. This particular arrangement could be generated with two regions (the second with multicol properties set).
+</p>
+
+</div>
+
+<h4 id="interleaved-flows">Interleaved flows</h4>
+<div class="level4">
+
+<p>
+<img src="/_media/spec/css3-regions/gutter-flow.png" class="mediacenter" loading="lazy" alt="" />
+</p>
+
+<p>
+Here there are two named flows, but the contents are related. The flow running through the gutter of the main article is a timeline of events the article refers to. This can be accomplished in either continuous or paginated contexts with sets of three regions. Here&#039;s a paginated solution using Page Templates (assuming content to refer to and a box to paginate in). There is also a full <a href="http://adobe.github.com/web-platform/utilities/css-pagination-template/demo/wired-layout.html" class="urlextern" title="http://adobe.github.com/web-platform/utilities/css-pagination-template/demo/wired-layout.html" rel="ugc nofollow">mockup</a> that works in the WebKit nightly build or Chrome 19 with the regions features turned on.
+</p>
+<pre class="code css">article <span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> article-flow
+<span class="br0">&#125;</span>
+<span class="re0">#timeline</span> <span class="br0">&#123;</span>
+  flow-into<span class="sy0">:</span> timeline-flow
+<span class="br0">&#125;</span>
+<span class="re0">#combine-articles</span> <span class="br0">&#123;</span>
+  overflow-style<span class="sy0">:</span> paged-x<span class="sy0">;</span>
+<span class="br0">&#125;</span> 
+&nbsp;
+<span class="re2">@template</span> interleaved-layout<span class="br0">&#123;</span>
+&nbsp;
+  <span class="re2">@slot</span> <span class="kw2">left</span> <span class="br0">&#123;</span>  
+    <span class="kw1">width</span><span class="sy0">:</span> <span class="re3">35%</span><span class="sy0">;</span>
+    <span class="kw1">float</span><span class="sy0">:</span> <span class="kw2">left</span><span class="sy0">;</span>
+    flow-from<span class="sy0">:</span> article-flow<span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+&nbsp;
+  <span class="re2">@slot</span> time <span class="br0">&#123;</span>  
+    <span class="kw1">width</span><span class="sy0">:</span> <span class="re3">25%</span><span class="sy0">;</span>
+    <span class="kw1">float</span><span class="sy0">:</span> <span class="kw2">left</span><span class="sy0">;</span>
+    flow-from<span class="sy0">:</span> timeline-flow<span class="sy0">;</span>
+  <span class="br0">&#125;</span> 
+&nbsp;
+  <span class="re2">@slot</span> <span class="kw2">right</span> <span class="br0">&#123;</span>
+    <span class="kw1">width</span><span class="sy0">:</span> <span class="re3">35%</span><span class="sy0">;</span>
+    <span class="kw1">float</span><span class="sy0">:</span> <span class="kw2">left</span><span class="sy0">;</span>
+    flow-from<span class="sy0">:</span> article-flow<span class="sy0">;</span>
+  <span class="br0">&#125;</span>
+<span class="br0">&#125;</span></pre>
+
+<p>
+<a href="http://disruptive-innovations.com/zoo/customers/Adobe/regions.html" class="media" title="http://disruptive-innovations.com/zoo/customers/Adobe/regions.html" rel="ugc nofollow"><img src="/_media/spec/css3-regions/2regions.png?w=400&amp;tok=f2d94f" class="mediacenter" loading="lazy" alt="" width="400" /></a>
+</p>
+
+<p>
+&lt;<abbr title="HyperText Markup Language">HTML</abbr>&gt;&lt;div style=“margin: auto ; width: 50%”&gt;&lt;p&gt;The screenshot and link above show a document made of two articles
+interleaved. The document starts with region 1 of article 1, then
+region of article 2, a page of advertisement, then region 2 of article
+1 and finally region 2 of article 2. Some of these regions are rendered
+in columns but that&#039;s only for consistency with the original document
+copied here. Controls are available in the top-left corner to increase
+or decrease the font size of the articles and the width of the content
+area.&lt;/p&gt;
+&lt;p&gt;The demo works in Chrome 19 with the <abbr title="Cascading Style Sheets">CSS</abbr> Regions features turned on.&lt;/p&gt;
+&lt;p&gt;The original paper version is &lt;a href=“<a href="http://www.cxvascular.com/sn-newspaper-pdfs?DocumentScreen=detail&amp;cl=352&amp;ccs=673" class="urlextern" title="http://www.cxvascular.com/sn-newspaper-pdfs?DocumentScreen=detail&amp;cl=352&amp;ccs=673" rel="ugc nofollow">http://www.cxvascular.com/sn-newspaper-pdfs?DocumentScreen=detail&amp;cl=352&amp;ccs=673</a>”&gt;issue 20 of Spinal News&lt;/a&gt; and is shown in three pages below.&lt;/p&gt;&lt;/div&gt;
+&lt;/<abbr title="HyperText Markup Language">HTML</abbr>&gt;
+</p>
+
+<p>
+<img src="/_media/spec/css3-regions/20-1.png?w=200&amp;tok=fcc651" class="media" loading="lazy" alt="" width="200" />
+<img src="/_media/spec/css3-regions/20-3.png?w=200&amp;tok=fa3a9f" class="media" loading="lazy" alt="" width="200" />
+<img src="/_media/spec/css3-regions/20-4.png?w=200&amp;tok=40e77b" class="media" loading="lazy" alt="" width="200" />
+</p>
+
+</div>
+
+<h4 id="templates-with-multiple-flows">Templates with multiple flows</h4>
+<div class="level4">
+
+<p>
+<img src="/_media/spec/css3-regions/expo-nentiell-page-1.png" class="media" loading="lazy" alt="" />
+<img src="/_media/spec/css3-regions/expo-nentiell-page-2.png" class="media" loading="lazy" alt="" />
+</p>
+
+<p>
+This layout has two linked flows, one in German and one in English. The first page has different column settings for each flow, but the following page(s) have similar column characteristics (though twined together in an interesting way). This could be done with page templates that define one layout for the first page, then fall back to a repeating page template to contain the remainder of the articles.
+</p>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:start-end-before-after-align</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,start-end-before-after-align"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/start-end-before-after-align?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/start-end-before-after-align"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/start-end-before-after-align"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/start-end-before-after-align"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:start-end-before-after-align","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="alignment-keywordsstartstartendend-vs-4-directional">Alignment Keywords: start/start/end/end vs. 4-directional</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-flexbox" title="Show pages matching 'css3-flexbox'" class="wikilink1">css3-flexbox</a><span class="sep">, </span><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-align" title="Show pages matching 'css3-align'" class="wikilink1">css3-align</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dfantasai" title="Show pages matching 'fantasai'" class="wikilink1">fantasai</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DClosed" title="Show pages matching 'Closed'" class="wikilink1">Closed</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-05-16</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Discuss and resolve.</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='http://lists.w3.org/Archives/Public/www-style/2012May/0556.html' class='urlextern' rel="nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0556.html</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;74-481&quot;} -->
+</div>
+
+<h4 id="resolved">RESOLVED</h4>
+<div class="level4">
+
+<p>
+Further discussion revealed that, not only does Flexbox have the problem that its justify/align-* properties aren&#039;t necessarily tied to the logical directions (which makes the start/end/before/after keywords somewhat awkward).  So, some favored the start/start/end/end solution better.  Even worse, though, the flexbox&#039;s direction can be such that the “main-start” of the flexbox (flex-direction-relative) is actually the “logical-end” side of the Flexbox, so using start/end at all can be confusing.
+</p>
+
+<p>
+As such, it was resolved to introduce special flex-direction-relative keywords for flexbox.  The properties in question now accept flex-start/end as keywords.
+</p>
+
+<p>
+The Box Alignment <abbr title="specification">spec</abbr> will define that flex-start/end map to start/head or end/foot on non-flexboxes, and define start/end/head/foot as properly logical.
+</p>
+
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+The alignment properties are divided into two dimensions, one for each flow-relative dimension. In order to have terms for all four sides of a box, the terminology used in each dimension is different: the inline dimension uses start/end, while the stacking dimension uses before/after. (But see open issue on <a href="/topics/rename-before-after" class="wikilink1" title="topics:rename-before-after" data-wiki-id="topics:rename-before-after">renaming before/after</a>.) Right now the layout specs proposing new alignment properties use start/end keywords in both dimensions.
+</p>
+
+<p>
+Note: Flexbox will be the first <abbr title="specification">spec</abbr> to go to CR with logical keywords.
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+Should alignment properties use flow-relative terms, or use start/end in both dimensions?
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+
+<p>
+The proposal is to have the Box Alignment proposal&#039;s &#039;-align&#039; properties, which align in the stacking dimension, to use block-relative directions, not start/end (which are the inline-relative terms).
+</p>
+
+</div>
+
+<h4 id="links-to-more-info">Links to More Info</h4>
+<div class="level4">
+<ol>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css3-flexbox/#flex-align" class="urlextern" title="http://dev.w3.org/csswg/css3-flexbox/#flex-align" rel="ugc nofollow">http://dev.w3.org/csswg/css3-flexbox/#flex-align</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/TR/css3-grid-layout/#grid-item-alignment" class="urlextern" title="http://www.w3.org/TR/css3-grid-layout/#grid-item-alignment" rel="ugc nofollow">http://www.w3.org/TR/css3-grid-layout/#grid-item-alignment</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://dev.w3.org/csswg/css3-align/#align-outside" class="urlextern" title="http://dev.w3.org/csswg/css3-align/#align-outside" rel="ugc nofollow">http://dev.w3.org/csswg/css3-align/#align-outside</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://lists.w3.org/Archives/Public/www-style/2012May/0885.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/0885.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0885.html</a></div>
+</li>
+</ol>
+
+</div>
+</div>
+</body>
+</html>

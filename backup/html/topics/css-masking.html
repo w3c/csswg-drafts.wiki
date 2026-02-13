@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:css-masking</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,css-masking"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/css-masking?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/css-masking"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/css-masking"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/css-masking"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:css-masking","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="proposal-css-masking">Proposal CSS Masking</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss-masking" title="Show pages matching 'css-masking'" class="wikilink1">css-masking</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Ddschulze" title="Show pages matching 'dschulze'" class="wikilink1">dschulze</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DResolved" title="Show pages matching 'Resolved'" class="wikilink1">Resolved</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-08-28</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Resolve to continue on ED</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='http://dvcs.w3.org/hg/FXTF/raw-file/tip/masking/index.html' class='urlextern' rel="nofollow">http://dvcs.w3.org/hg/FXTF/raw-file/tip/masking/index.html</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;37-982&quot;} -->
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+The <abbr title="Cascading Style Sheets">CSS</abbr> WG and the SVG WG decided to work on a <abbr title="Cascading Style Sheets">CSS</abbr> Masking specification in the FXTF. The <abbr title="Cascading Style Sheets">CSS</abbr> WG did not decide if the specification should specify the current behavior of browsers:
+</p>
+<ul>
+<li class="level1"><div class="li"> &#039;mask&#039; as a shorthand for &#039;mask-image&#039; and other properties deriving from &#039;background&#039; and &#039;mask-box-image&#039; as shorthand for properties deriving from &#039;border-image&#039; (WebKit)</div>
+</li>
+<li class="level1"><div class="li"> &#039;mask&#039; that takes a &lt;funcIRI&gt; to a &#039;mask&#039; element to mask arbitrary <abbr title="HyperText Markup Language">HTML</abbr> and SVG content (Firefox)</div>
+</li>
+<li class="level1"><div class="li"> &#039;clip-path&#039; that takes a &lt;funcIRI&gt; to a &#039;clipPath&#039; element to clip arbitrary <abbr title="HyperText Markup Language">HTML</abbr> and SVG content (Firefox)</div>
+</li>
+</ul>
+
+<p>
+Further more the new specification unifies both implementations and extends &#039;clip-path&#039; to take &lt;shape&gt;s from <abbr title="Cascading Style Sheets">CSS</abbr> Exclusions as shorthand for clipping beside &lt;funcIRI&gt;.
+</p>
+
+<p>
+The <abbr title="Cascading Style Sheets">CSS</abbr> WG needs to decide if we continue with the current specification.
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> Are all properties needed? In question: &#039;mask-origin&#039;, &#039;mask-attachment&#039; and &#039;mask-clip&#039;.</div>
+</li>
+<li class="level1"><div class="li"> Masking/Clipping on Firefox operates on &#039;bounding client rect&#039;, &#039;mask-image&#039; on WebKit operate on &#039;border-box&#039;, &#039;content-box&#039; and &#039;padding-box&#039;. Both behaviors are reasonable.</div>
+</li>
+<li class="level1"><div class="li"> select() and child are new functions/keywords requested by the SVG WG. The sense in the <abbr title="HyperText Markup Language">HTML</abbr> world depends on the definition.</div>
+</li>
+</ul>
+
+</div>
+
+<h4 id="resolved">Resolved</h4>
+<div class="level4">
+<ul>
+<li class="level1"><div class="li"> Go on with ED</div>
+</li>
+<li class="level1"><div class="li"> Keep &#039;mask-origin&#039;</div>
+</li>
+<li class="level1"><div class="li"> Drop &#039;mask-attachment&#039;</div>
+</li>
+<li class="level1"><div class="li"> &#039;mask-clip&#039; must allow extending the region beyond border-box.</div>
+</li>
+<li class="level1"><div class="li"> Keep &#039;clip-path&#039;</div>
+</li>
+<li class="level1"><div class="li"> Consider making &#039;clip&#039; shadowing &#039;clip-path&#039; (or the other way around), &#039;rect()&#039; would just apply to absolute positioned elements for legacy reasons</div>
+</li>
+</ul>
+
+</div>
+</div>
+</body>
+</html>

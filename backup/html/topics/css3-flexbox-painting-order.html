@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:css3-flexbox-painting-order</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,css3-flexbox-painting-order"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/css3-flexbox-painting-order?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/css3-flexbox-painting-order"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/css3-flexbox-painting-order"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/css3-flexbox-painting-order"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:css3-flexbox-painting-order","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="painting-order-of-reordered-flexbox-items">Painting Order of Reordered Flexbox Items</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss3-flexbox" title="Show pages matching 'css3-flexbox'" class="wikilink1">css3-flexbox</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dtabatkins" title="Show pages matching 'tabatkins'" class="wikilink1">tabatkins</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DClosed" title="Show pages matching 'Closed'" class="wikilink1">Closed</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-05-16</dd><dt class="action">Action<span class="sep">: </span></dt><dd class="action">Pick A or B</dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;58-250&quot;} -->
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+The &#039;flex-order&#039; property “reorders” flexbox items, allowing them to display independently of their source order.
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+Does this reordering affect painting order?  That is, given the following markup:
+</p>
+
+<p>
+<code>&lt;flexbox&gt;
+  &lt;a style=“flex-order:2;”&gt;foo&lt;/a&gt;
+  &lt;b style=“flex-order:1;”&gt;bar&lt;/b&gt;
+&lt;/flexbox&gt;</code>
+</p>
+
+<p>
+If the &lt;b&gt; child overlaps the &lt;a&gt; child, should it paint above (that is, according to its source order) or below (according to its display order)?
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+
+<p>
+A. &#039;flex-order&#039; affects the painting order - items moved earlier paint underneath items moved later.
+</p>
+
+<p>
+B. &#039;flex-order&#039; has no effect on painting order - the original source order determines whether things are painted above/below others. 
+</p>
+
+</div>
+
+<h4 id="resolution">Resolution</h4>
+<div class="level4">
+
+<p>
+Resolved on A.
+</p>
+
+</div>
+
+<h4 id="links-to-more-info">Links to More Info</h4>
+<div class="level4">
+<ol>
+<li class="level1"><div class="li"> WebKit&#039;s implementation chooses option A.</div>
+</li>
+</ol>
+
+</div>
+</div>
+</body>
+</html>

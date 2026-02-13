@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>tools:spec-processor</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="tools,spec-processor"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/tools/spec-processor?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=tools"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/tools/spec-processor"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/tools/spec-processor"/>
+<link rel="canonical" href="https://wiki.csswg.org/tools/spec-processor"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='tools';var JSINFO = {"id":"tools:spec-processor","namespace":"tools","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h3 class="sectionedit1" id="csswg-and-other-post-processing">CSSWG and other post processing</h3>
+<div class="level3">
+
+<p>
+<strong>NOTE: THIS PAGE IS MOSTLY OBSOLETE.</strong>
+Unless you&#039;re editting one of the handful of very old specs that haven&#039;t been converted to <a href="http://wiki.csswg.org/tools/bikeshed" class="urlextern" title="http://wiki.csswg.org/tools/bikeshed" rel="ugc nofollow">Bikeshed</a>, you don&#039;t need any of the information on this page.
+</p>
+<hr />
+
+<p>
+For the CSSWG and other groups, you&#039;ll likely be editing a file called:
+</p>
+<pre class="code"> Overview.src.html</pre>
+
+<p>
+that you&#039;ll need to turn into (and update in place when it&#039;s already there)
+</p>
+<pre class="code"> Overview.html</pre>
+
+<p>
+BEFORE committing your work.
+</p>
+
+</div>
+
+<h4 id="using-the-web-form">Using the web form</h4>
+<div class="level4">
+<ol>
+<li class="level1"><div class="li"> Go to: <a href="http://www.w3.org/Style/Group/css3-src/bin/postprocess-file" class="urlextern" title="http://www.w3.org/Style/Group/css3-src/bin/postprocess-file" rel="ugc nofollow">http://www.w3.org/Style/Group/css3-src/bin/postprocess-file</a></div>
+</li>
+<li class="level1"><div class="li"> Click (Choose File) and select the <code>Overview.src.html</code> file on your local machine that you want to post-process (you should do this when you&#039;re ready to check it in).</div>
+</li>
+<li class="level1"><div class="li"> Choose (*) Generated <abbr title="HyperText Markup Language">HTML</abbr> - radio button</div>
+</li>
+<li class="level1"><div class="li"> Click the (Submit) button</div>
+</li>
+<li class="level1"><div class="li"> Save the page (e.g. in Firefox, choose the “Save Page as…” menu item from the “File” menu, be sure to choose “Web page, <abbr title="HyperText Markup Language">HTML</abbr> only” from the “Save as” popup), name the file <code>Overview.html</code> (without the quotes), and save it right next your <code>Overview.src.html</code> - you&#039;ll likely be replacing an older version, that&#039;s ok, go ahead and confirm (command-R in the replace dialog).</div>
+</li>
+</ol>
+
+</div>
+
+<h4 id="using-a-command-line-script">Using a command-line script</h4>
+<div class="level4">
+
+<p>
+If you&#039;re on a system with <a href="http://curl.haxx.se/" class="urlextern" title="http://curl.haxx.se/" rel="ugc nofollow">curl</a> on it, just save the following line to a file somewhere in your executable path:
+</p>
+<pre class="code">curl -u USERNAME:PASSWORD -F file=@Overview.src.html -F group=CSS -F output=html -F method=file https://www.w3.org/Style/Group/process.cgi -o Overview.html</pre>
+
+<p>
+(Replace the USERNAME:PASSWORD with your <abbr title="World Wide Web Consortium">W3C</abbr> username and password, the same that you would enter when visiting the web form linked above.)
+</p>
+
+<p>
+Mark the file as executable, then just run it from within the folder of the <abbr title="specification">spec</abbr> you&#039;re working on.  It will automatically submit <code>Overview.src.html</code> to the post-processor and save the results to  <code>Overview.html</code>.
+</p>
+
+<p>
+If you use the <a href="http://mercurial.selenic.com/wiki/KeyringExtension" class="urlextern" title="http://mercurial.selenic.com/wiki/KeyringExtension" rel="ugc nofollow">Keyring extension for Mercurial</a> you can use this script instead, to avoid storing the password in the script:
+</p>
+<pre class="code">W3C_USER=&#039;your username&#039;
+curl -u $W3C_USER:$(python -c &quot;import keyring;print(keyring.get_password(&#039;Mercurial&#039;, &#039;$W3C_USER@@https://dvcs.w3.org/hg/&#039;))&quot;) -F file=@Overview.src.html -F group=CSS -F output=html -F method=file http://cgi.w3.org/member-bin/process.cgi -o Overview.html</pre>
+
+<p>
+(Before using this script you need to push at least once so that the password is in the keyring.)
+</p>
+
+</div>
+</div>
+</body>
+</html>

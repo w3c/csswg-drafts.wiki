@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>topics:custom-ident-case-sensitivity</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="topics,custom-ident-case-sensitivity"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/topics/custom-ident-case-sensitivity?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=topics"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/topics/custom-ident-case-sensitivity"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/topics/custom-ident-case-sensitivity"/>
+<link rel="canonical" href="https://wiki.csswg.org/topics/custom-ident-case-sensitivity"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='topics';var JSINFO = {"id":"topics:custom-ident-case-sensitivity","namespace":"topics","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="case-sensitivity-of-author-defined-identifiers">Case-sensitivity of Author-defined Identifiers</h1>
+<div class="level1">
+<div class="inline dataplugin_entry  sectionedit2"><dl><dt class="spec">Spec<span class="sep">: </span></dt><dd class="spec"><a href="/spec?dataflt%5B0%5D=spec_%3Dcss4-values" title="Show pages matching 'css4-values'" class="wikilink1">css4-values</a></dd><dt class="owner">Owner<span class="sep">: </span></dt><dd class="owner"><a href="/owner?dataflt%5B0%5D=owner_%3Dfantasai" title="Show pages matching 'fantasai'" class="wikilink1">fantasai</a></dd><dt class="status">Status<span class="sep">: </span></dt><dd class="status"><a href="/status?dataflt%5B0%5D=status_%3DResolved" title="Show pages matching 'Resolved'" class="wikilink1">Resolved</a></dd><dt class="added">Added<span class="sep">: </span></dt><dd class="added">2012-06-28</dd><dt class="issue">Issue<span class="sep">: </span></dt><dd class="issue"><a href='http://dev.w3.org/csswg/css3-values/issues-lc-2012' class='urlextern' rel="nofollow">http://dev.w3.org/csswg/css3-values/issues-lc-2012</a></dd><dt class="proposal">Proposal<span class="sep">: </span></dt><dd class="proposal"><a href='http://lists.w3.org/Archives/Public/www-style/2012May/0499.html' class='urlextern' rel="nofollow">http://lists.w3.org/Archives/Public/www-style/2012May/0499.html</a></dd></dl></div><!-- EDIT{&quot;target&quot;:&quot;plugin_data&quot;,&quot;hid&quot;:&quot;data_entry&quot;,&quot;secid&quot;:2,&quot;range&quot;:&quot;63-536&quot;} -->
+</div>
+
+<h4 id="background">Background</h4>
+<div class="level4">
+
+<p>
+So, we resolved to make user-defined identifiers (like counter-names and namespace
+prefixes) case-sensitive to avoid dealing with Unicode case-folding and other
+complications.
+</p>
+
+<p>
+This is fine for things that are entirely user-defined, like counters and namespace
+prefixes, but Tab noticed that it presents a problem when we get to counter-styles:
+all our styles right now are predefined keywords, and are thus case-insensitive
+<abbr title="American Standard Code for Information Interchange">ASCII</abbr>. When we use @counter-style to define counter styles, we will be allowing
+users to create their own counter styles. Will those be case-sensitive? What if the
+user redefines an existing counter-style?
+</p>
+
+</div>
+
+<h4 id="problem-statement">Problem Statement</h4>
+<div class="level4">
+
+<p>
+When UA identifiers (insensitive) and user identifiers (sensitive) co-exist, and UA identifiers are defined in terms of user-defined syntax (e.g. @counter-style), what is the case-sensitivity story?
+</p>
+
+</div>
+
+<h4 id="proposal-s">Proposal(s)</h4>
+<div class="level4">
+
+<p>
+Various options:
+</p>
+<ol>
+<li class="level1 node"><div class="li"> @counter-style names are always case-insensitive</div>
+<ol>
+<li class="level2"><div class="li"> via Unicode case-folding</div>
+</li>
+<li class="level2"><div class="li"> via <abbr title="American Standard Code for Information Interchange">ASCII</abbr> case-insensitivity</div>
+</li>
+<li class="level2"><div class="li"> via Unicode lowercasing</div>
+</li>
+<li class="level2"><div class="li"> Something else?</div>
+</li>
+</ol>
+</li>
+<li class="level1"><div class="li"> @counter-style names are always case-sensitive; UA-defined keywords are simply defined for all case permutations. (Overriding one only overrides the permutation given.)</div>
+</li>
+<li class="level1"><div class="li"> @counter-style names are case-sensitive, except those on the UA-defined list are special and are <abbr title="American Standard Code for Information Interchange">ASCII</abbr> case-insensitive.</div>
+</li>
+</ol>
+
+</div>
+
+<h4 id="summary-of-discussion">Summary of Discussion</h4>
+<div class="level4">
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2012May/0509.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012May/0509.html" rel="ugc nofollow">Simon Sapin writes</a>:
+</p>
+<pre class="code">I’d prefer to avoid 1A. because Unicode case-folding is very easy to 
+implement almost-but-not-quite right, and depends on a locale. (Eg. in 
+Python it is tempting to use the &#039;lower&#039; or &#039;upper&#039; method of Unicode 
+objects, but these only map codepoints one-to-one and are not proper 
+case folding.)</pre>
+
+</div>
+
+<h4 id="resolution">Resolution</h4>
+<div class="level4">
+
+<p>
+Resolved on #3.
+</p>
+
+</div>
+</div>
+</body>
+</html>

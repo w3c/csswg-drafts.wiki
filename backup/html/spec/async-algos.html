@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:async-algos</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,async-algos"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/async-algos?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/async-algos"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/async-algos"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/async-algos"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:async-algos","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#designing-the-algo">Designing the Algo</a></div></li>
+<li class="level2"><div class="li"><a href="#writing-the-algo">Writing the Algo</a></div></li>
+<li class="level2"><div class="li"><a href="#handling-errors-in-async-algos">Handling Errors in Async Algos</a></div></li>
+<li class="level2"><div class="li"><a href="#making-author-observable-changes-to-page-state">Making Author-Observable Changes to Page State</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="designing-the-algo">Designing the Algo</h2>
+<div class="level2">
+
+<p>
+First, consider the design of the function.  If it&#039;s async, it should probably be handled with either an event (if it recurs multiple times) or a promise (if it happens once and then is done).  A lot of legacy specs invented their own custom callback systems, because events were too “heavy” and promises hadn&#039;t been standardized yet; don&#039;t look to them for inspiration.
+</p>
+
+<p>
+Note that some recurring things can be handled by promises as well, if the specific piece of information the author is looking for is a single occurrence of the recurring thing.  For example, a page can cycle between “loading fonts” and “all pending font loads completed” multiple times, as more fonts are added or content is added which uses currently-unused fonts.  However, an author will generally be interested in knowing whether there are any font loads pending right now, and if so, when they next end, with no desire for knowledge of future font loads, so the <code>&#039;FontFaceSet#ready</code>&#039; attribute returns a promise, which is renewed with a fresh unfulfilled promise as necessary, for this event.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Designing the Algo&quot;,&quot;hid&quot;:&quot;designing-the-algo&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-1107&quot;} -->
+<h2 class="sectionedit2" id="writing-the-algo">Writing the Algo</h2>
+<div class="level2">
+
+<p>
+When writing an asynchronous algorithm, one must be very clear about which parts of the algorithm are performed immediately (synchronously), finishing before the function call returns, and which parts are done at some later point (asynchronously).
+</p>
+
+<p>
+If the async part of the algorithm is relatively short, write the entire algorithm inline, specifying precisely where the function returns and the rest of the algo is run async, like:
+</p>
+<blockquote><div class="no">
+ When the load() method is called, execute these steps:<br/>
+ <br/>
+ 1. Let font face be the FontFace object on which this method was called.<br/>
+ <br/>
+ 2. If font face’s [[Urls]] slot is null, or its status attribute is anything other than &quot;unloaded&quot;, return font face’s [[FontStatusPromise]] and abort these steps.<br/>
+ <br/>
+ 3. Otherwise, set font face’s status attribute to “loading”, return font face’s [[FontStatusPromise]], and continue executing the rest of this algorithm asynchronously.<br/>
+ <br/>
+ 4. Using the value of font face’s [[Urls]] slot, attempt to load a font as defined in [CSS3-FONTS], as if it was the value of a @font-face rule’s src descriptor.<br/>
+ <br/>
+ 5. If the attempt to load fails, reject font face’s [[FontStatusPromise]] with a NetworkError and set font face’s status attribute to &quot;error&quot;.<br/>
+ <br/>
+ 6. Otherwise, font face now represents the loaded font; fulfill font face’s [[FontStatusPromise]] with font face and set font face’s status attribute to &quot;loaded&quot;.</div></blockquote>
+
+<p>
+<strong>Important Note: The above code is slightly broken for simplicity.  See the “Making Author-Observable Changes to Page State” for a fully correct version of this algorithm.</strong>
+</p>
+
+<p>
+Note how Step 3 is clearly the last synchronous step.  If possible, use that exact wording: “return XXX, and continue executing the rest of this algorithm asynchronously”.
+</p>
+
+<p>
+If the async part of the algorithm is relatively complex, write it as a separate named algorithm, and invoke it by name asychronously, in a similar fashion to above.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Writing the Algo&quot;,&quot;hid&quot;:&quot;writing-the-algo&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;1108-3089&quot;} -->
+<h2 class="sectionedit3" id="handling-errors-in-async-algos">Handling Errors in Async Algos</h2>
+<div class="level2">
+
+<p>
+If a method returns a promise, and is thus asynchronous, <strong>never</strong> throw an exception from it; instead, reject the promise with the exception.  Mixing sync and async error-handling is a bad time, often requiring fragile duplication of error-handling code both in a try/catch block and in the rejection handler for the promise.  Even seemingly “obvious” errors, like argument parsing, should reject the promise rather than throwing.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Handling Errors in Async Algos&quot;,&quot;hid&quot;:&quot;handling-errors-in-async-algos&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;3090-3566&quot;} -->
+<h2 class="sectionedit4" id="making-author-observable-changes-to-page-state">Making Author-Observable Changes to Page State</h2>
+<div class="level2">
+
+<p>
+Be careful about making any change to the state of the document within the asynchronous portion of the algorithm.  Any observable change must define precisely when it happens, so that observable state cannot change in the middle of author JS code; that violates JS&#039;s run-to-completion semantics.  Instead, all changes must happen in a defined task or microtask.  For example, the above algorithm is erroneous; it changes the font face&#039;s <code>&#039;status</code>&#039; attribute, an author-observable piece of information, without clarifying precisely when it happens.
+</p>
+
+<p>
+The correct way to make an observable change is in a synchronous block that is explicitly put on a task queue.  There is nice <abbr title="specification">spec</abbr> language for invoking this.  Here&#039;s the corrected version of the above code using the correct language:
+</p>
+<blockquote><div class="no">
+ When the load() method is called, execute these steps:<br/>
+ <br/>
+ 1. Let font face be the FontFace object on which this method was called.<br/>
+ <br/>
+ 2. If font face’s [[Urls]] slot is null, or its status attribute is anything other than &quot;unloaded&quot;, return font face’s [[FontStatusPromise]] and abort these steps.<br/>
+ <br/>
+ 3. Otherwise, set font face’s status attribute to “loading”, return font face’s [[FontStatusPromise]], and continue executing the rest of this algorithm asynchronously.<br/>
+ <br/>
+ 4. Using the value of font face’s [[Urls]] slot, attempt to load a font as defined in [CSS3-FONTS], as if it was the value of a @font-face rule’s src descriptor.<br/>
+<br/>
+ 5. Once the attempt to load either completes with either success or failure, await a stable state, then synchronously execute the following steps:<br/>
+<br/>
+   5a. If the attempt to load failed, set font face&#039;s status attribute to “error”, then reject font face&#039;s [[FontStatusPromise]] with a NetworkError.<br/>
+<br/>
+   5b. Otherwise, set font face&#039;s status attribute to “loaded”, then fulfill font face&#039;s [[FontStatusPromise]] with font face.</div></blockquote>
+
+<p>
+The “await a stable state” language ensures that author code has reached a point where other code can run, and that nothing else is in the queue to be run.  This ensures that, for example, the promise&#039;s callbacks will be called immediately after the status attribute is changed.
+</p>
+
+<p>
+If there is further asynchronous work to be done, explicitly state “Perform the rest of this algorithm asynchronously.”, to avoid any possible confusion.
+</p>
+
+<p>
+Note that fulfilling a promise is not author-observable, because the state of a promise isn&#039;t directly exposed anywhere (and it automatically queues the promise callbacks for an upcoming microtask checkpoint).  It can be done freely in an async algorithm without the above contortions.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Making Author-Observable Changes to Page State&quot;,&quot;hid&quot;:&quot;making-author-observable-changes-to-page-state&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;3567-&quot;} --></div>
+</body>
+</html>

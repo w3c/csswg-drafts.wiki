@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css2.1:anton-lc-2010</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css2.1,anton-lc-2010"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css2.1/anton-lc-2010?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec:css2.1"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css2.1/anton-lc-2010"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css2.1/anton-lc-2010"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css2.1/anton-lc-2010"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec:css2.1';var JSINFO = {"id":"spec:css2.1:anton-lc-2010","namespace":"spec:css2.1","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+
+<h1 class="sectionedit1" id="anton-s-2010-lc-major-comments-email">Anton&#039;s 2010 LC Major Comments Email</h1>
+<div class="level1">
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2010Dec/0312.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Dec/0312.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Dec/0312.html</a>
+</p>
+<pre class="code">The following is a summary of all of the CSS21 issues which I have 
+raised in the past and which are still applicable to the current Working 
+Draft, but which have either not yet been filed in the Issues list or 
+which have been filed and resolved but whose resolution I am disputing.
+
+This current post contains no additional information about the issues, 
+with the exception of one of the Clearance issues (CL4) and two of the 
+Inline Formatting issues (IF3, IF4).
+
+A number of new review comments on the WD will follow in due course.
+
+
+Margin collapsing
+===================================================================
+
+MC1) http://lists.w3.org/Archives/Public/www-style/2010Sep/0698.html
+     http://lists.w3.org/Archives/Public/www-style/2010Sep/0766.html
+
+Tweaks required to margin collapsing wording.  In particular there is an 
+important falsehood.
+
+Status: I am disputing the resolution to accept the proposed new wording 
+(http://lists.w3.org/Archives/Public/www-style/2010Oct/0850.html) 
+without addressing these issues.</pre>
+
+<p>
+Yes, change to exclude overflow:hidden was intentional. The understanding in the WG is that all block formatting context roots inhibit margin collapsing through their border edges, and there is interop on this behavior.
+<a href="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0D%0A%3Cdiv%20style%3D%22border%3A%20solid%22%3E%0D%0A%20%3Cdiv%20style%3D%22margin%3A%201em%3Boverflow%3A%20hidden%22%3E%3C%2Fdiv%3E%0D%0A%3C%2Fdiv%3E%0D%0A" class="urlextern" title="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0D%0A%3Cdiv%20style%3D%22border%3A%20solid%22%3E%0D%0A%20%3Cdiv%20style%3D%22margin%3A%201em%3Boverflow%3A%20hidden%22%3E%3C%2Fdiv%3E%0D%0A%3C%2Fdiv%3E%0D%0A" rel="ugc nofollow">http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0D%0A%3Cdiv%20style%3D%22border%3A%20solid%22%3E%0D%0A%20%3Cdiv%20style%3D%22margin%3A%201em%3Boverflow%3A%20hidden%22%3E%3C%2Fdiv%3E%0D%0A%3C%2Fdiv%3E%0D%0A</a>
+</p>
+
+<p>
+Wrt element vs. box, we&#039;re not tackling this issue in CSS2.1, and this part of the text is non-normative anyway. Deferred to CSS3.
+</p>
+
+<p>
+Wrt the linked email <a href="http://lists.w3.org/Archives/Public/www-style/2010Aug/0416.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2010Aug/0416.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2010Aug/0416.html</a>
+</p>
+<ul>
+<li class="level1"><div class="li"> If the top and bottom margins of an element with clearance are adjoining, they always collapse, so the change is not necessary.</div>
+</li>
+<li class="level1"><div class="li"> The second suggestion may make the text more precise, but it does not make it clearer, so no change.</div>
+</li>
+</ul>
+
+<p>
+The suggestion to add “all of its in-flow children&#039;s margins (if any) collapse.” seem redundant with the existing statement that “A collapsed margin is considered adjoining to another margin if any of its component margins is adjoining to that margin.”
+</p>
+
+<p>
+Wrt duplicated phrase duplicated phrase, fixed. :)
+</p>
+
+<p>
+Wrt “s/are adjoining/collapse/”, since we are talking about a possibility, the change is not really necessary. No change.
+</p>
+<pre class="code">MC2) http://lists.w3.org/Archives/Public/www-style/2010Jul/0024.html
+
+There is a redundant sentence in 8.3.1.  Note, however, that this issue 
+becomes obsolete with fantasai&#039;s proposed new wording of this section
+(http://lists.w3.org/Archives/Public/www-style/2010Sep/0684.html) 
+assuming that that proposal is accepted.
+
+Status: unfiled</pre>
+
+<p>
+Proposal was accepted and has now been edited into the <abbr title="specification">spec</abbr>.
+</p>
+<pre class="code">Elements, boxes, properties
+===================================================================
+
+BOX1) http://lists.w3.org/Archives/Public/www-style/2010Jul/0437.html 
+(Issue 2)
+
+Whilst the main part of the issue raised has been resolved, there still 
+remains the issue that 12.5 (Lists) doesn&#039;t fully specify the box 
+generation; that is, one has to assume that the contents of a list item 
+element participates in an inline formatting context within the 
+list-item&#039;s principal block box:
+   # An element with &#039;display:list-item&#039; generates a principal box for
+   # the element&#039;s content [...]
+s/box/block container box/</pre>
+
+<p>
+12.5 has been already edited to specify “principal block box”, which is
+more correct.
+</p>
+<pre class="code">BOX2) http://lists.w3.org/Archives/Public/www-style/2010Aug/0179.html 
+(Issue 1)
+
+Editorial issue with 9.2.1 (Block-level elements and block boxes): 
+block-level elements which generate additional boxes.  We must note that 
+tables are also block-level boxes which generate additional boxes.
+
+Status: unfiled</pre>
+
+<p>
+Will add “e.g.” to indicate that the list (of one &#039;list-item&#039; ;) is not
+exhaustive. See Issue 271.
+</p>
+<pre class="code">BOX3) http://lists.w3.org/Archives/Public/www-style/2010Jul/0439.html 
+(first half)
+
+When an inline box contains a block box, it is split and the line boxes 
+on either side of the break are enclosed in anonymous boxes, as per 
+9.2.1.1 (Anonymous block boxes).  But precisely /which/ line boxes?
+
+Status: unfiled</pre>
+
+<p>
+There doesn&#039;t seem to be an actual problem here, so not fixing. (There is
+some new wording here that should make it clearer, in any case.)
+</p>
+<pre class="code">BOX4) http://lists.w3.org/Archives/Public/www-style/2010Aug/0036.html 
+(Issue 3)
+
+It&#039;s unclear where floats and APs live in the box tree.  Given that 
+they&#039;re out of flow, one assumes that they have no influence on the 
+generation of anonymous boxes
+
+Status: unfiled</pre>
+
+<p>
+The rules for generating anonymous boxes specify that the block-level
+box causing their generation must be in-flow, so the float doesn&#039;t
+cause a problem here.
+</p>
+<pre class="code">BOX5) http://lists.w3.org/Archives/Public/www-style/2010Aug/0006.html 
+(Issue 5)
+
+Anonymous block example in 9.2.1.1 is incorrect; there is no anonymous 
+block box around the P since prior to splitting the inline the BODY 
+established an inline formatting context, and after splitting the BODY 
+establishes a block formatting context with three block children (two of 
+which, containing C1 and C2, are anonymous).
+
+Status: filed as Issue 179 but not correctly resolved</pre>
+
+<p>
+Reopened to make P&#039;s box not explained as “anonymous”.
+</p>
+<pre class="code">BOX6) http://lists.w3.org/Archives/Public/www-style/2010Jul/0438.html 
+(Issue 2)
+
+Lack of clarity about whether a block-level box generated by a 
+pseudo-element is a principal box, and whether it&#039;s an anonymous box.
+
+Status: unfiled</pre>
+
+<p>
+Between the text in 12.1, the new text in 5.12, and the lack of any implications in Chapter 9 that anonymous boxes are generated by pseudo-elements, I think it is clear that pseudo-elements, like real elements, generate principal boxes and not anonymous boxes.
+</p>
+<pre class="code">BOX7) http://lists.w3.org/Archives/Public/www-style/2010Oct/0651.html
+
+Problems with the containing block terminology throughout the spec
+
+Status: unfiled</pre>
+
+<p>
+Could clarify by adding “The &#039;direction&#039; property of a containing block is given by the &#039;direction&#039; property of the element whose box(es) establish that containing block.” But doesn&#039;t seem to be a point of confusion, so deferring to future versions.
+</p>
+<pre class="code">BOX8) http://lists.w3.org/Archives/Public/www-style/2010Nov/0096.html 
+(middle part)
+
+Trivial editorial issues concerning box types in 17.4 (Tables in the 
+visual formatting model)
+
+Status: unfiled</pre>
+
+<p>
+Could remove the quotes, but other than that it doesn&#039;t seem we need a change. (An inline-level block container /is/ an inline-block, so these two terms are exactly equivalent.)
+</p>
+<pre class="code">Block formatting contexts
+===================================================================
+
+BFC1) http://lists.w3.org/Archives/Public/www-style/2009Jan/0352.html
+       http://lists.w3.org/Archives/Public/www-style/2009Mar/0279.html
+
+Editorial issue concerning the narrowing of BFCs next to floats.
+
+Status: unfiled, but I assume the WG prefer to leave this undefined for 
+CSS21</pre>
+
+<p>
+Could specify by changing “must not overlap any floats” to “must not overlap the margin box of any floats” in <a href="http://www.w3.org/TR/CSS21/visuren.html#bfc-next-to-float" class="urlextern" title="http://www.w3.org/TR/CSS21/visuren.html#bfc-next-to-float" rel="ugc nofollow">http://www.w3.org/TR/CSS21/visuren.html#bfc-next-to-float</a>
+</p>
+<pre class="code">Positioning
+===================================================================
+
+P1) http://lists.w3.org/Archives/Public/www-style/2009Feb/0396.html
+
+Editorial issue with 9.4.3 (Relative positioning) concerning the lack of 
+consistency between the top/bottom and left/right cases when one 
+property is &#039;auto&#039;.
+
+Status: unfiled</pre>
+
+<p>
+Nice to have for readability consistency, but since it&#039;s not wrong or even imprecise, no change.
+</p>
+<pre class="code">P2) http://lists.w3.org/Archives/Public/www-style/2010Apr/0529.html
+
+Editorial issues in 10.3–10.7
+
+Status: unfiled</pre>
+
+<p>
+Notes added to 10.3 and 10.6 wrt being tentative. Defer addition of “computed” to errata.
+</p>
+<pre class="code">Floats
+===================================================================
+
+FL1) http://lists.w3.org/Archives/Public/www-style/2010Sep/0053.html
+      http://lists.w3.org/Archives/Public/www-style/2010Aug/0181.html
+see also:
+      http://lists.w3.org/Archives/Public/www-style/2009Oct/0055.html
+      http://lists.w3.org/Archives/Public/www-style/2009Oct/0057.html
+Original post:
+      http://lists.w3.org/Archives/Public/www-style/2009Oct/0027.html 
+(Issues 2 and 3)
+
+(a) Definition of floats &quot;fitting&quot; in 9.5 doesn&#039;t tie in with rules in 
+9.5.1 (Issue 2)
+(b) In reality, prior content either stays on the same line or isn&#039;t 
+reflowed at all (Issues 2 and 3)
+
+Status: Filed as Issue 192, but I am disputing the resolution</pre>
+
+<p>
+See dbaron&#039;s (upcoming) response for issue 192.
+</p>
+<pre class="code">FL2) http://lists.w3.org/Archives/Public/www-style/2009Oct/0058.html
+
+9.5 wording is wrong for RTL text next to floats.  (Issue raised by 
+Øyvind Stenhaug)
+
+Status: unfiled</pre>
+
+<p>
+Defer to Bert and dbaron
+</p>
+<pre class="code">FL3) http://lists.w3.org/Archives/Public/www-style/2010Mar/0366.html
+
+Various ambiguities concerning how to flow line boxes &quot;next to&quot; floats 
+in different containing blocks
+
+Status: unfiled</pre>
+
+<p>
+I don&#039;t understand this issue. Isn&#039;t the available space negative (i.e. not enough to fit any content) in the case given?
+</p>
+<pre class="code">FL4) http://lists.w3.org/Archives/Public/www-style/2010Sep/0130.html
+
+Editorial issue: modification needed to new wording about &quot;next to&quot; floats
+
+Status: unfiled</pre>
+
+<p>
+In what way to shortened line boxes not behave the same as normal line boxes? (If they are not different, then the edit is not necessary.)
+</p>
+
+<p>
+Filed as 279
+</p>
+<pre class="code">FL5) http://lists.w3.org/Archives/Public/www-style/2010Sep/0131.html 
+(Issue 1)
+      http://lists.w3.org/Archives/Public/www-style/2010Sep/0148.html 
+(first half)
+      http://lists.w3.org/Archives/Public/www-style/2010Sep/0150.html 
+(first third)
+
+No shortening of line boxes next to later floats
+
+Status: unfiled</pre>
+
+<p>
+This is an error in the <abbr title="specification">spec</abbr>. <a href="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cdiv%20style%3D%22border%3A%20solid%20magenta%22%3E%0A%20%20%3Cdiv%20style%3D%27float%3A%20left%3B%20border%3A%20solid%20green%3B%20%27%3EA%3C%2Fdiv%3E%20aaaa%0A%3C%2Fdiv%3E%0A%3Cdiv%20style%3D%22border%3A%20solid%20blue%3B%20margin%3A%20-2em%22%3E%0A%20%20%3Civ%20style%3D%22float%3A%20left%3B%20border%3A%20solid%20yellow%3B%20%22%3EB%3C%2Fdiv%3E%20bbbbbbb%0A%3C%2Fdiv%3E" class="urlextern" title="http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cdiv%20style%3D%22border%3A%20solid%20magenta%22%3E%0A%20%20%3Cdiv%20style%3D%27float%3A%20left%3B%20border%3A%20solid%20green%3B%20%27%3EA%3C%2Fdiv%3E%20aaaa%0A%3C%2Fdiv%3E%0A%3Cdiv%20style%3D%22border%3A%20solid%20blue%3B%20margin%3A%20-2em%22%3E%0A%20%20%3Civ%20style%3D%22float%3A%20left%3B%20border%3A%20solid%20yellow%3B%20%22%3EB%3C%2Fdiv%3E%20bbbbbbb%0A%3C%2Fdiv%3E" rel="ugc nofollow">http://software.hixie.ch/utilities/js/live-dom-viewer/?%3C!DOCTYPE%20html%3E%0A%3Cdiv%20style%3D%22border%3A%20solid%20magenta%22%3E%0A%20%20%3Cdiv%20style%3D%27float%3A%20left%3B%20border%3A%20solid%20green%3B%20%27%3EA%3C%2Fdiv%3E%20aaaa%0A%3C%2Fdiv%3E%0A%3Cdiv%20style%3D%22border%3A%20solid%20blue%3B%20margin%3A%20-2em%22%3E%0A%20%20%3Civ%20style%3D%22float%3A%20left%3B%20border%3A%20solid%20yellow%3B%20%22%3EB%3C%2Fdiv%3E%20bbbbbbb%0A%3C%2Fdiv%3E</a>
+</p>
+
+<p>
+Filed as Issue 274
+</p>
+<pre class="code">FL6) http://lists.w3.org/Archives/Public/www-style/2010Sep/0131.html 
+(Issue 2)
+      http://lists.w3.org/Archives/Public/www-style/2010Sep/0150.html 
+(second third)
+
+A left float can be to the right of a right float in certain situations
+
+Status: unfiled</pre>
+
+<p>
+Not a feature of the <abbr title="specification">spec</abbr> exactly, but certainly a logical consequence of the model. Not a problem. (If Bert and dbaron agree this is a problem, then it&#039;s not a problem.)  Filed as Issue 280
+</p>
+<pre class="code">Clearance
+===================================================================
+
+CL1) http://lists.w3.org/Archives/Public/www-style/2010Aug/0259.html 
+(last part)
+
+Editorial issue: the definition of clearance as spacing above the 
+margin-top of an element is incorrect
+
+Status: unfiled</pre>
+
+<p>
+It&#039;s not incorrect, it&#039;s just imprecise. Given that it&#039;s an introductory paragraph giving an overview of what the <abbr title="specification">spec</abbr> is trying to accomplish in this section, this doesn&#039;t seem to be a problem. The precise definitions are given below.
+</p>
+<pre class="code">CL2) http://lists.w3.org/Archives/Public/www-style/2010Sep/0665.html 
+(first half)
+      http://lists.w3.org/Archives/Public/www-style/2010Aug/0374.html
+      http://lists.w3.org/Archives/Public/www-style/2010Aug/0309.html
+      http://lists.w3.org/Archives/Public/www-style/2010Aug/0477.html
+      http://lists.w3.org/Archives/Public/www-style/2010Aug/0526.html
+
+Definition of hypothetical top border edge position should be the actual 
+top border edge position after assuming clear:none
+
+Status: unfiled.  (I am disputing the resolution of Issue 203)</pre>
+
+<p>
+Issue 203. No further change.
+</p>
+<pre class="code">CL3) http://lists.w3.org/Archives/Public/www-style/2010Jul/0023.html
+
+s/Clearance inhibits margin collapsing/Clearance inhibits certain 
+margin-collapsing behaviour/</pre>
+
+<p>
+Clearance does inhibit collapsing between the two margins it separates. No change.
+</p>
+<pre class="code">CL4) http://lists.w3.org/Archives/Public/www-style/2010Aug/0477.html 
+(last part)
+
+In 9.5.1, the following phrase appears:
+&quot;clearance is introduced and margins collapse&quot;
+I suggest we append the word &quot;anew&quot;, since they collapsed before too but 
+under different (temporary) conditions
+
+Status: unfiled</pre>
+
+<p>
+No.
+</p>
+<pre class="code">CL5) http://lists.w3.org/Archives/Public/www-style/2010Aug/0526.html 
+(second half)
+      http://lists.w3.org/Archives/Public/www-style/2010Sep/0665.html 
+(second half)
+
+Proposal to prevent clearance from having too marked an effect in 
+certain cases involving self-collapsing clearing elements
+
+Status: unfiled</pre>
+
+<p>
+Summary of WG&#039;s intention is very clear and accurate. The issue described involves the clearance of self-collapsing elements. But we have interop on the clearance of self-collapsing elements, so this is not something we can change now.
+</p>
+<pre class="code">CL6) http://lists.w3.org/Archives/Public/www-style/2010Aug/0569.html 
+(second half)
+
+Clearance is underspecified</pre>
+
+<p>
+(Last sentence in email above.) No change for CSS2.1. Deferred to CSS3 Box.
+</p>
+<pre class="code">Stacking contexts
+===================================================================
+
+SC1) http://lists.w3.org/Archives/Public/www-style/2010Oct/0561.html
+
+One typographical and one technical/editorial issue (&quot;non-positioned 
+floats&quot;) still remain after the bulk of my proposals were adopted.
+
+Status: unfiled.  (See Issue 60)</pre>
+
+<p>
+Typographical issue has already been addressed; the non-positioned floats issue is already on Bert&#039;s todo list.
+</p>
+<pre class="code">Chapter 10 widths/heights
+===================================================================
+
+DET1) http://lists.w3.org/Archives/Public/www-style/2010Aug/0000.html 
+(Issue 3)
+
+10.6.1 and 10.6.3 also apply to anonymous boxes.
+
+Status: unfiled</pre>
+
+<p>
+I&#039;m going to chalk this up to the element-box mess. No change for CSS2.1.
+</p>
+<pre class="code">DET2) http://lists.w3.org/Archives/Public/www-style/2010Aug/0108.html 
+(Issue 4)
+
+Editorial issue in 10.6.3 concerning margin collapsing.
+
+Status: unfiled</pre>
+
+<p>
+Filed as 225
+</p>
+<pre class="code">DET3) http://lists.w3.org/Archives/Public/www-style/2010Aug/0001.html
+
+Editorial issue: titles in 10.3 and 10.6: inline block &quot;in normal flow&quot;.
+
+Status: rejected, but Boris Zbarsky disputes that: 
+http://lists.w3.org/Archives/Public/www-style/2010Aug/0009.html</pre>
+
+<p>
+Extra redundancy. Not a problem. No change.
+</p>
+<pre class="code">Inline formatting model
+===================================================================
+***
+Note that Issue 181 (http://wiki.csswg.org/spec/css2.1#issue-181) covers 
+some but not all of the Inline Formatting issues summarized here.
+***
+
+IF1) http://lists.w3.org/Archives/Public/www-style/2009Mar/0004.html 
+(Issue 3a)
+      http://lists.w3.org/Archives/Public/www-style/2009May/0191.html
+
+10.6.1 (Inline, non-replaced elements) says:
+   # The vertical padding, border and margin of an inline, non-replaced
+   # box start at the top and bottom of the content area, [...]
+
+The wording is poor.  David Baron suggests:
+   | The vertical padding, border and margin of an inline, non-replaced
+   | element start at the top and bottom of the content area of the
+   | inline box, [...]
+
+Status: proposal given, but unfiled.</pre>
+
+<p>
+Element-box issue. Not really subject to misinterpretation, so no change.
+</p>
+<pre class="code">IF2) http://lists.w3.org/Archives/Public/www-style/2009Mar/0004.html 
+(Issue 3b)
+      http://lists.w3.org/Archives/Public/www-style/2009May/0191.html</pre>
+<pre class="code">10.6.1 (Inline, non-replaced elements) says (just as for Issue 3a):
+   # The vertical padding, border and margin [..] start at [..] the
+   # &#039;line-height&#039;.
+But &#039;line-height&#039; is a property (and its values are &#039;quantities&#039;) not a 
+physical entity; nothing can &quot;start&quot; there.
+
+Status: rejected, but I dispute that. Unfiled.</pre>
+
+<p>
+Replace &#039;line-height&#039; with &#039;height of the inline box&#039; (to tie into 10.8.1).
+</p>
+<pre class="code">IF3) http://lists.w3.org/Archives/Public/www-style/2009Mar/0004.html 
+(Issues 10b)
+      http://lists.w3.org/Archives/Public/www-style/2009Sep/0025.html 
+(Issue 10d)
+
+Editorial issues concerning baselines and font metrics.  My proposed 
+resolution is as follows.
+
+Replace:
+
+   # Empty inline elements generate empty inline boxes, but these boxes
+   # still have margins, padding, borders and a line height, and thus
+   # influence these calculations just like elements with content.
+with:
+
+   | Empty inline elements generate empty inline boxes, but these boxes
+   | still have a line height, a baseline and typically non-zero content
+   | area height (in addition to margins, padding and borders) and thus
+   | influence these calculations just like elements with content.
+
+and link &quot;a baseline and typically non-zero content area height&quot; to the
+new sentence in the Working Draft:
+
+   # The height and depth of the font above and below the baseline are
+   # assumed to be metrics that are contained in the font. (For more
+   # details, see CSS level 3.)
+
+This suggestion is based on the following rationale.
+
+The fact that empty inline boxes have margins, padding and borders is
+irrelevant to the calculations, is obvious, but is harmless to be
+reminded of;  the fact that they have a line height is obvious and
+relevant;  the fact that they have a baseline is obvious if one believes
+that Issue 10b is a non-issue(*), and is relevant;  and the fact that
+they have non-zero content area height (or rather, what that height is)
+is now obvious, and is relevant due to determining the position of the
+baseline.
+
+(*) In fact, I&#039;d argue that Issue 10b is resolved through the power of
+suggestion, if the hyperlink is added!</pre>
+
+<p>
+Add baselines to the list of characteristics of an empty inline box in errata.
+</p>
+<pre class="code">IF4) http://lists.w3.org/Archives/Public/www-style/2009Sep/0025.html 
+(Issue 10e)
+
+Despite resolving Issue #119
+(http://wiki.csswg.org/spec/css2.1#issue-119; my Issue 8 in [2]) by
+removing the reference to a &quot;block&#039;s baseline&quot; in one particular
+paragraph, the formulation still exists elsewhere.
+
+In fact, the problem is more serious than I originally described, since
+in the description of the values of the &#039;vertical-align&#039; property, the
+&#039;baseline&#039; value contemplates what to do with boxes which don&#039;t have a
+baseline but the other values either don&#039;t contemplate them or assume
+that the behaviour should be inferred from that of the &#039;baseline&#039; value.
+
+This suggests that the spec needs to be explicit in its definition of
+baseline for boxes which don&#039;t have a natural baseline (ie boxes which
+are not non-replaced inline boxes).
+
+We can resolve this as follows.
+
+The last two paragraphs of 10.8.1 are:
+
+   # The baseline of an &#039;inline-table&#039; is the baseline of the first row
+   # of the table.
+
+   # The baseline of an &#039;inline-block&#039; is the baseline of its last line
+   # box in the normal flow, unless it has either no in-flow line boxes
+   # or if its &#039;overflow&#039; property has a computed value other than
+   # &#039;visible&#039;, in which case the baseline is the bottom margin edge.
+
+These should be moved up to above the definition of the &#039;vertical-align&#039;
+property, and they should be preceded by the following paragraph:
+
+   | The baseline of inline-level boxes which are not inline non-replaced
+   | boxes is defined to be the bottom margin edge, except in the
+   | following cases.
+
+Then, alter the second paragraph quoted above as follows:
+
+   | The baseline of an &#039;inline-block&#039; with at least one in-flow line box
+   | and whose &#039;overflow&#039; property has a computed value of &#039;visible&#039; is
+   | the baseline of its last line box in the normal flow.
+
+Finally, delete the second sentence of the definition of the &#039;baseline&#039;
+value of the &#039;vertical-align&#039; property:
+
+   # baseline
+   #     Align the baseline of the box with the baseline of the parent
+   #     box. If the box does not have a baseline, align the bottom
+   #     margin edge with the parent&#039;s baseline.</pre>
+
+<p>
+I think these are great changes and we should take them in errata. No change for now. Ambiguous cases already addressed in css3-writing-modes.
+</p>
+<pre class="code">IF5) http://lists.w3.org/Archives/Public/www-style/2009Aug/0358.html 
+(Issue 12)
+
+There may be a vertical gap between line boxes in the presence of floats
+
+Status: unfiled</pre>
+
+<p>
+Bert said there actually isn&#039;t, so he should maybe reply and explain? Filed as issue 275
+</p>
+<pre class="code">IF6) http://lists.w3.org/Archives/Public/www-style/2010Jul/0535.html 
+(Issues 13-revisited and 14)
+      http://lists.w3.org/Archives/Public/www-style/2010Aug/0010.html
+
+The current spec has tiny snippets of info in 10.6.1, 10.6.2 and 10.6.6
+which describe the &quot;height&quot; of inline-level elements for the purpose of
+calculating the height of the line box, in addition to the descriptions
+of how to calculate the height of their content areas.
+
+Issues 13 and 14, taken together, are saying that instead of 10.8
+pointing to 10.6 for those snippets, it would be preferable to move
+those snippets to 10.8 (where they are more relevant anyway), which does
+away with the need to reference 10.6.
+
+Status: rejected but reason unclear. Forms part of Issue 181?</pre>
+
+<p>
+Could be considered for errata, but not necessary here. No change for 2.1. May consider for errata, but should replace with a note pointing at 10.8.
+</p>
+<pre class="code">IF7) http://lists.w3.org/Archives/Public/www-style/2010Aug/0010.html 
+(Issue 17)
+
+Ambiguity surrounding which &quot;height&quot; to use for inline-level boxes for 
+the purposes of calculating line height
+
+status: acknowledged with proposal. Forms part of Issue 181?</pre>
+
+<p>
+Issue 181
+</p>
+<pre class="code">IF8) http://lists.w3.org/Archives/Public/www-style/2010Aug/0010.html 
+(Issue 18)
+
+Add a note to 10.8.1 about the possibility of negative leading
+
+Status: acknowledged but unfiled</pre>
+
+<p>
+No change for 2.1, may consider errata.
+</p>
+<pre class="code">IF9) http://lists.w3.org/Archives/Public/www-style/2010Aug/0010.html 
+(Issue 19)
+
+Add a note in 10.6.1 that the content area height of an inline box 
+doesn&#039;t depend on its descendant boxes (neither in terms of their 
+glyphs, font or line-height) but only on its own glyphs and font.
+
+Status: acknowledged but unfiled</pre>
+
+<p>
+No change at this point, but definitely take for errata.
+</p>
+<pre class="code">Overflow
+===================================================================
+
+OV1) http://lists.w3.org/Archives/Public/www-style/2009Mar/0001.html
+
+Editorial issue with 11.1 (Overflow):
+
+s/absolutely positioned/positioned/ in description of the kinds of 
+behaviour that cause overflow.
+
+[Closely-related: Issue 161 (http://wiki.csswg.org/spec/css2.1#issue-161)]
+
+Status: unfiled</pre>
+
+<p>
+Consider fixing for errata, by updating 161 text to include relpos.
+</p>
+<pre class="code">White-space processing model
+===================================================================
+
+WS1) http://lists.w3.org/Archives/Public/www-style/2010Aug/0421.html 
+(Issues 2–8)
+
+Editorial issues.
+
+Status: unfiled</pre>
+
+<p>
+Filed as 226
+</p>
+<pre class="code">Miscellaneous
+===================================================================
+
+MISC1) http://lists.w3.org/Archives/Public/www-style/2010Jul/0436.html 
+(Issue 2)
+
+Editorial issue with 8.6 (The box model for inline elements in 
+bidirectional context)
+
+Status: unfiled</pre>
+
+<p>
+Change “the” to “its” and “of” to “in” → errata ok
+</p>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:css3-floats</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,css3-floats"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/css3-floats?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/css3-floats"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/css3-floats"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/css3-floats"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:css3-floats","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#css3-floats">CSS3 Floats</a></div></li>
+<li class="level2"><div class="li"><a href="#general-note">General Note</a></div></li>
+<li class="level2"><div class="li"><a href="#action-items">Action Items</a></div></li>
+<li class="level2"><div class="li"><a href="#issues">Issues</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-1processing-model">Issue 1: Processing model</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-2exclusion-trigger-what-makes-an-element-become-an-exclusion">Issue 2: Exclusion trigger (what makes an element become an exclusion?)</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-3containment-model">Issue 3: Containment model</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-4enabling-or-disabling-exclusions">Issue 4: Enabling or disabling exclusions</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-5ordering-of-exclusions">Issue 5: Ordering of exclusions</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-6positioning-of-exclusions">Issue 6: Positioning of exclusions</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-7shrink-wrap-of-container-with-floats-having-wrap-shapes-inside">Issue 7: Shrink wrap of container with floats having wrap-shapes (inside)</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-8should-we-use-something-else-than-wrap">Issue 8: should we use something else than &#039;wrap&#039;?</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-9painting-order-and-interactivity-with-exclusions">Issue 9: painting order and interactivity with exclusions</a></div></li>
+<li class="level2"><div class="li"><a href="#issue-10painting-order-and-interactivity-with-exclusions">Issue 10: painting order and interactivity with exclusions</a></div></li>
+<li class="level2"><div class="li"><a href="#resolutions">Resolutions</a></div></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="css3-floats">CSS3 Floats</h2>
+<div class="level2">
+
+<p>
+THIS PAGE IS DEPRECATED AND REPLACED BY THE <a href="/ideas/css3-exclusions" class="wikilink1" title="ideas:css3-exclusions" data-wiki-id="ideas:css3-exclusions">CSS exclusions and shapes</a> page.
+</p>
+
+<p>
+This page contains the issues that are not yet listed in the specification and the resolutions for issues that were in the <abbr title="specification">spec</abbr>. but got resolved.
+</p>
+
+<p>
+There is a companion <a href="/ideas/css3-floats-use-cases" class="wikilink1" title="ideas:css3-floats-use-cases" data-wiki-id="ideas:css3-floats-use-cases">use cases</a> page.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS3 Floats&quot;,&quot;hid&quot;:&quot;css3-floats&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-347&quot;} -->
+<h2 class="sectionedit2" id="general-note">General Note</h2>
+<div class="level2">
+
+<p>
+Floats have a number of aspects/characteristics:
+</p>
+<ol>
+<li class="level1"><div class="li"> The content if removed from normal flow</div>
+</li>
+<li class="level1"><div class="li"> A BFC is set up and shrink-wrapped</div>
+</li>
+<li class="level1 node"><div class="li"> The BFC is positioned</div>
+<ol>
+<li class="level3"><div class="li"> Relative to the marker left behind when the content is removed</div>
+</li>
+<li class="level3"><div class="li"> Floats do not overlap one another and are stacked or cleared</div>
+</li>
+<li class="level3"><div class="li"> Positioning is limited to the “containing block”</div>
+</li>
+</ol>
+</li>
+<li class="level1"><div class="li"> The BFC is an exclusion using it Border box as the wrap-shape</div>
+</li>
+</ol>
+
+<p>
+For exclusions,
+</p>
+<ol>
+<li class="level1"><div class="li"> Positioning removes the content from normal flow (or the content is left in normal flow)</div>
+</li>
+<li class="level1"><div class="li"> Positioning also sets up a BFC and shrink-wraps it; wrap-shape may be default or explicit</div>
+</li>
+<li class="level1 node"><div class="li"> Positioning positions the exclusion,</div>
+<ol>
+<li class="level3"><div class="li"> The marker is used to resolve “auto” values in absolute positioning</div>
+</li>
+<li class="level3"><div class="li"> The Exclusions proposal has groups and order to control exclusion interaction</div>
+</li>
+<li class="level3"><div class="li"> Interaction is not limited per b.</div>
+</li>
+</ol>
+</li>
+<li class="level1"><div class="li"> The wrap-shape (or pair of shapes) is the exclusion.</div>
+</li>
+</ol>
+
+<p>
+We noted that “float” should have been better tied to “position” because it currently turns of the “position” property and replaces it.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General Note&quot;,&quot;hid&quot;:&quot;general-note&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;348-1461&quot;} -->
+<h2 class="sectionedit3" id="action-items">Action Items</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Vincent: add &#039;inherit&#039; to all property values.</div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.w3.org/Style/CSS/Tracker/actions/356" class="urlextern" title="http://www.w3.org/Style/CSS/Tracker/actions/356" rel="ugc nofollow">ACTION 356</a> Vincent: Make the default value for wrap-mode be auto</div>
+</li>
+<li class="level1"><div class="li"> Vincent: Create a stub specification for <abbr title="Cascading Style Sheets">CSS</abbr> Floats.</div>
+</li>
+<li class="level1"><div class="li"> Rossen. Write up the processing model for exclusions.</div>
+</li>
+<li class="level1"><div class="li"> Editor. Note that the wrapping side (left, right, both) is always &#039;auto&#039; for floats.</div>
+</li>
+<li class="level1"><div class="li"> Editor. single trigger and wrap-shape propertyl. With wrap-shape: outside([shape [auto|both|left|right])|auto) inside(shape)</div>
+</li>
+<li class="level1"><div class="li"> Editor. wrapping options are auto, left, right, both and none. Note that top and bottom is assumed for all values.</div>
+</li>
+<li class="level1"><div class="li"> Editor. Add that we may consider having multiple shapes to define the inside and ouside shapes separately.</div>
+</li>
+<li class="level1"><div class="li"> Editor. Add that we should have a &#039;wrap-shape-outline&#039; or a &#039;stroke&#039; property to let the user draw the outline of a wrap-shape</div>
+</li>
+<li class="level1"><div class="li"> Editor. Clarify what happens when there are separate sub-shapes in an exclusion.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Action Items&quot;,&quot;hid&quot;:&quot;action-items&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1462-2440&quot;} -->
+<h2 class="sectionedit4" id="issues">Issues</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issues&quot;,&quot;hid&quot;:&quot;issues&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2441-2460&quot;} -->
+<h2 class="sectionedit5" id="issue-1processing-model">Issue 1: Processing model</h2>
+<div class="level2">
+
+<p>
+Do one pass to position the exclusions. Then, do another pass with the exclusions present.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 1: Processing model&quot;,&quot;hid&quot;:&quot;issue-1processing-model&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2461-2592&quot;} -->
+<h2 class="sectionedit6" id="issue-2exclusion-trigger-what-makes-an-element-become-an-exclusion">Issue 2: Exclusion trigger (what makes an element become an exclusion?)</h2>
+<div class="level2">
+
+<p>
+Triggered with a single property that can specify that an inside or inside wrap-shape exists (or both), and how the content flows around the shape (for outside wrapping). Something like:
+</p>
+
+<p>
+wrap-mode: default|none|inside|[outside-[left|right|both]|[all-[left+right+both]
+initial: default
+</p>
+
+<p>
+Need to define default wrap-mode to be compatible with current float behavior. For example, a &#039;float: left&#039; should have its default computed wrap-mode be &#039;outside-right&#039;, a &#039;float: right&#039; would be &#039;outside-left&#039;.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 2: Exclusion trigger (what makes an element become an exclusion?)&quot;,&quot;hid&quot;:&quot;issue-2exclusion-trigger-what-makes-an-element-become-an-exclusion&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;2593-3178&quot;} -->
+<h2 class="sectionedit7" id="issue-3containment-model">Issue 3: Containment model</h2>
+<div class="level2">
+
+<p>
+Use the containing block model of <abbr title="Cascading Style Sheets">CSS</abbr>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 3: Containment model&quot;,&quot;hid&quot;:&quot;issue-3containment-model&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;3179-3259&quot;} -->
+<h2 class="sectionedit8" id="issue-4enabling-or-disabling-exclusions">Issue 4: Enabling or disabling exclusions</h2>
+<div class="level2">
+
+<p>
+Rename flow-wrap to something different like &#039;external exclusions allowed&#039;.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 4: Enabling or disabling exclusions&quot;,&quot;hid&quot;:&quot;issue-4enabling-or-disabling-exclusions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;3260-3392&quot;} -->
+<h2 class="sectionedit9" id="issue-5ordering-of-exclusions">Issue 5: Ordering of exclusions</h2>
+<div class="level2">
+
+<p>
+Same as z-index. Should we have a separate property or not?
+</p>
+
+<p>
+Proposal: use the same z-index property because having both z-index and an additional property may create issues and create surprising results.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 5: Ordering of exclusions&quot;,&quot;hid&quot;:&quot;issue-5ordering-of-exclusions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;3393-3645&quot;} -->
+<h2 class="sectionedit10" id="issue-6positioning-of-exclusions">Issue 6: Positioning of exclusions</h2>
+<div class="level2">
+
+<p>
+As defined in CSS2.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 6: Positioning of exclusions&quot;,&quot;hid&quot;:&quot;issue-6positioning-of-exclusions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;3646-3716&quot;} -->
+<h2 class="sectionedit11" id="issue-7shrink-wrap-of-container-with-floats-having-wrap-shapes-inside">Issue 7: Shrink wrap of container with floats having wrap-shapes (inside)</h2>
+<div class="level2">
+
+<p>
+The shrink wrap is done with the float&#039;s box.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 7: Shrink wrap of container with floats having wrap-shapes (inside)&quot;,&quot;hid&quot;:&quot;issue-7shrink-wrap-of-container-with-floats-having-wrap-shapes-inside&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;3717-3851&quot;} -->
+<h2 class="sectionedit12" id="issue-8should-we-use-something-else-than-wrap">Issue 8: should we use something else than &#039;wrap&#039;?</h2>
+<div class="level2">
+
+<p>
+The use of &#039;wrap&#039; in properties such as &#039;wrap-type&#039; or &#039;wrap-mode&#039; may be confusing because of a different meaning for wrap in the FlexBox specification (&#039;flex-wrap&#039; property) see Flex Box <a href="/spec/css3-flexbox#issue-1" class="wikilink1" title="spec:css3-flexbox" data-wiki-id="spec:css3-flexbox">issues</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 8: should we use something else than &#039;wrap&#039;?&quot;,&quot;hid&quot;:&quot;issue-8should-we-use-something-else-than-wrap&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;3852-4144&quot;} -->
+<h2 class="sectionedit13" id="issue-9painting-order-and-interactivity-with-exclusions">Issue 9: painting order and interactivity with exclusions</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Description</span></dt>
+<dd>when an element has a wrap shape (inside our outside), what happens with events that happen within the element&#039;s box but outside the outside wrap-shape?</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>events are clipped to the &#039;outside&#039; wrap-shape.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 9: painting order and interactivity with exclusions&quot;,&quot;hid&quot;:&quot;issue-9painting-order-and-interactivity-with-exclusions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;4145-4453&quot;} -->
+<h2 class="sectionedit14" id="issue-10painting-order-and-interactivity-with-exclusions">Issue 10: painting order and interactivity with exclusions</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term">Description</span></dt>
+<dd>should the inside wrap shape be constrained to the outside wrap shape?</dd>
+<dt><span class="term">Proposal</span></dt>
+<dd>yes, the inside wrap shape should be clipped to the outside wrap shape.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Issue 10: painting order and interactivity with exclusions&quot;,&quot;hid&quot;:&quot;issue-10painting-order-and-interactivity-with-exclusions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;4454-4709&quot;} -->
+<h2 class="sectionedit15" id="resolutions">Resolutions</h2>
+<div class="level2">
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2011Jun/0325.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2011Jun/0325.html" rel="ugc nofollow"> Kyoto F2F June 2011, Friday</a>
+</p>
+
+<p>
+Make css3-floats module to bring together proposals for floats and exclusions
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Resolutions&quot;,&quot;hid&quot;:&quot;resolutions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;4710-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:css3-exclusions-use-cases</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,css3-exclusions-use-cases"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/css3-exclusions-use-cases?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/css3-exclusions-use-cases"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/css3-exclusions-use-cases"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/css3-exclusions-use-cases"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:css3-exclusions-use-cases","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#introduction">Introduction</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#proposals">Proposals</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-1simple-exclusion">UC 1: simple exclusion</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-2overlapping-exclusions">UC 2: overlapping exclusions</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes1">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-3repeating-shapes">UC 3: repeating shapes</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes2">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-4disjoint-shapes">UC 4: disjoint shapes</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#resources">Resources:</a></div></li>
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes3">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-5reusable-exclusion">UC 5: reusable exclusion</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes4">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-6shape-transforms">UC 6: shape transforms</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes5">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-7padding-and-margin-on-custom-shape">UC 7: padding and margin on custom shape</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes6">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-8background-image-and-container-shape">UC 8: background image and container shape</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes7">CSS Exclusions and Shapes</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#uc-9drop-cap">UC 9: Drop Cap</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#css-exclusions-and-shapes8">CSS Exclusions and Shapes</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h2 class="sectionedit1" id="introduction">Introduction</h2>
+<div class="level2">
+
+<p>
+This page contains use cases for exclusions and comparative examples of markup using the <abbr title="Cascading Style Sheets">CSS</abbr> Exclusions and Shapes proposal.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Introduction&quot;,&quot;hid&quot;:&quot;introduction&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-152&quot;} -->
+<h3 class="sectionedit2" id="proposals">Proposals</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> <abbr title="Cascading Style Sheets">CSS</abbr> Exclusions and Shapes: [ <a href="http://dev.w3.org/csswg/css3-exclusions/" class="urlextern" title="http://dev.w3.org/csswg/css3-exclusions/" rel="ugc nofollow">http://dev.w3.org/csswg/css3-exclusions/</a> ]</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Proposals&quot;,&quot;hid&quot;:&quot;proposals&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;153-250&quot;} -->
+<h2 class="sectionedit3" id="uc-1simple-exclusion">UC 1: simple exclusion</h2>
+<div class="level2">
+
+<p>
+One exclusion over two columns of content.
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_simple.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_simple.jpg"><img src="/_media/ideas/css3-floats-use-cases/exclusions_simple.jpg?w=500&amp;tok=1bf006" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 1: simple exclusion&quot;,&quot;hid&quot;:&quot;uc-1simple-exclusion&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;251-391&quot;} -->
+<h3 class="sectionedit4" id="css-exclusions-and-shapes">CSS Exclusions and Shapes</h3>
+<div class="level3">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span> 
+&nbsp;
+	#article{
+		column-count: 2;
+		column-gap: 1em;
+	}
+&nbsp;
+	/* with SVG shape */
+	#shape{
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		wrap-flow: both;
+		shape-outside: circle(50%, 50%, 30%);    
+	} 
+&nbsp;
+	/* with image */
+	 #shape{
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		wrap-flow: both; 
+		shape-outside: url(mycircle.png);
+		shape-image-threshold: 100%;
+	}
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;shape&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article&quot;</span>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;392-1014&quot;} -->
+<h2 class="sectionedit5" id="uc-2overlapping-exclusions">UC 2: overlapping exclusions</h2>
+<div class="level2">
+
+<p>
+Multiple overlapping exclusions that affect each other and the content around them.
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_overlapping.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_overlapping.jpg"><img src="/_media/ideas/css3-floats-use-cases/exclusions_overlapping.jpg?w=500&amp;tok=19cd71" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 2: overlapping exclusions&quot;,&quot;hid&quot;:&quot;uc-2overlapping-exclusions&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:5,&quot;range&quot;:&quot;1015-1206&quot;} -->
+<h3 class="sectionedit6" id="css-exclusions-and-shapes1">CSS Exclusions and Shapes</h3>
+<div class="level3">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span> 
+&nbsp;
+	#article{
+		column-count: 2;
+		column-gap: 1em;
+	}
+&nbsp;
+	#circle{
+		position: absolute;
+		top: 20%;
+		left: 60%;   
+		color: red;
+&nbsp;
+		z-index: 1; /* avoid being affected by #square */
+		wrap-flow: both; 
+		wrap-margin: 10px;
+		shape-outside: circle(50%, 50%, 30%);    
+	}
+&nbsp;
+	/* will be affected by #circle because the z-index is 0 by default */   
+	#square{
+		position:absolute;
+		bottom:20%;
+		left:30%;
+		color:blue;    
+&nbsp;
+		wrap-flow: both;  
+		shape-outside: rect(10%, 50%, 200px 200px);
+	} 
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;shape1&quot;</span>&gt;</span>magna aliqua. Ut enim ad minim ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;shape2&quot;</span>&gt;</span>bore et dolore magna ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article&quot;</span>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span> </pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes1&quot;,&quot;codeblockOffset&quot;:1,&quot;secid&quot;:6,&quot;range&quot;:&quot;1207-2051&quot;} -->
+<h2 class="sectionedit7" id="uc-3repeating-shapes">UC 3: repeating shapes</h2>
+<div class="level2">
+
+<p>
+Repeating exclusion shape on x, y or both axes.
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_repeating.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_repeating.jpg"><img src="/_media/ideas/css3-floats-use-cases/exclusions_repeating.jpg?w=500&amp;tok=054357" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 3: repeating shapes&quot;,&quot;hid&quot;:&quot;uc-3repeating-shapes&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:7,&quot;range&quot;:&quot;2052-2200&quot;} -->
+<h3 class="sectionedit8" id="css-exclusions-and-shapes2">CSS Exclusions and Shapes</h3>
+<div class="level3">
+
+<p>
+&lt;html&gt;&lt;span style=“color:red”&gt;No support for repeating exclusion shapes. Solution:TBD&lt;/span&gt;&lt;/html&gt;
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span> 
+&nbsp;
+	#article{
+		column-count: 2;
+		column-gap: 1em;
+	}
+&nbsp;
+	#shape{
+		position:absolute;
+		height:100%;
+		width:20px;
+		left:0;
+	}                         
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;shape&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article&quot;</span>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes2&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:8,&quot;range&quot;:&quot;2201-2711&quot;} -->
+<h2 class="sectionedit9" id="uc-4disjoint-shapes">UC 4: disjoint shapes</h2>
+<div class="level2">
+
+<p>
+Multiple disjoint shapes that compose an exclusion
+</p>
+
+<p>
+<a href="/_detail/ideas/exclusions_disjoint_shapes.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:exclusions_disjoint_shapes.jpg"><img src="/_media/ideas/exclusions_disjoint_shapes.jpg?w=500&amp;tok=c74bd3" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 4: disjoint shapes&quot;,&quot;hid&quot;:&quot;uc-4disjoint-shapes&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:9,&quot;range&quot;:&quot;2712-2845&quot;} -->
+<h3 class="sectionedit10" id="resources">Resources:</h3>
+<div class="level3">
+
+<p>
+Image to determine the disjoint shapes by alpha channel transparency.
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_disjoint_shapes_mask.png?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_disjoint_shapes_mask.png"><img src="/_media/ideas/css3-floats-use-cases/exclusions_disjoint_shapes_mask.png?w=300&amp;tok=a16d4c" class="media" loading="lazy" alt="" width="300" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Resources:&quot;,&quot;hid&quot;:&quot;resources&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:10,&quot;range&quot;:&quot;2846-3013&quot;} -->
+<h3 class="sectionedit11" id="css-exclusions-and-shapes3">CSS Exclusions and Shapes</h3>
+<div class="level3">
+
+<p>
+Multiple solutions possible with single image, multiple positioned images or SVG shapes.
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span> 
+&nbsp;
+	#article{ 
+		width:100%;
+		column-count: 2;
+		column-gap: 1em;
+	}
+&nbsp;
+	/* with SVG paths */
+	#disjoint-article{
+		position: absolute;
+		width: 100%;
+		height: 380px;
+		color: red;
+		bottom: 0;
+&nbsp;
+		wrap-flow: both;
+		wrap-padding: 10px;  
+		/* circle and triangle SVG shapes */
+		shape-outside: circle(cx,cy,r), polygon(x1, y1, x2, y2, x3, y3);
+&nbsp;
+		/* the shape-inside propery for content inherits from shape-outside so we can ignore declaring it */
+	}
+&nbsp;
+&nbsp;
+	/* with image */
+	#disjoint-article{
+		position: absolute;
+		width: 100%;
+		height: 380px; /* disjoint-shapes-mask.png height*/
+		color: red;
+		bottom: 0;
+&nbsp;
+		wrap-flow: both;  
+		shape-image: url(&quot;disjoint-shapes-mask.png&quot;); 
+		shape-image-threshold: 100%;
+	}
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span> 
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;disjoint-article&quot;</span>&gt;</span>
+         nousmod tempor inciditunt ut...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article&quot;</span>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes3&quot;,&quot;codeblockOffset&quot;:3,&quot;secid&quot;:11,&quot;range&quot;:&quot;3014-4144&quot;} -->
+<h2 class="sectionedit12" id="uc-5reusable-exclusion">UC 5: reusable exclusion</h2>
+<div class="level2">
+
+<p>
+Reuse an exclusion shape on different elements
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_reusable.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_reusable.jpg"><img src="/_media/ideas/css3-floats-use-cases/exclusions_reusable.jpg?w=500&amp;tok=70f792" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 5: reusable exclusion&quot;,&quot;hid&quot;:&quot;uc-5reusable-exclusion&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:12,&quot;range&quot;:&quot;4145-4294&quot;} -->
+<h3 class="sectionedit13" id="css-exclusions-and-shapes4">CSS Exclusions and Shapes</h3>
+<div class="level3">
+
+<p>
+* low reusability: requires duplication of markup
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span>
+&nbsp;
+	#article1{ 
+		position: relative;
+	}
+&nbsp;
+	#article2{ 
+		position:relative;
+		column-count: 2;
+		column-gap: 1em;
+		color: red; 
+	}
+&nbsp;
+	/* with SVG Shape */
+	.exclusion{
+		position: absolute;
+&nbsp;
+		wrap-flow: both;
+		shape-outside: polygon(x1, y1 ... xn, yn); 
+	}
+&nbsp;
+	/* with image */
+	.exclusion{
+		width: 100px;  /* width of triangle.png */
+		height: 200px; /* height of triangle.png */
+&nbsp;
+		position: absolute;
+&nbsp;
+		wrap-flow: both;  
+		shape-image: url(&quot;triangle.png&quot;);
+		shape-image-threshold: 100%;
+	}
+&nbsp;
+&nbsp;
+	#article1 .exclusion{
+		top: 50%;
+		left: 30%
+	}
+&nbsp;
+	#article2 .exclusion{
+		top: 50%;
+		left: 70%
+	} 
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+&nbsp;
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article1&quot;</span>&gt;</span>
+		<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;exclusion&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article2&quot;</span>&gt;</span>
+		<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;exclusion&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span> 
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes4&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:13,&quot;range&quot;:&quot;4295-5352&quot;} -->
+<h2 class="sectionedit14" id="uc-6shape-transforms">UC 6: shape transforms</h2>
+<div class="level2">
+
+<p>
+Apply transformations (scale, skew, rotate) to an exclusion shape.
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_transforms.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_transforms.jpg"><img src="/_media/ideas/css3-floats-use-cases/exclusions_transforms.jpg?w=500&amp;tok=269391" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 6: shape transforms&quot;,&quot;hid&quot;:&quot;uc-6shape-transforms&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:14,&quot;range&quot;:&quot;5353-5522&quot;} -->
+<h3 class="sectionedit15" id="css-exclusions-and-shapes5">CSS Exclusions and Shapes</h3>
+<div class="level3">
+
+<p>
+(!) Content inside the shape will have transformations applied, as well
+</p>
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span>
+&nbsp;
+	#article1{ 
+		position: relative;
+	}
+&nbsp;
+	#article2{ 
+		position: relative;
+		column-count: 2;
+		column-gap: 1em;
+		color: red; 
+	}
+&nbsp;
+	/* with SVG Shape */
+	.exclusion{
+		position: absolute;
+&nbsp;
+		wrap-flow: both;
+		shape-outside: polygon(x1, y1 ... xn, yn); 
+	}
+&nbsp;
+	/* with image */
+	.exclusion{
+		width:100px;  /* width of triangle.png */
+		height:200px; /* height of triangle.png */
+&nbsp;
+		position:absolute;
+&nbsp;
+		wrap-flow: both;  
+		shape-image: url(&quot;triangle.png&quot;);
+		shape-image-threshold: 100%;
+	}
+&nbsp;
+&nbsp;
+	#article1 .exclusion{
+		top: 50%;
+		left: 30%
+	}
+&nbsp;
+	#article2 .exclusion{
+		top: 50%;
+		left: 70%; 
+&nbsp;
+		/* increase scale, then flip on x-axis */  
+	   	transform: scale(1.5) scale(1, -1);
+	} 
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+&nbsp;
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article1&quot;</span>&gt;</span>
+		<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;exclusion&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+&nbsp;
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article2&quot;</span>&gt;</span>
+		<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">class</span><span class="sy0">=</span><span class="st0">&quot;exclusion&quot;</span>&gt;&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span> 
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes5&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:15,&quot;range&quot;:&quot;5523-6691&quot;} -->
+<h2 class="sectionedit16" id="uc-7padding-and-margin-on-custom-shape">UC 7: padding and margin on custom shape</h2>
+<div class="level2">
+
+<p>
+Custom-shaped container with margin for outer content and padding for inner content
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_padding_margin.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_padding_margin.jpg"><img src="/_media/ideas/css3-floats-use-cases/exclusions_padding_margin.jpg?w=500&amp;tok=9f502d" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 7: padding and margin on custom shape&quot;,&quot;hid&quot;:&quot;uc-7padding-and-margin-on-custom-shape&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:16,&quot;range&quot;:&quot;6692-6900&quot;} -->
+<h3 class="sectionedit17" id="css-exclusions-and-shapes6">CSS Exclusions and Shapes</h3>
+<div class="level3">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span> 
+&nbsp;
+	#article{
+		column-count: 2;
+		column-gap: 1em;
+	}
+&nbsp;
+	/* with SVG shape */
+	#shape{
+		position: absolute;
+		top: 50%;
+		left: 50%;   
+		color: blue;
+&nbsp;
+		wrap-flow: both;    
+		shape-outside: polygon(x1, y1, ... xn, yn);
+		wrap-margin: 15px;    
+		wrap-padding: 5px;    
+	}
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;shape&quot;</span>&gt;</span>consectur adipisicing elit, sed<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article&quot;</span>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>     </pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes6&quot;,&quot;codeblockOffset&quot;:6,&quot;secid&quot;:17,&quot;range&quot;:&quot;6901-7476&quot;} -->
+<h2 class="sectionedit18" id="uc-8background-image-and-container-shape">UC 8: background image and container shape</h2>
+<div class="level2">
+
+<p>
+Custom-shaped container with a background image / background color.
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions_background.jpg?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions_background.jpg"><img src="/_media/ideas/css3-floats-use-cases/exclusions_background.jpg?w=500&amp;tok=0320ea" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 8: background image and container shape&quot;,&quot;hid&quot;:&quot;uc-8background-image-and-container-shape&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:18,&quot;range&quot;:&quot;7477-7667&quot;} -->
+<h3 class="sectionedit19" id="css-exclusions-and-shapes7">CSS Exclusions and Shapes</h3>
+<div class="level3">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+        <span class="sc2">&lt;circle <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;myCircle&quot;</span> cx<span class="sy0">=</span><span class="st0">&quot;50%&quot;</span> cy<span class="sy0">=</span><span class="st0">&quot;50%&quot;</span> <span class="kw3">width</span><span class="sy0">=</span><span class="st0">&quot;50%&quot;</span> <span class="kw3">height</span><span class="sy0">=</span><span class="st0">&quot;50%&quot;</span> <span class="sy0">/</span>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a> <span class="kw3">type</span><span class="sy0">=</span><span class="st0">&quot;text/css&quot;</span>&gt;</span> 
+&nbsp;
+	/* with SVG shape */ 
+	#article{
+		shape-inside: url(#myCircle); 
+		wrap-padding: 10px;
+		background-image: url(airplane.png); 
+		color:blue;
+	}
+&nbsp;
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/head.html"><span class="kw2">head</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+	<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;article&quot;</span>&gt;</span>
+		Lorem ipsum dolor sit amet, consectetur adipisicing elit...
+	<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/body.html"><span class="kw2">body</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/html.html"><span class="kw2">html</span></a>&gt;</span></pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes7&quot;,&quot;codeblockOffset&quot;:7,&quot;secid&quot;:19,&quot;range&quot;:&quot;7668-8123&quot;} -->
+<h2 class="sectionedit20" id="uc-9drop-cap">UC 9: Drop Cap</h2>
+<div class="level2">
+
+<p>
+One exclusion along a text.
+</p>
+
+<p>
+<a href="/_detail/ideas/css3-floats-use-cases/exclusions-dropcap.png?id=ideas%3Acss3-exclusions-use-cases" class="media" title="ideas:css3-floats-use-cases:exclusions-dropcap.png"><img src="/_media/ideas/css3-floats-use-cases/exclusions-dropcap.png?w=500&amp;tok=4d3275" class="media" loading="lazy" alt="" width="500" /></a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;UC 9: Drop Cap&quot;,&quot;hid&quot;:&quot;uc-9drop-cap&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:20,&quot;range&quot;:&quot;8124-8243&quot;} -->
+<h3 class="sectionedit21" id="css-exclusions-and-shapes8">CSS Exclusions and Shapes</h3>
+<div class="level3">
+<pre class="code html4strict"><span class="sc2">&lt;<a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+	/* with SVG shape */
+	 #dropMany{      
+		wrap-flow: right;
+		shape-outside: polygon(0px,0px 280px,0px 220px,125px 0px,125px);
+	}  
+&nbsp;
+	/* with image */
+	 #dropMany{   
+		wrap-flow: right;
+		shape-image: url(shape-for-many.png);
+		shape-image-threshold: 100%; 
+	}
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/style.html"><span class="kw2">style</span></a>&gt;</span>
+<span class="sc2">&lt;<a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>
+     <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;&lt;<a href="http://december.com/html/4/element/span.html"><span class="kw2">span</span></a> <span class="kw3">id</span><span class="sy0">=</span><span class="st0">&quot;dropMany&quot;</span>&gt;</span>Many<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/span.html"><span class="kw2">span</span></a>&gt;</span> instances ...<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+     <span class="sc2">&lt;<a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>The text ....<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/p.html"><span class="kw2">p</span></a>&gt;</span>
+<span class="sc2">&lt;<span class="sy0">/</span><a href="http://december.com/html/4/element/div.html"><span class="kw2">div</span></a>&gt;</span>     </pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;CSS Exclusions and Shapes&quot;,&quot;hid&quot;:&quot;css-exclusions-and-shapes8&quot;,&quot;codeblockOffset&quot;:8,&quot;secid&quot;:21,&quot;range&quot;:&quot;8244-&quot;} --></div>
+</body>
+</html>

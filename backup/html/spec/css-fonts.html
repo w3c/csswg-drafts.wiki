@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>spec:css-fonts</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="spec,css-fonts"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/spec/css-fonts?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=spec"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/spec/css-fonts"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/spec/css-fonts"/>
+<link rel="canonical" href="https://wiki.csswg.org/spec/css-fonts"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='spec';var JSINFO = {"id":"spec:css-fonts","namespace":"spec","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#adding-new-generic-font-families">Adding new generic font families</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#requirements-for-adding-new-generic-font-families">Requirements for adding new generic font families</a></div></li>
+<li class="level2"><div class="li"><a href="#goals-for-adding-new-font-families">Goals for adding new font families</a></div></li>
+<li class="level2"><div class="li"><a href="#additional-considerations">Additional Considerations</a></div></li>
+<li class="level2"><div class="li"><a href="#use-cases">Use Cases</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="adding-new-generic-font-families">Adding new generic font families</h1>
+<div class="level1">
+
+<p>
+<em>Note that this section is still under discussion, and not final.</em>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Adding new generic font families&quot;,&quot;hid&quot;:&quot;adding-new-generic-font-families&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-118&quot;} -->
+<h2 class="sectionedit2" id="requirements-for-adding-new-generic-font-families">Requirements for adding new generic font families</h2>
+<div class="level2">
+
+<p>
+Each newly proposed <em>generic font family</em> must pass a test to be considered as an addition to the specification. This test is necessary, but not sufficient, for its addition.
+</p>
+
+<p>
+The purpose of this test is to limit the proliferation of <em>generic font families</em>.
+</p>
+<ol>
+<li class="level1"><div class="li"> There need to be at least two distinct typefaces in the world which can map to the <em>generic font family</em>. In this case, “distinct” requires that they are developed by different unaffiliated people or groups.</div>
+</li>
+<li class="level1"><div class="li"> Because <em>generic font families</em> are only relevant for <em>pre-installed fonts</em>, common configurations of at least two major platforms (operating systems with distinct GUIs) need to ship a font which would be mapped to this <em>generic font family</em>. Again, “distinct” requires that the platforms are maintained by different unaffiliated groups. The font shipped may be the same nevertheless.</div>
+</li>
+</ol>
+
+<p>
+Resources
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="https://docs.microsoft.com/en-us/typography/fonts/windows_10_font_list" class="urlextern" title="https://docs.microsoft.com/en-us/typography/fonts/windows_10_font_list" rel="ugc nofollow">Windows 10</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://support.apple.com/en-us/HT208968" class="urlextern" title="https://support.apple.com/en-us/HT208968" rel="ugc nofollow">macOS Mojave</a> </div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Requirements for adding new generic font families&quot;,&quot;hid&quot;:&quot;requirements-for-adding-new-generic-font-families&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;119-1220&quot;} -->
+<h2 class="sectionedit3" id="goals-for-adding-new-font-families">Goals for adding new font families</h2>
+<div class="level2">
+
+<p>
+CSSWG is still discussing what are acceptable purposes for adding new generics. Some categories being considered include:
+</p>
+<ul>
+<li class="level1"><div class="li"> Categories required for common patterns of typographic differentiation used for semantic purposes, e.g. for emphasis (as in Roman vs. Italic in Latin), where this differentiation is not otherwise generically possible in a given writing system.</div>
+</li>
+<li class="level1"><div class="li"> Broadly-applicable stylistic categories. [Globally-relevant categories only? Or also writing-system specific ones?]</div>
+</li>
+<li class="level1"><div class="li"> Categories required to represent important regional variations within a writing system. [There&#039;s some argument that this should happen automatically by changing interpretation of existing generics based on the document language, rather than requiring the author to specify explicitly.]</div>
+</li>
+</ul>
+
+<p>
+Discussion Resources
+</p>
+<ul>
+<li class="level1"><div class="li"> <a href="https://github.com/w3c/csswg-drafts/issues/4910" class="urlextern" title="https://github.com/w3c/csswg-drafts/issues/4910" rel="ugc nofollow">GitHub Issue</a></div>
+</li>
+<li class="level1"><div class="li"> Minutes 2020-04-29</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Goals for adding new font families&quot;,&quot;hid&quot;:&quot;goals-for-adding-new-font-families&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1221-2165&quot;} -->
+<h2 class="sectionedit4" id="additional-considerations">Additional Considerations</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Some of these goals have different use case requirements wrt fallback behavior. For example, a <code>fangsong</code> generic maybe need not be mapped to more than one font, since it is only really defined for CJK, but a <code>sans-serif</code> or <code>rounded</code> generic should not result in a <code>serif</code> fallback font when glyphs from a different writing system are drawn in.</div>
+</li>
+<li class="level1"><div class="li"> Adjusting generic font mappings, e.g. to use newer fonts on a newer <abbr title="Operating System">OS</abbr>, can have Web-compat impact.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Additional Considerations&quot;,&quot;hid&quot;:&quot;additional-considerations&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2166-2667&quot;} -->
+<h2 class="sectionedit5" id="use-cases">Use Cases</h2>
+<div class="level2">
+
+<p>
+Some use cases for generics include:
+</p>
+<ul>
+<li class="level1"><div class="li"> Fallback fonts for when Web fonts are blocked or otherwise not downloadable.</div>
+</li>
+<li class="level1"><div class="li"> Matching to the system environment.</div>
+</li>
+<li class="level1"><div class="li"> Ebooks, which do not want to package large font files (particularly in CJK environments) or pay per-copy licensing fees, but do want some amount of stylistic choice over font-family choices.</div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Use Cases&quot;,&quot;hid&quot;:&quot;use-cases&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;2668-&quot;} --></div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>tools:bikeshed</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="tools,bikeshed"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/tools/bikeshed?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=tools"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/tools/bikeshed"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/tools/bikeshed"/>
+<link rel="canonical" href="https://wiki.csswg.org/tools/bikeshed"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='tools';var JSINFO = {"id":"tools:bikeshed","namespace":"tools","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#bikeshed">Bikeshed</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#basic-overview">Basic Overview</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#using-bikeshed-locally">Using Bikeshed Locally</a></div></li>
+<li class="level3"><div class="li"><a href="#using-a-command-line-script">Using a Command-Line Script</a></div></li>
+<li class="level3"><div class="li"><a href="#using-the-web-form">Using the web form</a></div></li>
+</ul>
+</li>
+<li class="level2"><div class="li"><a href="#troubleshooting">Troubleshooting</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#requires-metadata">requires metadata</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="bikeshed">Bikeshed</h1>
+<div class="level1">
+
+<p>
+Bikeshed is a <abbr title="specification">spec</abbr> preprocessor, allowing you to write specs in a much more convenient source format than raw <abbr title="HyperText Markup Language">HTML</abbr>, and have the full <abbr title="specification">spec</abbr> with all the boilerplate and other features (table of contents, etc) automatically generated for you.  
+</p>
+
+<p>
+<a href="https://github.com/tabatkins/bikeshed" class="urlextern" title="https://github.com/tabatkins/bikeshed" rel="ugc nofollow">Bikeshed is maintained on GitHub</a>, and the documentation there describes the full suite of features, which are very useful.
+</p>
+
+<p>
+Bikeshed can be easily installed and run locally (requiring no network access unless you&#039;re updating the processor or its databases), or accessed as a CGI without any installation at all: <a href="https://api.csswg.org/bikeshed/" class="urlextern" title="https://api.csswg.org/bikeshed/" rel="ugc nofollow">https://api.csswg.org/bikeshed/</a>
+</p>
+
+<p>
+See <a href="https://github.com/tabatkins/bikeshed#bikeshed-a-spec-preprocessor" class="urlextern" title="https://github.com/tabatkins/bikeshed#bikeshed-a-spec-preprocessor" rel="ugc nofollow">https://github.com/tabatkins/bikeshed#bikeshed-a-spec-preprocessor</a> for more details.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Bikeshed&quot;,&quot;hid&quot;:&quot;bikeshed&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-744&quot;} -->
+<h2 class="sectionedit2" id="basic-overview">Basic Overview</h2>
+<div class="level2">
+
+<p>
+You&#039;ll most likely be editing a file called:
+</p>
+<pre class="code">Overview.bs</pre>
+
+<p>
+that you&#039;ll need to turn into (and update in place when it&#039;s already there)
+</p>
+<pre class="code">Overview.html</pre>
+
+<p>
+by running Bikeshed <strong>before</strong> committing your work.
+</p>
+
+<p>
+(If you&#039;re not generating a <abbr title="specification">spec</abbr> for the CSSWG, the filename might be something else, like <code>index.bs</code> turning into <code>index.html</code>.)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Basic Overview&quot;,&quot;hid&quot;:&quot;basic-overview&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;745-1138&quot;} -->
+<h3 class="sectionedit3" id="using-bikeshed-locally">Using Bikeshed Locally</h3>
+<div class="level3">
+
+<p>
+Bikeshed is best installed with <a href="https://speced.github.io/bikeshed/#install-pipx" class="urlextern" title="https://speced.github.io/bikeshed/#install-pipx" rel="ugc nofollow">Pipx</a>; Linux distributions with 
+</p>
+<pre class="code">apt</pre>
+
+<p>
+ can install it from there, and the Pipx install page has instructions for other OSes.
+</p>
+
+<p>
+After that, follow <a href="https://speced.github.io/bikeshed/#install-normal" class="urlextern" title="https://speced.github.io/bikeshed/#install-normal" rel="ugc nofollow">the install instructions in the docs</a>.
+</p>
+
+<p>
+Once it&#039;s installed, just go to the <abbr title="specification">spec</abbr>&#039;s source folder and type:
+</p>
+<pre class="code">$ bikeshed</pre>
+
+<p>
+Further instructions and tips can be found in the <a href="https://speced.github.io/bikeshed/" class="urlextern" title="https://speced.github.io/bikeshed/" rel="ugc nofollow">Bikeshed docs</a>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Using Bikeshed Locally&quot;,&quot;hid&quot;:&quot;using-bikeshed-locally&quot;,&quot;codeblockOffset&quot;:2,&quot;secid&quot;:3,&quot;range&quot;:&quot;1139-1701&quot;} -->
+<h3 class="sectionedit4" id="using-a-command-line-script">Using a Command-Line Script</h3>
+<div class="level3">
+
+<p>
+If you&#039;re on a system with <a href="http://curl.haxx.se/" class="urlextern" title="http://curl.haxx.se/" rel="ugc nofollow">curl</a> on it, just save the following line to a file somewhere in your executable path:
+</p>
+<pre class="code">curl https://api.csswg.org/bikeshed/ -F file=@Overview.bs -F force=1 &gt; Overview.html</pre>
+
+<p>
+Mark the file as executable, then just run it from within the folder of the <abbr title="specification">spec</abbr> you&#039;re working on.  It will automatically submit <code>Overview.bs</code> to the post-processor and save the results to  <code>Overview.html</code>.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Using a Command-Line Script&quot;,&quot;hid&quot;:&quot;using-a-command-line-script&quot;,&quot;codeblockOffset&quot;:4,&quot;secid&quot;:4,&quot;range&quot;:&quot;1702-2193&quot;} -->
+<h3 class="sectionedit5" id="using-the-web-form">Using the web form</h3>
+<div class="level3">
+<ol>
+<li class="level1"><div class="li"> Go to: <a href="https://api.csswg.org/bikeshed/" class="urlextern" title="https://api.csswg.org/bikeshed/" rel="ugc nofollow">https://api.csswg.org/bikeshed/</a></div>
+</li>
+<li class="level1"><div class="li"> Click (Choose File) and select the <code>Overview.bs</code> file on your local machine that you want to post-process (you should do this when you&#039;re ready to check it in).  (Alternately, paste in your source text, or enter the <abbr title="Uniform Resource Locator">URL</abbr> of the source file, if it&#039;s already been committed.)</div>
+</li>
+<li class="level1"><div class="li"> Click the (Process) button. You&#039;ll get errors and warnings (if any) in one frame, and the processed <abbr title="specification">spec</abbr> in the other.</div>
+</li>
+<li class="level1"><div class="li"> Save the page (e.g. in Firefox, choose the “Save Page as…” menu item from the “File” menu, be sure to choose “Web page, <abbr title="HyperText Markup Language">HTML</abbr> only” from the “Save as” popup), name the file <code>Overview.html</code> (without the quotes), and save it right next your <code>Overview.bs</code> - you&#039;ll likely be replacing an older version, that&#039;s ok, go ahead and confirm (command-R in the replace dialog).</div>
+</li>
+</ol>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Using the web form&quot;,&quot;hid&quot;:&quot;using-the-web-form&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:5,&quot;range&quot;:&quot;2194-3045&quot;} -->
+<h2 class="sectionedit6" id="troubleshooting">Troubleshooting</h2>
+<div class="level2">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Troubleshooting&quot;,&quot;hid&quot;:&quot;troubleshooting&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:6,&quot;range&quot;:&quot;3046-3073&quot;} -->
+<h3 class="sectionedit7" id="requires-metadata">requires metadata</h3>
+<div class="level3">
+
+<p>
+If you get an error:
+</p>
+<pre class="code">Error running preprocessor, returned code: 1.
+[1;31mFATAL ERROR:[0m The document requires at least one metadata block.</pre>
+
+<p>
+See <a href="https://web.archive.org/web/20160402124506/https://github.com/tabatkins/bikeshed/blob/master/docs/metadata.md" class="urlextern" title="https://web.archive.org/web/20160402124506/https://github.com/tabatkins/bikeshed/blob/master/docs/metadata.md" rel="ugc nofollow">https://web.archive.org/web/20160402124506/https://github.com/tabatkins/bikeshed/blob/master/docs/metadata.md</a> for how to create a metadata block for your <abbr title="specification">spec</abbr>. 
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;requires metadata&quot;,&quot;hid&quot;:&quot;requires-metadata&quot;,&quot;codeblockOffset&quot;:5,&quot;secid&quot;:7,&quot;range&quot;:&quot;3074-&quot;} --></div>
+</body>
+</html>

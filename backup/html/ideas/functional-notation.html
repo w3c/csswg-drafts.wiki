@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:functional-notation</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,functional-notation"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/functional-notation?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/functional-notation"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/functional-notation"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/functional-notation"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:functional-notation","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#functional-notation-systematization">Functional Notation Systematization</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#general-principles">General Principles</a></div></li>
+<li class="level2"><div class="li"><a href="#rounding-functions">Rounding Functions</a></div></li>
+<li class="level2"><div class="li"><a href="#transforms">Transforms</a></div></li>
+<li class="level2"><div class="li"><a href="#animations">Animations</a></div></li>
+<li class="level2"><div class="li"><a href="#color">Color</a></div></li>
+<li class="level2"><div class="li"><a href="#shapes">Shapes</a></div></li>
+<li class="level2"><div class="li"><a href="#fonts">Fonts</a></div></li>
+<li class="level2"><div class="li"><a href="#gcpm">GCPM</a></div></li>
+<li class="level2"><div class="li"><a href="#grid">Grid</a></div></li>
+<li class="level2"><div class="li"><a href="#images">Images</a></div></li>
+<li class="level2"><div class="li"><a href="#template">Template</a></div></li>
+<li class="level2"><div class="li"><a href="#lists">Lists</a></div></li>
+<li class="level2"><div class="li"><a href="#position">Position</a></div></li>
+<li class="level2"><div class="li"><a href="#values-units">Values &amp; Units</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="functional-notation-systematization">Functional Notation Systematization</h1>
+<div class="level1">
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Functional Notation Systematization&quot;,&quot;hid&quot;:&quot;functional-notation-systematization&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-51&quot;} -->
+<h2 class="sectionedit2" id="general-principles">General Principles</h2>
+<div class="level2">
+<ol>
+<li class="level1 node"><div class="li"> Functions group/namespace a set of <abbr title="Cascading Style Sheets">CSS</abbr>-like values, and so should abide by general <abbr title="Cascading Style Sheets">CSS</abbr> value syntax principles</div>
+<ol>
+<li class="level2"><div class="li"> Optionality is handled as for <abbr title="Cascading Style Sheets">CSS</abbr> values, as far as possible</div>
+</li>
+<li class="level2"><div class="li"> Ordering should be flexible as much as possible/prudent</div>
+</li>
+</ol>
+</li>
+<li class="level1"><div class="li"> Lists of parallel items are comma-separated</div>
+</li>
+<li class="level1"><div class="li"> Lowest operator is comma</div>
+</li>
+<li class="level1"><div class="li"> Backwards compat should be preserved unless there&#039;s a very good reason otherwise</div>
+</li>
+</ol>
+
+<p>
+More explanation:
+</p>
+<ol>
+<li class="level1"><div class="li"> Functional notation is a way of wrapping a subset of a property&#039;s value for labeling or grouping purposes.  As such, it should generally follow the same design principles that property values do.   As much as possible/prudent of the value should be optional and re-orderable, as long as it doesn&#039;t affect parsing (by producing ambiguity, or introducing look-ahead).</div>
+</li>
+<li class="level1"><div class="li"> The comma should be used as a separator between parallel values (similar to background-*) or fallback values (similar to font-family).</div>
+</li>
+<li class="level1"><div class="li"> Otherwise, values should be space-separated, as normal for property values.  In general, the comma is the lowest-precedence operator in the grammar for a property.</div>
+</li>
+<li class="level1"><div class="li"> When a function is overtly math-y, it may make sense to use commas to separate arguments, even if there&#039;s no other good reason to use a comma, just because it matches standard usage so well.  (We&#039;re not quite certain of this - we might want to drop it.)</div>
+</li>
+<li class="level1"><div class="li"> In rare cases, keywords may be used to prefix sets of values to allow unambiguous parsing.  This should be avoided when possible; often, fixing a particular order for the values or making some of the values required can remove ambiguity.  Only when it&#039;s very valuable for the values to be optional or reorderable should this be considered.</div>
+</li>
+</ol>
+
+<p>
+<a href="http://lists.w3.org/Archives/Public/www-style/2012Jan/0933.html" class="urlextern" title="http://lists.w3.org/Archives/Public/www-style/2012Jan/0933.html" rel="ugc nofollow">http://lists.w3.org/Archives/Public/www-style/2012Jan/0933.html</a>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;General Principles&quot;,&quot;hid&quot;:&quot;general-principles&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;52-1854&quot;} -->
+<h2 class="sectionedit3" id="rounding-functions">Rounding Functions</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before </span></dt>
+<dd> <code>roundup(&lt;modulus&gt;)</code> (automatically applied to width/height only) also <code>rounddown()</code> and <code>round()</code></dd>
+<dt><span class="term"> After </span></dt>
+<dd> <code>roundup(&lt;css-value&gt;, &lt;modulus&gt;)</code></dd>
+<dt><span class="term"> Rationale </span></dt>
+<dd> Generalizing the round functions seems useful for calc() and other places.  The order “value then modulus” matches basically every programming language.  However, you need 1-token lookahead if you omit the comma, because the &lt;css-value&gt; could be any number of arbitrary tokens.  Also, the common representation of this in math uses commas.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Rounding Functions&quot;,&quot;hid&quot;:&quot;rounding-functions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;1855-2418&quot;} -->
+<h2 class="sectionedit4" id="transforms">Transforms</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>matrix(&lt;number&gt;, &lt;number&gt;, &lt;number&gt;, &lt;number&gt;, &lt;number&gt;, &lt;number&gt;)</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>matrix(&lt;number&gt;{2}, &lt;number&gt;{2}, &lt;number&gt;{2})</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> Six comma-separated numbers make it difficult to discern the structure of the matrix: is it 1&times;6, 2&times;3, 3&times;2, or 6&times;1?  Other languages such as Matlab use different separators for numbers-in-a-row and rows-in-a-matrix (Matlab uses spaces and semicolons).  We should match.  (Our matrices are column-major, but the point stands.)</dd>
+<dt><span class="term"> Extra Note</span></dt>
+<dd> The same reasoning applies, much more strongly, to the 4&times;4 3d matrix with 16 comma-separated values.</dd>
+</dl>
+
+<p>
+—
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>translate(&lt;x&gt;, &lt;y&gt;)</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>translate(&lt;x&gt; &lt;y&gt;)</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> The comma isn&#039;t needed for grouping or disambiguation. Other places in <abbr title="Cascading Style Sheets">CSS</abbr> that accept an x and y length space-separate, like &#039;border-spacing&#039; and &#039;background-position&#039;.</dd>
+<dt><span class="term"> Extra Note</span></dt>
+<dd> The same applies to <code>scale()</code>.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Transforms&quot;,&quot;hid&quot;:&quot;transforms&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;2419-3378&quot;} -->
+<h2 class="sectionedit5" id="animations">Animations</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>steps(&lt;number&gt; [, [start | end]]? )</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>steps(&lt;number&gt; &amp;&amp; [start | end]?)</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> The comma isn&#039;t needed for grouping or disambiguation.  The ordering constraint can also be relaxed without ambiguity.</dd>
+</dl>
+
+<p>
+—
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>cubic-bezier(&lt;number&gt;, &lt;number&gt;, &lt;number&gt;, &lt;number&gt;)</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>cubic-bezier(&lt;number&gt;{2}, &lt;number&gt;{2})</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> Similar to <code>matrix()</code>, the value here is two pairs of numbers, not four numbers, and so the grouping should reflect that.  Positions are space-separated in <abbr title="Cascading Style Sheets">CSS</abbr> (though this is obviously a restricted form of “position”).</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Animations&quot;,&quot;hid&quot;:&quot;animations&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;3379-4024&quot;} -->
+<h2 class="sectionedit6" id="color">Color</h2>
+<div class="level2">
+
+<p>
+No change to Color as part of this effort.  (We believe that percentages should be usable for opacity, and angles for hue, but those will be pursued as part of Colors 4.)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Color&quot;,&quot;hid&quot;:&quot;color&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;4025-4215&quot;} -->
+<h2 class="sectionedit7" id="shapes">Shapes</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>rectangle(&lt;length&gt;, &lt;length&gt;, &lt;length&gt;, &lt;length&gt; [, [&lt;length&gt;,] &lt;length&gt;])</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>rectangle(&lt;length&gt;{4} [&lt;&#039;border-corner-shape&#039;&gt; &lt;length&gt;{1,2}]? )</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> SVG makes all commas optional.  It&#039;s most common to see viewBox specified with no commas at all.  As well, <code>rect()</code> in <abbr title="Cascading Style Sheets">CSS</abbr> already allows space separation.  The addition of border-corner-shape allows greater flexibility in the future and serves to make it clearer what the trailing 1 or 2 lengths mean.</dd>
+<dt><span class="term"> Extra Note</span></dt>
+<dd> We recommend shortening the name to <code>rect()</code>, and unifying with the &#039;clip&#039; value.</dd>
+</dl>
+
+<p>
+—
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>circle(&lt;length&gt;, &lt;length&gt;, &lt;length&gt;)</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>circle(&lt;length&gt;{3})</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> No need for commas for grouping or disambiguation.  Dropping commas is consistent with <code>rectangle()</code>.</dd>
+</dl>
+
+<p>
+—
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>ellipse(&lt;length&gt;, &lt;length&gt;, &lt;length&gt;, &lt;length&gt;)</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>ellipse(&lt;length&gt;{4})</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> Same as <code>circle()</code></dd>
+</dl>
+
+<p>
+—
+</p>
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>polygon([&lt;fill-rule&gt;,]? [&lt;length&gt;, &lt;length&gt;]# )</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>polygon([&lt;fill-rule&gt;,]? &lt;length&gt;{2}# )</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> Same as <code>cubic-bezier()</code>, but moreso - a list of points should be indicated with different separators between the components and the points, or else a long list becomes <em>unreadable</em> without writing conventions or manual counting.  <code>&lt;fill-rule&gt;</code> doesn&#039;t need a comma for disambuation, but we left it in due to Principle 3 and to match the gradient functions.</dd>
+</dl>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Shapes&quot;,&quot;hid&quot;:&quot;shapes&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;4216-5725&quot;} -->
+<h2 class="sectionedit8" id="fonts">Fonts</h2>
+<div class="level2">
+
+<p>
+No change suggested to any functions in Fonts - they all accept either a single argument, or a comma-separated list of parallel items.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Fonts&quot;,&quot;hid&quot;:&quot;fonts&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;5726-5881&quot;} -->
+<h2 class="sectionedit9" id="gcpm">GCPM</h2>
+<div class="level2">
+
+<p>
+We <strong>would</strong> recommend removing the commas from <code>target-text()</code>, as they&#039;re not necessary for disambiguation or grouping, but we think it is more valuable to match the syntax of <code>target-counter()</code> (which is constrained by the syntax of <code>counter()</code>) for consistency.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;GCPM&quot;,&quot;hid&quot;:&quot;gcpm&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;5882-6173&quot;} -->
+<h2 class="sectionedit10" id="grid">Grid</h2>
+<div class="level2">
+
+<p>
+No change suggested to any functions in Grid.  We would suggest removing the comma from <code>minmax()</code>, as it&#039;s not necessary for disambiguation or grouping, but we feel this is a math-like function and, like <code>round()</code>, may be more natural to see with commas.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Grid&quot;,&quot;hid&quot;:&quot;grid&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:10,&quot;range&quot;:&quot;6174-6453&quot;} -->
+<h2 class="sectionedit11" id="images">Images</h2>
+<div class="level2">
+
+<p>
+No change suggested to any functions in Image Values. (<code>image()</code> takes a comma-separated list of parallel arguments, <code>element()</code> takes a single argument, and the gradient functions already follow the principles above)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Images&quot;,&quot;hid&quot;:&quot;images&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:11,&quot;range&quot;:&quot;6454-6697&quot;} -->
+<h2 class="sectionedit12" id="template">Template</h2>
+<div class="level2">
+
+<p>
+Same as Grid.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Template&quot;,&quot;hid&quot;:&quot;template&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:12,&quot;range&quot;:&quot;6698-6735&quot;} -->
+<h2 class="sectionedit13" id="lists">Lists</h2>
+<div class="level2">
+
+<p>
+No change suggested to Lists.  We would suggest removing the commas from <code>counter()</code> and <code>counters()</code>, but back-compat dictates they stay the same unless there&#039;s a good reason to change them.  Given that, we don&#039;t feel this change is significantly helpful enough to justify itself.  (<code>symbols()</code> already follows the principles above.)
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Lists&quot;,&quot;hid&quot;:&quot;lists&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:13,&quot;range&quot;:&quot;6736-7097&quot;} -->
+<h2 class="sectionedit14" id="position">Position</h2>
+<div class="level2">
+
+<p>
+We suggest that <code>rect()</code> be defined such that space separation MUST be accepted.  We believe this matches all major UAs.  Also, maybe align with the suggestions for <code>rectangle()</code> from Exclusions.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Position&quot;,&quot;hid&quot;:&quot;position&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:14,&quot;range&quot;:&quot;7098-7321&quot;} -->
+<h2 class="sectionedit15" id="values-units">Values &amp; Units</h2>
+<div class="level2">
+<dl class="plugin_definitionlist">
+<dt><span class="term"> Before</span></dt>
+<dd> <code>attr(&lt;name&gt;[, &lt;type&gt; [, &lt;default&gt;]?]?)</code></dd>
+<dt><span class="term"> After</span></dt>
+<dd> <code>attr(&lt;name&gt; &lt;type&gt;? [, &lt;default&gt;]?)</code></dd>
+<dt><span class="term"> Rationale</span></dt>
+<dd> The comma between the name and type was not necessary for disambiguation or grouping.  Removing it more closely represents the association between the name and the type, and lets the comma operate in its traditional role as a fallback operator (Principle 2).  Finally, it lets the author omit type but specify default, which was not possible in the old grammar due to ambiguity.
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Values &amp; Units&quot;,&quot;hid&quot;:&quot;values-units&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:15,&quot;range&quot;:&quot;7322-&quot;} --></div>
+</body>
+</html>

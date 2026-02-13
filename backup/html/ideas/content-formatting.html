@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <title>ideas:content-formatting</title>
+<meta name="generator" content="DokuWiki"/>
+<meta name="robots" content="index,follow"/>
+<meta name="keywords" content="ideas,content-formatting"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/lib/exe/opensearch.php" title="CSS Working Group Wiki"/>
+<link rel="start" href="/"/>
+<link rel="contents" href="/ideas/content-formatting?do=index" title="Sitemap"/>
+<link rel="manifest" href="/lib/exe/manifest.php"/>
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="/feed.php"/>
+<link rel="alternate" type="application/rss+xml" title="Current namespace" href="/feed.php?mode=list&amp;ns=ideas"/>
+<link rel="alternate" type="text/html" title="Plain HTML" href="/_export/xhtml/ideas/content-formatting"/>
+<link rel="alternate" type="text/plain" title="Wiki Markup" href="/_export/raw/ideas/content-formatting"/>
+<link rel="canonical" href="https://wiki.csswg.org/ideas/content-formatting"/>
+<link rel="stylesheet" href="/lib/exe/css.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38"/>
+<!--[if gte IE 9]><!-->
+<script >/*<![CDATA[*/var NS='ideas';var JSINFO = {"id":"ideas:content-formatting","namespace":"ideas","ACT":"export_xhtml","useHeadingNavigation":1,"useHeadingContent":1};
+/*!]]>*/</script>
+<script src="/lib/exe/jquery.php?tseed=f0349b609f9b91a485af8fd8ecd4aea4" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<script src="/lib/exe/js.php?t=csswg&amp;tseed=5b65c073d422eaa3ad2a9971d5b57f38" defer="defer">/*<![CDATA[*/
+/*!]]>*/</script>
+<!--<![endif]-->
+</head>
+<body>
+<div class="dokuwiki export">
+<!-- TOC START -->
+<div id="dw__toc" class="dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="#content-data-functions">Content Data Functions</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="#date">Date</a></div></li>
+<li class="level2"><div class="li"><a href="#document-url">Document URL</a></div></li>
+<li class="level2"><div class="li"><a href="#numbers">Numbers</a></div>
+<ul class="toc">
+<li class="level3"><div class="li"><a href="#rationale">Rationale</a></div></li>
+<li class="level3"><div class="li"><a href="#new-css-rules">New CSS rules</a></div></li>
+<li class="level3"><div class="li"><a href="#example-css">Example CSS</a></div></li>
+<li class="level3"><div class="li"><a href="#parsing">Parsing</a></div></li>
+<li class="level3"><div class="li"><a href="#remarks">Remarks</a></div></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+
+<h1 class="sectionedit1" id="content-data-functions">Content Data Functions</h1>
+<div class="level1">
+
+<p>
+This page lists and describes data functions that are needed for use in the &#039;content&#039; property.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Content Data Functions&quot;,&quot;hid&quot;:&quot;content-data-functions&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:1,&quot;range&quot;:&quot;1-135&quot;} -->
+<h2 class="sectionedit2" id="date">Date</h2>
+<div class="level2">
+
+<p>
+A function that returns the current date/time is needed for print headers.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Date&quot;,&quot;hid&quot;:&quot;date&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:2,&quot;range&quot;:&quot;136-229&quot;} -->
+<h2 class="sectionedit3" id="document-url">Document URL</h2>
+<div class="level2">
+
+<p>
+A function that returns the document&#039;s <abbr title="Uniform Resource Locator">URL</abbr> or other identifier is also  needed for print headers.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Document URL&quot;,&quot;hid&quot;:&quot;document-url&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:3,&quot;range&quot;:&quot;230-354&quot;} -->
+<h2 class="sectionedit4" id="numbers">Numbers</h2>
+<div class="level2">
+
+<p>
+Proposal (draft)
+</p>
+
+<p>
+Add a <abbr title="Cascading Style Sheets">CSS</abbr> module for numbers
+</p>
+
+<p>
+Use XSLT&#039;s format-number syntax as a starting ground
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Numbers&quot;,&quot;hid&quot;:&quot;numbers&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:4,&quot;range&quot;:&quot;355-478&quot;} -->
+<h3 class="sectionedit5" id="rationale">Rationale</h3>
+<div class="level3">
+<ul>
+<li class="level1"><div class="li"> i18n - numbers are displayed in many different ways across the world</div>
+</li>
+<li class="level1"><div class="li"> Enhanced usability, without sacrificing accessibility or scriptability. Grouping numbers in thousands or in pairs will make the easier to read for most users. We do want to suppress line breaks, though.</div>
+</li>
+<li class="level1"><div class="li"> Enhanced accessibility, without sacrificing usability or scriptability. When numbers are grouped it will be very hard to make some heuristics for screen readers to separate instances where it is useful to insert words like “million” and “thousand” and when such words would actually be a nuisance. </div>
+</li>
+</ul>
+
+<p>
+This is a question about visual presentation. As such it should be handled with <abbr title="Cascading Style Sheets">CSS</abbr>.
+No other technology can be made media-specific.
+</p>
+
+<p>
+The ability to format numbers without changing their actual value is a common practice in spreadsheet software, and should be just as easy on the web.
+</p>
+
+</div>
+
+<h4 id="example-html">Example HTML</h4>
+<div class="level4">
+<pre class="code">&lt;span class=&quot;phone&quot;&gt;123467&lt;/span&gt;</pre>
+
+<p>
+Should be displayed and spoken as “12 34 56”
+</p>
+<pre class="code">&lt;td class=&quot;price&quot;&gt;987654321&lt;/td&gt;</pre>
+
+<p>
+Should be displayed as [987,654,321.00 USD] and spoken as 
+“nine hundred and eighty seven million six hundred and fifty four thousand three hundred and twenty
+one point zero zero US dollars”
+</p>
+<pre class="code">&lt;td class=&quot;sweprice&quot;&gt;987654321&lt;/td&gt;</pre>
+
+<p>
+Should be displayed as [987 654 321,00 SEK] and spoken as 
+“nine hundred and eighty seven million six hundred and fifty four thousand three hundred and twenty
+one <strong>comma</strong> zero zero Swedish crowns”
+</p>
+<pre class="code">&lt;span class=&quot;creditcard&quot;&gt;1234567890123456&lt;/span&gt;</pre>
+
+<p>
+Should be displayed as <code>1234 5678 9012 3456</code> and spoken as <code>12 34 56 78 90 12 34 56</code>
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Rationale&quot;,&quot;hid&quot;:&quot;rationale&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:5,&quot;range&quot;:&quot;479-2086&quot;} -->
+<h3 class="sectionedit6" id="new-css-rules">New CSS rules</h3>
+<div class="level3">
+
+</div>
+
+<h4 id="decimal-format">@decimal-format</h4>
+<div class="level4">
+
+<p>
+This rule draws its ideas from xsl:decimal-format.
+</p>
+
+<p>
+It is used to specify the same things as its XSL counterpart, e.g. grouping and decimal separators.
+</p>
+
+</div>
+
+<h4 id="number-format">number-format</h4>
+<div class="level4">
+
+<p>
+This rule draws its ideas from xsl:number-format. It shall be used to format actual output.
+</p>
+
+<p>
+It consists of two parts for its value. A string that is identical to the second argument in XSL number format, and an
+optional reference to a decimal format, specified with an “at-rule” (see above).
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;New CSS rules&quot;,&quot;hid&quot;:&quot;new-css-rules&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:6,&quot;range&quot;:&quot;2087-2606&quot;} -->
+<h3 class="sectionedit7" id="example-css">Example CSS</h3>
+<div class="level3">
+<pre class="code">@decimal-format phone {
+  grouping-separator: &quot; &quot;;
+}
+@decimal-format price {
+  grouping-separator: &quot;,&quot;;
+  decimal-separator : &quot;.&quot;
+}
+@decimal-format sweprice {
+  grouping-separator: &quot; &quot;;
+  decimal-separator : &quot;,&quot;
+}
+@decimal-format creditcard {
+  grouping-separator: &quot; &quot;;
+}
+@media all {
+  td.phone {
+      number-format: &quot;## ##&quot;, &quot;phone&quot;;
+  }
+}
+@media screen {
+  td.price {
+      number-format: &quot;###,##0.00&quot;, &quot;price&quot;;
+      /* price is actually redundant as this format would be the default */
+  }
+  td.price::after {
+      content: &quot; USD&quot;;
+  }
+  td.sweprice {
+      number-format: &quot;### ##0,00&quot;, &quot;sweprice&quot;;
+  }
+  .creditcard {
+      number-format: &quot;#### ####&quot;, &quot;creditcard&quot;;
+  }
+  td.sweprice::after {
+      content: &quot; SEK&quot;;
+  }
+}
+@media speech {
+  /* 
+      Grouping both unnecessary and unwanted, words like
+     &quot;billion&quot;, &quot;million&quot; and &quot;thousand&quot; should be spelled out
+     Those words should only be spelled out by a screen reader when
+     grouping is not specified.
+  */ 
+  td.price {
+      number-format: &quot;0.00&quot;, &quot;price&quot;;
+  }
+  td.sweprice {
+      number-format: &quot;0,00&quot;, &quot;sweprice&quot;;
+  }
+  td.price::after {
+      content: &quot; US dollars&quot;;
+  }
+  td.sweprice::after {
+      content: &quot; Swedish crowns&quot;;
+  }
+  .creditcard {
+      /* Speak numbers in pairs, no nead to hear the word &quot;thousand&quot; */
+      number-format: &quot;## ## ## ##&quot;, &quot;creditcard&quot;;
+  }
+}</pre>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Example CSS&quot;,&quot;hid&quot;:&quot;example-css&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:7,&quot;range&quot;:&quot;2607-4105&quot;} -->
+<h3 class="sectionedit8" id="parsing">Parsing</h3>
+<div class="level3">
+
+<p>
+When an UA sees that an element has a number format rule, it should try to convert that elements textcontent to a number.
+</p>
+
+<p>
+If such a conversion is not possible, the <abbr title="Cascading Style Sheets">CSS</abbr> rule should be ignored. This rules is <strong>primarily</strong> intended for table cells, short headings, simple inline elements such as span, some form elements and perhaps a new number element.
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Parsing&quot;,&quot;hid&quot;:&quot;parsing&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:8,&quot;range&quot;:&quot;4106-4478&quot;} -->
+<h3 class="sectionedit9" id="remarks">Remarks</h3>
+<div class="level3">
+
+<p>
+If possible, it would be convenient to add number-format to cols and colgroups!
+</p>
+
+<p>
+Additional inspiration:
+</p>
+<ul>
+<li class="level1"><div class="li"> mso-number-format</div>
+</li>
+<li class="level1"><div class="li"> ICU</div>
+</li>
+</ul>
+
+<p>
+Note to <abbr title="HyperText Markup Language">HTML</abbr> WG:
+</p>
+<ul>
+<li class="level1"><div class="li"> Add browser parsing rules</div>
+</li>
+<li class="level1"><div class="li"> Purpose: Provide formatted <abbr title="HyperText Markup Language">HTML</abbr> ouput as a fallback to older browsers</div>
+</li>
+</ul>
+<ol>
+<li class="level1"><div class="li"> Remove all non numeric characters from the nodevalue, except the decimal separator.</div>
+</li>
+<li class="level1"><div class="li"> Add that value to a DOM-property: E.numericValue</div>
+</li>
+</ol>
+
+<p>
+Example &lt;td&gt;$ 200,000&lt;/td&gt; should be interpreted as 200000 so a script
+could access the value.
+</p>
+
+<p>
+In the abscence of <abbr title="Cascading Style Sheets">CSS</abbr>-rules that DOM-property could be used by assistive
+technologies as well.
+</p>
+
+<p>
+Perhaps the value could also be set as an attribute:
+&lt;td numericValue=“43218765”&gt;43,218,765&lt;/td&gt;
+</p>
+
+</div>
+<!-- EDIT{&quot;target&quot;:&quot;section&quot;,&quot;name&quot;:&quot;Remarks&quot;,&quot;hid&quot;:&quot;remarks&quot;,&quot;codeblockOffset&quot;:0,&quot;secid&quot;:9,&quot;range&quot;:&quot;4479-&quot;} --></div>
+</body>
+</html>
