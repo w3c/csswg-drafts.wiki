@@ -2,7 +2,7 @@
 This wiki is a [DokuWiki](https://www.dokuwiki.org/DokuWiki).
 
 <markdown>
-- [Syntax](wiki/syntax)
+- [Syntax](wiki-syntax)
 - [Index](?do=index)
 - [Recent Changes](?do=recent)
 </markdown>
@@ -10,7 +10,7 @@ This wiki is a [DokuWiki](https://www.dokuwiki.org/DokuWiki).
 ## About DokuWiki
 DokuWiki was chosen because
 
-- it has decent [markup](wiki/syntax) capabilities with relatively clean    HTML output
+- it has decent [markup](wiki-syntax) capabilities with relatively clean    HTML output
 - it can accept HTML markup
 - it can support an advanced structured text language ([Markdown](http://daringfireball.net/projects/markdown/)) with sensible list, block, and embedded HTML behavior.
 - it has hierarchical structure (with breadcrumbs!)

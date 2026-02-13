@@ -1,1 +1,1 @@
-You're looking for: [tools/hg](tools/hg)
+You're looking for: [hg](tools-hg)

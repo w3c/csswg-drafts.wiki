@@ -2,7 +2,7 @@
 ## official
 - [GitHub Repostitory](https://github.com/w3c/csswg-drafts/issues). The source files to our [drafts](http://drafts.csswg.org/) and the repository of open spec issues currently lives here. (Historically, issues and technical discussion were all posted to www-style.)
 - [www-style](http://lists.w3.org/Archives/Public/www-style/). Public discussion of our specs happens on the archived [www-style](http://lists.w3.org/Archives/Public/www-style/) mailing list.
-  - see also the [www-style](tools/www-style).
+  - see also the [www-style](tools-www-style).
 - [public-css-testsuite](http://lists.w3.org/Archives/Public/public-css-testsuite/). while discussion of our test suites happens on [public-css-testsuite](http://lists.w3.org/Archives/Public/public-css-testsuite/).
 - [CSS WG Blog](http://www.w3.org/blog/CSS/). Minutes and updates in blog form.
 

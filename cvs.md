@@ -1,1 +1,1 @@
-You're looking for: [spec/cvs](spec/cvs)
+You're looking for: [cvs](spec-cvs)

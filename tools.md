@@ -9,7 +9,7 @@ Tools particularly useful during (f2f or telcon) meetings:
   - To get that account permission to edit group pages, email plinss and/or fantasai
 - We use [the W3C's IRC server](https://www.w3.org/Project/IRC/) for backchannel communication and for minuting during meetings
   - We use multiple IRC bots: [Zakim](http://www.w3.org/2001/12/zakim-irc-bot), [RRSAgent](https://www.w3.org/2002/03/RRSAgent), [github-bot](https://github.com/dbaron/wgmeeting-github-ircbot/)
-    - [Scribing conventions](tools/scribing-conventions)
+    - [Scribing conventions](tools-scribing-conventions)
     - A [blog post](https://bocoup.com/blog/how-to-scribe-at-tpac) on some of the conventions we use on IRC, with a scribing focus
   - [IRC Logs](https://log.csswg.org/irc.w3.org/css/today) are available for our IRC channels
 - [Excalidraw](https://excalidraw.com/) and [W3C Etherpad](https://pad.w3.org/) in case you need a virtual whiteboard during a meeting.
@@ -24,9 +24,9 @@ Tools particularly useful during (f2f or telcon) meetings:
 - To use GitHub effectively:
   - in your [w3c account](https://www.w3.org/users/myprofile) go to “Connected accounts”, make sure your github account is linked otherwise it will not show up on the [CSSWG participant list](https://www.w3.org/groups/wg/css/participants/) and a bot will flag your pull requests
   - Get yourself invited to the w3c GitHub organization, and accept the invite. You can make your membership public if you want. This (plus the account linking above) should mean you’re automatically added to https://github.com/orgs/w3c/teams/w3c-group-32061-members (where you can check whether you're in the groups). The invite should be doable by any W3C staff.  (TODO:  Is this step still needed?)
-- Spec sources are maintained on [Git/GitHub](tools/git) and are written in [Bikeshed](https://speced.github.io/bikeshed/).
+- Spec sources are maintained on [Git/GitHub](tools-git) and are written in [Bikeshed](https://speced.github.io/bikeshed/).
 - [W3C Mailing Lists](http://www.w3.org/Mail/): specifically 
-  - [www-style](tools/www-style) used to be used for for **all** CSS spec-related discussion, now moved to GitHub issues,
+  - [www-style](tools-www-style) used to be used for for **all** CSS spec-related discussion, now moved to GitHub issues,
   - [public-fx](https://lists.w3.org/Archives/Public/public-fx/) for specs we co-edit with the [SVGWG](http://www.w3.org/Graphics/SVG/). 
   - [public-houdini](https://lists.w3.org/Archives/Public/public-houdini/) for the Houdini Task Force spec (joint with the TAG)
   - The [CSSWG private list](http://lists.w3.org/Archives/Member/w3c-css-wg/) for administrivia **only**, no spec discussions occur here.
@@ -38,7 +38,7 @@ Tools particularly useful during (f2f or telcon) meetings:
 - Note: A few very old specs specs still use 
   - [Bert's post-processor](https://www.w3.org/Style/Group/css3-src/bin/postprocess) 
   - the older [module template](http://dev.w3.org/csswg/css-module/Overview.src.html)
-  - See [spec-processor](tools/spec-processor) for tips.
+  - See [spec-processor](tools-spec-processor) for tips.
   - Ask Tab, fantasai, or ChrisL for help if you need to edit these.
 - [WordPress login](https://www.w3.org/blog/CSS/wp-admin/) for our [official blog](http://www.w3.org/blog/CSS/)
 - [Web Platform Tests](https://github.com/web-platform-tests/wpt#readme) is used to store and run test suites. 
