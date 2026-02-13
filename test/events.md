@@ -1,0 +1,9 @@
+# Test the Web Forward Events
+These are planning pages for [Test the Web Forward](http://testthewebforward.org/) events. If you want to plan or host one, and send a message to public-css-testsuite to call for participation!
+
+## Upcoming Events
+- [paris-2012](../events/paris-2012)
+- [beijing-2012](../events/beijing-2012)
+
+## Past Events
+- San Francisco 2012
